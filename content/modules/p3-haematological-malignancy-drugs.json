@@ -348,11 +348,13 @@
         },
         {
           "type": "text",
-          "md": "**Status (as of the 2025–2026 sources).** **Revumenib** received FDA approval in **November 2024** for relapsed or refractory acute leukaemia with a KMT2A translocation, based on a phase 2 study in adult and paediatric patients in which complete remission (or complete remission with partial blood recovery) occurred in **22.8%** of 57 patients. Grade 3/4 QT prolongation (12%) was the primary dose-limiting effect. A 2026 paper reports that **ziftomenib** has received FDA approval for adults with NPM1-mutated AML. Combination trials with chemotherapy and other targeted drugs are ongoing.",
+          "md": "**Status (as of the 2025–2026 sources).** **Revumenib** received FDA approval in **November 2024** for relapsed or refractory acute leukaemia with a KMT2A translocation, based on a phase 2 study in adult and paediatric patients in which complete remission (or complete remission with partial blood recovery) occurred in **22.8%** of 57 patients. Grade 3/4 QT prolongation (12%) was the primary dose-limiting effect. In October 2025 the FDA extended revumenib to **relapsed or refractory AML with an NPM1 mutation**, and in November 2025 it approved a second menin inhibitor, **ziftomenib**, for adults with relapsed or refractory NPM1-mutated AML. Combination trials with chemotherapy and other targeted drugs are ongoing.",
           "cite": [
             10,
             11,
-            12
+            12,
+            20,
+            21
           ]
         },
         {
@@ -366,13 +368,15 @@
         },
         {
           "type": "keyfact",
-          "md": "AML targets: **FLT3** (midostaurin with chemo, RATIFY; gilteritinib in relapse, ADMIRAL) and **menin–KMT2A** (revumenib, FDA Nov 2024, KMT2A-rearranged; ziftomenib, NPM1-mutated). Watch for **differentiation syndrome**, **QT prolongation** and **MEN1** resistance mutations.",
+          "md": "AML targets: **FLT3** (midostaurin with chemo, RATIFY; gilteritinib in relapse, ADMIRAL) and **menin–KMT2A** (revumenib, FDA Nov 2024 for KMT2A-rearranged leukaemia and Oct 2025 for relapsed/refractory NPM1-mutated AML; ziftomenib, Nov 2025, relapsed/refractory NPM1-mutated AML). Watch for **differentiation syndrome**, **QT prolongation** and **MEN1** resistance mutations.",
           "cite": [
             8,
             9,
             11,
             12,
-            13
+            13,
+            20,
+            21
           ]
         },
         {
@@ -1033,6 +1037,22 @@
       "doi": "10.1016/j.trecan.2025.06.002",
       "pmid": "40615295",
       "type": "review"
+    },
+    {
+      "id": 20,
+      "citation": "US Food and Drug Administration (2025, Nov 13). FDA approves ziftomenib for relapsed or refractory acute myeloid leukemia with a NPM1 mutation.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ziftomenib-relapsed-or-refractory-acute-myeloid-leukemia-npm1-mutation",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 21,
+      "citation": "US Food and Drug Administration (2025, Oct 24). FDA approves revumenib for relapsed or refractory acute myeloid leukemia with a susceptible NPM1 mutation.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-revumenib-relapsed-or-refractory-acute-myeloid-leukemia-susceptible-npm1-mutation",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
     }
   ]
 }
