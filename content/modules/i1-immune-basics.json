@@ -158,6 +158,14 @@
           ]
         },
         {
+          "type": "text",
+          "md": "**How antibodies get better: affinity maturation and class switching.** After activation, B cells gather in **germinal centres** in lymphoid organs. There they multiply and mutate their antibody genes (**somatic hypermutation**), and the cells whose antibodies bind the antigen best are selected to survive. This Darwinian process, **affinity maturation**, produces the high-affinity antibodies needed for effective immunity, and the germinal centre exports memory B cells and plasma cells. B cells can also **class-switch**, for example from making IgM to making IgA or IgG, by recombining their DNA. Both class switching and hypermutation need one enzyme, **activation-induced cytidine deaminase (AID)**: mice lacking AID could not class-switch and made only IgM (a 'hyper-IgM' state).",
+          "cite": [
+            10,
+            11
+          ]
+        },
+        {
           "type": "visual",
           "visual": {
             "kind": "bespoke",
@@ -914,6 +922,36 @@
       "cite": [
         4
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Antibodies made late in an immune response bind antigen much more tightly than early ones. Why?",
+      "options": [
+        "Affinity maturation: in germinal centres B cells mutate antibody genes and the best binders are selected",
+        "Antibodies stick together into bigger complexes",
+        "Innate cells modify the antibodies",
+        "T cells secrete antibodies late in the response"
+      ],
+      "answer": 0,
+      "explanation": "Germinal centres are sites of B-cell expansion and affinity maturation: somatic diversification plus affinity-driven selection produces high-affinity antibodies.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Mice lacking activation-induced cytidine deaminase (AID) make only IgM after immunisation. What does this show?",
+      "options": [
+        "AID is needed for class switching (and also for somatic hypermutation)",
+        "AID is needed to make IgM",
+        "AID kills B cells",
+        "AID is a T-cell receptor"
+      ],
+      "answer": 0,
+      "explanation": "AID deficiency caused a complete defect in class switching (a hyper-IgM phenotype) and no hypermutation of the variable-region gene.",
+      "cite": [
+        11
+      ]
     }
   ],
   "flashcards": [
@@ -987,6 +1025,14 @@
       "back": "Cross-presentation: it takes up exogenous (tumour-derived) antigen and loads peptides onto MHC class I, which is essential to initiate CD8 responses.",
       "cite": [
         9
+      ]
+    },
+    {
+      "front": "How do antibodies get better during an immune response?",
+      "back": "In germinal centres B cells mutate their antibody genes (somatic hypermutation) and the best binders are selected (affinity maturation); they can also class-switch (e.g. IgM → IgG/IgA). Both need the enzyme AID.",
+      "cite": [
+        10,
+        11
       ]
     }
   ],
@@ -1062,6 +1108,22 @@
       "doi": "10.1038/nri3254",
       "pmid": "22790179",
       "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Victora GD, Nussenzweig MC. (2022). Germinal Centers. Annu Rev Immunol 40:413–442.",
+      "url": "https://doi.org/10.1146/annurev-immunol-120419-022408",
+      "doi": "10.1146/annurev-immunol-120419-022408",
+      "pmid": "35113731",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Muramatsu M, Kinoshita K, Fagarasan S, Yamada S, Shinkai Y, Honjo T. (2000). Class switch recombination and hypermutation require activation-induced cytidine deaminase (AID), a potential RNA editing enzyme. Cell 102(5):553–563.",
+      "url": "https://doi.org/10.1016/s0092-8674(00)00078-7",
+      "doi": "10.1016/s0092-8674(00)00078-7",
+      "pmid": "11007474",
+      "type": "primary"
     }
   ]
 }

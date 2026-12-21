@@ -49,7 +49,68 @@
       body,
       v.caption ? h('p', { class: 'visual-caption' }, md(v.caption, { inline: true }), v.title ? null : citeChips(cite, sources)) : null,
       !v.title && !v.caption && cite && cite.length ? h('p', { class: 'visual-caption' }, 'Sources ', citeChips(cite, sources)) : null);
+    if (zoomable && /\bv-bespoke\b/.test(cls)) readableWhenConnected(fig);
     return fig;
+  }
+
+  /* ---------- round 3: readable bespoke diagrams on phones ----------
+   * Under 600 px a wide SVG scaled to the card makes its labels 5-8 px. Instead the SVG keeps a
+   * width at which its smallest label renders at >= READ_PX, inside a horizontally scrollable pan
+   * (edge fades + a "swipe" hint), with a toggle back to a fit-to-width overview. */
+  const READ_PX = 11.5;
+  const NARROW = '(max-width: 600px)';
+  function readableWhenConnected(fig) {
+    let tries = 0;
+    const wait = () => { if (fig.isConnected) { setupReadable(fig); return; } if (++tries < 120) requestAnimationFrame(wait); };
+    requestAnimationFrame(wait);
+  }
+  const readables = new Set();
+  let resizeBound = false;
+  function setupReadable(fig) {
+    const svg = mainSvg(fig);
+    if (!svg) return;
+    const head = fig.querySelector('.visual-head');
+    const pan = h('div', { class: 'b-pan', tabindex: '-1' });
+    const hint = h('p', { class: 'b-pan-hint muted small', 'aria-hidden': 'true' }, '↔ Swipe to explore · Fit shows it all');
+    const fitBtn = h('button', { type: 'button', class: 'btn btn-ghost sm b-fit-btn', 'aria-pressed': 'false' }, 'Fit');
+    fitBtn.setAttribute('aria-label', 'Shrink diagram to fit the screen width (labels get smaller)');
+    let fitted = false;
+    fitBtn.addEventListener('click', () => { fitted = !fitted; fitBtn.setAttribute('aria-pressed', String(fitted)); fitBtn.textContent = fitted ? 'Readable' : 'Fit'; fitBtn.setAttribute('aria-label', fitted ? 'Show diagram at readable size (swipe to pan)' : 'Shrink diagram to fit the screen width (labels get smaller)'); apply(); });
+    svg.parentNode.insertBefore(pan, svg); pan.append(svg, hint);
+    if (head) head.insertBefore(fitBtn, head.querySelector('.zoom-btn'));
+    const edges = () => {
+      const max = pan.scrollWidth - pan.clientWidth;
+      pan.classList.toggle('more-r', pan.scrollLeft < max - 4);
+      pan.classList.toggle('more-l', pan.scrollLeft > 4);
+    };
+    pan.addEventListener('scroll', edges, { passive: true });
+    function apply() {
+      if (fig.classList.contains('zoomed')) return;
+      const narrow = window.matchMedia(NARROW).matches;
+      svg.style.minWidth = ''; svg.style.maxHeight = '';
+      fig.classList.remove('b-panning');
+      if (!narrow) { fitBtn.hidden = true; edges(); return; }
+      const vb = svg.viewBox.baseVal;
+      let minF = 99;
+      svg.querySelectorAll('text').forEach((t) => { if (!t.textContent.trim()) return; const f = parseFloat(getComputedStyle(t).fontSize); if (f >= 8 && f < minF) minF = f; });
+      if (minF === 99) minF = 13;
+      const need = Math.ceil(vb.width * READ_PX / minF);
+      const avail = pan.clientWidth;
+      fitBtn.hidden = !(need > avail + 4);
+      if (need > avail + 4 && !fitted) {
+        fig.classList.add('b-panning');
+        svg.style.minWidth = need + 'px'; svg.style.maxHeight = 'none';
+      }
+      edges();
+    }
+    fig._readable = apply;
+    readables.add(fig);
+    apply();
+    if (!resizeBound) {
+      resizeBound = true;
+      let t = null;
+      window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => readables.forEach((f) => { if (!f.isConnected) readables.delete(f); else f._readable(); }), 120); });
+    }
   }
 
   /* ---------- full-screen zoom (tap ⤢ Expand): pinch, ctrl/⌘ + wheel, or the + / − buttons ---------- */
@@ -97,6 +158,7 @@
       if (holder.parentNode) holder.parentNode.replaceChild(fig, holder);
       overlay.remove(); document.body.classList.remove('zoom-open');
       if (opener && document.contains(opener)) opener.focus();
+      if (fig._readable) fig._readable();
     };
     const zb = (txt, lab, fn) => h('button', { type: 'button', class: 'icon-btn sm', 'aria-label': lab, onclick: fn }, txt);
     const closeBtn = zb('✕', 'Close full-screen view', close);
@@ -179,11 +241,21 @@
 
   /* ---------- flow ---------- */
   const GROUPS = ['ligand', 'receptor', 'kinase', 'tf', 'drug', 'metabolite', 'process', 'outcome', 'inhibitor'];
-  function wrapText(label, max) {
+  // Text is wrapped and sized by measured pixel width (canvas), not character counts, so labels
+  // never spill out of their node or label plate.
+  let mctx = null;
+  function textW(str, px, weight) {
+    if (!mctx) { try { mctx = document.createElement('canvas').getContext('2d'); } catch (e) { mctx = null; } }
+    if (!mctx) return String(str).length * px * 0.56;
+    const fam = (getComputedStyle(document.documentElement).getPropertyValue('--font') || '').trim() || 'system-ui, sans-serif';
+    mctx.font = `${weight || 400} ${px}px ${fam}`;
+    return mctx.measureText(String(str)).width;
+  }
+  function wrapText(label, maxPx, px, weight) {
     const words = String(label).split(/\s+/);
     const lines = [''];
-    words.forEach((w) => { const cur = lines[lines.length - 1]; if ((cur + ' ' + w).trim().length > max && cur) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim(); });
-    return lines.slice(0, 4);
+    words.forEach((w) => { const cur = lines[lines.length - 1]; const next = (cur + ' ' + w).trim(); if (textW(next, px, weight) > maxPx && cur) lines.push(w); else lines[lines.length - 1] = next; });
+    return lines.slice(0, 6);
   }
   // Narrow screens get a compact flow layout (narrower nodes, larger relative text) so node text
   // stays at least ~12 px on a 360 px phone.
@@ -200,9 +272,12 @@
     const lay = L.flowLayout(v.nodes, edges.filter((e) => !e.feedback));
     const { layers, layerOf, back, dummies, isDummy } = lay;
     const compact = narrow();
-    const NW = compact ? 104 : 150, DW = compact ? 14 : 26, GX = compact ? 10 : 24, GY = compact ? 66 : 74, PAD = compact ? 12 : 24;
-    const WRAP = compact ? 13 : 19, LH = compact ? 15 : 14;
-    const wrapped = Object.fromEntries(v.nodes.map((n) => [n.id, wrapText(n.label, WRAP)]));
+    const FPX = compact ? 13 : 12.5, LPX = compact ? 12.5 : 11;
+    const longest = Math.max(0, ...v.nodes.map((n) => Math.max(...String(n.label).split(/\s+/).map((w) => textW(w, FPX, 650)))));
+    const NW = compact ? Math.min(150, Math.max(104, Math.ceil(longest + 14))) : Math.max(150, Math.min(190, Math.ceil(longest + 18)));
+    const DW = compact ? 14 : 26, GX = compact ? 10 : 24, GY = compact ? 70 : 74, PAD = compact ? 12 : 24;
+    const LH = compact ? 15 : 14;
+    const wrapped = Object.fromEntries(v.nodes.map((n) => [n.id, wrapText(n.label, NW - 12, FPX, 650)]));
     const maxLines = Math.max(1, ...Object.values(wrapped).map((l) => l.length));
     const NH = Math.max(50, 18 + maxLines * LH);
     const wOf = (id) => (isDummy(id) ? DW : NW);
@@ -280,21 +355,31 @@
       edgeEls.push({ e, path });
       if (e.label && isBack(e)) {
         // loop-back edges: label runs vertically along the lane, clear of every node
-        const lw = Math.min(e.label.length * (compact ? 7.1 : 6.6) + 10, H - 8), lh = 17;
+        const lw = Math.min(textW(e.label, LPX) + 12, H - 8), lh = 17;
         const cy = Math.max(lw / 2 + 4, Math.min(H - lw / 2 - 4, my));
         blocked.push({ x: mx - lh / 2, y: cy - lw / 2, w: lh, h: lw });
         gLabels.appendChild(s('g', { class: 'edge-label-g', dataset: { from: e.from, to: e.to }, transform: `translate(${mx},${cy}) rotate(-90)` },
           s('rect', { x: -lw / 2, y: -lh / 2, width: lw, height: lh, rx: 4, class: 'edge-label-bg' }),
           s('text', { x: 0, y: 4.5, class: 'edge-label', 'text-anchor': 'middle' }, e.label)));
       } else if (e.label) {
-        const lw = e.label.length * (compact ? 7.1 : 6.6) + 10, lh = 17;
+        const lw = textW(e.label, LPX) + 12, lh = 17;
         const clampX = (b) => Object.assign(b, { x: Math.max(2, Math.min(W - b.w - 2, b.x)) }); // never clipped by the SVG edge
-        let box = null;
-        for (const [dx, dy] of [[0, 0], [0, -13], [0, 13], [-lw / 2 - 6, 0], [lw / 2 + 6, 0], [0, -24], [0, 24]]) {
+        // Try spots near the edge midpoint (closest first); if none is free, take the least-overlapping.
+        const cands = [];
+        for (const dy of [0, -12, 12, -22, 22, -30, 30]) for (const dx of [0, -lw / 2 - 6, lw / 2 + 6, -lw / 4, lw / 4, -lw - 4, lw + 4]) cands.push([dx, dy]);
+        cands.sort((p1, p2) => Math.hypot(p1[0] * 0.6, p1[1]) - Math.hypot(p2[0] * 0.6, p2[1]));
+        const area = (a, r) => Math.max(0, Math.min(a.x + a.w, r.x + r.w) - Math.max(a.x, r.x)) * Math.max(0, Math.min(a.y + a.h, r.y + r.h) - Math.max(a.y, r.y));
+        let box = null, bestBox = null, best = Infinity;
+        for (const [dx, dy] of cands) {
           const cand = clampX({ x: mx + dx - lw / 2, y: my + dy - lh / 2, w: lw, h: lh });
-          if (!blocked.some((r) => overlaps(cand, r))) { box = cand; break; }
+          const pad = { x: cand.x - 3, y: cand.y - 3, w: cand.w + 6, h: cand.h + 6 };
+          const hit = blocked.reduce((sum, r) => sum + area(pad, r), 0);
+          if (!hit) { box = cand; break; }
+          const raw = blocked.reduce((sum, r) => sum + area(cand, r), 0);
+          const score = raw * 1000 + hit; // touching is tolerable; overlapping is not
+          if (score < best) { best = score; bestBox = cand; }
         }
-        if (!box) box = clampX({ x: mx - lw / 2, y: my - lh / 2, w: lw, h: lh });
+        if (!box) box = bestBox;
         blocked.push(box);
         const lab = s('g', { class: 'edge-label-g', dataset: { from: e.from, to: e.to } },
           s('rect', { x: box.x, y: box.y, width: box.w, height: box.h, rx: 4, class: 'edge-label-bg' }),

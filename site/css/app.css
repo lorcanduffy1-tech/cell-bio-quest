@@ -1051,3 +1051,41 @@ button.fp-row:hover, button.fp-row.sel { background: var(--surface-2); }
 }
 .player-stage { flex: 1 0 auto; }
 body.in-player .footer { display: none; }
+
+/* ---------- round 3: readable bespoke diagrams on phones (pan at legible size) ---------- */
+.b-pan { position: relative; }
+.b-pan-hint { display: none; margin: .25rem 0 0; font-size: .78rem; text-align: center; position: sticky; left: 0; }
+.b-fit-btn { flex: none; margin-bottom: .4rem; }
+.visual.b-panning .b-pan { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); scrollbar-width: thin; }
+.visual.b-panning .b-pan > svg { max-width: none; }
+.visual.b-panning .b-pan-hint { display: block; padding-bottom: .2rem; width: calc(100vw - 2.6rem); max-width: 100%; }
+.visual.b-panning .b-pan { -webkit-mask-image: none; }
+.visual.b-panning .b-pan.more-r { box-shadow: inset -18px 0 14px -14px rgba(0,0,0,.35); }
+.visual.b-panning .b-pan.more-l { box-shadow: inset 18px 0 14px -14px rgba(0,0,0,.35); }
+.visual.b-panning .b-pan.more-l.more-r { box-shadow: inset -18px 0 14px -14px rgba(0,0,0,.35), inset 18px 0 14px -14px rgba(0,0,0,.35); }
+.zoom-overlay .b-pan { overflow: visible !important; border: 0 !important; box-shadow: none !important; }
+.zoom-overlay .b-pan-hint, .zoom-overlay .b-fit-btn { display: none !important; }
+@media (max-width: 600px) {
+  .v-bespoke:not(.b-kaplan-meier):not(.b-forest-plot) .bsvg .xsmall { font-size: 12.5px; }
+  .v-bespoke:not(.b-kaplan-meier):not(.b-forest-plot) .bsvg .xxsmall { font-size: 11.5px; }
+  .v-bespoke .bsvg .base-l { font-size: 11px; }
+}
+.b-rtk-cascade .bsvg { max-height: 600px; }
+.rtk-bracket { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+/* replication fork: dimmed parts stay readable (shape fades, label keeps a halo) */
+.rf.dim { opacity: 1; }
+.rf-enz.dim ellipse, .rf-enz.dim rect { opacity: .3; }
+.rf-enz text { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.rf-enz.dim text { fill: var(--muted); font-weight: 600; }
+.rf-enz:not(.dim) ellipse, .rf-enz:not(.dim) rect { stroke-width: 3; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+.rf-leading.dim, .rf-lagging.dim, .rf-primers.dim, .rf-ssb.dim { opacity: .4; }
+/* round 3: mobile player — no blank band above the progress bar; footer pinned to the bottom */
+@media (max-width: 720px) {
+  body.in-player .player-top { top: 0; padding-top: calc(.4rem + env(safe-area-inset-top)); }
+  body.in-player .page-player { min-height: 100vh; min-height: 100dvh; padding-top: .25rem; padding-bottom: 0; }
+  body.in-player .player-foot { margin-top: auto; position: sticky; bottom: 0; }
+}
+/* round 3: desktop floor — no bespoke label below ~11 px at the card's normal width */
+.bsvg .xsmall { font-size: 11.4px; }
+.bsvg .xxsmall { font-size: 11px; }
+.bsvg .base-l { font-size: 11px; }

@@ -530,22 +530,19 @@
       ]
     },
     {
-      "type": "order",
-      "q": "Put these approvals in chronological order.",
-      "items": [
-        "Pembrolizumab for MSI-H/dMMR solid tumours",
-        "¹⁷⁷Lu-dotatate (Lutathera) for GEP-NETs",
-        "Larotrectinib for NTRK fusion-positive tumours",
-        "¹⁷⁷Lu-PSMA-617 (Pluvicto) for mCRPC",
-        "Pluvicto + ARPI for hormone-sensitive prostate cancer"
+      "type": "mcq",
+      "q": "Which biological finding underpinned the first tissue-agnostic approval?",
+      "options": [
+        "Mismatch repair-deficient tumours of many types respond to PD-1 blockade, likely because their many mutations create neoantigens",
+        "NTRK fusions occur in every tumour",
+        "PSMA is expressed on all cancers",
+        "ctDNA predicts recurrence"
       ],
-      "explanation": "May 2017 → Jan 2018 → Nov 2018 → Mar 2022 → Jul 2026.",
+      "answer": 0,
+      "explanation": "Across 12 tumour types, dMMR tumours responded to PD-1 blockade (53%); the high mutation load produces neoantigens regardless of tissue, which supported the MSI-H/dMMR label.",
       "cite": [
         2,
-        4,
-        13,
-        14,
-        16
+        3
       ]
     },
     {
@@ -591,19 +588,140 @@
       "cite": [
         1
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "What was the regulatory catch with the first two tissue-agnostic approvals?",
+      "options": [
+        "They were accelerated approvals from pooled single-arm studies, so continued approval depended on confirmatory evidence",
+        "They required a randomised trial in every cancer type",
+        "They needed no biomarker test",
+        "They were withdrawn immediately"
+      ],
+      "answer": 0,
+      "explanation": "Both were accelerated approvals based on single-arm studies pooled across tumour types (149 and 55 patients).",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A plasma ctDNA test finds no KRAS G12C mutation in a lung cancer patient. What did the FDA advise?",
+      "options": [
+        "Test tumour tissue, because a negative plasma result does not rule the mutation out",
+        "Conclude the tumour is G12C-negative",
+        "Start sotorasib anyway",
+        "Repeat the blood test daily"
+      ],
+      "answer": 0,
+      "explanation": "The sotorasib approval named tissue and plasma tests and advised testing tissue if no mutation is found in plasma.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "After colon cancer surgery, ctDNA is detected in a patient's blood. What does it suggest?",
+      "options": [
+        "Cancer cells probably remain (minimal residual disease), predicting high recurrence risk",
+        "The surgery was certainly curative",
+        "The tumour has become benign",
+        "The patient has an infection"
+      ],
+      "answer": 0,
+      "explanation": "Post-operative ctDNA in stage II colon cancer predicts very poor recurrence-free survival; its absence predicts low risk.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In DYNAMIC, what does 'non-inferior' recurrence-free survival mean?",
+      "options": [
+        "The ctDNA-guided strategy was not meaningfully worse, while using less chemotherapy",
+        "ctDNA guidance was clearly better",
+        "ctDNA guidance was clearly worse",
+        "The trial was inconclusive by design"
+      ],
+      "answer": 0,
+      "explanation": "2-year RFS was 93.5% vs 92.4%, meeting non-inferiority, with chemo use of 15% vs 28%.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Using the same target both to image a patient and to treat them, as with PSMA PET and Pluvicto, is called ___.",
+      "accept": [
+        "theranostics",
+        "theranostic",
+        "theragnostics"
+      ],
+      "explanation": "Radioligands are theranostics: patient selection is built into the product.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: your target is a surface protein highly overexpressed on tumour cells, and you want patient selection built into the product. Which modality from this module fits best?",
+      "options": [
+        "A radioligand (theranostic) with a matching imaging agent",
+        "A personalised mRNA vaccine",
+        "A ctDNA assay",
+        "AlphaFold 3"
+      ],
+      "answer": 0,
+      "explanation": "Radioligands such as ¹⁷⁷Lu-PSMA-617 use the same target to image (PSMA PET) and treat, so selection is built in.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Fewer than 1 in 200 screened mutations is confirmed immunogenic. Why does this matter for neoantigen vaccines?",
+      "options": [
+        "Picking which mutations to encode is hard, so many chosen targets may not provoke T cells",
+        "It means every mutation is a good target",
+        "It proves vaccines work without checkpoint inhibitors",
+        "It shows tumours have no mutations"
+      ],
+      "answer": 0,
+      "explanation": "This low hit rate is one of the caveats noted for personalised neoantigen vaccines.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What can single-cell RNA sequencing reveal that bulk tumour sequencing cannot?",
+      "options": [
+        "Heterogeneity: gene expression in individual cells rather than a tumour-wide average",
+        "The tumour's weight",
+        "Germline mutations only",
+        "Drug plasma levels"
+      ],
+      "answer": 0,
+      "explanation": "Single-cell RNA-seq measures expression per cell, revealing heterogeneity; multi-omics adds spatial, receptor and protein layers.",
+      "cite": [
+        19
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "First tissue-agnostic FDA approval",
-      "back": "Pembrolizumab, MSI-H/dMMR solid tumours, 23 May 2017.",
+      "front": "Why was pembrolizumab's MSI-H/dMMR approval 'tissue-agnostic'?",
+      "back": "The biomarker, not the organ, defined the label: 149 patients across 15 cancer types shared MSI-H/dMMR (response rate 39.6%).",
       "cite": [
         2
       ]
     },
     {
-      "front": "Larotrectinib",
-      "back": "Selective TRK inhibitor; NTRK fusion-positive solid tumours (FDA 26 Nov 2018); ORR 75% in 55 patients.",
+      "front": "How could one larotrectinib dataset support approval across 17 tumour types?",
+      "back": "The NTRK fusion drives the cancer regardless of tissue; a selective TRK inhibitor gave a 75% response rate in 55 patients with varied tumours.",
       "cite": [
         4,
         5
@@ -625,34 +743,32 @@
       ]
     },
     {
-      "front": "DYNAMIC trial",
-      "back": "ctDNA-guided adjuvant chemo in stage II colon cancer: chemo use 15% vs 28%, RFS non-inferior.",
+      "front": "How did DYNAMIC use ctDNA to spare chemotherapy?",
+      "back": "After stage II colon cancer surgery, only ctDNA-positive patients got chemo: use fell (15% vs 28%) with non-inferior 2-year RFS.",
       "cite": [
         6
       ]
     },
     {
-      "front": "INTerpath-001",
-      "back": "Intismeran + pembrolizumab, resected melanoma: 24-mo RFS 82.2% vs 70.0%.",
+      "front": "Why did INTerpath-001's benefit appear only after ~6 months?",
+      "back": "The vaccine must first prime T-cell responses (HR 0.99 before vs 0.42 after); 24-month RFS 82.2% vs 70.0%.",
       "cite": [
         10
       ]
     },
     {
-      "front": "¹⁷⁷Lu-PSMA-617 (Pluvicto)",
-      "back": "Beta-emitting radioligand to PSMA; VISION OS 15.3 vs 11.3 mo; FDA 23 Mar 2022.",
+      "front": "How does ¹⁷⁷Lu-PSMA-617 (Pluvicto) kill prostate cancer, and how are patients chosen?",
+      "back": "It delivers beta radiation to PSMA-expressing cells; a PSMA PET scan selects patients (theranostics). VISION OS 15.3 vs 11.3 mo.",
       "cite": [
         12,
         13
       ]
     },
     {
-      "front": "¹⁷⁷Lu-dotatate (Lutathera)",
-      "back": "Radioligand to somatostatin receptors on NETs; FDA 26 Jan 2018 (NETTER-1).",
+      "front": "How does ¹⁷⁷Lu-dotatate (Lutathera) find neuroendocrine tumours?",
+      "back": "It binds somatostatin receptors on NET cells, delivering radiation; NETTER-1 20-month PFS 65.2% vs 10.8%.",
       "cite": [
-        15,
-        16,
-        21
+        15
       ]
     },
     {

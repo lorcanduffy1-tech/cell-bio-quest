@@ -512,22 +512,18 @@
       ]
     },
     {
-      "type": "order",
-      "q": "Put these milestones in chronological order.",
-      "items": [
-        "First PROTAC (Protac-1)",
-        "Cereblon identified as thalidomide target",
-        "Lenalidomide shown to degrade IKZF1/3",
-        "VERITAC-2 phase 3 published",
-        "FDA approval of vepdegestrant"
+      "type": "mcq",
+      "q": "Myeloma cells became resistant to lenalidomide when IKZF3 carried a single amino-acid change. What does that tell you?",
+      "options": [
+        "Degrading IKZF3 is necessary for the drug's anti-myeloma effect",
+        "Lenalidomide inhibits IKZF3's enzyme activity",
+        "CRBN is not involved",
+        "The proteasome is the drug's direct target"
       ],
-      "explanation": "2001 → 2010 → 2014 → 2025 → May 2026.",
+      "answer": 0,
+      "explanation": "A single amino-acid substitution in IKZF3 conferred resistance to lenalidomide-induced degradation, linking degradation of these factors to the drug's effect.",
       "cite": [
-        1,
-        8,
-        9,
-        11,
-        12
+        9
       ]
     },
     {
@@ -545,26 +541,163 @@
         11,
         12
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is the E3 ligase, rather than E1 or E2, the key to degrader selectivity?",
+      "options": [
+        "The E3 decides which protein gets tagged, and humans have more than 600 of them",
+        "E3s are the only enzymes that bind ubiquitin",
+        "E1 and E2 are absent from cancer cells",
+        "The E3 is part of the proteasome core"
+      ],
+      "answer": 0,
+      "explanation": "E1 activates ubiquitin and E2 carries it; the E3 catalyses transfer to a specific substrate. The >600 human E3s are the specificity layer.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put the PROTAC mechanism in order.",
+      "items": [
+        "PROTAC binds the target protein and an E3 ligase",
+        "A ternary complex (target–PROTAC–E3) forms",
+        "The E3 ubiquitinates the target",
+        "The proteasome degrades the tagged target",
+        "The PROTAC is free to tag another target molecule"
+      ],
+      "explanation": "Ternary complex formation is required; ubiquitination marks the target for the proteasome; the PROTAC acts catalytically.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The target–PROTAC–E3 assembly that must form for degradation is called a ___ complex.",
+      "accept": [
+        "ternary",
+        "3-component",
+        "three-component"
+      ],
+      "explanation": "Ternary complex formation (POI–PROTAC–E3) is a necessary step in PROTAC action.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "PROTACs usually fit comfortably within Lipinski's rule of 5.",
+      "answer": false,
+      "explanation": "PROTACs are large (higher molecular weight, more H-bond acceptors) and sit beyond the rule of 5, making oral properties a design challenge.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A target protein acts as a scaffold, so a drug blocking its active site has little effect. Why might a degrader do better?",
+      "options": [
+        "Degradation removes the whole protein, including scaffolding functions an inhibitor merely blocks",
+        "Degraders bind more tightly than any inhibitor",
+        "Degraders work only outside cells",
+        "Degraders inhibit the proteasome"
+      ],
+      "answer": 0,
+      "explanation": "PROTACs can remove scaffolding functions and resistance-mutant proteins that an inhibitor only blocks.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A degrader's dose–response curve rises, then falls at high doses. What should the dose-finding team conclude?",
+      "options": [
+        "The curve is bell-shaped (hook effect), so the highest dose is not necessarily the best",
+        "The drug is inactive",
+        "The proteasome has been destroyed",
+        "They should always use the maximum tolerated dose"
+      ],
+      "answer": 0,
+      "explanation": "The hook effect makes degradation curves bell-shaped; 'more is not always better' and the curve must be mapped carefully.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: your target is a membrane receptor with no cytosolic domain to grab. Which degrader modality from this module fits?",
+      "options": [
+        "A LYTAC that routes it to the lysosome via the CI-M6P receptor",
+        "A CRBN-recruiting PROTAC",
+        "A molecular glue for CRBN",
+        "A K48 ubiquitin chain"
+      ],
+      "answer": 0,
+      "explanation": "PROTACs and glues need a cytosolic handle; LYTACs bind extracellular targets and the CI-M6PR to deliver them to lysosomes (EGFR, CD71, PD-L1 degraded in cells).",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Thalidomide's binding to cereblon was linked to its teratogenic (birth-defect) effects.",
+      "answer": true,
+      "explanation": "The 2010 study identified CRBN as a thalidomide-binding E3-complex component and linked thalidomide binding to CRBN to its teratogenicity.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each modality to how it works.",
+      "pairs": [
+        [
+          "Classic inhibitor",
+          "Occupancy-driven: works only while bound"
+        ],
+        [
+          "PROTAC",
+          "Linker joins target and E3 ligands to form a ternary complex"
+        ],
+        [
+          "Molecular glue",
+          "Enhances an E3–target protein–protein interaction"
+        ],
+        [
+          "LYTAC",
+          "Sends extracellular targets to the lysosome"
+        ]
+      ],
+      "explanation": "These four mechanisms are contrasted in this module.",
+      "cite": [
+        3,
+        14
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "PROTAC",
-      "back": "Proteolysis-targeting chimera: target ligand + linker + E3 ligase ligand; forms a ternary complex leading to target ubiquitination and degradation.",
+      "front": "How does a PROTAC destroy a protein?",
+      "back": "It binds the target and an E3 ligase at once (target ligand + linker + E3 ligand), forming a ternary complex so the E3 ubiquitinates the target for proteasomal degradation.",
       "cite": [
         3
       ]
     },
     {
-      "front": "Event-driven pharmacology",
-      "back": "Drug effect comes from a catalytic event (tagging for degradation), not continuous occupancy; one PROTAC can act repeatedly.",
+      "front": "Why can a PROTAC work at sub-stoichiometric doses?",
+      "back": "It is event-driven and catalytic: after one target is tagged, the same molecule can recruit another, unlike an occupancy-driven inhibitor.",
       "cite": [
         3
       ]
     },
     {
-      "front": "Hook effect",
-      "back": "Loss of degradation at high PROTAC concentration as binary complexes outcompete the ternary complex.",
+      "front": "Why does degradation fall at high PROTAC concentrations (hook effect)?",
+      "back": "Excess PROTAC forms separate binary complexes with target and E3, so fewer productive ternary complexes form.",
       "cite": [
         6,
         7
@@ -578,31 +711,30 @@
       ]
     },
     {
-      "front": "Molecular glue",
-      "back": "Small molecule that enhances an E3–target protein–protein interaction (e.g. lenalidomide with CRBN).",
+      "front": "How does a molecular glue differ from a PROTAC?",
+      "back": "No linker and two ligands: a smaller molecule that enhances an E3–target protein–protein interaction (e.g. lenalidomide on CRBN).",
       "cite": [
         3
       ]
     },
     {
-      "front": "Lenalidomide neo-substrates",
-      "back": "IKZF1 (Ikaros) and IKZF3 (Aiolos), degraded via CRBN-CRL4.",
+      "front": "How does lenalidomide kill myeloma cells?",
+      "back": "It reprogrammes CRBN-CRL4 to ubiquitinate and degrade IKZF1 and IKZF3, transcription factors myeloma cells depend on.",
       "cite": [
         9
       ]
     },
     {
-      "front": "Vepdegestrant",
-      "back": "Oral CRBN-recruiting ER PROTAC; FDA approved 1 May 2026 for ESR1-mutated ER+/HER2− advanced breast cancer; first approved PROTAC.",
+      "front": "Why was vepdegestrant approved only for ESR1-mutated breast cancer?",
+      "back": "In VERITAC-2 it beat fulvestrant in ESR1-mutated tumours (PFS 5.0 vs 2.1 mo, HR 0.58) but not in all patients; a companion diagnostic selects the subgroup.",
       "cite": [
-        5,
-        12,
-        13
+        11,
+        12
       ]
     },
     {
-      "front": "LYTAC",
-      "back": "Lysosome-targeting chimera: binds an extracellular target and the CI-M6PR to route it to lysosomes.",
+      "front": "How do LYTACs degrade proteins that PROTACs cannot reach?",
+      "back": "They bind an extracellular/membrane target and the cation-independent mannose-6-phosphate receptor, which carries it to the lysosome.",
       "cite": [
         14
       ]

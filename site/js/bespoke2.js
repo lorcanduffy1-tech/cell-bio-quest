@@ -52,21 +52,21 @@
    * ===================================================================== */
   T['rtk-cascade'] = 'Receptor tyrosine kinase signalling: the RAS–MAPK cascade';
   B['rtk-cascade'] = function () {
-    const W = 560, H = 560, X = 200;
+    const W = 560, H = 596, X = 200;
     const svg = svgBox(W, H, 'Growth factor receptor signalling cascade from receptor to nucleus');
-    const panel = info('Tap a component for details.');
+    const panel = info('Tap a component for details. Try: RAS mutation + EGFR inhibitor: a drug acting upstream of an always-on component cannot switch the pathway off.');
     const D = arrowDefs('rtk');
     svg.appendChild(D.defs);
-    svg.append(s('rect', { x: 0, y: 96, width: W, height: 30, class: 'mem-band' }),
-      txt(W - 10, 90, 'Outside the cell', 'tm xsmall', 'end'), txt(W - 10, 142, 'Cytoplasm', 'tm xsmall', 'end'));
+    svg.append(s('rect', { x: 0, y: 103, width: W, height: 30, class: 'mem-band' }),
+      txt(W - 10, 96, 'Outside the cell', 'tm xsmall', 'end'), txt(W - 10, 150, 'Cytoplasm', 'tm xsmall', 'end'));
     const nodes = {
-      lig: { y: 34, l1: 'Growth factor', l2: 'e.g. EGF', body: 'A signalling protein such as epidermal growth factor (EGF) binds the extracellular part of its receptor.' },
-      rec: { y: 111, l1: 'Receptor (RTK)', l2: 'e.g. EGFR — dimer', body: ['Ligand binding brings two receptors together (dimerisation). Their intracellular kinase domains then phosphorylate each other on tyrosine residues (autophosphorylation).', 'The phosphotyrosines are docking sites for adaptor proteins.'] },
-      grb: { y: 186, l1: 'GRB2 / SOS', l2: 'adaptor + GEF', body: 'The adaptor GRB2 binds phosphotyrosines and recruits SOS, a guanine nucleotide exchange factor (GEF) that makes RAS swap GDP for GTP.' },
-      ras: { y: 256, l1: 'RAS', l2: 'GDP → GTP (on)', body: ['RAS is a small GTPase: a molecular switch that is ON when bound to GTP and OFF when bound to GDP. It switches itself off by hydrolysing GTP, helped by GTPase-activating proteins (GAPs).', 'Oncogenic mutations (for example at codon 12 of KRAS) impair GTP hydrolysis, so RAS stays ON without any upstream signal.'] },
-      raf: { y: 326, l1: 'RAF', l2: 'kinase (e.g. BRAF)', body: 'GTP-bound RAS recruits and activates RAF kinases. Activating BRAF mutations such as V600E occur in many melanomas and are targeted by BRAF inhibitors.' },
-      mek: { y: 396, l1: 'MEK', l2: 'kinase', body: 'RAF phosphorylates and activates MEK1/2, which in turn phosphorylate ERK.' },
-      erk: { y: 466, l1: 'ERK', l2: 'kinase (MAPK)', body: 'Activated ERK1/2 move into the nucleus and phosphorylate transcription factors, switching on genes that drive cell growth and division.' },
+      lig: { y: 36, l1: 'Growth factor', l2: 'e.g. EGF', body: 'A signalling protein such as epidermal growth factor (EGF) binds the extracellular part of its receptor.' },
+      rec: { y: 118, l1: 'Receptor (RTK)', l2: 'e.g. EGFR — dimer', body: ['Ligand binding brings two receptors together (dimerisation). Their intracellular kinase domains then phosphorylate each other on tyrosine residues (autophosphorylation).', 'The phosphotyrosines are docking sites for adaptor proteins.'] },
+      grb: { y: 196, l1: 'GRB2 / SOS', l2: 'adaptor + GEF', body: 'The adaptor GRB2 binds phosphotyrosines and recruits SOS, a guanine nucleotide exchange factor (GEF) that makes RAS swap GDP for GTP.' },
+      ras: { y: 274, l1: 'RAS', l2: 'GDP → GTP (on)', body: ['RAS is a small GTPase: a molecular switch that is ON when bound to GTP and OFF when bound to GDP. It switches itself off by hydrolysing GTP, helped by GTPase-activating proteins (GAPs).', 'Oncogenic mutations (for example at codon 12 of KRAS) impair GTP hydrolysis, so RAS stays ON without any upstream signal.'] },
+      raf: { y: 352, l1: 'RAF', l2: 'kinase (e.g. BRAF)', body: 'GTP-bound RAS recruits and activates RAF kinases. Activating BRAF mutations such as V600E occur in many melanomas and are targeted by BRAF inhibitors.' },
+      mek: { y: 430, l1: 'MEK', l2: 'kinase', body: 'RAF phosphorylates and activates MEK1/2, which in turn phosphorylate ERK.' },
+      erk: { y: 508, l1: 'ERK', l2: 'kinase (MAPK)', body: 'Activated ERK1/2 move into the nucleus and phosphorylate transcription factors, switching on genes that drive cell growth and division.' },
     };
     const order = ['lig', 'rec', 'grb', 'ras', 'raf', 'mek', 'erk'];
     const edges = [];
@@ -77,6 +77,10 @@
     }
     const toNuc = s('path', { d: `M${X + 75},${nodes.erk.y} L${X + 186},${nodes.erk.y}`, class: 'sig-edge', 'marker-end': D.arrow });
     svg.appendChild(toNuc);
+    // Left-hand bracket: RAF → MEK → ERK is the three-tier MAP kinase module.
+    const bx = X - 92;
+    svg.append(s('path', { d: `M${bx + 8},${nodes.raf.y - 21} L${bx},${nodes.raf.y - 21} L${bx},${nodes.erk.y + 21} L${bx + 8},${nodes.erk.y + 21}`, class: 'rtk-bracket' }),
+      txt(bx - 8, nodes.mek.y - 4, 'MAP kinase', 'tm small', 'end'), txt(bx - 8, nodes.mek.y + 12, 'cascade', 'tm small', 'end'));
     const pLayer = s('g', { class: 'particles' });
     svg.appendChild(pLayer);
     const grp = [];
@@ -127,7 +131,7 @@
       toggle('Oncogenic RAS mutation', st.mut, (v) => { st.mut = v; update(); }),
       toggle('EGFR kinase inhibitor', st.tki, (v) => { st.tki = v; update(); }, 'drug'),
       toggle('MEK inhibitor', st.meki, (v) => { st.meki = v; update(); }, 'drug'));
-    return wrap(svg, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model (RAS also activates other branches such as PI3K–AKT, not shown). Try: RAS mutation + EGFR inhibitor — a drug acting upstream of a constitutively active component cannot switch the pathway off.'));
+    return wrap(svg, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model: RAS also activates other branches such as PI3K–AKT (not shown).'));
   };
 
   /* =====================================================================
@@ -452,8 +456,8 @@
     // receptor from T cell (top) and ligand from bottom cell
     const pair = (x, rec, lig, cls, title, body) => {
       const g = s('g', { class: 'ck-pair ' + cls });
-      const r = s('g', { class: 'ck-rec' }, s('line', { x1: x, y1: 150, x2: x, y2: 196 }), s('rect', { x: x - 9, y: 190, width: 18, height: 14, rx: 4 }), txt(x, 140, rec, 't xsmall'));
-      const l = s('g', { class: 'ck-lig' }, s('line', { x1: x, y1: 270, x2: x, y2: 216 }), s('circle', { cx: x, cy: 212, r: 9 }), txt(x, 290, lig, 't xsmall'));
+      const r = s('g', { class: 'ck-rec' }, s('line', { x1: x, y1: 150, x2: x, y2: 196 }), s('rect', { x: x - 9, y: 190, width: 18, height: 14, rx: 4 }), txt(x, 132, rec, 't xsmall'));
+      const l = s('g', { class: 'ck-lig' }, s('line', { x1: x, y1: 270, x2: x, y2: 216 }), s('circle', { cx: x, cy: 212, r: 9 }), txt(x, 298, lig, 't xsmall'));
       g.append(r, l);
       svg.appendChild(hot(g, panel, title, body, grp));
       return { g, r, l, x };

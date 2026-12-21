@@ -53,6 +53,17 @@
       "scope": "Atoms and bonds that matter in biology (covalent, ionic, hydrogen bonds, hydrophobic effect), water, pH and buffers, the four classes of macromolecules (carbohydrates, lipids, proteins, nucleic acids) and their monomers, condensation/hydrolysis."
     },
     {
+      "id": "t0-cancer-drugs-taster",
+      "title": "Cancer and drugs in 15 minutes",
+      "track": "cancer",
+      "tier": 1,
+      "prereqs": [
+        "f1-chemistry-of-life"
+      ],
+      "owner": "A",
+      "scope": "Optional big-picture taster: what cancer is, driver mutations, hallmarks, the four main drug strategies (chemotherapy, targeted therapy, immunotherapy, ADCs) and resistance. Not a prerequisite for other modules."
+    },
+    {
       "id": "f2-the-cell",
       "title": "The cell: membranes and organelles",
       "track": "foundations",

@@ -1,0 +1,660 @@
+{
+  "id": "t0-cancer-drugs-taster",
+  "title": "Cancer and drugs in 15 minutes",
+  "summary": "A quick big-picture tour: what goes wrong in cancer and the four main ways drugs fight it, so you can see where the tree is heading.",
+  "objectives": [
+    "Describe cancer as uncontrolled growth and spread driven by a few driver mutations",
+    "Name the main hallmarks of cancer and link them to drug opportunities",
+    "Compare chemotherapy, targeted therapy, immunotherapy and ADCs, including their trade-offs",
+    "Explain why tumour evolution causes drug resistance"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "What goes wrong in cancer",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** This 15-minute taster shows where the whole tree is heading, before you dive into the cell biology. The US National Cancer Institute defines cancer as *a disease in which some of the body's cells grow uncontrollably and spread to other parts of the body*. It is not one disease: there are **more than 100 types**. Spread to distant sites is called **metastasis**, and it is what makes cancer so dangerous.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Not every lump is cancer. **Benign** tumours do not invade nearby tissue. **Malignant** tumours (cancers) can invade surrounding tissue and metastasise.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cancer is an **evolutionary** process inside the body. Most cancers start from a single cell; its descendants pick up genetic variability, and more aggressive sublines are selected over time. Only a handful of mutations do the real work: a typical tumour carries about **two to eight driver mutations**, while the rest are **passengers** that give no growth advantage.",
+          "cite": [
+            5,
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "cite": [
+            1,
+            4,
+            5
+          ],
+          "visual": {
+            "kind": "steps",
+            "title": "From one cell to a spreading cancer",
+            "steps": [
+              {
+                "label": "A normal cell",
+                "detail": "Its growth is controlled by signals and brakes."
+              },
+              {
+                "label": "A driver mutation",
+                "detail": "One change gives the cell a growth advantage (most other mutations are passengers)."
+              },
+              {
+                "label": "Clonal expansion",
+                "detail": "Descendants of that cell outgrow their neighbours."
+              },
+              {
+                "label": "More drivers, more variety",
+                "detail": "A typical tumour gathers about 2–8 drivers; more aggressive sublines are selected."
+              },
+              {
+                "label": "Invasion",
+                "detail": "Malignant cells break into surrounding tissue."
+              },
+              {
+                "label": "Metastasis",
+                "detail": "Cells spread to distant organs, the main reason cancer is deadly."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "To make sense of this diversity, Hanahan and Weinberg grouped what cancer cells acquire into **hallmarks**: sustaining proliferative signalling, evading growth suppressors, resisting cell death, enabling replicative immortality, inducing angiogenesis (new blood vessels), and activating invasion and metastasis. Their 2011 update added reprogramming of energy metabolism and **evading immune destruction**.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Each hallmark is a drug opportunity.** Hanahan and Weinberg mapped hallmarks to drug classes: for example, kinase inhibitors against proliferative signalling, drugs against new blood vessel growth, and immune-activating antibodies against immune evasion. Learning the biology behind each hallmark is how you understand why a drug works and why it fails.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "A typical tumour has only about **2–8 driver mutations**; the hallmarks are the capabilities those drivers help a cell acquire.",
+          "cite": [
+            4,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Why it matters.** For 2022 there were close to **20 million new cancer cases** and **9.7 million cancer deaths** worldwide, and roughly one in five people develop cancer in their lifetime.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which feature separates a malignant tumour from a benign one?",
+            "options": [
+              "It can invade nearby tissue and spread to distant sites",
+              "It is larger",
+              "It contains more cells",
+              "It grows at all"
+            ],
+            "answer": 0,
+            "explanation": "Benign tumours do not invade; malignant tumours can invade and metastasise.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Four ways drugs fight cancer",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**1. Chemotherapy.** Modern cancer drugs grew out of Second World War research. The first were **nitrogen mustards**, alkylating agents that attach chemical groups to DNA. In 1948 a folic-acid antagonist (aminopterin) gave temporary remissions in children with acute leukaemia. By the 1960s–70s combination chemotherapy cured childhood acute leukaemia and advanced Hodgkin's disease. The price: these drugs also hit healthy dividing cells; for cyclophosphamide, bone-marrow suppression limits the dose.",
+          "cite": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**2. Targeted therapy.** Chronic myeloid leukaemia is driven by one abnormal enzyme, the BCR-ABL kinase. In the first trial of **imatinib**, which blocks it, 53 of 54 patients on 300 mg a day or more had complete blood responses with minimal side effects. This proved that a drug aimed at a cancer's specific driver could work. The catch: it only helps patients whose tumour carries the target.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**3. Immunotherapy.** Tumours can evade immune destruction. T cells carry brakes such as **CTLA-4** and **PD-1**; blocking CTLA-4 enhanced anti-tumour immunity in mice, and Allison and Honjo shared the 2018 Nobel Prize for 'cancer therapy by inhibition of negative immune regulation'. Releasing the brakes can also cause **immune-related side effects**: with ipilimumab, serious (grade 3–4) ones occurred in 10–15% of patients.",
+          "cite": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**4. Antibody-drug conjugates (ADCs).** An ADC is a 'biological missile': an antibody that seeks a tumour protein, joined by a linker to a payload too toxic to give on its own. Toxicity is still a key issue in ADC development.",
+          "cite": [
+            14,
+            15
+          ]
+        },
+        {
+          "type": "visual",
+          "cite": [
+            6,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: which drug type needs a test showing the tumour carries a specific molecular target before treatment?",
+            "options": [
+              "Targeted therapy such as imatinib",
+              "Classic chemotherapy",
+              "None of them",
+              "All four equally"
+            ],
+            "answer": 0,
+            "explanation": "Targeted drugs only work if the tumour carries their target (e.g. BCR-ABL for imatinib), so patients are selected by testing.",
+            "cite": [
+              10
+            ]
+          },
+          "visual": {
+            "kind": "compare",
+            "title": "Four drug strategies at a glance",
+            "columns": [
+              "",
+              "What it hits",
+              "Example",
+              "Main trade-off"
+            ],
+            "rows": [
+              [
+                "Chemotherapy",
+                "DNA and cell division",
+                "Nitrogen mustards, cyclophosphamide",
+                "Also damages healthy dividing cells (e.g. bone marrow)"
+              ],
+              [
+                "Targeted therapy",
+                "A specific cancer driver",
+                "Imatinib (BCR-ABL)",
+                "Works only if the tumour has the target"
+              ],
+              [
+                "Immunotherapy",
+                "Brakes on the patient’s T cells",
+                "Anti-CTLA-4 / anti-PD-1 antibodies",
+                "Immune-related side effects"
+              ],
+              [
+                "ADC",
+                "Tumour-surface protein + toxic payload",
+                "Antibody + linker + payload",
+                "Payload toxicity remains a key issue"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "**Why cures are hard: resistance.** Because a tumour is an evolving population, a treatment can select a resistant subline that outgrows the rest; this was predicted from the clonal-evolution model in 1976.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Every branch of this tree feeds one of these strategies: molecular and cell biology explain the targets, cancer biology explains the hallmarks, and the pharmacology track explains how drugs are tested and approved.",
+          "cite": [
+            2,
+            10
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Chemo hits **dividing cells**; targeted drugs hit a **driver**; immunotherapy releases **immune brakes**; ADCs **deliver a payload** to a tumour protein.",
+          "cite": [
+            6,
+            10,
+            12,
+            14
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Checkpoint inhibitors kill cancer cells by poisoning their DNA directly.",
+            "answer": false,
+            "explanation": "They block brakes such as CTLA-4 or PD-1 on the patient's T cells, letting the immune system attack the tumour.",
+            "cite": [
+              11,
+              12
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "A tumour invades nearby tissue and has spread to the liver. How would you classify it?",
+      "options": [
+        "Malignant, with metastasis",
+        "Benign",
+        "Benign but large",
+        "Not a tumour"
+      ],
+      "answer": 0,
+      "explanation": "Invasion and spread to distant sites define malignancy and metastasis.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Cancer is a single disease with one cause.",
+      "answer": false,
+      "explanation": "NCI notes there are more than 100 types of cancer.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Roughly how many driver mutations does a typical tumour carry?",
+      "options": [
+        "About 2–8",
+        "About 1",
+        "Hundreds",
+        "Thousands"
+      ],
+      "answer": 0,
+      "explanation": "A 2013 review estimated two to eight driver gene mutations per typical tumour; the rest are passengers.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is a passenger mutation?",
+      "options": [
+        "A mutation that gives no growth advantage",
+        "A mutation that starts cancer by itself",
+        "A mutation in an immune cell",
+        "A mutation caused by a drug"
+      ],
+      "answer": 0,
+      "explanation": "Passengers confer no selective growth advantage, unlike drivers.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are hallmarks of cancer in Hanahan and Weinberg's 2011 framework? (Select all that apply.)",
+      "options": [
+        "Sustaining proliferative signalling",
+        "Resisting cell death",
+        "Inducing angiogenesis",
+        "Evading immune destruction",
+        "Losing all mutations"
+      ],
+      "answers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The six core hallmarks plus emerging hallmarks such as evading immune destruction.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each drug strategy to what it targets.",
+      "pairs": [
+        [
+          "Chemotherapy",
+          "DNA and dividing cells"
+        ],
+        [
+          "Imatinib",
+          "The BCR-ABL driver kinase"
+        ],
+        [
+          "Checkpoint inhibitor",
+          "Brakes on T cells"
+        ],
+        [
+          "ADC",
+          "A tumour-surface protein, to deliver a payload"
+        ]
+      ],
+      "explanation": "These are the four strategies introduced in lesson 2.",
+      "cite": [
+        6,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does classic chemotherapy cause bone-marrow suppression?",
+      "options": [
+        "It also damages healthy dividing cells, such as blood-forming cells",
+        "It targets only cancer drivers",
+        "It activates T cells",
+        "It is an antibody"
+      ],
+      "answer": 0,
+      "explanation": "Drugs aimed at DNA and division hit healthy dividing cells too; for cyclophosphamide, myelosuppression is dose-limiting.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What did the first imatinib trial prove?",
+      "options": [
+        "A drug aimed at a cancer's specific molecular driver can work",
+        "Chemotherapy cures leukaemia",
+        "Immunotherapy has no side effects",
+        "Antibodies can carry payloads"
+      ],
+      "answer": 0,
+      "explanation": "53 of 54 CML patients on ≥300 mg/day had complete haematologic responses, validating driver-targeted therapy.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might a targeted drug that works brilliantly in one patient do nothing in another with the same cancer type?",
+      "options": [
+        "The second tumour may not carry the drug's target",
+        "The second patient has no immune system",
+        "Targeted drugs only work in children",
+        "The drug is a passenger"
+      ],
+      "answer": 0,
+      "explanation": "Targeted therapies act on a specific molecular abnormality; tumours without it are not expected to respond.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Checkpoint inhibitors can cause immune-related side effects by releasing brakes on the immune system.",
+      "answer": true,
+      "explanation": "With ipilimumab, grade 3–4 immune-related adverse events occurred in 10–15% of patients.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "An antibody joined by a linker to a highly toxic payload is called an antibody-drug ___.",
+      "accept": [
+        "conjugate",
+        "conjugates"
+      ],
+      "explanation": "ADC = antibody-drug conjugate, a 'biological missile'.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do tumours often become resistant to a drug that first worked?",
+      "options": [
+        "The tumour is an evolving population, so a resistant subline can be selected and outgrow",
+        "Drugs lose potency in the bottle",
+        "Cancer cells learn like neurons",
+        "Resistance never happens"
+      ],
+      "answer": 0,
+      "explanation": "Nowell's clonal-evolution model predicts selection of more aggressive (including resistant) sublines.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which observation started antifolate chemotherapy?",
+      "options": [
+        "A folic-acid antagonist gave temporary remissions in childhood acute leukaemia (1948)",
+        "Imatinib blocked BCR-ABL",
+        "CTLA-4 blockade in mice",
+        "GLOBOCAN statistics"
+      ],
+      "answer": 0,
+      "explanation": "Farber and Diamond reported temporary remissions with aminopterin in 1948.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Roughly how many new cancer cases were there worldwide in 2022?",
+      "options": [
+        "About 20 million",
+        "About 2 million",
+        "About 200 million",
+        "About 200,000"
+      ],
+      "answer": 0,
+      "explanation": "GLOBOCAN 2022: close to 20 million new cases and 9.7 million deaths.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is cancer?",
+      "back": "Cells that grow uncontrollably and can spread (metastasise); more than 100 types.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why are only a few mutations 'drivers'?",
+      "back": "Drivers give a growth advantage (typically 2–8 per tumour); passengers give none.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "How do the hallmarks of cancer help drug discovery?",
+      "back": "Each acquired capability (e.g. proliferative signalling, immune evasion) points to a class of drugs that can block it.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Why does chemotherapy have side effects in bone marrow and gut?",
+      "back": "It targets DNA/cell division, so healthy dividing cells are hit too.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "front": "How did imatinib change cancer drug development?",
+      "back": "It showed that blocking a cancer's specific driver (BCR-ABL) could work, with minimal side effects.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "How do checkpoint inhibitors work?",
+      "back": "They block brakes (CTLA-4, PD-1) on T cells so the patient's immune system attacks the tumour.",
+      "cite": [
+        11,
+        12
+      ]
+    },
+    {
+      "front": "Why do cancers become resistant to drugs?",
+      "back": "Tumours evolve: treatment selects resistant sublines, which outgrow.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "National Cancer Institute. What Is Cancer? (web page, accessed 2026).",
+      "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 2,
+      "citation": "Hanahan D, Weinberg RA. (2011). Hallmarks of cancer: the next generation. Cell 144(5):646-674.",
+      "url": "https://doi.org/10.1016/j.cell.2011.02.013",
+      "doi": "10.1016/j.cell.2011.02.013",
+      "pmid": "21376230",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Bray F, Laversanne M, Sung H, et al. (2024). Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer J Clin 74(3):229-263.",
+      "url": "https://doi.org/10.3322/caac.21834",
+      "doi": "10.3322/caac.21834",
+      "pmid": "38572751",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Vogelstein B, Papadopoulos N, Velculescu VE, et al. (2013). Cancer genome landscapes. Science 339(6127):1546-1558.",
+      "url": "https://doi.org/10.1126/science.1235122",
+      "doi": "10.1126/science.1235122",
+      "pmid": "23539594",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Nowell PC. (1976). The clonal evolution of tumor cell populations. Science 194(4260):23-28.",
+      "url": "https://doi.org/10.1126/science.959840",
+      "doi": "10.1126/science.959840",
+      "pmid": "959840",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "DeVita VT Jr, Chu E. (2008). A history of cancer chemotherapy. Cancer Research 68(21):8643-8653.",
+      "url": "https://doi.org/10.1158/0008-5472.CAN-07-6611",
+      "doi": "10.1158/0008-5472.CAN-07-6611",
+      "pmid": "18974103",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Farber S, Diamond LK. (1948). Temporary remissions in acute leukemia in children produced by folic acid antagonist, 4-aminopteroyl-glutamic acid. New England Journal of Medicine 238(23):787-793.",
+      "url": "https://doi.org/10.1056/NEJM194806032382301",
+      "doi": "10.1056/NEJM194806032382301",
+      "pmid": "18860765",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Moore MJ. (1991). Clinical pharmacokinetics of cyclophosphamide. Clinical Pharmacokinetics 20(3):194-208.",
+      "url": "https://doi.org/10.2165/00003088-199120030-00002",
+      "doi": "10.2165/00003088-199120030-00002",
+      "pmid": "2025981",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Dy GK, Adjei AA. (2008). Systemic cancer therapy: evolution over the last 60 years. Cancer 113(7 Suppl):1857-1887.",
+      "url": "https://doi.org/10.1002/cncr.23651",
+      "doi": "10.1002/cncr.23651",
+      "pmid": "18798529",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Druker BJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. New England Journal of Medicine 344(14):1031-1037.",
+      "url": "https://doi.org/10.1056/NEJM200104053441401",
+      "doi": "10.1056/NEJM200104053441401",
+      "pmid": "11287972",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Leach DR, Krummel MF, Allison JP. (1996). Enhancement of antitumor immunity by CTLA-4 blockade. Science 271(5256):1734-1736.",
+      "url": "https://doi.org/10.1126/science.271.5256.1734",
+      "doi": "10.1126/science.271.5256.1734",
+      "pmid": "8596936",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "National Institutes of Health. (2018). NIH grantees win 2018 Nobel Prize in Physiology or Medicine (news release).",
+      "url": "https://www.nih.gov/news-events/news-releases/nih-grantees-win-2018-nobel-prize-physiology-or-medicine",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 13,
+      "citation": "Hodi FS, et al. (2010). Improved survival with ipilimumab in patients with metastatic melanoma. New England Journal of Medicine 363(8):711-723.",
+      "url": "https://doi.org/10.1056/NEJMoa1003466",
+      "doi": "10.1056/NEJMoa1003466",
+      "pmid": "20525992",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Fu Z, Li S, Han S, Shi C, Zhang Y. (2022). Antibody drug conjugate: the \"biological missile\" for targeted cancer therapy. Signal Transduction and Targeted Therapy 7:93.",
+      "url": "https://doi.org/10.1038/s41392-022-00947-7",
+      "doi": "10.1038/s41392-022-00947-7",
+      "pmid": "35318309",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Dumontet C, Reichert JM, Senter PD, et al. (2023). Antibody-drug conjugates come of age in oncology. Nature Reviews Drug Discovery 22(8):641-661.",
+      "url": "https://doi.org/10.1038/s41573-023-00709-2",
+      "doi": "10.1038/s41573-023-00709-2",
+      "pmid": "37308581",
+      "type": "review"
+    }
+  ]
+}

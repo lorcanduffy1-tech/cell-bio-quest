@@ -231,33 +231,54 @@
     const parental = g('rf-parent');
     parental.append(s('path', { d: 'M440,150 L690,150', class: 'strand-old' }), s('path', { d: 'M440,180 L690,180', class: 'strand-old' }));
     for (let x = 450; x < 690; x += 12) parental.appendChild(s('line', { x1: x, y1: 152, x2: x, y2: 178, class: 'rf-bp' }));
-    // templates diverging to the left
+    // templates diverging to the left (cubic Béziers starting at the fork). New strands are drawn as
+    // true offsets *inside* the fork, so they never sit on top of their template.
+    const TOP = [[440, 150], [380, 120], [300, 80], [30, 70]], BOT = [[440, 180], [380, 210], [300, 250], [30, 260]];
+    const bez = (P, t) => { const u = 1 - t; const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; return [0, 1].map((i) => k.reduce((sum, kk, j) => sum + kk * P[j][i], 0)); };
+    const tabs = new Map(); // arc-length tables, so positions are spread evenly along each strand
+    const tOf = (P, f) => {
+      if (!tabs.has(P)) { const L = [0]; let [px, py] = bez(P, 0); for (let k = 1; k <= 200; k++) { const [x, y] = bez(P, k / 200); L.push(L[k - 1] + Math.hypot(x - px, y - py)); px = x; py = y; } tabs.set(P, L); }
+      const L = tabs.get(P), target = f * L[200];
+      let k = 1; while (k < 200 && L[k] < target) k++;
+      return (k - 1 + (target - L[k - 1]) / ((L[k] - L[k - 1]) || 1)) / 200;
+    };
+    const at = (P, f, off) => { // point at arc-length fraction f, pushed `off` px toward the fork's centre line (y = 165)
+      const t = tOf(P, f);
+      const [x, y] = bez(P, t), [x2, y2] = bez(P, Math.min(1, t + 0.01)), [x0, y0] = bez(P, Math.max(0, t - 0.01));
+      let nx = -(y2 - y0), ny = x2 - x0; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+      if ((165 - y) * ny < 0) { nx = -nx; ny = -ny; }
+      return [x + nx * (off || 0), y + ny * (off || 0)];
+    };
+    const along = (P, t0, t1, off) => { let dd = ''; for (let k = 0; k <= 14; k++) { const [x, y] = at(P, t0 + ((t1 - t0) * k) / 14, off); dd += (k ? ' L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return dd; };
+    const OFF = 15;
     const tops = g('rf-top'), bots = g('rf-bot');
-    tops.append(s('path', { d: 'M440,150 C380,120 300,80 30,70', class: 'strand-old' }));
-    bots.append(s('path', { d: 'M440,180 C380,210 300,250 30,260', class: 'strand-old' }));
-    // leading strand (new, continuous) along the top template, 5'->3' toward the fork
+    tops.append(s('path', { d: along(TOP, 0, 1, 0), class: 'strand-old' }));
+    bots.append(s('path', { d: along(BOT, 0, 1, 0), class: 'strand-old' }));
+    // leading strand: one continuous new strand, 5′ (left) → 3′ growing toward the fork
     const leading = g('rf-leading');
-    leading.append(s('path', { d: 'M40,88 L300,98 C350,104 380,118 400,128', class: 'strand-new', 'marker-end': 'url(#rf-arr)' }));
-    // lagging strand Okazaki fragments along bottom template, synthesised away from fork (leftwards)
+    leading.append(s('path', { d: along(TOP, 0.97, 0.1, OFF), class: 'strand-new', 'marker-end': 'url(#rf-arr)' }));
+    // lagging strand: Okazaki fragments, each started from an RNA primer and extended away from the fork
     const lagging = g('rf-lagging');
     const primers = g('rf-primers');
-    [[360, 226, 260, 238], [240, 241, 140, 246], [125, 247, 40, 249]].forEach(([xa, ya, xb, yb]) => {
-      lagging.appendChild(s('path', { d: `M${xa - 14},${ya + 1} L${xb},${yb}`, class: 'strand-new', 'marker-end': 'url(#rf-arr)' }));
-      primers.appendChild(s('path', { d: `M${xa + 6},${ya - 1} L${xa - 14},${ya + 1}`, class: 'strand-rna' }));
+    [[0.2, 0.42], [0.47, 0.69], [0.73, 0.95]].forEach(([t0, t1]) => {
+      lagging.appendChild(s('path', { d: along(BOT, t0 + 0.03, t1, OFF), class: 'strand-new', 'marker-end': 'url(#rf-arr)' }));
+      primers.appendChild(s('path', { d: along(BOT, t0, t0 + 0.035, OFF), class: 'strand-rna' }));
     });
-    primers.appendChild(s('path', { d: 'M418,206 L398,214', class: 'strand-rna' }));
+    primers.appendChild(s('path', { d: along(BOT, 0.105, 0.14, OFF), class: 'strand-rna' })); // newest primer, just laid by primase
     const defs = s('defs', null, s('marker', { id: 'rf-arr', viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'rf-arrowhead' })));
-    // enzymes
-    const helicase = g('rf-enz rf-helicase'); helicase.append(s('ellipse', { cx: 448, cy: 165, rx: 22, ry: 30 }), txt(448, 169, 'Helicase', 't-dark xsmall'));
+    // enzymes, placed on the structures they act on
+    const E = (cls, [x, y], rx, ry, label) => { const e = g('rf-enz ' + cls); e.append(s('ellipse', { cx: x, cy: y, rx, ry }), txt(x, y + 4, label, 't-dark xsmall')); return e; };
+    const helicase = E('rf-helicase', [448, 165], 22, 30, 'Helicase');
     const topo = g('rf-enz rf-topo'); topo.append(s('rect', { x: 600, y: 140, width: 60, height: 50, rx: 12 }), txt(630, 169, 'Topo', 't-dark xsmall'));
-    const polLead = g('rf-enz rf-pol'); polLead.append(s('ellipse', { cx: 385, cy: 112, rx: 30, ry: 18 }), txt(385, 116, 'DNA pol', 't-dark xsmall'));
-    const primase = g('rf-enz rf-primase'); primase.append(s('ellipse', { cx: 415, cy: 228, rx: 22, ry: 14 }), txt(415, 232, 'Primase', 't-dark xsmall'));
-    const polLag = g('rf-enz rf-pol'); polLag.append(s('ellipse', { cx: 255, cy: 228, rx: 30, ry: 16 }), txt(255, 232, 'DNA pol', 't-dark xsmall'));
-    const ligase = g('rf-enz rf-ligase'); ligase.append(s('ellipse', { cx: 133, cy: 265, rx: 24, ry: 12 }), txt(133, 269, 'Ligase', 't-dark xsmall'));
-    const ssb = g('rf-ssb'); [300, 330, 360].forEach((x, i) => ssb.appendChild(s('circle', { cx: x + 40, cy: 214 + i * 2 - 8 + (x - 300) / 6, r: 6 })));
+    const polLead = E('rf-pol', at(TOP, 0.13, OFF / 2), 32, 17, 'DNA pol');
+    const primase = E('rf-primase', at(BOT, 0.12, OFF + 16), 28, 13, 'Primase');
+    const polLag = E('rf-pol', at(BOT, 0.43, OFF / 2), 32, 17, 'DNA pol');
+    const ligase = E('rf-ligase', at(BOT, 0.71, OFF / 2), 26, 13, 'Ligase');
+    const ssb = g('rf-ssb'); [0.035, 0.065].forEach((t) => { const [x, y] = at(BOT, t, 0); ssb.appendChild(s('circle', { cx: x, cy: y, r: 6 })); });
+    [0.035, 0.065].forEach((t) => { const [x, y] = at(TOP, t, 0); ssb.appendChild(s('circle', { cx: x, cy: y, r: 6 })); });
     const labels = s('g', { 'aria-hidden': 'true' },
-      txt(30, 60, "3′", 't xsmall'), txt(30, 105, "5′", 't xsmall'), txt(26, 275, "5′", 't xsmall'), txt(30, 236, "3′", 't xsmall'),
-      txt(190, 48, 'Leading strand (continuous) →', 't small'), txt(180, 300, '← Lagging strand: Okazaki fragments', 't small'),
+      txt(30, 60, "3′", 't xsmall'), txt(30, 101, "5′", 't xsmall'), txt(26, 278, "5′", 't xsmall'), txt(30, 236, "3′", 't xsmall'),
+      txt(200, 124, 'Leading strand (continuous) →', 't small'), txt(200, 210, '← Lagging strand: Okazaki fragments', 't small'),
       txt(560, 135, 'Parental DNA', 'tm xsmall'), txt(560, 210, 'Fork moves this way →', 'tm xsmall'));
     svg.append(defs, parental, tops, bots, leading, lagging, primers, ssb, topo, helicase, polLead, polLag, primase, ligase, labels,
       s('g', { transform: 'translate(20,315)', 'aria-hidden': 'true' }, s('line', { x1: 0, y1: 0, x2: 20, y2: 0, class: 'strand-old' }), txt(26, 4, 'template (parental)', 'tm xsmall', 'start'),

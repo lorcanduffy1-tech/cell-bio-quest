@@ -74,14 +74,14 @@
       clear(readout);
       readout.append(
         h('p', null, h('strong', null, 'Median time to event: '), h('span', { class: 'km-c-ctl' }, 'control ' + f1(c.km.median)), ' vs ', h('span', { class: 'km-c-trt' }, 'new drug ' + f1(t.km.median))),
-        h('p', { class: 'muted small' }, `Events: control ${c.km.events}/${N}, new drug ${t.km.events}/${N}. Simulated illustrative data (not a real trial); the true hazard ratio used to simulate the new-drug arm is ${st.hr.toFixed(2)}.`));
+        h('p', { class: 'muted small' }, `Events: control ${c.km.events}/${N}, new drug ${t.km.events}/${N} (simulated with true HR ${st.hr.toFixed(2)}). Drag across the plot to read both curves at any month.`));
       clear(panel);
       const pct = Math.round(Math.abs(1 - st.hr) * 100);
       panel.append(h('h4', null, `Hazard ratio ${st.hr.toFixed(2)}`),
         h('p', null, st.hr < 0.99 ? `HR below 1 favours the new drug: at any moment, a patient on it has about ${pct}% lower risk (hazard) of the event than a control patient, assuming the hazards stay proportional over time. The curves pull apart.`
           : st.hr > 1.01 ? `HR above 1 favours control: the new-drug arm has about ${pct}% higher hazard, and its curve falls faster.`
             : 'HR = 1: no difference in hazard. The two curves overlap apart from chance (both arms are simulated with the same patients\u2019 random draws here, so they coincide).'),
-        h('p', { class: 'muted small' }, 'Each step down is one or more events. A tick (|) is a censored patient: they left the study or reached the data cut-off without an event, so they stop counting in the number at risk without causing a step.'));
+        h('p', { class: 'muted small' }, 'Each step down is one or more events. A tick (|) is a censored patient: they left the study or reached the data cut-off without an event, so they stop counting in the number at risk without causing a step. "Survival" here means event-free (alive, or alive without progression, depending on the trial\u2019s endpoint).'));
     }
     // hover/drag: read both curves at time t
     const readAt = (clientX) => {
@@ -99,8 +99,7 @@
     const controls = h('div', { class: 'sliders' }, slider('Hazard ratio (new drug vs control)', 0.3, 1.3, 0.05, st.hr, (v) => v.toFixed(2), (v) => { st.hr = v; draw(); }));
     const tog = h('div', { class: 'visual-controls wrap' },
       toggle('Median lines', true, (v) => { st.med = v; draw(); }), toggle('Censor ticks', true, (v) => { st.cens = v; draw(); }));
-    return wrap(legend, svg, readout, h('div', { class: 'km-risk-wrap' }, risk), controls, tog, panel,
-      h('p', { class: 'muted small' }, 'Hover or drag across the plot to read both curves at any month. Survival here means "event-free" (for example alive, or alive without progression, depending on the trial\u2019s endpoint).'));
+    return wrap(legend, svg, readout, h('div', { class: 'km-risk-wrap' }, risk), controls, tog, panel);
   };
 
   /* =====================================================================

@@ -281,7 +281,7 @@
         },
         {
           "type": "text",
-          "md": "Glycans are hard to block with conventional drugs, so Bertozzi's group took a different approach and removed them. They fused a **sialidase** (an enzyme that cuts off sialic acid) to an anti-HER2 antibody. The **antibody–sialidase conjugate** stripped sialoglycans from breast cancer cells, increased immune cell infiltration and activation, and prolonged survival in mice. The effect depended on Siglec-E, the mouse counterpart of the receptor on tumour myeloid cells. A follow-up study found that desialylation repolarised tumour-associated macrophages and improved immune checkpoint blockade.",
+          "md": "Glycans are hard to block with conventional drugs, so researchers took a different approach and removed them. They fused a **sialidase** (an enzyme that cuts off sialic acid) to an anti-HER2 antibody. The **antibody–sialidase conjugate** stripped sialoglycans from breast cancer cells, increased immune cell infiltration and activation, and prolonged survival in mice. The effect depended on Siglec-E, the mouse counterpart of the receptor on tumour myeloid cells. A follow-up study found that desialylation repolarised tumour-associated macrophages and improved immune checkpoint blockade.",
           "cite": [
             15,
             16
@@ -477,17 +477,18 @@
     },
     {
       "type": "mcq",
-      "q": "In INDIGO, what did vorasidenib achieve versus placebo in grade 2 IDH-mutant glioma?",
+      "q": "Why was vorasidenib well suited to grade 2 IDH-mutant glioma?",
       "options": [
-        "Median PFS 27.7 vs 11.1 months (HR 0.39)",
-        "Median overall survival 13.2 vs 6.6 months",
-        "No difference in progression-free survival",
-        "Complete responses in most patients"
+        "It is brain-penetrant and blocks the mutant IDH1/2 enzymes that drive these tumours",
+        "It is an antibody that clears glioma cells",
+        "It destroys asparagine in the brain",
+        "It works only in wild-type IDH tumours"
       ],
       "answer": 0,
-      "explanation": "Vorasidenib significantly improved imaging-based progression-free survival and delayed the next intervention.",
+      "explanation": "Vorasidenib is a brain-penetrant IDH1/2 inhibitor; INDIGO showed a large PFS benefit (HR 0.39), and FDA called it the first systemic therapy for this population.",
       "cite": [
-        8
+        8,
+        9
       ]
     },
     {
@@ -539,22 +540,18 @@
       ]
     },
     {
-      "type": "order",
-      "q": "Put these milestones in chronological order.",
-      "items": [
-        "Farber's folate antagonists produce remissions in childhood leukaemia",
-        "IDH1 mutations shown to produce 2-hydroxyglutarate",
-        "Dinutuximab approved for high-risk neuroblastoma",
-        "Enasidenib approved for IDH2-mutant AML",
-        "Vorasidenib approved for grade 2 IDH-mutant glioma"
+      "type": "mcq",
+      "q": "What reasoning led to the first antifolate leukaemia treatments?",
+      "options": [
+        "Folic acid seemed to speed up leukaemia, so folate antagonists might slow it",
+        "Folic acid was known to be toxic to all cells",
+        "Leukaemia cells lacked folate receptors",
+        "Folate was needed only by normal cells"
       ],
-      "explanation": "1948 → 2009 → 2015 → 2017 → 2024.",
+      "answer": 0,
+      "explanation": "Farber noticed folic acid seemed to accelerate leukaemia and reasoned antagonists such as aminopterin might slow it; they produced temporary remissions in 1948.",
       "cite": [
-        1,
-        3,
-        7,
-        9,
-        22
+        1
       ]
     },
     {
@@ -610,6 +607,119 @@
         28,
         29
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is mutant IDH close to an ideal drug target?",
+      "options": [
+        "Only the mutant makes 2-HG (selectivity), the mutation test is a companion diagnostic, and 2-HG levels are a built-in biomarker",
+        "It is mutated in every cancer",
+        "It is on the cell surface",
+        "Normal cells do not have IDH"
+      ],
+      "answer": 0,
+      "explanation": "A gain-of-function mutation producing a measurable metabolite gives selectivity, a diagnostic and a pharmacodynamic biomarker.",
+      "cite": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do IDH inhibitors carry a boxed warning for differentiation syndrome?",
+      "options": [
+        "The toxicity comes directly from the mechanism: releasing the block on blast maturation",
+        "They cause allergic reactions to bacterial protein",
+        "They destroy asparagine",
+        "They inhibit thymidylate synthase"
+      ],
+      "answer": 0,
+      "explanation": "IDH inhibitors work by inducing differentiation; differentiation syndrome is the mechanism-based class toxicity.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In IDH2-mutant AML, how does 2-HG stop blood cells maturing?",
+      "options": [
+        "It causes DNA and histone hypermethylation that blocks differentiation",
+        "It breaks down asparagine",
+        "It blocks glucose uptake",
+        "It activates RAS"
+      ],
+      "answer": 0,
+      "explanation": "2-HG from mutant IDH2 causes DNA and histone hypermethylation that blocks differentiation.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "After 40+ years of use, asparaginase's mechanism of action is fully understood.",
+      "answer": false,
+      "explanation": "A 2017 review concluded the mechanism is still not fully understood; ASNS biomarker studies conflict and the role of its glutaminase side activity is debated.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are allergic reactions a practical problem with asparaginase?",
+      "options": [
+        "The enzyme comes from bacteria; even Erwinia or PEGylated forms cause allergy in 3–33% of patients",
+        "It is made from human plasma",
+        "It contains folic acid",
+        "It is a small molecule that binds IgE directly"
+      ],
+      "answer": 0,
+      "explanation": "Asparaginases are bacterial enzymes, so immune reactions occur; allergic reactions are seen in 3–33% even with Erwinia or PEGylated forms.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How do most Siglecs dampen an immune cell when they bind sialic acid?",
+      "options": [
+        "They recruit the phosphatases SHP-1 and SHP-2, much as PD-1 does",
+        "They cut off sialic acid",
+        "They kill the tumour cell directly",
+        "They activate complement"
+      ],
+      "answer": 0,
+      "explanation": "Most Siglecs are inhibitory and recruit SHP-1/SHP-2 on binding sialoglycans, a PD-1-like brake.",
+      "cite": [
+        14,
+        26
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: before giving a glutaminase inhibitor, you want to see whether a tumour actually uses glutamine. Which tool has been proposed?",
+      "options": [
+        "A glutamine-based PET tracer such as ¹⁸F-(2S,4R)4-fluoroglutamine",
+        "¹⁸F-FDG PET only",
+        "A blood asparagine level",
+        "An anti-GD2 antibody"
+      ],
+      "answer": 0,
+      "explanation": "¹⁸F-fluoroglutamine gave glioma contrast different from FDG and was proposed to guide glutamine-targeted therapies.",
+      "cite": [
+        28
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "FDG-PET is highly useful for initial staging of every cancer, including prostate cancer.",
+      "answer": false,
+      "explanation": "FDG-PET has limited value for initial staging of prostate cancer.",
+      "cite": [
+        29
+      ]
     }
   ],
   "flashcards": [
@@ -628,60 +738,60 @@
       ]
     },
     {
-      "front": "Asparaginase mechanism",
-      "back": "Hydrolyses blood asparagine; ALL blasts lack ASNS so they starve.",
+      "front": "Why does asparaginase kill ALL blasts but spare most normal cells?",
+      "back": "It breaks down blood asparagine; ALL blasts express little asparagine synthetase so depend on outside asparagine, while normal cells make their own.",
       "cite": [
         11
       ]
     },
     {
-      "front": "Oncometabolite of mutant IDH",
-      "back": "R(−)-2-hydroxyglutarate (2-HG).",
+      "front": "How does mutant IDH make an oncometabolite?",
+      "back": "A single active-site mutation gives a new (neomorphic) activity: reducing α-ketoglutarate to R(−)-2-hydroxyglutarate (2-HG).",
       "cite": [
         3
       ]
     },
     {
-      "front": "Enasidenib / ivosidenib",
-      "back": "Mutant IDH2 / IDH1 inhibitors for relapsed or refractory AML (FDA 2017 / 2018); boxed warning: differentiation syndrome.",
+      "front": "How do enasidenib and ivosidenib treat AML?",
+      "back": "They block mutant IDH2 / IDH1, lowering 2-HG and releasing the differentiation block, so blasts mature rather than being directly killed.",
       "cite": [
-        5,
+        6,
         7
       ]
     },
     {
-      "front": "Vorasidenib",
-      "back": "Brain-penetrant IDH1/2 inhibitor; INDIGO PFS 27.7 vs 11.1 mo; FDA 6 Aug 2024 for grade 2 glioma.",
+      "front": "Why does vorasidenib suit low-grade glioma?",
+      "back": "It is brain-penetrant; in INDIGO it more than doubled PFS vs placebo (HR 0.39), the first systemic therapy for grade 2 IDH-mutant glioma after surgery alone.",
       "cite": [
         8,
         9
       ]
     },
     {
-      "front": "CANTATA",
-      "back": "Telaglenastat (glutaminase inhibitor) + cabozantinib: no PFS gain in RCC (HR 0.94).",
+      "front": "What did the CANTATA trial teach?",
+      "back": "Strong preclinical rationale is not enough: adding the glutaminase inhibitor telaglenastat to cabozantinib gave no PFS gain in kidney cancer (HR 0.94).",
       "cite": [
         10
       ]
     },
     {
-      "front": "Glyco-immune checkpoint",
-      "back": "Tumour sialoglycans engage inhibitory Siglecs (e.g. Siglec-7/9) on immune cells.",
+      "front": "How do tumour sialoglycans suppress immune cells?",
+      "back": "They engage inhibitory Siglecs (e.g. Siglec-7/9), which recruit SHP-1/SHP-2 phosphatases and dampen the cell, much as PD-1 does.",
       "cite": [
         14,
-        18
+        26
       ]
     },
     {
-      "front": "E-602 (GLIMMER-01)",
-      "back": "Bi-sialidase + cemiplimab; tumour desialylation lasted only 2–3 days; 1 PR in 21 patients (2024).",
+      "front": "Why did E-602 (GLIMMER-01) disappoint?",
+      "back": "Desialylation lasted only 2–3 days with weekly dosing and there was 1 partial response in 21 patients, so work moved to longer-lived, tumour-targeted molecules.",
       "cite": [
         17
       ]
     },
     {
-      "front": "Dinutuximab",
-      "back": "Anti-GD2 (glycolipid) antibody; FDA 2015 for high-risk neuroblastoma.",
+      "front": "How does dinutuximab target neuroblastoma?",
+      "back": "It binds GD2, a glycolipid on neuroblastoma cells, triggering an immune attack; it improved event-free and overall survival but causes significant pain.",
       "cite": [
         21,
         22

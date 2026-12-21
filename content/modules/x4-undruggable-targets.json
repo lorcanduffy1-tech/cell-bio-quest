@@ -548,22 +548,18 @@
       ]
     },
     {
-      "type": "order",
-      "q": "Put these milestones in chronological order.",
-      "items": [
-        "Covalent KRAS G12C compounds reported",
-        "Sotorasib FDA accelerated approval",
-        "Adagrasib FDA accelerated approval",
-        "RMC-7977 RAS(ON) multi-selective inhibitor published",
-        "Daraxonrasib FDA approval for pancreatic cancer"
+      "type": "mcq",
+      "q": "Which structural finding made the first covalent KRAS G12C inhibitors possible?",
+      "options": [
+        "A previously unseen pocket beneath switch II, next to the mutant cysteine 12",
+        "A deep ATP pocket like a kinase's",
+        "Weak GTP binding by mutant KRAS",
+        "A pocket in the RAF kinase domain"
       ],
-      "explanation": "2013 → May 2021 → Dec 2022 → 2024 → Aug 2026.",
+      "answer": 0,
+      "explanation": "Crystal structures revealed a new pocket beneath switch II, invisible in earlier structures, where compounds bonded covalently to Cys12.",
       "cite": [
-        2,
-        5,
-        6,
-        8,
-        10
+        2
       ]
     },
     {
@@ -606,6 +602,121 @@
       "cite": [
         12
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "How do oncogenic mutations at codons 12, 13 or 61 switch RAS on?",
+      "options": [
+        "They impair GTP hydrolysis, so more RAS stays GTP-bound and signalling",
+        "They block GTP binding",
+        "They delete the RAS gene",
+        "They make RAS bind GDP more tightly"
+      ],
+      "answer": 0,
+      "explanation": "Oncogenic mutations impair GTP hydrolysis, so more of the protein sits in the active GTP-bound state, signalling to RAF.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Before direct inhibitors, which indirect anti-RAS strategies were tried? (Select all that apply.)",
+      "options": [
+        "Blocking RAS membrane association",
+        "Inhibiting downstream effector pathways",
+        "Finding synthetic-lethal partners of mutant RAS",
+        "Out-competing GTP with a nucleotide analogue"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The 2014 review lists membrane association, effector pathways, synthetic lethality and metabolism as indirect routes; out-competing picomolar GTP binding was not feasible.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which state do covalent G12C inhibitors trap KRAS in?",
+      "options": [
+        "The inactive, GDP-bound 'off' state",
+        "The active, GTP-bound 'on' state",
+        "A RAF-bound state",
+        "A membrane-free state"
+      ],
+      "answer": 0,
+      "explanation": "Binding shifts KRAS G12C to prefer GDP over GTP and impairs RAF binding.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "The research compound RMC-7977 inhibits only mutant KRAS and spares wild-type RAS.",
+      "answer": false,
+      "explanation": "RMC-7977 is a RAS(ON) multi-selective inhibitor that hits the active state of both mutant and wild-type KRAS, NRAS and HRAS.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Daraxonrasib resistance often involves amplification of mutant KRAS. What did preclinical work suggest might avert it?",
+      "options": [
+        "Combining it with the G12D-selective drug zoldonrasib",
+        "Lowering the dose",
+        "Switching to sotorasib",
+        "Stopping treatment for a month"
+      ],
+      "answer": 0,
+      "explanation": "Combinations, for example with zoldonrasib, averted resistance in preclinical models.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is OMO-103?",
+      "options": [
+        "An Omomyc-based miniprotein that targets MYC, tested in a phase 1 trial",
+        "A covalent KRAS G12C inhibitor",
+        "A cyclophilin A inhibitor",
+        "An antibody against RAS"
+      ],
+      "answer": 0,
+      "explanation": "OMO-103 is a 91-amino-acid Omomyc-based miniprotein; in phase 1 (22 patients) the main side effects were grade 1 infusion reactions and 8 of 12 assessed had stable disease.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Adagrasib produced responses in brain metastases in KRYSTAL-1.",
+      "answer": true,
+      "explanation": "The intracranial response rate in 33 patients with treated, stable brain metastases was 33.3%.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: your new target has a shallow surface and a mutant cysteine near a cryptic pocket. Which lesson from the RAS story most applies?",
+      "options": [
+        "A covalent warhead on a selective ligand can exploit the mutant cysteine, as with KRAS G12C",
+        "Only antibodies can reach shallow targets",
+        "Mutant-selective drugs are impossible",
+        "Out-compete the natural ligand at the active site"
+      ],
+      "answer": 0,
+      "explanation": "The RAS story shows routes in through a covalently targetable mutant residue and hidden pockets; KRAS G12C inhibitors validated electrophile-first covalent approaches.",
+      "cite": [
+        2,
+        15
+      ]
     }
   ],
   "flashcards": [
@@ -624,24 +735,27 @@
       ]
     },
     {
-      "front": "Sotorasib approval",
-      "back": "FDA accelerated approval 28 May 2021, previously treated KRAS G12C NSCLC (CodeBreaK 100).",
+      "front": "Why do sotorasib and adagrasib need a companion test?",
+      "back": "They act only on KRAS G12C (they bond covalently to the mutant Cys12), so the G12C mutation must be confirmed with an FDA-approved test.",
       "cite": [
-        5
-      ]
-    },
-    {
-      "front": "Adagrasib approval",
-      "back": "FDA accelerated approval 12 Dec 2022, previously treated KRAS G12C NSCLC (KRYSTAL-1).",
-      "cite": [
+        2,
+        5,
         6
       ]
     },
     {
-      "front": "Share of KRAS-mutant cancers that are G12C",
-      "back": "About 15%.",
+      "front": "Why do responses to G12C inhibitors often fade?",
+      "back": "On-target changes (new KRAS mutations, G12C amplification) and bypass routes (MET amplification, NRAS/BRAF/MAP2K1/RET mutations, fusions, NF1/PTEN loss) were found in 45% of 38 adagrasib patients.",
       "cite": [
-        8
+        7
+      ]
+    },
+    {
+      "front": "Why did G12C inhibitors leave most KRAS-driven cancers untreated?",
+      "back": "G12C is only ~15% of KRAS-mutant cancers; G12D and G12V dominate pancreatic cancer, which drove the RAS(ON) and G12D programmes.",
+      "cite": [
+        8,
+        16
       ]
     },
     {
@@ -660,15 +774,17 @@
       ]
     },
     {
-      "front": "Daraxonrasib FDA approval",
-      "back": "26 Aug 2026 (Rasonque, 300 mg once daily), previously treated metastatic pancreatic adenocarcinoma.",
+      "front": "How does daraxonrasib differ from sotorasib?",
+      "back": "It hits active GTP-bound RAS (mutant and wild-type) through a cyclophilin A tri-complex; sotorasib binds only GDP-bound G12C, covalently.",
       "cite": [
+        8,
+        17,
         10
       ]
     },
     {
-      "front": "Main daraxonrasib resistance mechanism",
-      "back": "Mutant KRAS amplification (36% of 44 patients); no secondary KRAS mutations.",
+      "front": "How does resistance to daraxonrasib differ from G12C-inhibitor resistance?",
+      "back": "Mainly mutant KRAS amplification (36% of 44 patients) with no acquired secondary KRAS mutations.",
       "cite": [
         11
       ]

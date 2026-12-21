@@ -589,19 +589,134 @@
         13,
         14
       ]
-    }
-  ],
-  "flashcards": [
+    },
     {
-      "front": "Three components of an ADC",
-      "back": "Antibody, linker, cytotoxic payload.",
+      "type": "mcq",
+      "q": "Why does T-DM1 show little bystander killing, unlike trastuzumab deruxtecan?",
+      "options": [
+        "Its released metabolite (Lys-SMCC-DM1) crosses membranes poorly, so it stays in the target cell",
+        "It does not bind HER2",
+        "It is never internalised",
+        "Its payload is a topoisomerase I inhibitor"
+      ],
+      "answer": 0,
+      "explanation": "The DS-8201a study found DXd highly membrane-permeable, whereas the T-DM1 metabolite Lys-SMCC-DM1 was poorly permeable, so T-DM1 killed only HER2-positive cells.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do site-specific conjugation methods matter for ADC manufacturing?",
+      "options": [
+        "Random lysine/cysteine coupling gives mixtures with different DARs; site-specific methods give uniform products",
+        "They remove the need for a linker",
+        "They make the antibody smaller",
+        "They turn a non-cleavable linker into a cleavable one"
+      ],
+      "answer": 0,
+      "explanation": "Early ADCs attached payloads to random lysines or cysteines, giving heterogeneous DAR mixtures; site-specific methods such as glycan remodelling give uniform products.",
+      "cite": [
+        1,
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "ADC payloads are typically drugs too toxic to be given safely on their own.",
+      "answer": true,
+      "explanation": "The ADC concept combines antibody targeting with a highly cytotoxic payload that would be too toxic as a free drug.",
       "cite": [
         1
       ]
     },
     {
-      "front": "DAR",
-      "back": "Drug-to-antibody ratio: average payloads per antibody (T-DM1 ~3.5; T-DXd 7–8).",
+      "type": "mcq",
+      "q": "In tarlatamab's phase 2 trial, why did the 10-mg dose look more attractive than 100 mg?",
+      "options": [
+        "Grade 3 cytokine-release syndrome was less common at 10 mg (1% vs 6%)",
+        "Only 10 mg crossed the blood–brain barrier",
+        "100 mg did not bind DLL3",
+        "10 mg was the only oral dose"
+      ],
+      "answer": 0,
+      "explanation": "Grade 3 CRS occurred in 1% at 10 mg vs 6% at 100 mg, which helped favour the lower dose; 10 mg gave a 40% response rate.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What makes a bispecific antibody 'obligate'?",
+      "options": [
+        "Linking the two binding sites creates an activity that a mixture of the two parent antibodies cannot, e.g. tethering a T cell to a tumour cell",
+        "It must be given with chemotherapy",
+        "It binds the same epitope twice",
+        "It carries a cytotoxic payload"
+      ],
+      "answer": 0,
+      "explanation": "Obligate bispecifics have functions that exist only because the two binding sites are physically linked, such as bridging an immune effector cell to a target cell.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: your target is an intracellular tumour protein, but its peptide is displayed on HLA-A*02:01. Which format from this module could reach it?",
+      "options": [
+        "A TCR-based CD3 engager like tebentafusp",
+        "A standard anti-HER2 ADC",
+        "A DLL3 × CD3 antibody",
+        "Any IgG against the whole protein"
+      ],
+      "answer": 0,
+      "explanation": "Antibodies bind surface proteins; tebentafusp uses an affinity-enhanced T-cell receptor that reads a peptide presented on HLA-A*02:01, so it can target peptides from inside the cell, at the cost of HLA-restricted eligibility.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why was DESTINY-Breast04 a turning point?",
+      "options": [
+        "It showed an ADC working in HER2-low disease, where earlier HER2 drugs did not, creating a new treatable group",
+        "It showed T-DXd was safer than chemotherapy for the lungs",
+        "It proved HER2 is not needed for T-DXd at all",
+        "It was the first ADC approval"
+      ],
+      "answer": 0,
+      "explanation": "In HER2-low breast cancer (IHC 1+ or 2+/ISH-negative), T-DXd improved PFS (9.9 vs 5.1 months) and OS (23.4 vs 16.8 months) vs chemotherapy.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In EV-302, what was enfortumab vedotin combined with, and what was the outcome?",
+      "options": [
+        "Pembrolizumab; overall survival nearly doubled vs platinum chemotherapy",
+        "Trastuzumab; no survival benefit",
+        "Cisplatin; less toxicity only",
+        "Tarlatamab; higher response rate only"
+      ],
+      "answer": 0,
+      "explanation": "Enfortumab vedotin plus pembrolizumab gave median OS 31.5 vs 16.1 months vs platinum chemotherapy in untreated advanced urothelial cancer.",
+      "cite": [
+        8
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How is an ADC built, and why?",
+      "back": "Antibody (targeting) + linker + cytotoxic payload: the antibody delivers a payload far too toxic to give on its own.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "What does DAR measure, and why do random conjugation methods make it messy?",
+      "back": "Drug-to-antibody ratio = average payloads per antibody (T-DM1 ~3.5; T-DXd 7–8). Random lysine/cysteine coupling gives mixtures with different DARs.",
       "cite": [
         1
       ]
@@ -615,8 +730,8 @@
       ]
     },
     {
-      "front": "HER2-low definition",
-      "back": "IHC 1+, or IHC 2+ with negative in situ hybridisation.",
+      "front": "Why was HER2-low breast cancer a new opportunity for T-DXd?",
+      "back": "HER2-low (IHC 1+, or 2+ with negative ISH) did not respond to earlier HER2 drugs, but T-DXd improved PFS and OS vs chemotherapy in DESTINY-Breast04.",
       "cite": [
         5
       ]
@@ -638,19 +753,18 @@
       ]
     },
     {
-      "front": "Tarlatamab",
-      "back": "DLL3 × CD3 bispecific T-cell engager for small-cell lung cancer; traditional FDA approval 19 Nov 2025.",
+      "front": "How does tarlatamab turn T cells against small-cell lung cancer?",
+      "back": "One arm binds DLL3 on the tumour, the other CD3 on T cells, forcing a killing contact; DeLLphi-304 confirmed an overall-survival gain vs chemotherapy.",
       "cite": [
         12,
-        14
+        13
       ]
     },
     {
-      "front": "Tebentafusp",
-      "back": "gp100 peptide–HLA-A*02:01-directed CD3 T-cell engager for metastatic uveal melanoma (FDA 25 Jan 2022).",
+      "front": "Why can only HLA-A*02:01-positive patients receive tebentafusp?",
+      "back": "Its targeting arm is a T-cell receptor that reads a gp100 peptide presented on HLA-A*02:01, not a free surface protein.",
       "cite": [
-        15,
-        16
+        15
       ]
     },
     {
@@ -661,8 +775,8 @@
       ]
     },
     {
-      "front": "Site of glycan-based ADC conjugation",
-      "back": "The conserved N-glycan at N297 in the antibody Fc region.",
+      "front": "Why conjugate the payload at the Fc N297 glycan?",
+      "back": "Site-specific: gives a uniform product and keeps the payload away from the antigen-binding arms; improved stability and therapeutic index vs T-DM1 in preclinical models.",
       "cite": [
         1,
         10

@@ -725,8 +725,8 @@
       ]
     },
     {
-      "front": "TMB-H cut-off",
-      "back": "≥10 mutations/megabase (pembrolizumab, 16 June 2020).",
+      "front": "Why can a TMB-H tumour qualify for pembrolizumab whatever its organ?",
+      "back": "As with MSI-H/dMMR, a biomarker defines the label: tumour mutational burden ≥10 mutations/megabase, determined by an FDA-approved test (response rate 29%).",
       "cite": [
         12
       ]
@@ -747,10 +747,11 @@
       ]
     },
     {
-      "front": "Drug approved for CAR-T-induced CRS",
-      "back": "Tocilizumab (approved for patients aged 2 and over).",
+      "front": "How are CAR-T toxicities managed?",
+      "back": "CRS with tocilizumab (approved for CAR-T-induced CRS); ICANS with corticosteroids; anakinra has been studied retrospectively for refractory cases.",
       "cite": [
-        14
+        14,
+        22
       ]
     },
     {
