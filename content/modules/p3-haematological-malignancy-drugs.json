@@ -133,6 +133,13 @@
           ]
         },
         {
+          "type": "text",
+          "md": "**Beyond CLL: lymphoma.** BCR signalling also drives other B-cell lymphomas. In a phase 2 study of 111 patients with relapsed or refractory **mantle-cell lymphoma** (median three prior therapies), oral ibrutinib gave a **68%** response rate (21% complete), with a median progression-free survival of 13.9 months.",
+          "cite": [
+            22
+          ]
+        },
+        {
           "type": "keyfact",
           "md": "**BTK inhibitors** block BCR signalling in CLL. Covalent drugs (ibrutinib, acalabrutinib, zanubrutinib) bind **C481**; **C481S** causes resistance; non-covalent **pirtobrutinib** overcomes it. Greater selectivity (acalabrutinib) meant less atrial fibrillation at equal efficacy.",
           "cite": [
@@ -1053,6 +1060,14 @@
       "doi": null,
       "pmid": null,
       "type": "regulatory"
+    },
+    {
+      "id": 22,
+      "citation": "Wang ML, Rule S, Martin P, et al. (2013). Targeting BTK with ibrutinib in relapsed or refractory mantle-cell lymphoma. New England Journal of Medicine 369(6):507-516.",
+      "url": "https://doi.org/10.1056/NEJMoa1306220",
+      "doi": "10.1056/NEJMoa1306220",
+      "pmid": "23782157",
+      "type": "primary"
     }
   ]
 }

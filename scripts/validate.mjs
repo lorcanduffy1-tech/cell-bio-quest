@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'content/curriculum.json'), 'utf8'));
@@ -168,5 +169,13 @@ if (fs.existsSync(glossFile) && (validateAll || files.some((f) => path.resolve(f
   if (errs.length) { console.log(`✗ glossary.json: ${errs.length} error(s)`); errs.forEach((e) => console.log(`   - ${e}`)); }
   else console.log(`✓ glossary.json (${g.length} terms)`);
   totalErrors += errs.length;
+}
+// Learning routes (optional curriculum.routes): ids exist, no duplicates, order respects prerequisites.
+if (validateAll) {
+  const L = createRequire(import.meta.url)('../site/js/logic.js');
+  const rErrs = L.routeProblems(curriculum);
+  if (rErrs.length) { console.log(`✗ curriculum.json routes: ${rErrs.length} error(s)`); rErrs.forEach((e) => console.log(`   - ${e}`)); }
+  else if (Array.isArray(curriculum.routes)) console.log(`✓ curriculum.json routes (${curriculum.routes.length})`);
+  totalErrors += rErrs.length;
 }
 process.exit(totalErrors ? 1 : 0);

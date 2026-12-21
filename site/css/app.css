@@ -1171,3 +1171,41 @@ body.in-player .footer { display: none; }
 .sum-cards.hide-ans dd:not(.shown)::after { content: "Tap to reveal"; position: absolute; inset: .3rem .4rem; display: grid; place-items: center; border: 1px dashed var(--border); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .8rem; font-weight: 700; }
 .sum-cards.hide-ans dd:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 @media print { .sum-cards.hide-ans dd .sum-ans { visibility: visible !important; } .sum-cards.hide-ans dd::after { display: none !important; } }
+
+/* ---------- round 6: fitted tree columns + learning routes ---------- */
+.tree-canvas .tnode { width: var(--nw, 144px); }
+.tree-canvas .tnode-title { max-width: var(--nw, 144px); }
+.route-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem 1rem; margin: .75rem 0; }
+.route-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.route-lab { font-weight: 800; }
+.route-select { font: inherit; padding: .4rem .6rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); max-width: 100%; }
+.route-desc { margin: .5rem 0 0; }
+.route-prog { margin: .4rem 0 .5rem; color: var(--muted); font-weight: 700; }
+.route-next { --c: var(--primary); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .6rem .75rem; border-radius: 10px; background: color-mix(in srgb, var(--c) 12%, var(--surface)); border-left: 4px solid var(--c); }
+.route-next.done { display: block; font-weight: 700; }
+.route-next-main { flex: 1 1 14rem; min-width: 0; }
+.route-next-main p { margin: 0; }
+.route-next-title { font-weight: 800; }
+.route-num, .tnode-step { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-weight: 900; font-size: .8rem; box-shadow: 0 0 0 2px var(--surface); }
+.route-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0 0; padding: 0; }
+.route-steps a { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .55rem .2rem .25rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-decoration: none; font-size: .8rem; }
+.route-steps a:hover { border-color: var(--primary); }
+.rs-n { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; border-radius: 999px; background: var(--surface-3); font-weight: 800; font-size: .72rem; }
+.rs.st-completed .rs-n { background: var(--ok, #2e9d5b); color: #fff; }
+.rs.cur a { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent); font-weight: 700; }
+.rs.cur .rs-n { background: var(--primary); color: var(--primary-ink); }
+.tnode .tnode-step { position: absolute; top: -6px; left: calc(50% - 46px); z-index: 2; }
+.tree-canvas.routing .tnode.dim { opacity: .22; }
+.tree-canvas.routing .tedge.on-route { opacity: .9; stroke: var(--primary); stroke-dasharray: none; stroke-width: 3; }
+.mcard { position: relative; }
+.mcard .tnode-step { position: absolute; top: -8px; left: -8px; z-index: 1; }
+.mcard.dim { opacity: .4; }
+@media (max-width: 720px) { .route-steps .rs-t { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.sum-cards.hide-ans dd.shown { cursor: auto; }
+.b-outcome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.b-panning .b-outcome { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: .4rem 0 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.b-panning .b-outcome.on { color: var(--text); }
+.b-panning .svg-outcome { display: none; }
+.route-all { margin-top: .6rem; }
+.route-all > summary { cursor: pointer; font-weight: 700; font-size: .85rem; color: var(--primary); }
+.route-all > .route-steps { margin-top: .5rem; }

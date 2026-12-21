@@ -95,7 +95,7 @@
     const drug = (y, label) => { const g = s('g', { class: 'drug-badge', transform: `translate(${X + 85},${y - 11})` }, s('rect', { width: 140, height: 22, rx: 11 }), txt(70, 15, label, 't-dark xsmall')); svg.appendChild(g); return g; };
     const tkiB = drug(nodes.rec.y, 'EGFR kinase inhibitor');
     const mekB = drug(nodes.mek.y, 'MEK inhibitor');
-    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 197},${nodes.ras.y - 11})` }, s('rect', { width: 116, height: 22, rx: 11 }), txt(58, 15, 'oncogenic mutation', 't-dark xsmall'));
+    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 196},${nodes.ras.y - 11})` }, s('rect', { width: 118, height: 22, rx: 11 }), txt(59, 15, 'oncogenic mutation', 't-dark xsmall'));
     svg.appendChild(mutB);
     const outcome = txt(W / 2, H - 12, '', 't small');
     svg.appendChild(outcome);
@@ -123,15 +123,19 @@
       outcome.textContent = on.erk
         ? (st.mut && !on.rec ? 'Pathway ON without the receptor: mutant RAS bypasses the upstream drug' : 'Pathway ON → proliferation signal reaches the nucleus')
         : (st.meki && on.mek ? 'Pathway blocked downstream at MEK → no ERK signal' : 'Pathway OFF → no proliferation signal');
-      outcome.setAttribute('class', on.erk ? 't small strong' : 'tm small');
+      outcome.setAttribute('class', (on.erk ? 't small strong' : 'tm small') + ' svg-outcome');
+      outLine.textContent = outcome.textContent; outLine.classList.toggle('on', on.erk);
     };
+    // HTML copy of the outcome below the diagram: announced to screen readers, and shown on phones where
+    // the in-diagram caption can sit partly outside the pan.
+    const outLine = h('p', { class: 'b-outcome', 'aria-live': 'polite' });
     update();
     const controls = h('div', { class: 'visual-controls wrap' },
       toggle('Growth factor present', st.lig, (v) => { st.lig = v; update(); }),
       toggle('Oncogenic RAS mutation', st.mut, (v) => { st.mut = v; update(); }),
       toggle('EGFR kinase inhibitor', st.tki, (v) => { st.tki = v; update(); }, 'drug'),
       toggle('MEK inhibitor', st.meki, (v) => { st.meki = v; update(); }, 'drug'));
-    return wrap(svg, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model: RAS also activates other branches such as PI3K–AKT (not shown).'));
+    return wrap(svg, outLine, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model: RAS also activates other branches such as PI3K–AKT (not shown).'));
   };
 
   /* =====================================================================

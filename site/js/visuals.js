@@ -111,6 +111,42 @@
       edges();
       fig.querySelectorAll('.b-info').forEach((p) => { if (p._follow) p._follow(); });
     }
+    // Pan follows the learner's controls: after a toggle / what-if / slider changes the diagram, scroll
+    // the pan to the labels that just appeared (or, failing that, whose text changed) if they are off-screen.
+    const textState = () => {
+      const m = new Map();
+      svg.querySelectorAll('text').forEach((t) => {
+        let o = 1;
+        for (let el = t; el && el !== svg; el = el.parentNode) { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') { o = 0; break; } o *= parseFloat(cs.opacity); }
+        const r = t.getBoundingClientRect();
+        m.set(t, { vis: o > 0.35 && (r.width > 0 || r.height > 0), txt: t.textContent });
+      });
+      return m;
+    };
+    let before = null, followT = null;
+    const follow = () => {
+      if (!before || !fig.classList.contains('b-panning') || fitted) { before = null; return; }
+      const after = textState(), fresh = [], changed = [];
+      after.forEach((v, t) => { const b0 = before.get(t); if (!v.vis || !t.textContent.trim()) return; if (!b0 || !b0.vis) fresh.push(t); else if (b0.txt !== v.txt) changed.push(t); });
+      before = null;
+      const tg = fresh.length ? fresh : changed;
+      if (!tg.length) return;
+      const pr = pan.getBoundingClientRect();
+      const rs = tg.map((t) => t.getBoundingClientRect());
+      if (rs.every((r) => r.left >= pr.left - 1 && r.right <= pr.right + 1)) return;
+      let L0 = Math.min(...rs.map((r) => r.left)), R0 = Math.max(...rs.map((r) => r.right));
+      if (R0 - L0 > pan.clientWidth) { L0 = rs[0].left; R0 = rs[0].right; } // too wide: show the first new label
+      const want = L0 - pr.left + pan.scrollLeft + (R0 - L0) / 2 - pan.clientWidth / 2;
+      pan.scrollTo({ left: Math.max(0, Math.min(pan.scrollWidth - pan.clientWidth, want)), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const arm = (e) => {
+      if (!fig.classList.contains('b-panning') || e.target === fitBtn || (e.target.closest && e.target.closest('.zoom-btn'))) return;
+      if (!before) before = textState();
+      clearTimeout(followT); followT = setTimeout(follow, 450); // after the diagram's transitions settle
+    };
+    fig.addEventListener('click', arm, true);
+    fig.addEventListener('input', arm, true);
+    fig.addEventListener('change', arm, true);
     fig._readable = apply;
     readables.add(fig);
     apply();

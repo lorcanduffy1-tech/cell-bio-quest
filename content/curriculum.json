@@ -603,5 +603,75 @@
       "owner": "P",
       "scope": "BTK inhibitors in CLL (covalent C481 binding, ibrutinib, acalabrutinib selectivity, C481S resistance, non-covalent pirtobrutinib), venetoclax as a BCL-2 BH3 mimetic (CLL; azacitidine combination in AML; tumour lysis ramp-up), FLT3 inhibitors in AML (midostaurin, gilteritinib), menin inhibitors (revumenib, ziftomenib; status as of 2025–2026 sources), myeloma: proteasome inhibitors (bortezomib), IMiDs (lenalidomide degrading IKZF1/3), and pointers to BCMA bispecifics (teclistamab) and CAR-T (ide-cel)."
     }
+  ],
+  "routes": [
+    {
+      "id": "pharma",
+      "name": "Pharma career route",
+      "description": "An ordered path for someone entering a pharmaceutical role: start with how drugs act and how trials and safety are judged (pharmacology, trial statistics, drug development, safety, dose finding), add just enough cell and cancer biology to understand targets, then work through every major cancer drug class (chemotherapy, targeted, hormone, antibodies, immunotherapy including oncolytic viruses, synthetic lethality, resistance, blood cancers) and finish with ADCs, degraders and precision oncology. Prerequisites are included in order, so it can be followed top to bottom.",
+      "modules": [
+        "t0-cancer-drugs-taster",
+        "f1-chemistry-of-life",
+        "f4-proteins-enzymes",
+        "d1-pharmacology-basics",
+        "x0-clinical-trial-stats",
+        "x1-drug-development",
+        "p1-drug-safety",
+        "p2-dose-finding-and-evidence",
+        "f3-dna-and-genome",
+        "m1-dna-replication",
+        "f2-the-cell",
+        "s1-cell-signalling",
+        "s3-cell-cycle",
+        "s4-cell-death",
+        "m5-dna-damage-repair",
+        "c1-hallmarks",
+        "s2-signalling-pathways",
+        "c2-oncogenes-tumour-suppressors",
+        "d2-chemotherapy",
+        "d3-targeted-therapy",
+        "d5-hormone-therapy",
+        "c6-microenvironment-metastasis",
+        "i1-immune-basics",
+        "c7-cancer-immunology",
+        "g1-glycan-basics",
+        "m2-transcription",
+        "m3-translation-trafficking",
+        "g2-glycosylation-pathways",
+        "d4-antibodies",
+        "d7-immunotherapy",
+        "c3-genomic-instability",
+        "d6-synthetic-lethality",
+        "d8-drug-resistance",
+        "p3-haematological-malignancy-drugs",
+        "x2-adcs-bispecifics",
+        "x3-protein-degraders",
+        "x4-undruggable-targets",
+        "x6-precision-oncology-future"
+      ]
+    },
+    {
+      "id": "foundations-fast",
+      "name": "Fast track to cancer drugs",
+      "description": "The shortest prerequisite-respecting path from the basics to understanding cancer and targeted therapy: core chemistry, cell and protein biology, DNA replication and repair, signalling, the cell cycle and cell death, then cancer hallmarks, oncogenes and targeted drugs. Metabolism and glycobiology can be added later.",
+      "modules": [
+        "t0-cancer-drugs-taster",
+        "f1-chemistry-of-life",
+        "f3-dna-and-genome",
+        "f4-proteins-enzymes",
+        "m1-dna-replication",
+        "f2-the-cell",
+        "s1-cell-signalling",
+        "s3-cell-cycle",
+        "s4-cell-death",
+        "m5-dna-damage-repair",
+        "c1-hallmarks",
+        "s2-signalling-pathways",
+        "c2-oncogenes-tumour-suppressors",
+        "d1-pharmacology-basics",
+        "x0-clinical-trial-stats",
+        "d3-targeted-therapy"
+      ]
+    }
   ]
 }

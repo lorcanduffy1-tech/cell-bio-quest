@@ -178,7 +178,7 @@
   }
   // "What next" guidance: resume an unfinished lesson, or the recommended next module.
   const recommended = () => L.recommendNext(cur, contentIds, store.get());
-  function nextUpCard() {
+  function nextUpCard(routeOn) {
     const p = store.get();
     const last = p.last;
     const lm = last && MODS[last.module];
@@ -192,7 +192,7 @@
         link(`#/module/${last.module}/lesson/${last.lesson}`, { class: 'btn btn-primary btn-lg' }, '▶ Resume'));
     }
     const rec = recommended();
-    if (!rec) return null;
+    if (!rec || routeOn) return null; // with a route selected, its own 'Next on this route' card guides instead
     const m = metaOf(rec.id), mod = MODS[rec.id], pm = p.modules[rec.id] || {};
     const done = new Set(pm.lessonsDone || []);
     const nl = mod.lessons.findIndex((_, i) => !done.has(i));
@@ -206,13 +206,50 @@
         link(href, { class: 'btn btn-primary btn-lg' }, nl >= 0 ? (done.size ? `▶ Lesson ${nl + 1}` : '▶ Start') : '📝 Module quiz')));
   }
   let treeFilter = null;
+  const ROUTES = L.routesOf(cur);
+  function routeSel() { try { const id = localStorage.getItem('cbq.route'); return ROUTES.find((r) => r.id === id) || null; } catch (e) { return null; } }
+  // Position (1-based) of a module on the selected route, or 0.
+  const routePos = (route, id) => (route ? route.modules.indexOf(id) + 1 : 0);
+  function routePanel(route, onChange) {
+    const sel = h('select', { id: 'route-select', class: 'route-select' },
+      h('option', { value: '' }, 'All modules'), ROUTES.map((r) => h('option', { value: r.id }, r.name)));
+    sel.value = route ? route.id : '';
+    sel.addEventListener('change', () => { try { localStorage.setItem('cbq.route', sel.value); } catch (e) { /* ignore */ } onChange(); });
+    const head = h('div', { class: 'route-head' }, h('label', { for: 'route-select', class: 'route-lab' }, 'Learning route'), sel);
+    if (!route) return h('section', { class: 'route-panel', 'aria-label': 'Learning routes' }, head, h('p', { class: 'muted small route-desc' }, 'Pick a route to see a suggested order through the tree for a goal. Its modules are numbered; the rest are dimmed.'));
+    const p = store.get(), nx = L.routeNext(route, cur, contentIds, p);
+    let next;
+    if (!nx.id) next = h('p', { class: 'route-next done' }, '✓ Route complete: every module on it is passed.');
+    else {
+      const nm = metaOf(nx.id);
+      next = h('div', { class: 'route-next', style: { '--c': trackOf(nm.track).color } },
+        h('span', { class: 'route-num', 'aria-hidden': 'true' }, String(nx.index + 1)),
+        h('div', { class: 'route-next-main' }, h('p', { class: 'eyebrow' }, 'Next on this route'),
+          h('p', { class: 'route-next-title' }, `${code(nx.id)} · ${nm.title}`),
+          nx.missing.length ? h('p', { class: 'small muted' }, 'Needs first (outside this route): ', nx.missing.map((pid, i) => [i ? ', ' : '', link('#/module/' + pid, null, `${code(pid)} ${titleOf(pid)}`)])) : null),
+        link('#/module/' + nx.id, { class: 'btn btn-primary' }, nx.missing.length ? 'View module' : 'Open module'));
+    }
+    const steps = h('ol', { class: 'route-steps', 'aria-label': `${route.name}: modules in order` }, route.modules.map((id, i) => {
+      const st = stateOf(id);
+      return h('li', { class: 'rs st-' + st + (id === nx.id ? ' cur' : '') }, link('#/module/' + id, { 'aria-current': id === nx.id ? 'step' : null, title: `${titleOf(id)} (${STATE_LABEL[st]})` },
+        h('span', { class: 'rs-n', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : String(i + 1)), h('span', { class: 'rs-t' }, `${code(id)} ${titleOf(id)}`), h('span', { class: 'sr-only' }, `, ${STATE_LABEL[st]}`)));
+    }));
+    return h('section', { class: 'route-panel on', 'aria-label': 'Learning route' }, head,
+      h('p', { class: 'small route-prog' }, `${nx.done} of ${nx.total} passed`), next,
+      route.description ? h('p', { class: 'muted small route-desc' }, route.description) : null,
+      // Long routes fold away on phones; on wider screens (or short routes) the whole order is shown.
+      h('details', { class: 'route-all', open: route.modules.length <= 12 || window.innerWidth >= 720 ? '' : null },
+        h('summary', null, `All ${route.modules.length} modules in order`), steps));
+  }
   function treeMode() { try { return localStorage.getItem('cbq.treeMode') || (window.innerWidth < 720 ? 'list' : 'tree'); } catch (e) { return 'tree'; } }
   function viewTree() {
     const page = h('div', { class: 'page page-tree' });
     page.append(pageHead(cur.title || 'Cell Bio Quest', 'From atoms to cutting-edge cancer drugs. Each module builds on the ones above it: read the short lessons, then pass the module quiz (80%) to open what comes next.'));
     if (!contentIds.size) page.append(h('p', { class: 'notice' }, 'No module content has been built yet. Run node scripts/build.mjs.'));
-    const nu = nextUpCard();
-    if (nu) page.append(nu);
+    const nuHolder = h('div', { class: 'nextup-holder' });
+    const drawNu = () => { clear(nuHolder); const nu = nextUpCard(!!routeSel()); if (nu) nuHolder.append(nu); };
+    drawNu();
+    page.append(nuHolder);
     page.append(statsPanel());
     const holder = h('div', { class: 'tree-holder' });
     const chips = [];
@@ -227,9 +264,24 @@
     let mode = treeMode();
     const modeBtns = ['tree', 'list'].map((m) => h('button', { type: 'button', class: 'seg-btn', 'aria-pressed': String(mode === m), onclick: () => { mode = m; try { localStorage.setItem('cbq.treeMode', m); } catch (e) { /* ignore */ } modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); draw(); }, dataset: { m } }, m === 'tree' ? '🌳 Tree' : '☰ List'));
     const stateKey = h('div', { class: 'state-key', 'aria-label': 'Legend' }, ...['available', 'inprogress', 'completed', 'locked', 'soon'].map((k) => h('span', { class: 'sk sk-' + k }, h('span', { class: 'sk-dot', 'aria-hidden': 'true' }), STATE_LABEL[k])), h('span', { class: 'sk sk-hint muted' }, 'Hover or tab to a module to trace its links: solid = prerequisites, dashed = what it opens.'));
-    page.append(h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns)), stateKey, holder);
-    function draw() { clear(holder); holder.append(mode === 'tree' ? treeGraph() : treeList()); }
+    const routeHolder = h('div', { class: 'route-holder' });
+    page.append(routeHolder, h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns)), stateKey, holder);
+    let route = routeSel(), lastW = 0;
+    const drawRoute = () => { if (!ROUTES.length) return; clear(routeHolder); routeHolder.append(routePanel(route, () => { route = routeSel(); drawNu(); drawRoute(); draw(); })); };
+    function draw() {
+      lastW = holder.clientWidth;
+      clear(holder); holder.append(mode === 'tree' ? treeGraph(route, lastW) : treeList(route));
+    }
+    drawRoute();
     draw();
+    // The tree's columns are fitted to the container width: re-fit once attached, and on resize.
+    requestAnimationFrame(() => { if (mode === 'tree' && holder.isConnected && Math.abs(holder.clientWidth - lastW) > 4) draw(); });
+    let rt = 0;
+    const onResize = () => {
+      if (!holder.isConnected) { window.removeEventListener('resize', onResize); return; }
+      clearTimeout(rt); rt = setTimeout(() => { if (mode === 'tree' && Math.abs(holder.clientWidth - lastW) > 4) draw(); }, 150);
+    };
+    window.addEventListener('resize', onResize);
     return page;
   }
   function onNode(id, el) {
@@ -251,12 +303,24 @@
     return `${code(id)}: ${m.title}.` + (isOptional(id) ? ' Optional taster, no prerequisites.' : '') + ` ${STATE_LABEL[st]}.` + (MODS[id] && st === 'completed' ? ` Mastery ${crownsOf(id)} of 3.` : '') + (st === 'locked' ? ' Activate to see prerequisites.' : '');
   }
   const TREE = { colW: 160, rowH: 200, padX: 100, padY: 76 };
-  function treeGraph() {
-    const lay = L.treeLayout(cur, TREE);
-    const canvas = h('div', { class: 'tree-canvas', style: { width: lay.width + 'px', height: lay.height + 90 + 'px' } });
+  function treeGraph(route, avail) {
+    // Fit the widest row into the container: narrow the columns (down to a floor that keeps routing
+    // channels between nodes) before falling back to horizontal scrolling.
+    if (!avail) avail = Math.min(window.innerWidth, 1280) - 34;
+    let lay = L.treeLayout(cur, TREE);
+    const cols = Math.round((lay.width - 2 * TREE.padX) / TREE.colW) + 1;
+    const T = Object.assign({}, TREE);
+    if (lay.width > avail - 2 && cols > 1) {
+      T.padX = 84;
+      T.colW = Math.max(146, Math.min(TREE.colW, Math.floor((avail - 2 - 2 * T.padX) / (cols - 1))));
+      lay = L.treeLayout(cur, T);
+    }
+    const nodeW = Math.min(144, T.colW - 6);
+    const canvas = h('div', { class: 'tree-canvas' + (route ? ' routing' : ''), style: { width: lay.width + 'px', height: lay.height + 90 + 'px', '--nw': nodeW + 'px' } });
     const svg = s('svg', { class: 'tree-edges', width: lay.width, height: lay.height + 90, 'aria-hidden': 'true' });
     canvas.appendChild(svg);
-    const inF = (id) => !treeFilter || metaOf(id).track === treeFilter;
+    const inF = (id) => (!treeFilter || metaOf(id).track === treeFilter) && (!route || routePos(route, id) > 0);
+    const onRoute = (e) => route && routePos(route, e.from) && routePos(route, e.to);
     // Each tier is a faint band spanning all of its rows, labelled at its top-left corner.
     lay.tiers.forEach((t, k) => {
       const top = t.y - 56, bottom = k + 1 < lay.tiers.length ? lay.tiers[k + 1].y - 56 : lay.height + 90;
@@ -264,28 +328,31 @@
     });
     const edgeEls = [];
     // Routed orthogonally through the gaps between rows and columns, so no line crosses a node or label.
-    const routes = L.treeRoutes(lay, { colW: TREE.colW, rowH: TREE.rowH, top: 36, bottom: 118 });
+    const routes = L.treeRoutes(lay, { colW: T.colW, rowH: T.rowH, top: 36, bottom: 118 });
     const isDone = (e) => !!(store.get().modules[e.from] || {}).passed;
     const rec = recommended();
     const nodeEls = {};
     routes.sort((x, y) => isDone(x) - isDone(y)).forEach((e) => {
       const done = isDone(e);
-      const p = s('path', { d: e.d, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') + (rec && (e.to === rec.id || e.from === rec.id) ? ' rec' : '') });
+      const p = s('path', { d: e.d, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') + (!route && rec && (e.to === rec.id || e.from === rec.id) ? ' rec' : '') + (onRoute(e) ? ' on-route' : '') });
       p.dataset.e = e.from + '>' + e.to;
       if (done) p.style.stroke = trackOf(metaOf(e.from).track).color;
       svg.appendChild(p);
       edgeEls.push({ e, p });
     });
     let firstOpen = null;
+    const routeNextId = route ? L.routeNext(route, cur, contentIds, store.get()).id : null;
     cur.modules.forEach((m) => {
       const pos = lay.pos[m.id];
       if (!pos) return;
       const st = stateOf(m.id);
       const tr = trackOf(m.track);
       const cr = crownsOf(m.id);
-      const isRec = rec && rec.id === m.id;
-      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 72 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
+      const rp = routePos(route, m.id);
+      const isRec = route ? (rp && routeNextId === m.id) : (rec && rec.id === m.id);
+      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : '') + (rp ? ' on-route' : ''), style: { left: pos.x - nodeW / 2 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (rp ? `Step ${rp} of ${route.modules.length} on ${route.name}. ` : '') + (isRec ? (route ? 'Next on this route. ' : 'Recommended next. ') : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
         isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
+        rp ? h('span', { class: 'tnode-step', 'aria-hidden': 'true' }, String(rp)) : null,
         h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : code(m.id)), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
         st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? (isOptional(m.id) ? 'optional taster' : 'start') : ''),
         h('span', { class: 'tnode-title', 'aria-hidden': 'true' }, m.title));
@@ -306,24 +373,27 @@
       node.addEventListener('mouseenter', () => hl(true)); node.addEventListener('mouseleave', () => hl(false));
       node.addEventListener('focus', () => hl(true)); node.addEventListener('blur', () => hl(false));
       if (isRec) firstOpen = pos;
-      else if (!firstOpen && !rec && (st === 'available' || st === 'inprogress')) firstOpen = pos;
+      else if (!firstOpen && !rec && !route && (st === 'available' || st === 'inprogress')) firstOpen = pos;
       canvas.appendChild(node);
     });
     const scroller = h('div', { class: 'tree-scroll', tabindex: '0', role: 'region', 'aria-label': 'Skill tree (scrolls horizontally). Modules are arranged in tiers; lines show prerequisites.' }, canvas);
     requestAnimationFrame(() => { if (firstOpen && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = Math.max(0, firstOpen.x - scroller.clientWidth / 2); });
     return scroller;
   }
-  function treeList() {
+  function treeList(route) {
     const tiers = [...new Set(cur.modules.map((m) => m.tier || 0))].sort((a, b) => a - b);
     const rec = recommended();
+    const routeNextId = route ? L.routeNext(route, cur, contentIds, store.get()).id : null;
     return h('div', { class: 'tree-list' }, tiers.map((t) => {
       const ms = cur.modules.filter((m) => (m.tier || 0) === t && (!treeFilter || m.track === treeFilter));
       if (!ms.length) return null;
       return h('section', { class: 'tier-sec' }, h('h2', { class: 'tier-h' }, `Tier ${t}`), h('ul', { class: 'mod-cards' }, ms.map((m) => {
         const st = stateOf(m.id);
         const missing = L.missingPrereqs(m.id, cur, store.get());
-        const isRec = rec && rec.id === m.id;
-        const b = h('button', { type: 'button', class: `mcard st-${st}` + (isRec ? ' recommended' : ''), style: { '--c': trackOf(m.track).color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st) },
+        const rp = routePos(route, m.id);
+        const isRec = route ? (rp && routeNextId === m.id) : (rec && rec.id === m.id);
+        const b = h('button', { type: 'button', class: `mcard st-${st}` + (isRec ? ' recommended' : '') + (route && !rp ? ' dim' : '') + (rp ? ' on-route' : ''), style: { '--c': trackOf(m.track).color }, 'aria-label': (rp ? `Step ${rp} of ${route.modules.length} on ${route.name}. ` : '') + (isRec ? (route ? 'Next on this route. ' : 'Recommended next. ') : '') + nodeLabel(m.id, st) },
+          rp ? h('span', { class: 'tnode-step', 'aria-hidden': 'true' }, String(rp)) : null,
           h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : code(m.id), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
           h('span', { class: 'mcard-main', 'aria-hidden': 'true' },
             h('span', { class: 'mcard-title' }, m.title, isRec ? h('span', { class: 'next-pill' }, 'Next') : null),
@@ -420,17 +490,20 @@
       (() => {
         const dl = h('dl', { class: 'sum-cards' }, mod.flashcards.map((f) => [h('dt', null, md(f.front, { inline: true })),
           h('dd', { tabindex: '-1' }, h('span', { class: 'sum-ans' }, md(f.back, { inline: true }), ' ', citeChips(f.cite, S)))]));
-        const reveal = (dd) => { if (dl.classList.contains('hide-ans')) { dd.classList.toggle('shown'); dd.setAttribute('aria-label', dd.classList.contains('shown') ? '' : 'Answer hidden. Activate to reveal.'); } };
+        // A hidden answer is a button-like tile; once revealed it is plain text again (no role/tabindex), so the
+        // citation buttons inside are not nested in an interactive element. Revealing is one-way per tile.
+        const asTile = (dd, on) => { if (on) { dd.tabIndex = 0; dd.setAttribute('role', 'button'); dd.setAttribute('aria-label', 'Answer hidden. Activate to reveal.'); } else { dd.tabIndex = -1; dd.removeAttribute('role'); dd.removeAttribute('aria-label'); } };
+        const reveal = (dd) => { if (dl.classList.contains('hide-ans') && !dd.classList.contains('shown')) { dd.classList.add('shown'); asTile(dd, false); dd.focus({ preventScroll: true }); } };
         dl.querySelectorAll('dd').forEach((dd) => {
           dd.addEventListener('click', (e) => { if (!e.target.closest('a, button')) reveal(dd); });
-          dd.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(dd); } });
+          dd.addEventListener('keydown', (e) => { if (e.target === dd && dd.getAttribute('role') === 'button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reveal(dd); } });
         });
         const btn = h('button', { type: 'button', class: 'btn btn-ghost sm no-print', 'aria-pressed': 'false' }, 'Hide answers');
         btn.addEventListener('click', () => {
           const on = !dl.classList.contains('hide-ans');
           dl.classList.toggle('hide-ans', on);
           btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Show all answers' : 'Hide answers';
-          dl.querySelectorAll('dd').forEach((dd) => { dd.classList.remove('shown'); if (on) { dd.tabIndex = 0; dd.setAttribute('role', 'button'); dd.setAttribute('aria-label', 'Answer hidden. Activate to reveal.'); } else { dd.tabIndex = -1; dd.removeAttribute('role'); dd.removeAttribute('aria-label'); } });
+          dl.querySelectorAll('dd').forEach((dd) => { dd.classList.remove('shown'); asTile(dd, on); });
         });
         return h('div', null, btn, dl);
       })()));
@@ -441,6 +514,9 @@
   /* =====================================================================
    * Lesson player
    * ===================================================================== */
+  // First showing of a predict/quick-check MCQ: options in a stable per-item shuffled order (same order on
+  // reload), so the authored answer position (often B) is not a cue. Retries reshuffle freshly.
+  const stableOrder = (q) => (q && (q.type === 'mcq' || q.type === 'multi') ? L.permuteOptions(q, L.seeded(parseInt(L.hash(L.questionKey(q)), 36))) : q);
   function renderBlock(b, sources, onAnswered, ctx) {
     const gloss = new Set(); // glossary terms are marked on their first occurrence per card
     switch (b.type) {
@@ -457,7 +533,7 @@
           if (anim && !CBQ.reducedMotion()) holder.classList.add('reveal-anim');
         };
         if (ctx && ctx.answered) { reveal(false); return h('div', { class: 'lcard lc-visual lc-predict revealed' }, holder); }
-        const q = CBQ.renderQuestion(b.predict, { sources, onResult: (res, resp) => {
+        const q = CBQ.renderQuestion(stableOrder(b.predict), { sources, onResult: (res, resp) => {
           reveal(true);
           onAnswered(res, resp);
           requestAnimationFrame(() => holder.scrollIntoView({ block: 'nearest', behavior: CBQ.reducedMotion() ? 'auto' : 'smooth' }));
@@ -480,7 +556,7 @@
           box.append(q.el);
           if (attempt) q.focus();
         };
-        mount(b.question);
+        mount(stableOrder(b.question));
         return box;
       }
       default: return h('div', { class: 'lcard' }, h('p', { class: 'muted' }, 'Unsupported block: ' + b.type));

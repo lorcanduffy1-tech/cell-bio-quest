@@ -757,6 +757,51 @@
     return avail ? { id: avail.id, reason: 'start' } : null;
   }
 
+  /* ---------- learning routes: curated ordered paths through the tree ---------- */
+  // Sanitises curriculum.routes (tolerates absence): drops unknown module ids and malformed routes.
+  function routesOf(curriculum) {
+    const known = new Set((curriculum.modules || []).map((m) => m.id));
+    return (Array.isArray(curriculum.routes) ? curriculum.routes : [])
+      .filter((r) => r && typeof r.id === 'string' && Array.isArray(r.modules))
+      .map((r) => Object.assign({}, r, { name: r.name || r.id, modules: r.modules.filter((id) => known.has(id)) }))
+      .filter((r) => r.modules.length);
+  }
+  // Problems with curriculum.routes: unknown ids, duplicates, and prerequisites that come later in the route.
+  function routeProblems(curriculum) {
+    const errs = [];
+    if (curriculum.routes === undefined) return errs;
+    if (!Array.isArray(curriculum.routes)) return ['routes must be an array'];
+    const byId = new Map((curriculum.modules || []).map((m) => [m.id, m]));
+    const seenRoute = new Set();
+    curriculum.routes.forEach((r, i) => {
+      const w = `route ${r && r.id ? '"' + r.id + '"' : i + 1}`;
+      if (!r || typeof r !== 'object') return errs.push(`${w}: not an object`);
+      if (typeof r.id !== 'string' || !r.id.trim()) errs.push(`${w}: missing id`);
+      else if (seenRoute.has(r.id)) errs.push(`${w}: duplicate route id`); else seenRoute.add(r.id);
+      if (typeof r.name !== 'string' || !r.name.trim()) errs.push(`${w}: missing name`);
+      if (!Array.isArray(r.modules) || !r.modules.length) return errs.push(`${w}: modules must be a non-empty array`);
+      const at = new Map();
+      r.modules.forEach((id, k) => {
+        if (!byId.has(id)) errs.push(`${w}: module "${id}" not in curriculum`);
+        else if (at.has(id)) errs.push(`${w}: module "${id}" listed twice`);
+        else at.set(id, k);
+      });
+      r.modules.forEach((id, k) => {
+        const m = byId.get(id);
+        (m && m.prereqs || []).forEach((pid) => { if (at.has(pid) && at.get(pid) > k) errs.push(`${w}: "${id}" comes before its prerequisite "${pid}"`); });
+      });
+    });
+    return errs;
+  }
+  // First module on the route not yet passed (with its state and any unmet prerequisites), or null when done.
+  function routeNext(route, curriculum, contentIds, p) {
+    const pm = p.modules || {};
+    const done = route.modules.filter((id) => (pm[id] || {}).passed).length;
+    const id = route.modules.find((x) => !(pm[x] || {}).passed);
+    if (!id) return { id: null, done, total: route.modules.length };
+    return { id, index: route.modules.indexOf(id), done, total: route.modules.length, state: moduleState(id, curriculum, contentIds, p), missing: missingPrereqs(id, curriculum, p) };
+  }
+
   /* ---------- math helpers for bespoke diagrams ---------- */
   const michaelisMenten = (S, Vmax, Km, I, Ki) => (Vmax * S) / (Km * (1 + (I || 0) / (Ki || 1)) + S);
   const hill = (C, EC50, Emax, n, E0) => (E0 || 0) + (Emax * Math.pow(C, n)) / (Math.pow(EC50, n) + Math.pow(C, n));
@@ -766,6 +811,6 @@
     shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
     levelFromXp, updateStreak, currentStreak, treeLayout, treeRoutes, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
-    flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext,
+    flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext, routesOf, routeProblems, routeNext,
   };
 });

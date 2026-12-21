@@ -3069,5 +3069,49 @@
     "cite": [
       8
     ]
+  },
+  {
+    "term": "Oncolytic virus",
+    "aliases": [
+      "oncolytic viruses",
+      "oncolytic virotherapy"
+    ],
+    "definition": "A natural or engineered virus that preferentially replicates in and lyses cancer cells and, by releasing tumour antigens, triggers anti-tumour immunity.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "Talimogene laherparepvec",
+    "aliases": [
+      "T-VEC",
+      "Imlygic"
+    ],
+    "definition": "An oncolytic HSV-1 (ICP34.5 and ICP47 deleted, expressing GM-CSF) injected into melanoma lesions; FDA-approved in 2015 as the first US oncolytic viral therapy.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "In-situ vaccine",
+    "aliases": [
+      "in situ vaccine",
+      "in-situ vaccination",
+      "in situ vaccination"
+    ],
+    "definition": "A treatment that kills tumour cells where they sit so that their own antigens, released in an inflammatory setting, prime a patient-specific T-cell response.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "GM-CSF",
+    "aliases": [
+      "granulocyte-macrophage colony-stimulating factor"
+    ],
+    "definition": "A cytokine that promotes the production and maturation of myeloid cells, including dendritic cells; expressed by T-VEC to boost antigen presentation.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "Immunogenic cell death",
+    "aliases": [
+      "ICD"
+    ],
+    "definition": "A form of cell death that releases antigens together with danger signals, so that the immune system mounts a response against the dying cells.",
+    "module": "d7-immunotherapy"
   }
 ]

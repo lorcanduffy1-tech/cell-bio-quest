@@ -1,13 +1,14 @@
 {
   "id": "d7-immunotherapy",
   "title": "Immunotherapy: checkpoint inhibitors and cell therapy",
-  "summary": "Turn the patient's immune system into the drug. Learn how blocking CTLA-4 and PD-1 releases T cells, which biomarkers predict response, and how CAR-T, TIL therapy and bispecific engagers redirect T cells to cancer.",
+  "summary": "Turn the patient's immune system into the drug. Learn how blocking CTLA-4 and PD-1 releases T cells, which biomarkers predict response, and how CAR-T, TIL therapy and bispecific engagers redirect T cells to cancer, and how oncolytic viruses such as T-VEC turn an injected tumour into an in-situ vaccine.",
   "objectives": [
     "Explain how CTLA-4 and PD-1/PD-L1 act as immune brakes and how checkpoint inhibitors release them",
     "Interpret PD-L1, MSI-H/dMMR and TMB as biomarkers, and explain tissue-agnostic approval",
     "Describe immune-related adverse events",
     "Describe CAR design (scFv, CD3ζ, costimulatory domains) and generations",
-    "Recall key approvals (tisagenlecleucel, axi-cel, lifileucel, blinatumomab) and the toxicities CRS and ICANS"
+    "Recall key approvals (tisagenlecleucel, axi-cel, lifileucel, blinatumomab) and the toxicities CRS and ICANS",
+    "Explain how oncolytic viruses act (selective replication, immunogenic lysis, in-situ vaccination) and summarise T-VEC's design, OPTiM evidence and 2015 approval"
   ],
   "lessons": [
     {
@@ -421,6 +422,134 @@
           }
         }
       ]
+    },
+    {
+      "id": "l5",
+      "title": "Oncolytic viruses: infecting the tumour to vaccinate the patient",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Oncolytic viruses** are viruses, natural or genetically modified, that preferentially replicate in and kill cancer cells. They work by a **dual mechanism**: (1) **selective tumour cell killing** as the virus replicates and the cell lyses, and (2) **induction of systemic anti-tumour immunity**. Selectivity comes partly from the tumour itself: many cancer cells have defective antiviral defences (for example weakened interferon signalling), so an attenuated virus that normal cells can contain still grows in tumour cells. The exact molecular mechanisms are not fully worked out.",
+          "cite": [
+            25
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Why does lysis matter for immunity? A virus-killed tumour cell dies in an **immunogenic** way: it spills **tumour antigens** together with viral danger signals that activate innate immunity and dendritic cells. Dendritic cells can then prime T cells against the tumour antigens. Because the patient's own tumour supplies the antigens, the injected lesion acts as an **in-situ vaccine**, a personalised, 'patient-specific' vaccine made where the tumour sits.",
+          "cite": [
+            25,
+            26
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Talimogene laherparepvec (T-VEC, Imlygic)** is built from a clinical isolate of **herpes simplex virus type 1** (strain JS1) with three changes: deletion of **ICP34.5**, a neurovirulence gene, which restricts replication to tumour cells; deletion of **ICP47**, a viral protein that blocks antigen presentation, so infected cells can still display antigens and the virus replicates better in tumours; and insertion of the gene for human **GM-CSF**, a cytokine that promotes dendritic-cell differentiation. In mice the armed virus shrank both injected and **non-injected** tumours and protected against re-challenge.",
+          "cite": [
+            26
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "From intratumoral injection to systemic immunity",
+            "steps": [
+              {
+                "label": "Inject",
+                "detail": "T-VEC is injected directly into an accessible skin, subcutaneous or nodal lesion."
+              },
+              {
+                "label": "Selective replication",
+                "detail": "The ICP34.5-deleted virus replicates in tumour cells, which have weaker antiviral defences."
+              },
+              {
+                "label": "Lysis and GM-CSF",
+                "detail": "Infected cells burst, releasing new virus, tumour antigens and locally made GM-CSF."
+              },
+              {
+                "label": "Dendritic-cell priming",
+                "detail": "GM-CSF-recruited dendritic cells take up tumour antigens and prime tumour-specific T cells."
+              },
+              {
+                "label": "Systemic effect",
+                "detail": "Primed T cells circulate and can attack tumour that was never injected; in OPTiM some uninjected lesions shrank too."
+              }
+            ]
+          },
+          "cite": [
+            26,
+            25,
+            29
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: in the OPTiM trial, only skin and nodal lesions were injected. Which lesions would you expect to shrink?",
+            "options": [
+              "Only injected lesions, because the virus must infect a cell to kill it",
+              "Mostly injected lesions, but also some uninjected ones, because the immune response primed in injected lesions circulates",
+              "Only visceral metastases, because the virus travels in the blood to the organs",
+              "No lesions shrink until the virus is cleared"
+            ],
+            "answer": 1,
+            "explanation": "Lesion-level analysis: ≥50% shrinkage in 64% of injected lesions, 34% of uninjected non-visceral lesions and 15% of (uninjected) visceral lesions. Responses away from the injection site point to a systemic immune effect, but it is weaker than the local one.",
+            "cite": [
+              29
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "**Clinical evidence.** In the phase 3 **OPTiM** trial, 436 patients with unresectable stage IIIB–IV melanoma were randomised 2:1 to intralesional T-VEC or subcutaneous GM-CSF. The primary endpoint, **durable response rate** (objective response lasting ≥6 months), was **16.3% vs 2.1%** (odds ratio 8.9; P < .001). Median overall survival was 23.3 vs 18.9 months (HR 0.79; P = .051, so not statistically significant at the primary analysis). Benefit was greatest in earlier-stage (IIIB–IVM1a) and treatment-naive disease. Side effects were mostly flu-like (fatigue, chills, fever); the only grade 3–4 event in ≥2% was cellulitis (2.1%). In the final analysis complete responses occurred in 16.9% vs 0.7%.",
+          "cite": [
+            27,
+            28
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Approval and status.** On **27 October 2015** the FDA approved T-VEC as the **first oncolytic viral therapy in the US**, for the local treatment of unresectable cutaneous, subcutaneous and nodal lesions in patients with melanoma recurrent after initial surgery. Its label states that it **has not been shown to improve overall survival or to have an effect on visceral metastases**. In Japan, **G47Δ** (a triple-mutated third-generation oncolytic HSV-1) was approved for glioblastoma after a single-arm phase 2 trial of intratumoral injection in 19 patients with residual or recurrent glioblastoma (1-year survival 84.2%); it was the first oncolytic virus product approved in Japan.",
+          "cite": [
+            30,
+            31
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: an oncolytic virus is a **live, replicating biological product**, so development has to address things a small molecule never does: manufacturing and titring virus, intratumoral delivery (which limits use to injectable lesions), and the immune system clearing the drug it is meant to help. Its strongest effect is local, which is why combinations that add systemic immunotherapy such as checkpoint inhibitors are a logical next step.",
+          "cite": [
+            25,
+            30
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Oncolytic virus** = selective replication and lysis in tumour cells + immunogenic release of tumour antigens (**in-situ vaccine**). **T-VEC** = HSV-1, ICP34.5⁻/ICP47⁻, expresses GM-CSF; FDA **2015**, intralesional, melanoma; OPTiM durable response 16.3% vs 2.1%; no proven OS benefit or effect on visceral metastases per label.",
+          "cite": [
+            26,
+            27,
+            30
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why was the gene for ICP47 deleted from T-VEC, in addition to ICP34.5?",
+            "options": [
+              "ICP47 blocks antigen presentation, so removing it helps infected tumour cells display antigens and improves replication in tumours",
+              "ICP47 is the gene that encodes GM-CSF",
+              "ICP47 lets the virus infect neurons, so removing it is the main safety deletion",
+              "ICP47 is needed for the virus to be injected"
+            ],
+            "answer": 0,
+            "explanation": "ICP34.5 is the neurovirulence gene whose loss restricts replication to tumour cells. ICP47 blocks antigen processing; removing it was expected to improve immune stimulation, and also increased tumour cell killing (via earlier US11 expression).",
+            "cite": [
+              26
+            ]
+          }
+        }
+      ]
     }
   ],
   "quiz": [
@@ -704,6 +833,69 @@
       "cite": [
         20
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "In OPTiM, what was the primary endpoint on which T-VEC beat GM-CSF?",
+      "options": [
+        "Overall survival",
+        "Progression-free survival",
+        "Pathological complete response",
+        "Durable response rate (objective response lasting ≥6 months): 16.3% vs 2.1%"
+      ],
+      "answer": 3,
+      "explanation": "DRR was the primary endpoint. The OS difference (23.3 vs 18.9 months, HR 0.79, P = .051) did not reach significance, and the label says no OS benefit has been shown.",
+      "cite": [
+        27,
+        30
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "T-VEC is approved as an intravenous infusion to treat visceral melanoma metastases.",
+      "answer": false,
+      "explanation": "It is injected into cutaneous, subcutaneous and nodal lesions; the label states no effect on visceral metastases has been shown.",
+      "cite": [
+        30
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each T-VEC design feature to its purpose.",
+      "pairs": [
+        [
+          "Deletion of ICP34.5",
+          "Restricts replication to tumour cells (removes neurovirulence)"
+        ],
+        [
+          "Deletion of ICP47",
+          "Lets infected cells present antigens; boosts tumour replication"
+        ],
+        [
+          "Inserted GM-CSF gene",
+          "Recruits and matures dendritic cells to prime T cells"
+        ]
+      ],
+      "explanation": "The three changes in JS1/ICP34.5-/ICP47-/GM-CSF combine safety, oncolysis and immune stimulation.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is an oncolytic virus described as an 'in-situ vaccine'?",
+      "options": [
+        "It is given as a preventive shot before cancer develops",
+        "Lysis of the patient's own tumour releases its antigens in an inflammatory setting, priming T cells against them without a manufactured antigen",
+        "It contains synthetic neoantigen peptides",
+        "It replaces the patient's T cells"
+      ],
+      "answer": 1,
+      "explanation": "The tumour supplies the antigens; viral lysis plus danger signals and GM-CSF turn them into a patient-specific vaccine at the injection site.",
+      "cite": [
+        25,
+        26
+      ]
     }
   ],
   "flashcards": [
@@ -788,6 +980,29 @@
       "back": "It is an off-the-shelf CD19 × CD3 protein that bridges the patient's existing T cells to tumour cells; no cell engineering is needed.",
       "cite": [
         19
+      ]
+    },
+    {
+      "front": "Oncolytic virus: two mechanisms",
+      "back": "Selective replication and lysis of tumour cells, plus induction of systemic anti-tumour immunity (released antigens prime T cells: an in-situ vaccine).",
+      "cite": [
+        25
+      ]
+    },
+    {
+      "front": "Talimogene laherparepvec (T-VEC)",
+      "back": "HSV-1 with ICP34.5 and ICP47 deleted, expressing GM-CSF; injected into lesions; FDA 2015 for unresectable recurrent melanoma (skin, subcutaneous, nodal lesions); OPTiM durable response 16.3% vs 2.1%.",
+      "cite": [
+        26,
+        27,
+        30
+      ]
+    },
+    {
+      "front": "What does T-VEC's label say it has NOT shown?",
+      "back": "Improved overall survival, or an effect on visceral metastases.",
+      "cite": [
+        30
       ]
     }
   ],
@@ -982,6 +1197,60 @@
       "url": "https://doi.org/10.1016/j.jtct.2023.04.001",
       "doi": "10.1016/j.jtct.2023.04.001",
       "pmid": "37031746",
+      "type": "primary"
+    },
+    {
+      "id": 25,
+      "citation": "Kaufman HL, Kohlhapp FJ, Zloza A. (2015). Oncolytic viruses: a new class of immunotherapy drugs. Nature Reviews Drug Discovery 14(9):642-662 (correction 2016).",
+      "url": "https://doi.org/10.1038/nrd4663",
+      "doi": "10.1038/nrd4663",
+      "pmid": "26323545",
+      "type": "review"
+    },
+    {
+      "id": 26,
+      "citation": "Liu BL, Robinson M, Han ZQ, et al. (2003). ICP34.5 deleted herpes simplex virus with enhanced oncolytic, immune stimulating, and anti-tumour properties. Gene Therapy 10(4):292-303.",
+      "url": "https://doi.org/10.1038/sj.gt.3301885",
+      "doi": "10.1038/sj.gt.3301885",
+      "pmid": "12595888",
+      "type": "primary"
+    },
+    {
+      "id": 27,
+      "citation": "Andtbacka RH, Kaufman HL, Collichio F, et al. (2015). Talimogene laherparepvec improves durable response rate in patients with advanced melanoma. Journal of Clinical Oncology 33(25):2780-2788.",
+      "url": "https://doi.org/10.1200/JCO.2014.58.3377",
+      "doi": "10.1200/JCO.2014.58.3377",
+      "pmid": "26014293",
+      "type": "primary"
+    },
+    {
+      "id": 28,
+      "citation": "Andtbacka RHI, Collichio F, Harrington KJ, et al. (2019). Final analyses of OPTiM: a randomized phase III trial of talimogene laherparepvec versus GM-CSF in unresectable stage III-IV melanoma. Journal for ImmunoTherapy of Cancer 7(1):145.",
+      "url": "https://doi.org/10.1186/s40425-019-0623-z",
+      "doi": "10.1186/s40425-019-0623-z",
+      "pmid": "31171039",
+      "type": "primary"
+    },
+    {
+      "id": 29,
+      "citation": "Andtbacka RHI, Ross M, Puzanov I, et al. (2016). Patterns of clinical response with talimogene laherparepvec (T-VEC) in patients with melanoma treated in the OPTiM phase III clinical trial. Annals of Surgical Oncology 23(13):4169-4177.",
+      "url": "https://doi.org/10.1245/s10434-016-5286-0",
+      "doi": "10.1245/s10434-016-5286-0",
+      "pmid": "27342831",
+      "type": "primary"
+    },
+    {
+      "id": 30,
+      "citation": "Amgen. (27 Oct 2015). FDA approves IMLYGIC (talimogene laherparepvec) as first oncolytic viral therapy in the US. Press release (indication and limitation of use as stated in the US label). See also NCI Cancer Currents, 'T-VEC melanoma' (2015).",
+      "url": "https://investors.amgen.com/news-releases/news-release-details/fda-approves-imlygictm-talimogene-laherparepvec-first-oncolytic",
+      "type": "regulatory"
+    },
+    {
+      "id": 31,
+      "citation": "Todo T, Ito H, Ino Y, et al. (2022). Intratumoral oncolytic herpes virus G47Δ for residual or recurrent glioblastoma: a phase 2 trial. Nature Medicine 28(8):1630-1639.",
+      "url": "https://doi.org/10.1038/s41591-022-01897-x",
+      "doi": "10.1038/s41591-022-01897-x",
+      "pmid": "35864254",
       "type": "primary"
     }
   ]
