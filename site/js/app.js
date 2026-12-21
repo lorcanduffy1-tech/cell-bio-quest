@@ -28,8 +28,8 @@
     return h('span', { class: 'stars', role: 'img', 'aria-label': `Mastery ${n} of ${m}` }, ...Array.from({ length: m }, (_, i) => h('span', { class: i < n ? 'star on' : 'star', 'aria-hidden': 'true' }, '★')));
   }
   // Markdown block followed by its citation chips (inline at the end of the last paragraph/list item).
-  function mdCite(text, cite, sources, cls) {
-    const el = md(text, cls ? { cls } : undefined);
+  function mdCite(text, cite, sources, cls, gloss) {
+    const el = md(text, { cls, gloss });
     const chips = citeChips(cite, sources);
     if (chips) {
       const last = el.lastElementChild;
@@ -87,6 +87,9 @@
         if (a) toast(`Achievement unlocked: ${a.name}`, a.icon);
       }
     }
+    const lvl = L.levelFromXp(p.xp).level;
+    if (p.levelSeen == null) { p.levelSeen = lvl; changed = true; }
+    else if (lvl > p.levelSeen) { p.levelSeen = lvl; changed = true; CBQ.levelUp(lvl); }
     if (changed) store.save();
   }
 
@@ -134,12 +137,43 @@
       link('#/review', { class: 'stat stat-link' + (due ? ' has-due' : '') }, h('div', { class: 'stat-icon', 'aria-hidden': 'true' }, '🧠'), h('div', null, h('div', { class: 'stat-val' }, due ? `${due} due` : 'All caught up'), h('div', { class: 'stat-sub' }, 'Daily review →'))),
       link('#/progress', { class: 'stat stat-link' }, h('div', { class: 'stat-icon', 'aria-hidden': 'true' }, '🏆'), h('div', null, h('div', { class: 'stat-val' }, `${passed} / ${contentIds.size} modules`), h('div', { class: 'stat-sub' }, `${Object.keys(p.achievements).length} achievements →`))));
   }
+  // "What next" guidance: resume an unfinished lesson, or the recommended next module.
+  const recommended = () => L.recommendNext(cur, contentIds, store.get());
+  function nextUpCard() {
+    const p = store.get();
+    const last = p.last;
+    const lm = last && MODS[last.module];
+    if (lm && Number.isInteger(last.card) && lm.lessons[last.lesson] && !((p.modules[last.module] || {}).lessonsDone || []).includes(last.lesson)) {
+      const les = lm.lessons[last.lesson];
+      return h('section', { class: 'nextup', style: { '--c': trackOf(metaOf(last.module).track).color }, 'aria-label': 'Continue where you left off' },
+        h('div', { class: 'nextup-badge', 'aria-hidden': 'true' }, code(last.module)),
+        h('div', { class: 'nextup-main' }, h('p', { class: 'eyebrow' }, 'Pick up where you left off'),
+          h('p', { class: 'nextup-title' }, `${lm.title} · Lesson ${last.lesson + 1}: ${les.title}`),
+          h('p', { class: 'muted small' }, `Card ${last.card + 1} of ${les.blocks.length}`)),
+        link(`#/module/${last.module}/lesson/${last.lesson}`, { class: 'btn btn-primary btn-lg' }, '▶ Resume'));
+    }
+    const rec = recommended();
+    if (!rec) return null;
+    const m = metaOf(rec.id), mod = MODS[rec.id], pm = p.modules[rec.id] || {};
+    const done = new Set(pm.lessonsDone || []);
+    const nl = mod.lessons.findIndex((_, i) => !done.has(i));
+    const href = nl >= 0 ? `#/module/${rec.id}/lesson/${nl}` : `#/module/${rec.id}/quiz`;
+    const why = rec.reason === 'continue' ? `${done.size} of ${mod.lessons.length} lessons done` : (m.prereqs || []).length ? `Unlocked by ${m.prereqs.map(code).join(', ')}` : 'A starting point: no prerequisites';
+    return h('section', { class: 'nextup', style: { '--c': trackOf(m.track).color }, 'aria-label': 'Recommended next' },
+      h('div', { class: 'nextup-badge', 'aria-hidden': 'true' }, code(rec.id)),
+      h('div', { class: 'nextup-main' }, h('p', { class: 'eyebrow' }, rec.reason === 'continue' ? 'Continue your current module' : 'Recommended next'),
+        h('p', { class: 'nextup-title' }, mod.title || m.title), h('p', { class: 'muted small' }, why)),
+      h('div', { class: 'row' }, link('#/module/' + rec.id, { class: 'btn btn-ghost' }, 'Overview'),
+        link(href, { class: 'btn btn-primary btn-lg' }, nl >= 0 ? (done.size ? `▶ Lesson ${nl + 1}` : '▶ Start') : '⚔️ Boss quiz')));
+  }
   let treeFilter = null;
   function treeMode() { try { return localStorage.getItem('cbq.treeMode') || (window.innerWidth < 720 ? 'list' : 'tree'); } catch (e) { return 'tree'; } }
   function viewTree() {
     const page = h('div', { class: 'page page-tree' });
     page.append(pageHead(cur.title || 'Cell Bio Quest', 'From atoms to cutting-edge cancer drugs. Complete a module’s boss quiz (80%) to unlock what builds on it.'));
     if (!contentIds.size) page.append(h('p', { class: 'notice' }, 'No module content has been built yet. Run node scripts/build.mjs.'));
+    const nu = nextUpCard();
+    if (nu) page.append(nu);
     page.append(statsPanel());
     const holder = h('div', { class: 'tree-holder' });
     const chips = [];
@@ -195,13 +229,16 @@
       edgeEls.push({ e, p });
     });
     let firstOpen = null;
+    const rec = recommended();
     cur.modules.forEach((m) => {
       const pos = lay.pos[m.id];
       if (!pos) return;
       const st = stateOf(m.id);
       const tr = trackOf(m.track);
       const cr = crownsOf(m.id);
-      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : ''), style: { left: pos.x - 66 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
+      const isRec = rec && rec.id === m.id;
+      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 66 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
+        isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
         h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : st === 'locked' ? '🔒' : code(m.id))),
         st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? 'start' : ''),
         h('span', { class: 'tnode-title', 'aria-hidden': 'true' }, m.title));
@@ -209,7 +246,8 @@
       const hl = (on) => edgeEls.forEach(({ e, p }) => p.classList.toggle('hl', on && (e.to === m.id || e.from === m.id)));
       node.addEventListener('mouseenter', () => hl(true)); node.addEventListener('mouseleave', () => hl(false));
       node.addEventListener('focus', () => hl(true)); node.addEventListener('blur', () => hl(false));
-      if (!firstOpen && (st === 'available' || st === 'inprogress')) firstOpen = pos;
+      if (isRec) firstOpen = pos;
+      else if (!firstOpen && !rec && (st === 'available' || st === 'inprogress')) firstOpen = pos;
       canvas.appendChild(node);
     });
     const scroller = h('div', { class: 'tree-scroll', tabindex: '0', role: 'region', 'aria-label': 'Skill tree (scrolls horizontally). Modules are arranged in tiers; lines show prerequisites.' }, canvas);
@@ -218,16 +256,18 @@
   }
   function treeList() {
     const tiers = [...new Set(cur.modules.map((m) => m.tier || 0))].sort((a, b) => a - b);
+    const rec = recommended();
     return h('div', { class: 'tree-list' }, tiers.map((t) => {
       const ms = cur.modules.filter((m) => (m.tier || 0) === t && (!treeFilter || m.track === treeFilter));
       if (!ms.length) return null;
       return h('section', { class: 'tier-sec' }, h('h2', { class: 'tier-h' }, `Tier ${t}`), h('ul', { class: 'mod-cards' }, ms.map((m) => {
         const st = stateOf(m.id);
         const missing = L.missingPrereqs(m.id, cur, store.get());
-        const b = h('button', { type: 'button', class: `mcard st-${st}`, style: { '--c': trackOf(m.track).color }, 'aria-label': nodeLabel(m.id, st) },
+        const isRec = rec && rec.id === m.id;
+        const b = h('button', { type: 'button', class: `mcard st-${st}` + (isRec ? ' recommended' : ''), style: { '--c': trackOf(m.track).color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st) },
           h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : st === 'locked' ? '🔒' : code(m.id)),
           h('span', { class: 'mcard-main', 'aria-hidden': 'true' },
-            h('span', { class: 'mcard-title' }, m.title),
+            h('span', { class: 'mcard-title' }, m.title, isRec ? h('span', { class: 'next-pill' }, 'Next') : null),
             h('span', { class: 'mcard-meta' }, trackOf(m.track).name, ' · ', STATE_LABEL[st], st === 'completed' ? stars(crownsOf(m.id)) : null),
             missing.length ? h('span', { class: 'mcard-req' }, 'Needs: ' + missing.map(code).join(', ')) : null));
         b.addEventListener('click', () => onNode(m.id, b));
@@ -296,28 +336,115 @@
   /* =====================================================================
    * Lesson player
    * ===================================================================== */
-  function renderBlock(b, sources, onAnswered) {
+  function renderBlock(b, sources, onAnswered, ctx) {
+    const gloss = new Set(); // glossary terms are marked on their first occurrence per card
     switch (b.type) {
-      case 'text': return h('div', { class: 'lcard lc-text' }, mdCite(b.md, b.cite, sources));
-      case 'keyfact': return h('div', { class: 'lcard lc-keyfact' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '🔑 '), 'Key fact'), mdCite(b.md, b.cite, sources));
-      case 'pharma': return h('div', { class: 'lcard lc-pharma' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '💊 '), 'Drug connection'), mdCite(b.md, b.cite, sources));
-      case 'visual': return h('div', { class: 'lcard lc-visual' }, CBQ.renderVisual(b.visual || {}, sources, b.cite));
+      case 'text': return h('div', { class: 'lcard lc-text' }, mdCite(b.md, b.cite, sources, null, gloss));
+      case 'keyfact': return h('div', { class: 'lcard lc-keyfact' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '🔑 '), 'Key fact'), mdCite(b.md, b.cite, sources, null, gloss));
+      case 'pharma': return h('div', { class: 'lcard lc-pharma' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '💊 '), 'Drug connection'), mdCite(b.md, b.cite, sources, null, gloss));
+      case 'visual': {
+        if (!b.predict) return h('div', { class: 'lcard lc-visual' }, CBQ.renderVisual(b.visual || {}, sources, b.cite));
+        // Predict-then-reveal: ask first; the diagram appears (animated) once the learner commits.
+        const holder = h('div', { class: 'predict-reveal' });
+        const reveal = (anim) => {
+          clear(holder);
+          holder.append(h('div', { class: 'lc-tag reveal-tag' }, h('span', { 'aria-hidden': 'true' }, '👀 '), 'Now see it'), CBQ.renderVisual(b.visual || {}, sources, b.cite));
+          if (anim && !CBQ.reducedMotion()) holder.classList.add('reveal-anim');
+        };
+        if (ctx && ctx.answered) { reveal(false); return h('div', { class: 'lcard lc-visual lc-predict revealed' }, holder); }
+        const q = CBQ.renderQuestion(b.predict, { sources, onResult: (res, resp) => {
+          reveal(true);
+          onAnswered(res, resp);
+          requestAnimationFrame(() => holder.scrollIntoView({ block: 'nearest', behavior: CBQ.reducedMotion() ? 'auto' : 'smooth' }));
+        } });
+        return h('div', { class: 'lcard lc-visual lc-predict' },
+          h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '🔮 '), 'Predict first'),
+          h('p', { class: 'muted small predict-lead' }, 'Commit to a prediction — then the diagram reveals what actually happens.'), q.el, holder);
+      }
       case 'check': {
-        const q = CBQ.renderQuestion(b.question, { sources, onResult: onAnswered });
-        return h('div', { class: 'lcard lc-check' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '✏️ '), 'Quick check'), q.el);
+        // A missed quick check can be retried (options reshuffled) after reading the feedback.
+        const box = h('div', { class: 'lcard lc-check' }, h('div', { class: 'lc-tag' }, h('span', { 'aria-hidden': 'true' }, '✏️ '), 'Quick check'));
+        let attempt = 0;
+        const mount = (question) => {
+          const q = CBQ.renderQuestion(question, { sources, onResult: (res, resp) => {
+            onAnswered(res, resp, attempt);
+            if (!res.correct && b.question.type !== 'tf') {
+              q.el.append(h('div', { class: 'row retry-row' }, btn('↻ Try again', () => { attempt++; q.el.remove(); mount(L.permuteOptions(b.question)); }, 'btn-ghost sm')));
+            }
+          } });
+          box.append(q.el);
+          if (attempt) q.focus();
+        };
+        mount(b.question);
+        return box;
       }
       default: return h('div', { class: 'lcard' }, h('p', { class: 'muted' }, 'Unsupported block: ' + b.type));
     }
   }
+  function soundBtn() {
+    const b = h('button', { type: 'button', class: 'icon-btn sound-btn' });
+    const sync = () => { const on = store.get().settings.sound === 'on'; b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-label', on ? 'Sound on (turn off)' : 'Sound off (turn on)'); b.setAttribute('aria-pressed', String(on)); b.title = b.getAttribute('aria-label'); };
+    b.addEventListener('click', () => { const st = store.get().settings; st.sound = st.sound === 'on' ? 'off' : 'on'; store.save(); sync(); CBQ.sfx('tap'); });
+    sync();
+    return b;
+  }
   function playerShell(exitHref, label) {
     const bar = h('div', { class: 'pbar-wrap' });
     const counter = h('span', { class: 'player-count' });
-    const top = h('div', { class: 'player-top' }, link(exitHref, { class: 'icon-btn', 'aria-label': 'Exit to module page' }, '✕'), bar, counter);
+    const combo = h('span', { class: 'combo', 'aria-live': 'polite', hidden: true });
+    const top = h('div', { class: 'player-top' }, link(exitHref, { class: 'icon-btn', 'aria-label': 'Exit to module page' }, '✕'), bar, combo, counter, soundBtn());
     const stage = h('div', { class: 'player-stage' });
     const foot = h('div', { class: 'player-foot' });
     const page = h('div', { class: 'page page-player' }, h('h1', { class: 'sr-only', tabindex: '-1' }, label), top, stage, foot);
-    return { page, bar, counter, stage, foot, setProgress: (f, txt) => { clear(bar); bar.append(progressBar(f, 'Progress')); counter.textContent = txt; } };
+    CBQ.toastHold(true);
+    let streak = 0;
+    return { page, bar, counter, stage, foot,
+      setProgress: (f, txt) => { clear(bar); bar.append(progressBar(f, 'Progress')); counter.textContent = txt; },
+      // in-session "answer streak" chip: 2+ correct in a row
+      combo: (correct) => {
+        streak = correct ? streak + 1 : 0;
+        combo.hidden = streak < 2;
+        combo.textContent = `🔥 ${streak} in a row`;
+        combo.classList.remove('bump'); void combo.offsetWidth; if (streak >= 2) combo.classList.add('bump');
+      },
+      release: () => CBQ.toastHold(false) };
   }
+  // Keyboard shortcuts inside lessons and quizzes: 1–9 choose an option, Enter checks / continues.
+  let playerKeyHandler = null;
+  function setPlayerKeys(fn) {
+    if (playerKeyHandler) document.removeEventListener('keydown', playerKeyHandler);
+    playerKeyHandler = fn;
+    if (fn) document.addEventListener('keydown', fn);
+  }
+  function playerKeys(getNext) {
+    return (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-backdrop')) return;
+      const t = e.target;
+      const typing = t && t.closest && t.closest('input[type="text"], input[type="search"], textarea, select, [contenteditable]');
+      if (typing) return;
+      const stage = document.querySelector('.player-stage');
+      if (!stage) return;
+      if (/^[1-9]$/.test(e.key)) {
+        const q = [...stage.querySelectorAll('.question')].find((x) => !x.classList.contains('answered-correct') && !x.classList.contains('answered-wrong'));
+        const inp = q && q.querySelectorAll('.opt-input')[Number(e.key) - 1];
+        if (inp && !inp.disabled) {
+          e.preventDefault();
+          inp.checked = inp.type === 'checkbox' ? !inp.checked : true;
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+          inp.focus();
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        if (t && t.closest && t.closest('button, a, summary, [role="button"], label.btn')) return; // native activation
+        const check = stage.querySelector('.q-check:not([disabled])');
+        if (check) { e.preventDefault(); check.click(); return; }
+        const next = getNext();
+        if (next && !next.disabled && document.contains(next)) { e.preventDefault(); next.click(); }
+      }
+    };
+  }
+  const kbdHint = () => h('span', { class: 'kbd-hint muted small', 'aria-hidden': 'true' }, h('kbd', null, '1'), '–', h('kbd', null, '4'), ' choose · ', h('kbd', null, 'Enter'), ' check / continue');
   function viewLesson(id, n) {
     const mod = MODS[id];
     if (!mod || !mod.lessons[n]) return viewModule(id);
@@ -331,24 +458,28 @@
     const back = btn('← Back', () => show(i - 1), 'btn-ghost');
     const next = btn('Continue', () => (i === blocks.length - 1 ? finish() : show(i + 1)), 'btn-primary btn-lg');
     const hint = h('span', { class: 'muted small foot-hint', 'aria-live': 'polite' });
-    sh.foot.append(back, hint, next);
-    const title = h('div', { class: 'lesson-head' }, h('p', { class: 'eyebrow' }, `${code(id)} · Lesson ${n + 1} of ${mod.lessons.length}`), h('h2', null, lesson.title));
+    sh.foot.append(back, hint, kbdHint(), next);
+    setPlayerKeys(playerKeys(() => next));
+    const title = h('div', { class: 'lesson-head' }, h('p', { class: 'eyebrow' }, link('#/module/' + id, { class: 'eyebrow-link' }, `${code(id)} · ${mod.title}`), ` · Lesson ${n + 1} of ${mod.lessons.length}`), h('h2', null, lesson.title));
+    const remember = (card) => { store.get().last = { module: id, lesson: n, card, at: Date.now() }; store.save(); };
     function show(k) {
       i = Math.max(0, Math.min(blocks.length - 1, k));
       CBQ.clearTimers(); closePopover();
       clear(sh.stage);
       const b = blocks[i];
-      const card = renderBlock(b, mod.sources, (res) => {
+      const card = renderBlock(b, mod.sources, (res, resp, attempt) => {
         answered.add(i);
-        if (res.correct) { store.addXp(2); store.save(); checkAchievements(); }
-        next.disabled = false; hint.textContent = ''; next.focus();
-      });
+        sh.combo(res.correct && !attempt);
+        if (res.correct) { const x = attempt ? 1 : 2; store.addXp(x); store.save(); checkAchievements(); CBQ.xpFloat([...card.querySelectorAll('.fb-title')].pop() || card, `+${x} XP`); }
+        next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true });
+      }, { answered: answered.has(i) });
       card.classList.add(CBQ.reducedMotion() ? 'no-anim' : 'slide-in');
       card.setAttribute('tabindex', '-1');
       sh.stage.append(title, card);
-      const needs = b.type === 'check' && !answered.has(i);
+      remember(i);
+      const needs = (b.type === 'check' || (b.type === 'visual' && b.predict)) && !answered.has(i);
       next.disabled = needs;
-      hint.textContent = needs ? 'Answer the question to continue' : '';
+      hint.textContent = needs ? (b.type === 'visual' ? 'Make your prediction to continue' : 'Answer the question to continue') : '';
       next.textContent = i === blocks.length - 1 ? 'Finish lesson' : 'Continue';
       back.disabled = i === 0;
       sh.setProgress((i + 1) / blocks.length, `${i + 1} / ${blocks.length}`);
@@ -359,10 +490,12 @@
       const p = store.mod(id);
       const first = !(p.lessonsDone || []).includes(n);
       if (first) { p.lessonsDone = (p.lessonsDone || []).concat(n); store.addXp(10); }
+      store.get().last = { module: id, lesson: n, card: null, at: Date.now() };
       store.save(); checkAchievements();
-      CBQ.clearTimers();
+      CBQ.clearTimers(); setPlayerKeys(null);
       clear(sh.stage); clear(sh.foot);
       sh.setProgress(1, 'Done');
+      CBQ.sfx('done'); sh.release();
       const nextIdx = mod.lessons.findIndex((_, j) => !store.mod(id).lessonsDone.includes(j));
       sh.stage.append(h('div', { class: 'done-card' + (CBQ.reducedMotion() ? '' : ' pop') },
         h('div', { class: 'done-icon', 'aria-hidden': 'true' }, '✓'),
@@ -373,7 +506,11 @@
           link('#/module/' + id, { class: 'btn btn-ghost' }, 'Module overview'))));
       const hd = sh.stage.querySelector('h2'); if (hd) hd.focus();
     }
-    show(0);
+    // Resume where you left off (same lesson, not yet finished).
+    const last = store.get().last;
+    const resumeAt = last && last.module === id && last.lesson === n && Number.isInteger(last.card) && last.card > 0 && last.card < blocks.length ? last.card : 0;
+    show(resumeAt);
+    if (resumeAt) hint.textContent = `Resumed at card ${resumeAt + 1} — use ← Back to revisit earlier cards.`;
     return sh.page;
   }
 
@@ -392,11 +529,12 @@
     let i = 0;
     const next = btn('Next', () => (i === qs.length - 1 ? finish() : show(i + 1)), 'btn-primary btn-lg');
     const hint = h('span', { class: 'muted small foot-hint' });
-    sh.foot.append(hint, next);
+    sh.foot.append(hint, kbdHint(), next);
+    setPlayerKeys(playerKeys(() => next));
     function show(k) {
       i = k; closePopover();
       clear(sh.stage);
-      const q = CBQ.renderQuestion(qs[i], { sources: mod.sources, onResult: (res, resp) => { results[i] = { q: qs[i], res, resp }; next.disabled = false; hint.textContent = ''; next.focus(); } });
+      const q = CBQ.renderQuestion(qs[i], { sources: mod.sources, onResult: (res, resp) => { results[i] = { q: qs[i], res, resp }; sh.combo(res.correct); next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true }); } });
       const card = h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('p', { class: 'eyebrow' }, `⚔️ ${code(id)} boss quiz · question ${i + 1} of ${qs.length}`), q.el);
       sh.stage.append(card);
       next.disabled = true; hint.textContent = 'Check your answer to continue';
@@ -422,8 +560,10 @@
         added = store.enrolModule(mod);
         if (!wasPassed) unlocked = L.newlyUnlocked(id, cur, contentIds, store.get());
       }
+      setPlayerKeys(null);
       store.addXp(xp); store.save(); checkAchievements();
-      if (pass) confetti();
+      if (pass) { confetti(); CBQ.sfx('level'); }
+      sh.release();
       clear(sh.stage); clear(sh.foot);
       sh.setProgress(1, 'Results');
       const wrong = results.filter((r) => r && !r.res.correct);
@@ -539,6 +679,7 @@
       }
       function summary() {
         keyHandler = null;
+        sh.release();
         sh.setProgress(1, 'Done');
         sh.stage.append(h('div', { class: 'done-card' + (CBQ.reducedMotion() ? '' : ' pop') }, h('div', { class: 'done-icon', 'aria-hidden': 'true' }, '🧠'),
           h('h2', { tabindex: '-1' }, cram ? 'Practice complete' : 'Review complete!'),
@@ -670,7 +811,8 @@
     page.append(h('section', { class: 'card' }, h('h2', null, 'Settings'),
       sel('Daily XP goal', p.dailyGoal, [[20, '20 XP · casual'], [50, '50 XP · regular'], [100, '100 XP · serious'], [200, '200 XP · intense']], (v) => { p.dailyGoal = Number(v); store.save(); }),
       sel('Theme', p.settings.theme, [['auto', 'Match system'], ['light', 'Light'], ['dark', 'Dark']], (v) => { p.settings.theme = v; store.save(); applySettings(); }),
-      sel('Motion', p.settings.motion, [['auto', 'Match system'], ['reduce', 'Reduce motion']], (v) => { p.settings.motion = v; store.save(); applySettings(); })));
+      sel('Motion', p.settings.motion, [['auto', 'Match system'], ['reduce', 'Reduce motion']], (v) => { p.settings.motion = v; store.save(); applySettings(); }),
+      sel('Sound effects', p.settings.sound || 'off', [['off', 'Off'], ['on', 'On']], (v) => { p.settings.sound = v; store.save(); CBQ.sfx('tap'); })));
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'import-file' });
     file.addEventListener('change', () => {
       const f = file.files && file.files[0];
@@ -692,6 +834,52 @@
           btn('Reset everything', () => { store.reset(); closeModal(); applySettings(); toast('Progress reset', '🧹'); go('#/tree'); }, 'btn-danger')]), 'btn-danger-ghost'))));
     return page;
   }
+  function viewGlossary(query) {
+    const G = CBQ.glossary || [];
+    const page = h('div', { class: 'page page-glossary' });
+    page.append(pageHead('Glossary', G.length ? `${plural(G.length, 'term')} and acronyms. In lessons, tap a dotted-underlined term to see its definition.` : 'Key terms and acronyms used across the course.'));
+    if (!G.length) { page.append(h('p', { class: 'notice' }, 'The glossary is being written and fact-checked. Check back soon.')); return page; }
+    const input = h('input', { type: 'search', class: 'input input-lg', placeholder: 'Search terms, acronyms or definitions…', 'aria-label': 'Search the glossary', value: query || '' });
+    const az = h('nav', { class: 'az', 'aria-label': 'Jump to letter' });
+    const list = h('div', { class: 'gloss-list', 'aria-live': 'polite' });
+    const count = h('p', { class: 'muted small' });
+    const groups = L.glossaryIndex(G);
+    const draw = () => {
+      const q = L.normalize(input.value);
+      clear(list); clear(az);
+      let n = 0;
+      const shown = groups.map(([letter, entries]) => [letter, entries.filter((g) => !q || L.normalize([g.term, (g.aliases || []).join(' '), g.definition].join(' ')).includes(q))]).filter(([, e]) => e.length);
+      const have = new Set(shown.map(([l]) => l));
+      ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach((l) => {
+        if (l === '#' && !groups.some(([g]) => g === '#')) return;
+        az.append(h('button', { type: 'button', class: 'az-btn', disabled: !have.has(l), 'aria-label': `Jump to ${l === '#' ? 'numbers and symbols' : l}`, onclick: () => { const t = document.getElementById('gl-' + (l === '#' ? 'num' : l)); if (t) { t.scrollIntoView({ block: 'start' }); t.focus({ preventScroll: true }); } } }, l));
+      });
+      shown.forEach(([letter, entries]) => {
+        n += entries.length;
+        list.append(h('section', { class: 'gloss-sec' }, h('h2', { class: 'gloss-letter', id: 'gl-' + (letter === '#' ? 'num' : letter), tabindex: '-1' }, letter),
+          h('ul', { class: 'gloss-items' }, entries.map((g) => h('li', { class: 'card gloss-item' }, CBQ.glossaryCard(g, { heading: 'h3' }))))));
+      });
+      count.textContent = q ? `${plural(n, 'match', 'matches')}` : '';
+      if (!n) list.append(h('p', { class: 'muted' }, 'No terms match. Try the full-text ', link('#/search?q=' + encodeURIComponent(input.value), null, 'lesson search'), '.'));
+    };
+    let t = null;
+    input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, '', '#/glossary' + (input.value ? '?q=' + encodeURIComponent(input.value) : '')); draw(); }, 120); });
+    page.append(input, az, count, list);
+    draw();
+    return page;
+  }
+  function viewMore() {
+    const page = h('div', { class: 'page page-more' });
+    page.append(pageHead('More'));
+    const item = (href, icon, label, sub) => h('li', null, link(href, { class: 'more-item' }, h('span', { class: 'more-ic', 'aria-hidden': 'true' }, icon), h('span', null, h('strong', null, label), h('span', { class: 'muted small more-sub' }, sub))));
+    page.append(h('ul', { class: 'more-list card' },
+      item('#/progress', '🏆', 'Progress & settings', 'Stats, achievements, sound, theme, backup'),
+      item('#/glossary', '📖', 'Glossary', 'Every key term and acronym, A–Z'),
+      item('#/search', '🔎', 'Search', 'Search lessons, diagrams and flashcards'),
+      item('#/sources', '📚', 'Sources', 'Every reference cited in the course'),
+      item('#/about', 'ℹ️', 'About & method', 'How the content was researched and checked')));
+    return page;
+  }
   function viewNotFound() {
     return h('div', { class: 'page' }, pageHead('Page not found'), h('p', null, link('#/tree', null, '← Back to the skill tree')));
   }
@@ -709,6 +897,7 @@
   function render() {
     const { parts, params } = parse();
     CBQ.clearTimers(); closePopover(); closeModal();
+    setPlayerKeys(null); CBQ.toastHold(false);
     let view, nav = parts[0] || 'tree', title = '';
     try {
       switch (parts[0] || 'tree') {
@@ -724,6 +913,8 @@
         case 'about': view = viewAbout(); title = 'About'; break;
         case 'search': view = viewSearch(params.get('q') || ''); title = 'Search'; break;
         case 'progress': view = viewProgress(); title = 'Progress'; break;
+        case 'glossary': view = viewGlossary(params.get('q') || ''); title = 'Glossary'; break;
+        case 'more': view = viewMore(); title = 'More'; break;
         default: view = viewNotFound(); title = 'Not found';
       }
     } catch (e) {
@@ -733,9 +924,9 @@
     clear(app);
     app.appendChild(view);
     document.title = (title ? title + ' · ' : '') + (cur.title || 'Cell Bio Quest');
-    document.querySelectorAll('[data-nav]').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-nav]').forEach((a) => { if (a.dataset.nav === nav || (a.dataset.nav === 'more' && ['progress', 'sources', 'about'].includes(nav))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.body.classList.toggle('in-player', parts[0] === 'module' && (parts[2] === 'lesson' || parts[2] === 'quiz'));
-    if (!(parts[0] === 'search')) {
+    if (!(parts[0] === 'search' || parts[0] === 'glossary')) {
       window.scrollTo(0, 0);
       const t = app.querySelector('h1[tabindex]');
       if (t && routed) t.focus({ preventScroll: true });

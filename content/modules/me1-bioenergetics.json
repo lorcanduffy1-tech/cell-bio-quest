@@ -13,110 +13,682 @@
       "id": "l1",
       "title": "Downhill and uphill: free energy",
       "blocks": [
-        { "type": "text", "md": "Every chemical reaction in a cell has a **Gibbs free-energy change**, written **ΔG**. At constant temperature and pressure, ΔG combines two terms: the change in heat content (enthalpy) and the change in disorder (entropy). When ΔG is **negative**, the reaction is *exergonic*: it releases energy and can proceed on its own. When ΔG is positive, the reaction is *endergonic* and needs an energy input. Biochemists tabulate a standard value, **ΔG°′**, measured under defined standard conditions, in kJ/mol.", "cite": [1] },
-        { "type": "text", "md": "Cells routinely need endergonic reactions, such as building macromolecules. They solve this by **coupling**: an unfavourable reaction is paired with a strongly favourable one so the *combined* ΔG is negative. The workhorse favourable reaction is ATP hydrolysis (ATP → ADP + inorganic phosphate, Pi), which has a ΔG°′ of about −30.5 kJ/mol.", "cite": [1, 2] },
-        { "type": "text", "md": "A worked example from the first step of glycolysis: adding a phosphate to glucose on its own has ΔG°′ = +13.8 kJ/mol (uphill). Coupled to ATP hydrolysis, the overall reaction has ΔG°′ = −16.7 kJ/mol, and in red blood cells, under real cellular concentrations, about −33 kJ/mol. Note that the *actual* ΔG in a cell depends on concentrations, not just on ΔG°′.", "cite": [1] },
-        { "type": "keyfact", "md": "Negative ΔG = energy released (exergonic). Cells drive uphill reactions by **coupling** them to ATP hydrolysis (ΔG°′ ≈ −30.5 kJ/mol).", "cite": [1, 2] },
-        { "type": "text", "md": "Enzymes speed reactions up by **lowering the activation energy**, but they do **not** change the overall ΔG. An enzyme cannot make an unfavourable reaction favourable; only coupling or changing concentrations can do that.", "cite": [1] },
-        { "type": "check", "question": { "type": "tf", "q": "An enzyme can make a reaction with a positive ΔG proceed spontaneously by lowering its activation energy.", "answer": false, "explanation": "Enzymes lower the activation energy and so increase the *rate*, but they do not change ΔG. A positive-ΔG reaction must be coupled to a favourable one (e.g. ATP hydrolysis) to proceed.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "Every chemical reaction in a cell has a **Gibbs free-energy change**, written **ΔG**. At constant temperature and pressure, ΔG combines two terms: the change in heat content (enthalpy) and the change in disorder (entropy). When ΔG is **negative**, the reaction is *exergonic*: it releases energy and can proceed on its own. When ΔG is positive, the reaction is *endergonic* and needs an energy input. Biochemists tabulate a standard value, **ΔG°′**, measured under defined standard conditions, in kJ/mol.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cells routinely need endergonic reactions, such as building macromolecules. They solve this by **coupling**: an unfavourable reaction is paired with a strongly favourable one so the *combined* ΔG is negative. The workhorse favourable reaction is ATP hydrolysis (ATP → ADP + inorganic phosphate, Pi), which has a ΔG°′ of about −30.5 kJ/mol.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A worked example from the first step of glycolysis: adding a phosphate to glucose on its own has ΔG°′ = +13.8 kJ/mol (uphill). Coupled to ATP hydrolysis, the overall reaction has ΔG°′ = −16.7 kJ/mol, and in red blood cells, under real cellular concentrations, about −33 kJ/mol. Note that the *actual* ΔG in a cell depends on concentrations, not just on ΔG°′.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Negative ΔG = energy released (exergonic). Cells drive uphill reactions by **coupling** them to ATP hydrolysis (ΔG°′ ≈ −30.5 kJ/mol).",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Enzymes speed reactions up by **lowering the activation energy**, but they do **not** change the overall ΔG. An enzyme cannot make an unfavourable reaction favourable; only coupling or changing concentrations can do that.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "An enzyme can make a reaction with a positive ΔG proceed spontaneously by lowering its activation energy.",
+            "answer": false,
+            "explanation": "Enzymes lower the activation energy and so increase the *rate*, but they do not change ΔG. A positive-ΔG reaction must be coupled to a favourable one (e.g. ATP hydrolysis) to proceed.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "ATP: the cell's energy currency",
       "blocks": [
-        { "type": "text", "md": "**ATP (adenosine triphosphate)** is adenosine (the base adenine plus the five-carbon sugar ribose) attached to a chain of three phosphate groups, named alpha, beta and gamma counting outward from the ribose. Hydrolysing ATP to ADP and Pi releases free energy; energy that is not captured is lost as heat.", "cite": [2] },
-        { "type": "text", "md": "Under standard conditions ATP hydrolysis has ΔG of −7.3 kcal/mol (−30.5 kJ/mol), but inside a living cell it is roughly −14 kcal/mol (−57 kJ/mol) because the cell keeps ATP high and ADP low. ATP is constantly **regenerated** from ADP and Pi, which itself requires an energy input from fuel breakdown.", "cite": [2] },
-        { "type": "text", "md": "The main way ATP energy is transferred is **phosphorylation**: the terminal phosphate is moved onto another molecule, such as a substrate or a pump protein, changing its shape or reactivity. The sodium–potassium pump is the classic example: each cycle hydrolyses one ATP, exporting three Na+ ions and importing two K+ ions.", "cite": [2] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Free energy of ATP hydrolysis and a coupled reaction", "columns": ["Reaction", "Free-energy change", "Meaning"], "rows": [
-          ["ATP + H2O → ADP + Pi (standard)", "−30.5 kJ/mol", "Favourable"],
-          ["ATP hydrolysis inside a living cell", "≈ −57 kJ/mol", "More favourable than standard, because ATP is kept high"],
-          ["Glucose + Pi → glucose-6-phosphate", "+13.8 kJ/mol", "Unfavourable on its own"],
-          ["Glucose + ATP → glucose-6-phosphate + ADP (standard)", "−16.7 kJ/mol", "Coupling makes it favourable"]
-        ] }, "cite": [1, 2] },
-        { "type": "keyfact", "md": "ATP = adenine + ribose + 3 phosphates. Its energy is used mainly by **transferring a phosphate** (phosphorylation) to another molecule.", "cite": [2] },
-        { "type": "check", "question": { "type": "mcq", "q": "Why is the free energy released by ATP hydrolysis inside a cell (≈ −57 kJ/mol) larger in magnitude than the standard value (−30.5 kJ/mol)?", "options": ["Cells keep ATP concentration high relative to ADP and Pi", "Cellular enzymes change the ΔG°′ of the reaction", "Inside cells ATP has four phosphate groups", "The cell is at a much higher temperature than standard conditions"], "answer": 0, "explanation": "Actual ΔG depends on concentrations. Cells keep ATP high and ADP low, pushing the reaction further from equilibrium so more energy is released. Enzymes do not change ΔG.", "cite": [1, 2] } }
+        {
+          "type": "text",
+          "md": "**ATP (adenosine triphosphate)** is adenosine (the base adenine plus the five-carbon sugar ribose) attached to a chain of three phosphate groups, named alpha, beta and gamma counting outward from the ribose. Hydrolysing ATP to ADP and Pi releases free energy; energy that is not captured is lost as heat.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Under standard conditions ATP hydrolysis has ΔG of −7.3 kcal/mol (−30.5 kJ/mol), but inside a living cell it is roughly −14 kcal/mol (−57 kJ/mol) because the cell keeps ATP high and ADP low. ATP is constantly **regenerated** from ADP and Pi, which itself requires an energy input from fuel breakdown.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The main way ATP energy is transferred is **phosphorylation**: the terminal phosphate is moved onto another molecule, such as a substrate or a pump protein, changing its shape or reactivity. The sodium–potassium pump is the classic example: each cycle hydrolyses one ATP, exporting three Na+ ions and importing two K+ ions.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Free energy of ATP hydrolysis and a coupled reaction",
+            "columns": [
+              "Reaction",
+              "Free-energy change",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "ATP + H2O → ADP + Pi (standard)",
+                "−30.5 kJ/mol",
+                "Favourable"
+              ],
+              [
+                "ATP hydrolysis inside a living cell",
+                "≈ −57 kJ/mol",
+                "More favourable than standard, because ATP is kept high"
+              ],
+              [
+                "Glucose + Pi → glucose-6-phosphate",
+                "+13.8 kJ/mol",
+                "Unfavourable on its own"
+              ],
+              [
+                "Glucose + ATP → glucose-6-phosphate + ADP (standard)",
+                "−16.7 kJ/mol",
+                "Coupling makes it favourable"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "ATP = adenine + ribose + 3 phosphates. Its energy is used mainly by **transferring a phosphate** (phosphorylation) to another molecule.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why is the free energy released by ATP hydrolysis inside a cell (≈ −57 kJ/mol) larger in magnitude than the standard value (−30.5 kJ/mol)?",
+            "options": [
+              "Cells keep ATP concentration high relative to ADP and Pi",
+              "Cellular enzymes change the ΔG°′ of the reaction",
+              "Inside cells ATP has four phosphate groups",
+              "The cell is at a much higher temperature than standard conditions"
+            ],
+            "answer": 0,
+            "explanation": "Actual ΔG depends on concentrations. Cells keep ATP high and ADP low, pushing the reaction further from equilibrium so more energy is released. Enzymes do not change ΔG.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "Redox reactions and electron carriers",
       "blocks": [
-        { "type": "text", "md": "In a **redox** (reduction–oxidation) reaction, one molecule is **oxidised** (it loses electrons) while another is **reduced** (it gains electrons). Breaking down fuels like glucose is largely a series of oxidations: electrons are stripped from carbon compounds and handed to carrier molecules.", "cite": [1] },
-        { "type": "text", "md": "The main carriers are **NAD+** (nicotinamide adenine dinucleotide), which is reduced to **NADH**, and **FAD** (flavin adenine dinucleotide), which is reduced to **FADH2**. NADH donates two electrons and is oxidised back to NAD+. In mitochondria, electrons from NADH and FADH2 flow down the electron transport chain to oxygen, and this powers ATP synthesis: roughly 2.5 ATP per NADH and 1.5 ATP per FADH2.", "cite": [1, 3] },
-        { "type": "text", "md": "**NADPH** (the phosphorylated cousin, NADP+/NADPH) has a different job. It is **not** used to make ATP. Instead it supplies electrons for building molecules (fatty acids, cholesterol, nucleotides, amino acids) and for antioxidant defence, by regenerating reduced glutathione and thioredoxin. Cells maintain a high NADPH/NADP+ ratio so that NADPH is ready to donate electrons.", "cite": [4] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Three electron carriers, three jobs", "columns": ["Carrier (oxidised → reduced)", "Main job", "Example use"], "rows": [
-          ["NAD+ → NADH", "Collects electrons from fuel breakdown", "Feeds electrons to complex I of the electron transport chain"],
-          ["FAD → FADH2", "Collects electrons (enzyme-bound)", "Feeds electrons in at complex II; yields fewer ATP than NADH"],
-          ["NADP+ → NADPH", "Reducing power for building and defence", "Fatty acid and cholesterol synthesis; regenerating glutathione"]
-        ] }, "cite": [3, 4, 6] },
-        { "type": "keyfact", "md": "**NADH/FADH2 → energy (ATP via mitochondria). NADPH → biosynthesis and antioxidant defence.**", "cite": [3, 4] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** red blood cells lack mitochondria and depend on the oxidative pentose phosphate pathway, via the enzyme G6PD (glucose-6-phosphate dehydrogenase), for NADPH. G6PD deficiency, carried by an estimated 400 million people, can cause haemolytic anaemia, and this can be triggered by certain drugs, a classic example of how a patient's metabolism shapes drug safety.", "cite": [4] },
-        { "type": "check", "question": { "type": "cloze", "q": "When a molecule loses electrons it is said to be ___.", "accept": ["oxidised", "oxidized"], "explanation": "Oxidation is loss of electrons; reduction is gain. NADH is oxidised to NAD+ when it donates its electrons.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "In a **redox** (reduction–oxidation) reaction, one molecule is **oxidised** (it loses electrons) while another is **reduced** (it gains electrons). Breaking down fuels like glucose is largely a series of oxidations: electrons are stripped from carbon compounds and handed to carrier molecules.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The main carriers are **NAD+** (nicotinamide adenine dinucleotide), which is reduced to **NADH**, and **FAD** (flavin adenine dinucleotide), which is reduced to **FADH2**. NADH donates two electrons and is oxidised back to NAD+. In mitochondria, electrons from NADH and FADH2 flow down the electron transport chain to oxygen, and this powers ATP synthesis: roughly 2.5 ATP per NADH and 1.5 ATP per FADH2.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**NADPH** (the phosphorylated cousin, NADP+/NADPH) has a different job. It is **not** used to make ATP. Instead it supplies electrons for building molecules (fatty acids, cholesterol, nucleotides, amino acids) and for antioxidant defence, by regenerating reduced glutathione and thioredoxin. Cells maintain a high NADPH/NADP+ ratio so that NADPH is ready to donate electrons.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three electron carriers, three jobs",
+            "columns": [
+              "Carrier (oxidised → reduced)",
+              "Main job",
+              "Example use"
+            ],
+            "rows": [
+              [
+                "NAD+ → NADH",
+                "Collects electrons from fuel breakdown",
+                "Feeds electrons to complex I of the electron transport chain"
+              ],
+              [
+                "FAD → FADH2",
+                "Collects electrons (enzyme-bound)",
+                "Feeds electrons in at complex II; yields fewer ATP than NADH"
+              ],
+              [
+                "NADP+ → NADPH",
+                "Reducing power for building and defence",
+                "Fatty acid and cholesterol synthesis; regenerating glutathione"
+              ]
+            ]
+          },
+          "cite": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**NADH/FADH2 → energy (ATP via mitochondria). NADPH → biosynthesis and antioxidant defence.**",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** red blood cells lack mitochondria and depend on the oxidative pentose phosphate pathway, via the enzyme G6PD (glucose-6-phosphate dehydrogenase), for NADPH. G6PD deficiency, carried by an estimated 400 million people, can cause haemolytic anaemia, and this can be triggered by certain drugs, a classic example of how a patient's metabolism shapes drug safety.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "When a molecule loses electrons it is said to be ___.",
+            "accept": [
+              "oxidised",
+              "oxidized"
+            ],
+            "explanation": "Oxidation is loss of electrons; reduction is gain. NADH is oxidised to NAD+ when it donates its electrons.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Catabolism, anabolism and pathway control",
       "blocks": [
-        { "type": "text", "md": "Metabolism has two directions. **Catabolism** breaks nutrients into simpler structures and can release energy (captured as ATP and NADH). **Anabolism** converts simpler building blocks into macromolecules and *requires* energy (ATP) and often reducing power (NADPH). Many pathways are linked so that catabolic products feed anabolic ones.", "cite": [1, 4] },
-        { "type": "text", "md": "Cells control the flow (**flux**) through a pathway in several ways: the availability of reactants, the **amount of enzyme** present, **post-translational modification** of enzymes (such as phosphorylation), and **allosteric** regulation, where metabolites, ions or proteins bind to a site away from the active site. In **feedback inhibition**, a pathway's product accumulates and inhibits an earlier enzyme.", "cite": [1] },
-        { "type": "text", "md": "Control is concentrated at **irreversible steps** (large negative ΔG), which become the pathway's regulatory points. In glycolysis, for example, phosphofructokinase-1 (PFK-1) catalyses an irreversible step: high ATP inhibits it allosterically, while AMP relieves this inhibition, so the pathway speeds up when the cell's energy charge falls.", "cite": [1, 5] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "Energy flow: catabolism powers anabolism", "nodes": [
-          { "id": "fuel", "label": "Fuels (glucose, fats)", "detail": "Catabolism breaks nutrients into simpler structures.", "group": "metabolite" },
-          { "id": "nadh", "label": "NADH / FADH2", "detail": "Electrons captured from fuel oxidation.", "group": "metabolite" },
-          { "id": "etc", "label": "Mitochondrial electron transport", "detail": "Electrons flow to oxygen; this drives ATP synthesis (~2.5 ATP per NADH, ~1.5 per FADH2).", "group": "process" },
-          { "id": "atp", "label": "ATP", "detail": "Energy currency; hydrolysis is coupled to uphill reactions.", "group": "metabolite" },
-          { "id": "nadph", "label": "NADPH", "detail": "Reducing power for biosynthesis and antioxidant defence; not used for ATP.", "group": "metabolite" },
-          { "id": "ana", "label": "Anabolism (building macromolecules)", "detail": "Requires energy (ATP) and often NADPH.", "group": "outcome" }
-        ], "edges": [
-          { "from": "fuel", "to": "nadh", "label": "oxidation", "type": "converts" },
-          { "from": "nadh", "to": "etc", "label": "donate electrons", "type": "leads" },
-          { "from": "etc", "to": "atp", "label": "drives synthesis", "type": "leads" },
-          { "from": "fuel", "to": "nadph", "label": "e.g. pentose phosphate pathway", "type": "converts" },
-          { "from": "atp", "to": "ana", "label": "powers", "type": "activates" },
-          { "from": "nadph", "to": "ana", "label": "reduces", "type": "activates" }
-        ] }, "cite": [1, 3, 4] },
-        { "type": "keyfact", "md": "Pathways are regulated at their **irreversible steps**, via allosteric effectors, covalent modification and enzyme amount.", "cite": [1] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** rate-limiting enzymes are attractive drug targets because blocking one step throttles the whole pathway. Statins, for example, inhibit HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis.", "cite": [7] },
-        { "type": "check", "question": { "type": "match", "q": "Match each regulatory mechanism to its description.", "pairs": [
-          ["Allosteric regulation", "A molecule binds a site away from the active site"],
-          ["Feedback inhibition", "A pathway's product inhibits an earlier enzyme"],
-          ["Post-translational modification", "Enzyme activity altered by e.g. phosphorylation"],
-          ["Changing enzyme amount", "More or less enzyme protein is made"]
-        ], "explanation": "These are the main levers the cell uses to control pathway flux.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "Metabolism has two directions. **Catabolism** breaks nutrients into simpler structures and can release energy (captured as ATP and NADH). **Anabolism** converts simpler building blocks into macromolecules and *requires* energy (ATP) and often reducing power (NADPH). Many pathways are linked so that catabolic products feed anabolic ones.",
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cells control the flow (**flux**) through a pathway in several ways: the availability of reactants, the **amount of enzyme** present, **post-translational modification** of enzymes (such as phosphorylation), and **allosteric** regulation, where metabolites, ions or proteins bind to a site away from the active site. In **feedback inhibition**, a pathway's product accumulates and inhibits an earlier enzyme.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Control is concentrated at **irreversible steps** (large negative ΔG), which become the pathway's regulatory points. In glycolysis, for example, phosphofructokinase-1 (PFK-1) catalyses an irreversible step: high ATP inhibits it allosterically, while AMP relieves this inhibition, so the pathway speeds up when the cell's energy charge falls.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Energy flow: catabolism powers anabolism",
+            "nodes": [
+              {
+                "id": "fuel",
+                "label": "Fuels (glucose, fats)",
+                "detail": "Catabolism breaks nutrients into simpler structures.",
+                "group": "metabolite"
+              },
+              {
+                "id": "nadh",
+                "label": "NADH / FADH2",
+                "detail": "Electrons captured from fuel oxidation.",
+                "group": "metabolite"
+              },
+              {
+                "id": "etc",
+                "label": "Mitochondrial electron transport",
+                "detail": "Electrons flow to oxygen; this drives ATP synthesis (~2.5 ATP per NADH, ~1.5 per FADH2).",
+                "group": "process"
+              },
+              {
+                "id": "atp",
+                "label": "ATP",
+                "detail": "Energy currency; hydrolysis is coupled to uphill reactions.",
+                "group": "metabolite"
+              },
+              {
+                "id": "nadph",
+                "label": "NADPH",
+                "detail": "Reducing power for biosynthesis and antioxidant defence; not used for ATP.",
+                "group": "metabolite"
+              },
+              {
+                "id": "ana",
+                "label": "Anabolism (building macromolecules)",
+                "detail": "Requires energy (ATP) and often NADPH.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "fuel",
+                "to": "nadh",
+                "label": "oxidation",
+                "type": "converts"
+              },
+              {
+                "from": "nadh",
+                "to": "etc",
+                "label": "donate electrons",
+                "type": "leads"
+              },
+              {
+                "from": "etc",
+                "to": "atp",
+                "label": "drives synthesis",
+                "type": "leads"
+              },
+              {
+                "from": "fuel",
+                "to": "nadph",
+                "label": "e.g. pentose phosphate pathway",
+                "type": "converts"
+              },
+              {
+                "from": "atp",
+                "to": "ana",
+                "label": "powers",
+                "type": "activates"
+              },
+              {
+                "from": "nadph",
+                "to": "ana",
+                "label": "reduces",
+                "type": "activates"
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3,
+            4
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a cell runs short of NADPH. Which process is hit hardest?",
+            "options": [
+              "ATP production by the electron transport chain",
+              "Reductive biosynthesis (anabolism), such as fatty-acid synthesis",
+              "Glucose uptake",
+              "Protein degradation"
+            ],
+            "answer": 1,
+            "explanation": "Catabolism yields NADH for ATP and NADPH for reductive biosynthesis; NADPH shortage limits anabolism.",
+            "cite": [
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "Pathways are regulated at their **irreversible steps**, via allosteric effectors, covalent modification and enzyme amount.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** rate-limiting enzymes are attractive drug targets because blocking one step throttles the whole pathway. Statins, for example, inhibit HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each regulatory mechanism to its description.",
+            "pairs": [
+              [
+                "Allosteric regulation",
+                "A molecule binds a site away from the active site"
+              ],
+              [
+                "Feedback inhibition",
+                "A pathway's product inhibits an earlier enzyme"
+              ],
+              [
+                "Post-translational modification",
+                "Enzyme activity altered by e.g. phosphorylation"
+              ],
+              [
+                "Changing enzyme amount",
+                "More or less enzyme protein is made"
+              ]
+            ],
+            "explanation": "These are the main levers the cell uses to control pathway flux.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "Reaction A has ΔG = +20 kJ/mol. Which strategy would let a cell run it in the forward direction?", "options": ["Couple it to ATP hydrolysis so the combined ΔG is negative", "Add a more efficient enzyme", "Raise the activation energy", "Remove the enzyme so the reaction runs uncatalysed"], "answer": 0, "explanation": "Coupling to a strongly exergonic reaction such as ATP hydrolysis (ΔG°′ ≈ −30.5 kJ/mol) can make the overall ΔG negative. Enzymes only change rate, not ΔG.", "cite": [1, 2] },
-    { "type": "tf", "q": "NADPH is primarily oxidised by the mitochondrial electron transport chain to generate ATP.", "answer": false, "explanation": "NADPH is not used to make ATP; it provides electrons for biosynthesis and antioxidant systems. NADH and FADH2 feed the electron transport chain.", "cite": [4] },
-    { "type": "multi", "q": "Which of the following are uses of NADPH? (Select all that apply.)", "options": ["Fatty acid synthesis", "Regenerating reduced glutathione", "Cholesterol synthesis", "Donating electrons to complex I to make ATP"], "answers": [0, 1, 2], "explanation": "NADPH drives reductive biosynthesis (fatty acids, cholesterol, nucleotides) and antioxidant defence (glutathione, thioredoxin). NADH, not NADPH, feeds complex I.", "cite": [4] },
-    { "type": "cloze", "q": "In the sodium–potassium pump, each ATP hydrolysed exports three Na+ ions and imports ___ K+ ions.", "accept": ["two", "2"], "explanation": "One ATP per cycle moves 3 Na+ out and 2 K+ in.", "cite": [2] },
-    { "type": "mcq", "q": "Which statement about catabolism and anabolism is correct?", "options": ["Catabolism breaks nutrients down and can release energy; anabolism builds macromolecules and requires energy", "Catabolism requires NADPH; anabolism produces NADH", "Anabolism always releases heat and ATP", "They are the same pathways running at different speeds"], "answer": 0, "explanation": "Catabolism breaks down; anabolism builds up and consumes ATP (and often NADPH).", "cite": [1] },
-    { "type": "order", "q": "Order the energy flow from fuel to useful work.", "items": ["Fuel molecule is oxidised", "Electrons are captured as NADH", "NADH donates electrons to the electron transport chain", "ATP is synthesised", "ATP hydrolysis drives an uphill reaction"], "explanation": "Oxidation of fuel loads carriers (NADH), whose electrons power ATP synthesis in mitochondria; ATP hydrolysis is then coupled to endergonic work.", "cite": [1, 3] },
-    { "type": "mcq", "q": "In glycolysis, PFK-1 is inhibited by ATP but this inhibition is relieved by AMP. What is the logic?", "options": ["Glycolysis speeds up when energy is low (AMP high) and slows when energy is plentiful (ATP high)", "AMP is a substrate that PFK-1 converts into ATP", "ATP is a competitive inhibitor at the glucose-binding site of hexokinase", "PFK-1 catalyses a freely reversible step so it cannot be regulated"], "answer": 0, "explanation": "PFK-1 catalyses an irreversible, regulated step. High ATP signals plenty of energy (inhibit); rising AMP signals low energy (activate).", "cite": [5] },
-    { "type": "tf", "q": "Approximately 2.5 ATP are produced per NADH and about 1.5 per FADH2 oxidised by the electron transport chain.", "answer": true, "explanation": "FADH2 electrons enter at complex II, bypassing a proton-pumping step, so they yield fewer ATP.", "cite": [3] },
-    { "type": "mcq", "q": "A patient with G6PD deficiency develops haemolytic anaemia after taking a particular drug. Which mechanism best explains this?", "options": ["Their red cells cannot make enough NADPH via the oxidative pentose phosphate pathway to withstand oxidative stress", "Their red cells cannot make ATP by oxidative phosphorylation", "Their liver cannot perform gluconeogenesis", "The drug blocks ATP hydrolysis by the sodium–potassium pump"], "answer": 0, "explanation": "Red cells lack mitochondria and rely on the oxidative PPP (G6PD) for NADPH, which keeps antioxidant systems such as glutathione reduced. Certain drugs can trigger haemolysis in G6PD deficiency.", "cite": [4] },
-    { "type": "match", "q": "Match the carrier to its reduced form.", "pairs": [["NAD+", "NADH"], ["FAD", "FADH2"], ["NADP+", "NADPH"]], "explanation": "Each oxidised carrier accepts electrons (and protons) to become its reduced form.", "cite": [1] }
+    {
+      "type": "mcq",
+      "q": "Reaction A has ΔG = +20 kJ/mol. Which strategy would let a cell run it in the forward direction?",
+      "options": [
+        "Couple it to ATP hydrolysis so the combined ΔG is negative",
+        "Add a more efficient enzyme",
+        "Raise the activation energy",
+        "Remove the enzyme so the reaction runs uncatalysed"
+      ],
+      "answer": 0,
+      "explanation": "Coupling to a strongly exergonic reaction such as ATP hydrolysis (ΔG°′ ≈ −30.5 kJ/mol) can make the overall ΔG negative. Enzymes only change rate, not ΔG.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "NADPH is primarily oxidised by the mitochondrial electron transport chain to generate ATP.",
+      "answer": false,
+      "explanation": "NADPH is not used to make ATP; it provides electrons for biosynthesis and antioxidant systems. NADH and FADH2 feed the electron transport chain.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which of the following are uses of NADPH? (Select all that apply.)",
+      "options": [
+        "Fatty acid synthesis",
+        "Regenerating reduced glutathione",
+        "Cholesterol synthesis",
+        "Donating electrons to complex I to make ATP"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NADPH drives reductive biosynthesis (fatty acids, cholesterol, nucleotides) and antioxidant defence (glutathione, thioredoxin). NADH, not NADPH, feeds complex I.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "In the sodium–potassium pump, each ATP hydrolysed exports three Na+ ions and imports ___ K+ ions.",
+      "accept": [
+        "two",
+        "2"
+      ],
+      "explanation": "One ATP per cycle moves 3 Na+ out and 2 K+ in.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which statement about catabolism and anabolism is correct?",
+      "options": [
+        "Catabolism breaks nutrients down and can release energy; anabolism builds macromolecules and requires energy",
+        "Catabolism requires NADPH; anabolism produces NADH",
+        "Anabolism always releases heat and ATP",
+        "They are the same pathways running at different speeds"
+      ],
+      "answer": 0,
+      "explanation": "Catabolism breaks down; anabolism builds up and consumes ATP (and often NADPH).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the energy flow from fuel to useful work.",
+      "items": [
+        "Fuel molecule is oxidised",
+        "Electrons are captured as NADH",
+        "NADH donates electrons to the electron transport chain",
+        "ATP is synthesised",
+        "ATP hydrolysis drives an uphill reaction"
+      ],
+      "explanation": "Oxidation of fuel loads carriers (NADH), whose electrons power ATP synthesis in mitochondria; ATP hydrolysis is then coupled to endergonic work.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In glycolysis, PFK-1 is inhibited by ATP but this inhibition is relieved by AMP. What is the logic?",
+      "options": [
+        "Glycolysis speeds up when energy is low (AMP high) and slows when energy is plentiful (ATP high)",
+        "AMP is a substrate that PFK-1 converts into ATP",
+        "ATP is a competitive inhibitor at the glucose-binding site of hexokinase",
+        "PFK-1 catalyses a freely reversible step so it cannot be regulated"
+      ],
+      "answer": 0,
+      "explanation": "PFK-1 catalyses an irreversible, regulated step. High ATP signals plenty of energy (inhibit); rising AMP signals low energy (activate).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Approximately 2.5 ATP are produced per NADH and about 1.5 per FADH2 oxidised by the electron transport chain.",
+      "answer": true,
+      "explanation": "FADH2 electrons enter at complex II, bypassing a proton-pumping step, so they yield fewer ATP.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient with G6PD deficiency develops haemolytic anaemia after taking a particular drug. Which mechanism best explains this?",
+      "options": [
+        "Their red cells cannot make enough NADPH via the oxidative pentose phosphate pathway to withstand oxidative stress",
+        "Their red cells cannot make ATP by oxidative phosphorylation",
+        "Their liver cannot perform gluconeogenesis",
+        "The drug blocks ATP hydrolysis by the sodium–potassium pump"
+      ],
+      "answer": 0,
+      "explanation": "Red cells lack mitochondria and rely on the oxidative PPP (G6PD) for NADPH, which keeps antioxidant systems such as glutathione reduced. Certain drugs can trigger haemolysis in G6PD deficiency.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the carrier to its reduced form.",
+      "pairs": [
+        [
+          "NAD+",
+          "NADH"
+        ],
+        [
+          "FAD",
+          "FADH2"
+        ],
+        [
+          "NADP+",
+          "NADPH"
+        ]
+      ],
+      "explanation": "Each oxidised carrier accepts electrons (and protons) to become its reduced form.",
+      "cite": [
+        1
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Sign of ΔG for a reaction that releases energy", "back": "Negative (exergonic)", "cite": [1] },
-    { "front": "ΔG°′ of ATP hydrolysis", "back": "≈ −30.5 kJ/mol (−7.3 kcal/mol); ≈ −57 kJ/mol in cells", "cite": [2] },
-    { "front": "Do enzymes change ΔG?", "back": "No: they lower activation energy and change only the rate", "cite": [1] },
-    { "front": "Oxidation vs reduction", "back": "Oxidation = loss of electrons; reduction = gain of electrons", "cite": [1] },
-    { "front": "Main job of NADPH", "back": "Reducing power for biosynthesis and antioxidant defence (not ATP)", "cite": [4] },
-    { "front": "ATP per NADH / per FADH2 (approx.)", "back": "≈2.5 / ≈1.5", "cite": [3] },
-    { "front": "Where are pathways usually regulated?", "back": "At irreversible steps (large negative ΔG)", "cite": [1] },
-    { "front": "Statins inhibit…", "back": "HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis", "cite": [7] }
+    {
+      "front": "Sign of ΔG for a reaction that releases energy",
+      "back": "Negative (exergonic)",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "ΔG°′ of ATP hydrolysis",
+      "back": "≈ −30.5 kJ/mol (−7.3 kcal/mol); ≈ −57 kJ/mol in cells",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Do enzymes change ΔG?",
+      "back": "No: they lower activation energy and change only the rate",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Oxidation vs reduction",
+      "back": "Oxidation = loss of electrons; reduction = gain of electrons",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Main job of NADPH",
+      "back": "Reducing power for biosynthesis and antioxidant defence (not ATP)",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "ATP per NADH / per FADH2 (approx.)",
+      "back": "≈2.5 / ≈1.5",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Where are pathways usually regulated?",
+      "back": "At irreversible steps (large negative ΔG)",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Statins inhibit…",
+      "back": "HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis",
+      "cite": [
+        7
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Chandel NS (2021). Basics of Metabolic Reactions. Cold Spring Harbor Perspectives in Biology 13(8):a040527.", "url": "https://doi.org/10.1101/cshperspect.a040527", "doi": "10.1101/cshperspect.a040527", "pmid": "34341010", "type": "review" },
-    { "id": 2, "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 6.4: ATP: Adenosine Triphosphate. OpenStax.", "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 3, "citation": "Chandel NS (2021). Mitochondria. Cold Spring Harbor Perspectives in Biology 13(3):a040543.", "url": "https://doi.org/10.1101/cshperspect.a040543", "doi": "10.1101/cshperspect.a040543", "pmid": "33649187", "type": "review" },
-    { "id": 4, "citation": "Chandel NS (2021). NADPH—The Forgotten Reducing Equivalent. Cold Spring Harbor Perspectives in Biology 13(6):a040550.", "url": "https://doi.org/10.1101/cshperspect.a040550", "doi": "10.1101/cshperspect.a040550", "pmid": "34074675", "type": "review" },
-    { "id": 5, "citation": "Chandel NS (2021). Glycolysis. Cold Spring Harbor Perspectives in Biology 13(5):a040535.", "url": "https://doi.org/10.1101/cshperspect.a040535", "doi": "10.1101/cshperspect.a040535", "pmid": "33941515", "type": "review" },
-    { "id": 6, "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 7.4: Oxidative Phosphorylation. OpenStax.", "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 7, "citation": "Chandel NS (2021). Lipid Metabolism. Cold Spring Harbor Perspectives in Biology 13(9):a040576.", "url": "https://doi.org/10.1101/cshperspect.a040576", "doi": "10.1101/cshperspect.a040576", "pmid": "34470787", "type": "review" }
+    {
+      "id": 1,
+      "citation": "Chandel NS (2021). Basics of Metabolic Reactions. Cold Spring Harbor Perspectives in Biology 13(8):a040527.",
+      "url": "https://doi.org/10.1101/cshperspect.a040527",
+      "doi": "10.1101/cshperspect.a040527",
+      "pmid": "34341010",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 6.4: ATP: Adenosine Triphosphate. OpenStax.",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Chandel NS (2021). Mitochondria. Cold Spring Harbor Perspectives in Biology 13(3):a040543.",
+      "url": "https://doi.org/10.1101/cshperspect.a040543",
+      "doi": "10.1101/cshperspect.a040543",
+      "pmid": "33649187",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Chandel NS (2021). NADPH—The Forgotten Reducing Equivalent. Cold Spring Harbor Perspectives in Biology 13(6):a040550.",
+      "url": "https://doi.org/10.1101/cshperspect.a040550",
+      "doi": "10.1101/cshperspect.a040550",
+      "pmid": "34074675",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Chandel NS (2021). Glycolysis. Cold Spring Harbor Perspectives in Biology 13(5):a040535.",
+      "url": "https://doi.org/10.1101/cshperspect.a040535",
+      "doi": "10.1101/cshperspect.a040535",
+      "pmid": "33941515",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 7.4: Oxidative Phosphorylation. OpenStax.",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 7,
+      "citation": "Chandel NS (2021). Lipid Metabolism. Cold Spring Harbor Perspectives in Biology 13(9):a040576.",
+      "url": "https://doi.org/10.1101/cshperspect.a040576",
+      "doi": "10.1101/cshperspect.a040576",
+      "pmid": "34470787",
+      "type": "review"
+    }
   ]
 }

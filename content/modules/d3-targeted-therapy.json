@@ -1,765 +1,788 @@
 {
- "id": "d3-targeted-therapy",
- "title": "Targeted therapy: kinase inhibitors",
- "summary": "Imatinib proved that a pill aimed at one mutant enzyme could control a cancer. Learn how kinase inhibitors bind, why only patients with the right mutation benefit, and how tests pick those patients.",
- "objectives": [
-  "Explain why imatinib and BCR-ABL became the paradigm of targeted therapy",
-  "Distinguish type I, type II and allosteric (e.g. asciminib) kinase inhibitors",
-  "Match EGFR, BRAF, ALK, CDK4/6 and PI3K/AKT/mTOR inhibitors to the tumours and biomarkers they need",
-  "Explain why BRAF inhibitors are combined with MEK inhibitors",
-  "Describe what a companion diagnostic is and why it matters for drug approval"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "Imatinib: one fusion kinase, one pill",
-   "blocks": [
+  "id": "d3-targeted-therapy",
+  "title": "Targeted therapy: kinase inhibitors",
+  "summary": "Imatinib proved that a pill aimed at one mutant enzyme could control a cancer. Learn how kinase inhibitors bind, why only patients with the right mutation benefit, and how tests pick those patients.",
+  "objectives": [
+    "Explain why imatinib and BCR-ABL became the paradigm of targeted therapy",
+    "Distinguish type I, type II and allosteric (e.g. asciminib) kinase inhibitors",
+    "Match EGFR, BRAF, ALK, CDK4/6 and PI3K/AKT/mTOR inhibitors to the tumours and biomarkers they need",
+    "Explain why BRAF inhibitors are combined with MEK inhibitors",
+    "Describe what a companion diagnostic is and why it matters for drug approval"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "**Chronic myeloid leukaemia (CML)** is driven by **BCR-ABL**, a fusion protein that is a permanently switched-on tyrosine kinase. Because that kinase activity is essential for the cancer, Druker and colleagues reasoned that blocking it should work. In their 2001 phase 1 trial of the oral drug STI571 (now **imatinib**), 53 of 54 patients given 300 mg a day or more had complete blood (haematologic) responses, with minimal side effects.",
-     "cite": [
-      2
-     ]
+      "id": "l1",
+      "title": "Imatinib: one fusion kinase, one pill",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Chronic myeloid leukaemia (CML)** is driven by **BCR-ABL**, a fusion protein that is a permanently switched-on tyrosine kinase. Because that kinase activity is essential for the cancer, Druker and colleagues reasoned that blocking it should work. In their 2001 phase 1 trial of the oral drug STI571 (now **imatinib**), 53 of 54 patients given 300 mg a day or more had complete blood (haematologic) responses, with minimal side effects.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The FDA approved imatinib (Gleevec) on **10 May 2001** for CML in three settings: blast crisis, accelerated phase, and chronic phase after interferon failure. The drug is about 98% bioavailable when taken by mouth and is metabolised mainly by the liver enzyme CYP3A4, a detail that matters for drug interactions.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Druker's trial showed that a drug aimed at *the specific molecular abnormality* in a cancer could work. Over 80% of CML patients treated with imatinib now survive more than 10 years.",
+          "cite": [
+            2,
+            6
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: imatinib turned CML into a long-term condition and set the template for 'one driver, one drug' development. The same logic, finding the driver and then the patients who carry it, runs through every drug in this module.",
+          "cite": [
+            2,
+            6
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "What made BCR-ABL an attractive drug target in CML?",
+            "options": [
+              "It is found in all human cells",
+              "Its tyrosine kinase activity is essential for the leukaemia's transforming function",
+              "It is a cell-surface receptor that antibodies can reach",
+              "It is a DNA repair enzyme"
+            ],
+            "answer": 1,
+            "explanation": "Druker and colleagues note that BCR-ABL is a constitutively active tyrosine kinase whose activity is essential to its transforming function, so inhibiting it should treat CML.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "text",
-     "md": "The FDA approved imatinib (Gleevec) on **10 May 2001** for CML in three settings: blast crisis, accelerated phase, and chronic phase after interferon failure. The drug is about 98% bioavailable when taken by mouth and is metabolised mainly by the liver enzyme CYP3A4, a detail that matters for drug interactions.",
-     "cite": [
-      1
-     ]
+      "id": "l2",
+      "title": "How kinase inhibitors bind",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Kinases use ATP to phosphorylate proteins. Most kinase drugs are **ATP-competitive**: they sit in the pocket where ATP's adenine binds. Roskoski classifies them by structure: **type I** inhibitors bind the *active* kinase shape (the 'DFG' motif points in); **type II** inhibitors bind an *inactive* 'DFG-out' shape; types III and IV are **allosteric** (they bind elsewhere); and type VI bind **covalently**.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Imatinib is a classic **type II** inhibitor. The 2000 crystal structure by Schindler and colleagues showed it binds ABL only when the activation loop sits in an inactive, unphosphorylated shape that differs even from closely related Src kinases. Liu and Gray describe how type II drugs reach an extra pocket next to the ATP site that only opens in the inactive state.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Asciminib** works differently. It is an **allosteric** ABL1 inhibitor that binds the **myristoyl pocket**, away from the ATP site, and forces an inactive shape. Because it binds a different site, its resistance mutations differ from those of ATP-site drugs such as nilotinib; in mice the combination prevented relapse. On 29 October 2021 the FDA approved it for chronic-phase CML previously treated with two or more tyrosine kinase inhibitors (an accelerated approval) and for chronic-phase CML carrying the **T315I** mutation.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Kinase inhibitor binding modes",
+            "columns": [
+              "Type",
+              "Where it binds",
+              "Kinase shape",
+              "Example in this module"
+            ],
+            "rows": [
+              [
+                "Type I",
+                "ATP (adenine) pocket",
+                "Active (DFG-in)",
+                "Most early inhibitors"
+              ],
+              [
+                "Type II",
+                "ATP pocket plus adjacent back pocket",
+                "Inactive (DFG-out)",
+                "Imatinib"
+              ],
+              [
+                "Allosteric (types III/IV)",
+                "Away from the ATP site",
+                "Locked inactive",
+                "Asciminib (myristoyl pocket)"
+              ],
+              [
+                "Covalent (type VI)",
+                "Forms a covalent bond with the target",
+                "Varies",
+                "Osimertinib is an irreversible EGFR inhibitor"
+              ]
+            ]
+          },
+          "cite": [
+            5,
+            3,
+            4,
+            6,
+            10
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Drugs that bind different sites on the same kinase (ATP site vs myristoyl pocket) can have non-overlapping resistance mutations, which is a rational basis for combining them.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Asciminib competes with ATP in the kinase active site, just like imatinib.",
+            "answer": false,
+            "explanation": "False. Asciminib is allosteric: it binds the myristoyl pocket of ABL1, not the ATP site, which is why its resistance profile differs.",
+            "cite": [
+              6
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "keyfact",
-     "md": "Druker's trial showed that a drug aimed at *the specific molecular abnormality* in a cancer could work. Over 80% of CML patients treated with imatinib now survive more than 10 years.",
-     "cite": [
-      2,
-      6
-     ]
+      "id": "l3",
+      "title": "Driver mutations in solid tumours: EGFR, BRAF, ALK",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**EGFR** (epidermal growth factor receptor) inhibitors such as **gefitinib** helped only about 10% of lung cancer patients, but dramatically. In 2004 Lynch and colleagues found why: responders carried **activating mutations in the EGFR kinase domain**, small deletions or substitutions clustered around the ATP pocket, which also made the receptor more sensitive to the drug.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **IPASS** trial proved that the biomarker matters more than the drug. Among patients with EGFR mutations, gefitinib beat carboplatin-paclitaxel chemotherapy (hazard ratio for progression 0.48). Among patients *without* the mutation, chemotherapy was clearly better (hazard ratio 2.85 for gefitinib). The third-generation, irreversible inhibitor **osimertinib** also blocks the **T790M** resistance mutation and, in the FLAURA trial, gave median progression-free survival of 18.9 vs 10.2 months over gefitinib or erlotinib.",
+          "cite": [
+            9,
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Some melanomas are driven by a mutant **BRAF V600E** kinase. **Vemurafenib** beat dacarbazine in the BRIM-3 trial (response rate 48% vs 5%) but caused skin squamous-cell cancers. Poulikakos showed why: RAF inhibitors block signalling in BRAF-mutant cells but **paradoxically activate** ERK signalling in cells with normal BRAF by transactivating RAF dimers. Adding the **MEK inhibitor** trametinib to dabrafenib improved overall survival over vemurafenib and cut skin cancers to 1%.",
+          "cite": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In 2007 Soda and colleagues found the **EML4-ALK** fusion, made by a small inversion in chromosome 2p, in 6.7% of lung cancers studied, in patients separate from those with EGFR mutations. The ALK inhibitor **crizotinib** gave a 57% response rate in ALK-positive patients, who were found by screening about 1,500 tumours.",
+          "cite": [
+            15,
+            16
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "rtk-cascade",
+            "caption": "Receptor tyrosine kinases such as EGFR signal through RAS-RAF-MEK-ERK. Mutant EGFR or BRAF V600E keeps this cascade on; EGFR, BRAF and MEK inhibitors cut it at different points."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a melanoma has BRAF V600E. Which drug combination cuts the cascade below the mutation twice?",
+            "options": [
+              "EGFR inhibitor + MEK inhibitor",
+              "BRAF inhibitor + MEK inhibitor",
+              "EGFR inhibitor alone",
+              "An anti-VEGF antibody"
+            ],
+            "answer": 1,
+            "explanation": "BRAF V600E sits below EGFR, so an EGFR inhibitor is bypassed; BRAF and MEK inhibitors hit the mutant kinase and the next step down.",
+            "cite": [
+              23,
+              14,
+              20
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "In IPASS, a patient with lung adenocarcinoma but NO EGFR mutation was given gefitinib. What did the trial predict?",
+            "options": [
+              "Better progression-free survival than with chemotherapy",
+              "Worse progression-free survival than with carboplatin-paclitaxel",
+              "The same outcome as EGFR-mutant patients",
+              "Cure in most patients"
+            ],
+            "answer": 1,
+            "explanation": "In mutation-negative patients, progression-free survival was significantly longer with carboplatin-paclitaxel (hazard ratio 2.85 for gefitinib).",
+            "cite": [
+              9
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "pharma",
-     "md": "Why this matters for drugs: imatinib turned CML into a long-term condition and set the template for 'one driver, one drug' development. The same logic, finding the driver and then the patients who carry it, runs through every drug in this module.",
-     "cite": [
-      2,
-      6
-     ]
+      "id": "l4",
+      "title": "Cell-cycle and PI3K pathway drugs, and companion diagnostics",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The cyclin D–**CDK4/6**–RB pathway controls the G1-to-S checkpoint, the decision to copy DNA. **CDK4/6 inhibitors** (palbociclib, ribociclib, abemaciclib) are approved for hormone receptor-positive, HER2-negative metastatic breast cancer, combined with endocrine therapy. In PALOMA-2, palbociclib plus letrozole gave median progression-free survival of 24.8 vs 14.5 months; neutropenia was the commonest severe side effect.",
+          "cite": [
+            25,
+            17,
+            18
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **PI3K–AKT–mTOR** pathway is a growth and survival relay. About 40% of HR-positive, HER2-negative breast cancers carry **PIK3CA** mutations. The PI3Kα inhibitor **alpelisib** plus fulvestrant improved progression-free survival in PIK3CA-mutant disease (11.0 vs 5.7 months). The mTOR inhibitor **everolimus** (BOLERO-2) and the AKT inhibitor **capivasertib** (CAPItello-291) also lengthened progression-free survival after aromatase-inhibitor failure.",
+          "cite": [
+            19,
+            21,
+            22
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **companion diagnostic** is an in vitro test or imaging tool that provides information needed to use a matching drug safely and effectively. Examples: the **cobas 4800 BRAF V600 Mutation Test** (approved 17 August 2011) to pick melanoma patients for vemurafenib, and the **therascreen PIK3CA RGQ PCR Kit** approved with alpelisib in May 2019, which tests tumour tissue or plasma tumour DNA.",
+          "cite": [
+            23,
+            14,
+            20
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: a targeted drug and its test are usually developed together. The alpelisib label says a negative *plasma* test should be followed by a *tissue* test, a real-world example of how assay sensitivity shapes who gets treated.",
+          "cite": [
+            20
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "timeline",
+            "title": "Landmarks in kinase-targeted therapy",
+            "events": [
+              {
+                "year": "2001",
+                "label": "Imatinib approved",
+                "detail": "FDA approval on 10 May 2001 for CML."
+              },
+              {
+                "year": "2004",
+                "label": "EGFR mutations explain gefitinib responses",
+                "detail": "Lynch et al. link kinase-domain mutations to response."
+              },
+              {
+                "year": "2007",
+                "label": "EML4-ALK discovered",
+                "detail": "Soda et al. identify the fusion in lung cancer."
+              },
+              {
+                "year": "2011",
+                "label": "Vemurafenib and its BRAF test",
+                "detail": "BRIM-3 published; cobas BRAF V600 test approved as a companion diagnostic."
+              },
+              {
+                "year": "2019",
+                "label": "Alpelisib with a PIK3CA test",
+                "detail": "First PI3K inhibitor approved for PIK3CA-mutant breast cancer with the therascreen test."
+              },
+              {
+                "year": "2021",
+                "label": "Asciminib",
+                "detail": "First allosteric (myristoyl-pocket) ABL inhibitor approved, including for T315I."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            8,
+            15,
+            11,
+            14,
+            20,
+            7,
+            6
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "A test that supplies information essential for the safe and effective use of a matching drug is called a ___ diagnostic.",
+            "accept": [
+              "companion"
+            ],
+            "explanation": "The FDA defines a **companion diagnostic** as an in vitro device or imaging tool that provides information needed to use a corresponding therapeutic safely and effectively.",
+            "cite": [
+              23
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "match",
+      "q": "Match each drug to its target.",
+      "pairs": [
+        [
+          "Imatinib",
+          "BCR-ABL (ATP site)"
+        ],
+        [
+          "Asciminib",
+          "ABL1 myristoyl pocket"
+        ],
+        [
+          "Osimertinib",
+          "EGFR, including T790M"
+        ],
+        [
+          "Crizotinib",
+          "ALK"
+        ],
+        [
+          "Palbociclib",
+          "CDK4/6"
+        ],
+        [
+          "Alpelisib",
+          "PI3Kα"
+        ]
+      ],
+      "explanation": "See each lesson: imatinib (BCR-ABL), asciminib (allosteric, myristoyl pocket), osimertinib (EGFR incl. T790M), crizotinib (ALK), palbociclib (CDK4/6), alpelisib (PI3Kα).",
+      "cite": [
+        1,
+        6,
+        10,
+        16,
+        18,
+        19
+      ]
     },
     {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "What made BCR-ABL an attractive drug target in CML?",
+      "q": "A CML patient's leukaemia acquires the T315I mutation. Which drug in this module has an FDA indication for chronic-phase CML with T315I?",
       "options": [
-       "It is found in all human cells",
-       "Its tyrosine kinase activity is essential for the leukaemia's transforming function",
-       "It is a cell-surface receptor that antibodies can reach",
-       "It is a DNA repair enzyme"
+        "Imatinib",
+        "Asciminib",
+        "Vemurafenib",
+        "Alpelisib"
       ],
       "answer": 1,
-      "explanation": "Druker and colleagues note that BCR-ABL is a constitutively active tyrosine kinase whose activity is essential to its transforming function, so inhibiting it should treat CML.",
+      "explanation": "The FDA's 2021 approval of asciminib includes adults with chronic-phase Ph+ CML carrying the T315I mutation.",
       "cite": [
-       2
+        7
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "How kinase inhibitors bind",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Kinases use ATP to phosphorylate proteins. Most kinase drugs are **ATP-competitive**: they sit in the pocket where ATP's adenine binds. Roskoski classifies them by structure: **type I** inhibitors bind the *active* kinase shape (the 'DFG' motif points in); **type II** inhibitors bind an *inactive* 'DFG-out' shape; types III and IV are **allosteric** (they bind elsewhere); and type VI bind **covalently**.",
-     "cite": [
-      5
-     ]
     },
     {
-     "type": "text",
-     "md": "Imatinib is a classic **type II** inhibitor. The 2000 crystal structure by Schindler and colleagues showed it binds ABL only when the activation loop sits in an inactive, unphosphorylated shape that differs even from closely related Src kinases. Liu and Gray describe how type II drugs reach an extra pocket next to the ATP site that only opens in the inactive state.",
-     "cite": [
-      3,
-      4
-     ]
-    },
-    {
-     "type": "text",
-     "md": "**Asciminib** works differently. It is an **allosteric** ABL1 inhibitor that binds the **myristoyl pocket**, away from the ATP site, and forces an inactive shape. Because it binds a different site, its resistance mutations differ from those of ATP-site drugs such as nilotinib; in mice the combination prevented relapse. On 29 October 2021 the FDA approved it for chronic-phase CML previously treated with two or more tyrosine kinase inhibitors (an accelerated approval) and for chronic-phase CML carrying the **T315I** mutation.",
-     "cite": [
-      6,
-      7
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Kinase inhibitor binding modes",
-      "columns": [
-       "Type",
-       "Where it binds",
-       "Kinase shape",
-       "Example in this module"
+      "type": "mcq",
+      "q": "Why do BRAF inhibitors alone cause squamous skin cancers, and what fixes much of this?",
+      "options": [
+        "They damage DNA; adding a PARP inhibitor",
+        "They paradoxically activate ERK in BRAF-normal cells via RAF dimers; adding a MEK inhibitor",
+        "They block p53; adding chemotherapy",
+        "They suppress the immune system; adding steroids"
       ],
-      "rows": [
-       [
-        "Type I",
-        "ATP (adenine) pocket",
-        "Active (DFG-in)",
-        "Most early inhibitors"
-       ],
-       [
-        "Type II",
-        "ATP pocket plus adjacent back pocket",
-        "Inactive (DFG-out)",
-        "Imatinib"
-       ],
-       [
-        "Allosteric (types III/IV)",
-        "Away from the ATP site",
-        "Locked inactive",
-        "Asciminib (myristoyl pocket)"
-       ],
-       [
-        "Covalent (type VI)",
-        "Forms a covalent bond with the target",
-        "Varies",
-        "Osimertinib is an irreversible EGFR inhibitor"
-       ]
+      "answer": 1,
+      "explanation": "RAF inhibitors transactivate RAF dimers in wild-type BRAF cells. With dabrafenib plus trametinib (MEK), cutaneous squamous-cell carcinoma fell to 1%.",
+      "cite": [
+        12,
+        13
       ]
-     },
-     "cite": [
-      5,
-      3,
-      4,
-      6,
-      10
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "Drugs that bind different sites on the same kinase (ATP site vs myristoyl pocket) can have non-overlapping resistance mutations, which is a rational basis for combining them.",
-     "cite": [
-      6
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "tf",
-      "q": "Asciminib competes with ATP in the kinase active site, just like imatinib.",
+      "q": "Type II kinase inhibitors like imatinib bind the active, DFG-in conformation of the kinase.",
       "answer": false,
-      "explanation": "False. Asciminib is allosteric: it binds the myristoyl pocket of ABL1, not the ATP site, which is why its resistance profile differs.",
+      "explanation": "False. Type I inhibitors bind the active (DFG-in) form; type II inhibitors such as imatinib bind an inactive DFG-out form.",
       "cite": [
-       6
+        5,
+        4
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "Driver mutations in solid tumours: EGFR, BRAF, ALK",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**EGFR** (epidermal growth factor receptor) inhibitors such as **gefitinib** helped only about 10% of lung cancer patients, but dramatically. In 2004 Lynch and colleagues found why: responders carried **activating mutations in the EGFR kinase domain**, small deletions or substitutions clustered around the ATP pocket, which also made the receptor more sensitive to the drug.",
-     "cite": [
-      8
-     ]
     },
     {
-     "type": "text",
-     "md": "The **IPASS** trial (Mok, 2009) proved that the biomarker matters more than the drug. Among patients with EGFR mutations, gefitinib beat carboplatin-paclitaxel chemotherapy (hazard ratio for progression 0.48). Among patients *without* the mutation, chemotherapy was clearly better (hazard ratio 2.85 for gefitinib). The third-generation, irreversible inhibitor **osimertinib** also blocks the **T790M** resistance mutation and, in the FLAURA trial, gave median progression-free survival of 18.9 vs 10.2 months over gefitinib or erlotinib.",
-     "cite": [
-      9,
-      10
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Some melanomas are driven by a mutant **BRAF V600E** kinase. **Vemurafenib** beat dacarbazine in the BRIM-3 trial (response rate 48% vs 5%) but caused skin squamous-cell cancers. Poulikakos showed why: RAF inhibitors block signalling in BRAF-mutant cells but **paradoxically activate** ERK signalling in cells with normal BRAF by transactivating RAF dimers. Adding the **MEK inhibitor** trametinib to dabrafenib improved overall survival over vemurafenib and cut skin cancers to 1%.",
-     "cite": [
-      11,
-      12,
-      13
-     ]
-    },
-    {
-     "type": "text",
-     "md": "In 2007 Soda and colleagues found the **EML4-ALK** fusion, made by a small inversion in chromosome 2p, in 6.7% of lung cancers studied, in patients separate from those with EGFR mutations. The ALK inhibitor **crizotinib** gave a 57% response rate in ALK-positive patients, who were found by screening about 1,500 tumours.",
-     "cite": [
-      15,
-      16
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "rtk-cascade",
-      "caption": "Receptor tyrosine kinases such as EGFR signal through RAS-RAF-MEK-ERK. Mutant EGFR or BRAF V600E keeps this cascade on; EGFR, BRAF and MEK inhibitors cut it at different points."
-     }
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "mcq",
-      "q": "In IPASS, a patient with lung adenocarcinoma but NO EGFR mutation was given gefitinib. What did the trial predict?",
+      "type": "multi",
+      "q": "Which statements about EGFR-mutant lung cancer are supported? (Select all that apply)",
       "options": [
-       "Better progression-free survival than with chemotherapy",
-       "Worse progression-free survival than with carboplatin-paclitaxel",
-       "The same outcome as EGFR-mutant patients",
-       "Cure in most patients"
+        "Activating mutations cluster around the ATP-binding pocket",
+        "Gefitinib beat chemotherapy in EGFR-mutant patients in IPASS",
+        "Osimertinib is irreversible and also inhibits T790M",
+        "Gefitinib is better than chemotherapy regardless of mutation status"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lynch found mutations around the ATP pocket; IPASS favoured gefitinib only in mutation-positive disease; FLAURA describes osimertinib as irreversible and T790M-active.",
+      "cite": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order these events in the history of targeted kinase therapy.",
+      "items": [
+        "Imatinib approved by the FDA",
+        "EGFR mutations linked to gefitinib response",
+        "EML4-ALK fusion discovered",
+        "BRAF V600 companion test approved with vemurafenib",
+        "Alpelisib approved with a PIK3CA test",
+        "Asciminib approved"
+      ],
+      "explanation": "2001, 2004, 2007, 2011, 2019, 2021.",
+      "cite": [
+        1,
+        8,
+        15,
+        14,
+        20,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A woman has HR-positive, HER2-negative metastatic breast cancer that progressed on an aromatase inhibitor; tissue testing finds a PIK3CA mutation. Which option is directly supported by a phase 3 trial in this setting?",
+      "options": [
+        "Alpelisib plus fulvestrant",
+        "Imatinib",
+        "Crizotinib",
+        "Vemurafenib"
+      ],
+      "answer": 0,
+      "explanation": "SOLAR-1 showed alpelisib plus fulvestrant improved progression-free survival (11.0 vs 5.7 months) in PIK3CA-mutated HR+/HER2- disease after endocrine therapy.",
+      "cite": [
+        19
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "A small inversion on chromosome 2p in some lung cancers creates a targetable fusion kinase, EML4-___.",
+      "accept": [
+        "ALK"
+      ],
+      "explanation": "A small inversion in chromosome 2p fuses EML4 to **ALK** (anaplastic lymphoma kinase).",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the most common severe (grade 3–4) side effect of palbociclib plus letrozole in PALOMA-2?",
+      "options": [
+        "Rash",
+        "Neutropenia",
+        "Hyperglycaemia",
+        "Skin squamous-cell carcinoma"
       ],
       "answer": 1,
-      "explanation": "In mutation-negative patients, progression-free survival was significantly longer with carboplatin-paclitaxel (hazard ratio 2.85 for gefitinib).",
+      "explanation": "Grade 3–4 neutropenia occurred in 66.4% of patients on palbociclib-letrozole vs 1.4% on placebo-letrozole.",
       "cite": [
-       9
+        18
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "Cell-cycle and PI3K pathway drugs, and companion diagnostics",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "The cyclin D–**CDK4/6**–RB pathway controls the G1-to-S checkpoint, the decision to copy DNA. **CDK4/6 inhibitors** (palbociclib, ribociclib, abemaciclib) are approved for hormone receptor-positive, HER2-negative metastatic breast cancer, combined with endocrine therapy. In PALOMA-2, palbociclib plus letrozole gave median progression-free survival of 24.8 vs 14.5 months; neutropenia was the commonest severe side effect.",
-     "cite": [
-      25,
-      17,
-      18
-     ]
     },
     {
-     "type": "text",
-     "md": "The **PI3K–AKT–mTOR** pathway is a growth and survival relay. About 40% of HR-positive, HER2-negative breast cancers carry **PIK3CA** mutations. The PI3Kα inhibitor **alpelisib** plus fulvestrant improved progression-free survival in PIK3CA-mutant disease (11.0 vs 5.7 months). The mTOR inhibitor **everolimus** (BOLERO-2) and the AKT inhibitor **capivasertib** (CAPItello-291) also lengthened progression-free survival after aromatase-inhibitor failure.",
-     "cite": [
-      19,
-      21,
-      22
-     ]
-    },
-    {
-     "type": "text",
-     "md": "A **companion diagnostic** is an in vitro test or imaging tool that provides information needed to use a matching drug safely and effectively. Examples: the **cobas 4800 BRAF V600 Mutation Test** (approved 17 August 2011) to pick melanoma patients for vemurafenib, and the **therascreen PIK3CA RGQ PCR Kit** approved with alpelisib in May 2019, which tests tumour tissue or plasma tumour DNA.",
-     "cite": [
-      23,
-      14,
-      20
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "Why this matters for drugs: a targeted drug and its test are usually developed together. The alpelisib label says a negative *plasma* test should be followed by a *tissue* test, a real-world example of how assay sensitivity shapes who gets treated.",
-     "cite": [
-      20
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "timeline",
-      "title": "Landmarks in kinase-targeted therapy",
-      "events": [
-       {
-        "year": "2001",
-        "label": "Imatinib approved",
-        "detail": "FDA approval on 10 May 2001 for CML."
-       },
-       {
-        "year": "2004",
-        "label": "EGFR mutations explain gefitinib responses",
-        "detail": "Lynch et al. link kinase-domain mutations to response."
-       },
-       {
-        "year": "2007",
-        "label": "EML4-ALK discovered",
-        "detail": "Soda et al. identify the fusion in lung cancer."
-       },
-       {
-        "year": "2011",
-        "label": "Vemurafenib and its BRAF test",
-        "detail": "BRIM-3 published; cobas BRAF V600 test approved as a companion diagnostic."
-       },
-       {
-        "year": "2019",
-        "label": "Alpelisib with a PIK3CA test",
-        "detail": "First PI3K inhibitor approved for PIK3CA-mutant breast cancer with the therascreen test."
-       },
-       {
-        "year": "2021",
-        "label": "Asciminib",
-        "detail": "First allosteric (myristoyl-pocket) ABL inhibitor approved, including for T315I."
-       }
-      ]
-     },
-     "cite": [
-      1,
-      8,
-      15,
-      11,
-      14,
-      20,
-      7,
-      6
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "cloze",
-      "q": "A test that supplies information essential for the safe and effective use of a matching drug is called a ___ diagnostic.",
-      "accept": [
-       "companion"
+      "type": "mcq",
+      "q": "In the first phase 1 trial of imatinib, no maximum tolerated dose was found across 25–1000 mg per day, and side effects were minimal. What does this illustrate?",
+      "answer": 0,
+      "explanation": "Imatinib was well tolerated with no maximum tolerated dose identified, yet it had significant antileukaemic activity. Selectivity for BCR-ABL spares normal cells, unlike cytotoxic chemotherapy.",
+      "cite": [
+        2
       ],
-      "explanation": "The FDA defines a **companion diagnostic** as an in vitro device or imaging tool that provides information needed to use a corresponding therapeutic safely and effectively.",
-      "cite": [
-       23
+      "options": [
+        "A drug selective for a cancer-specific target can have a wide therapeutic window",
+        "The drug was inactive",
+        "Targeted drugs must be dosed at the maximum tolerated dose, like chemotherapy",
+        "BCR-ABL is not required by CML cells"
       ]
-     }
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "match",
-   "q": "Match each drug to its target.",
-   "pairs": [
-    [
-     "Imatinib",
-     "BCR-ABL (ATP site)"
-    ],
-    [
-     "Asciminib",
-     "ABL1 myristoyl pocket"
-    ],
-    [
-     "Osimertinib",
-     "EGFR, including T790M"
-    ],
-    [
-     "Crizotinib",
-     "ALK"
-    ],
-    [
-     "Palbociclib",
-     "CDK4/6"
-    ],
-    [
-     "Alpelisib",
-     "PI3Kα"
-    ]
-   ],
-   "explanation": "See each lesson: imatinib (BCR-ABL), asciminib (allosteric, myristoyl pocket), osimertinib (EGFR incl. T790M), crizotinib (ALK), palbociclib (CDK4/6), alpelisib (PI3Kα).",
-   "cite": [
-    1,
-    6,
-    10,
-    16,
-    18,
-    19
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "A CML patient's leukaemia acquires the T315I mutation. Which drug in this module has an FDA indication for chronic-phase CML with T315I?",
-   "options": [
-    "Imatinib",
-    "Asciminib",
-    "Vemurafenib",
-    "Alpelisib"
-   ],
-   "answer": 1,
-   "explanation": "The FDA's 2021 approval of asciminib includes adults with chronic-phase Ph+ CML carrying the T315I mutation.",
-   "cite": [
-    7
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Why do BRAF inhibitors alone cause squamous skin cancers, and what fixes much of this?",
-   "options": [
-    "They damage DNA; adding a PARP inhibitor",
-    "They paradoxically activate ERK in BRAF-normal cells via RAF dimers; adding a MEK inhibitor",
-    "They block p53; adding chemotherapy",
-    "They suppress the immune system; adding steroids"
-   ],
-   "answer": 1,
-   "explanation": "RAF inhibitors transactivate RAF dimers in wild-type BRAF cells. With dabrafenib plus trametinib (MEK), cutaneous squamous-cell carcinoma fell to 1%.",
-   "cite": [
-    12,
-    13
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Type II kinase inhibitors like imatinib bind the active, DFG-in conformation of the kinase.",
-   "answer": false,
-   "explanation": "False. Type I inhibitors bind the active (DFG-in) form; type II inhibitors such as imatinib bind an inactive DFG-out form.",
-   "cite": [
-    5,
-    4
-   ]
-  },
-  {
-   "type": "multi",
-   "q": "Which statements about EGFR-mutant lung cancer are supported? (Select all that apply)",
-   "options": [
-    "Activating mutations cluster around the ATP-binding pocket",
-    "Gefitinib beat chemotherapy in EGFR-mutant patients in IPASS",
-    "Osimertinib is irreversible and also inhibits T790M",
-    "Gefitinib is better than chemotherapy regardless of mutation status"
-   ],
-   "answers": [
-    0,
-    1,
-    2
-   ],
-   "explanation": "Lynch found mutations around the ATP pocket; IPASS favoured gefitinib only in mutation-positive disease; FLAURA describes osimertinib as irreversible and T790M-active.",
-   "cite": [
-    8,
-    9,
-    10
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Order these events in the history of targeted kinase therapy.",
-   "items": [
-    "Imatinib approved by the FDA",
-    "EGFR mutations linked to gefitinib response",
-    "EML4-ALK fusion discovered",
-    "BRAF V600 companion test approved with vemurafenib",
-    "Alpelisib approved with a PIK3CA test",
-    "Asciminib approved"
-   ],
-   "explanation": "2001, 2004, 2007, 2011, 2019, 2021.",
-   "cite": [
-    1,
-    8,
-    15,
-    14,
-    20,
-    7
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "A woman has HR-positive, HER2-negative metastatic breast cancer that progressed on an aromatase inhibitor; tissue testing finds a PIK3CA mutation. Which option is directly supported by a phase 3 trial in this setting?",
-   "options": [
-    "Alpelisib plus fulvestrant",
-    "Imatinib",
-    "Crizotinib",
-    "Vemurafenib"
-   ],
-   "answer": 0,
-   "explanation": "SOLAR-1 showed alpelisib plus fulvestrant improved progression-free survival (11.0 vs 5.7 months) in PIK3CA-mutated HR+/HER2- disease after endocrine therapy.",
-   "cite": [
-    19
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "The fusion gene found in some lung cancers by Soda et al. in 2007 is EML4-___.",
-   "accept": [
-    "ALK"
-   ],
-   "explanation": "A small inversion in chromosome 2p fuses EML4 to **ALK** (anaplastic lymphoma kinase).",
-   "cite": [
-    15
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "What is the most common severe (grade 3–4) side effect of palbociclib plus letrozole in PALOMA-2?",
-   "options": [
-    "Rash",
-    "Neutropenia",
-    "Hyperglycaemia",
-    "Skin squamous-cell carcinoma"
-   ],
-   "answer": 1,
-   "explanation": "Grade 3–4 neutropenia occurred in 66.4% of patients on palbociclib-letrozole vs 1.4% on placebo-letrozole.",
-   "cite": [
-    18
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "In the 2001 phase 1 trial, a maximum tolerated dose of STI571 (imatinib) was not identified.",
-   "answer": true,
-   "explanation": "True. Druker et al. reported minimal adverse effects and no maximal tolerated dose across 25–1000 mg per day.",
-   "cite": [
-    2
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "Imatinib FDA approval date",
-   "back": "10 May 2001 (CML).",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "Type I vs type II kinase inhibitor",
-   "back": "Type I binds active (DFG-in) kinase; type II binds inactive (DFG-out), e.g. imatinib.",
-   "cite": [
-    5,
-    4
-   ]
-  },
-  {
-   "front": "Asciminib binding site",
-   "back": "Myristoyl pocket of ABL1 (allosteric, not the ATP site).",
-   "cite": [
-    6
-   ]
-  },
-  {
-   "front": "Osimertinib",
-   "back": "Third-generation irreversible EGFR inhibitor active against sensitising and T790M mutations.",
-   "cite": [
-    10
-   ]
-  },
-  {
-   "front": "Why add a MEK inhibitor to a BRAF inhibitor?",
-   "back": "Better survival and fewer skin cancers; RAF inhibitors paradoxically activate ERK in BRAF-normal cells.",
-   "cite": [
-    12,
-    13
-   ]
-  },
-  {
-   "front": "EML4-ALK",
-   "back": "Lung cancer fusion kinase (chr 2p inversion); targeted by crizotinib.",
-   "cite": [
-    15,
-    16
-   ]
-  },
-  {
-   "front": "CDK4/6 inhibitors: approved setting",
-   "back": "HR+/HER2- metastatic breast cancer, with endocrine therapy.",
-   "cite": [
-    17
-   ]
-  },
-  {
-   "front": "Companion diagnostic",
-   "back": "A test or imaging tool giving information essential to use a matching drug safely and effectively.",
-   "cite": [
-    23
-   ]
-  },
-  {
-   "front": "PIK3CA mutation frequency in HR+/HER2- breast cancer",
-   "back": "About 40%.",
-   "cite": [
-    19
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Cohen MH, Williams G, Johnson JR, et al. (2002). Approval summary for imatinib mesylate capsules in the treatment of chronic myelogenous leukemia. Clinical Cancer Research 8(5):935-942.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/12006504/",
-   "doi": null,
-   "pmid": "12006504",
-   "type": "regulatory"
-  },
-  {
-   "id": 2,
-   "citation": "Druker BJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. New England Journal of Medicine 344(14):1031-1037.",
-   "url": "https://doi.org/10.1056/NEJM200104053441401",
-   "doi": "10.1056/NEJM200104053441401",
-   "pmid": "11287972",
-   "type": "primary"
-  },
-  {
-   "id": 3,
-   "citation": "Schindler T, et al. (2000). Structural mechanism for STI-571 inhibition of Abelson tyrosine kinase. Science 289(5486):1938-1942.",
-   "url": "https://doi.org/10.1126/science.289.5486.1938",
-   "doi": "10.1126/science.289.5486.1938",
-   "pmid": "10988075",
-   "type": "primary"
-  },
-  {
-   "id": 4,
-   "citation": "Liu Y, Gray NS. (2006). Rational design of inhibitors that bind to inactive kinase conformations. Nature Chemical Biology 2(7):358-364.",
-   "url": "https://doi.org/10.1038/nchembio799",
-   "doi": "10.1038/nchembio799",
-   "pmid": "16783341",
-   "type": "review"
-  },
-  {
-   "id": 5,
-   "citation": "Roskoski R Jr. (2016). Classification of small molecule protein kinase inhibitors based upon the structures of their drug-enzyme complexes. Pharmacological Research 103:26-48.",
-   "url": "https://doi.org/10.1016/j.phrs.2015.10.021",
-   "doi": "10.1016/j.phrs.2015.10.021",
-   "pmid": "26529477",
-   "type": "review"
-  },
-  {
-   "id": 6,
-   "citation": "Wylie AA, et al. (2017). The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1. Nature 543(7647):733-737.",
-   "url": "https://doi.org/10.1038/nature21702",
-   "doi": "10.1038/nature21702",
-   "pmid": "28329763",
-   "type": "primary"
-  },
-  {
-   "id": 7,
-   "citation": "US Food and Drug Administration. (2021). FDA approves asciminib for Philadelphia chromosome-positive chronic myeloid leukemia (29 October 2021).",
-   "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-asciminib-philadelphia-chromosome-positive-chronic-myeloid-leukemia",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 8,
-   "citation": "Lynch TJ, et al. (2004). Activating mutations in the epidermal growth factor receptor underlying responsiveness of non-small-cell lung cancer to gefitinib. New England Journal of Medicine 350(21):2129-2139.",
-   "url": "https://doi.org/10.1056/NEJMoa040938",
-   "doi": "10.1056/NEJMoa040938",
-   "pmid": "15118073",
-   "type": "primary"
-  },
-  {
-   "id": 9,
-   "citation": "Mok TS, et al. (2009). Gefitinib or carboplatin-paclitaxel in pulmonary adenocarcinoma (IPASS). New England Journal of Medicine 361(10):947-957.",
-   "url": "https://doi.org/10.1056/NEJMoa0810699",
-   "doi": "10.1056/NEJMoa0810699",
-   "pmid": "19692680",
-   "type": "primary"
-  },
-  {
-   "id": 10,
-   "citation": "Soria JC, et al. (2018). Osimertinib in untreated EGFR-mutated advanced non-small-cell lung cancer (FLAURA). New England Journal of Medicine 378(2):113-125.",
-   "url": "https://doi.org/10.1056/NEJMoa1713137",
-   "doi": "10.1056/NEJMoa1713137",
-   "pmid": "29151359",
-   "type": "primary"
-  },
-  {
-   "id": 11,
-   "citation": "Chapman PB, et al. (2011). Improved survival with vemurafenib in melanoma with BRAF V600E mutation (BRIM-3). New England Journal of Medicine 364(26):2507-2516.",
-   "url": "https://doi.org/10.1056/NEJMoa1103782",
-   "doi": "10.1056/NEJMoa1103782",
-   "pmid": "21639808",
-   "type": "primary"
-  },
-  {
-   "id": 12,
-   "citation": "Poulikakos PI, Zhang C, Bollag G, Shokat KM, Rosen N. (2010). RAF inhibitors transactivate RAF dimers and ERK signalling in cells with wild-type BRAF. Nature 464(7287):427-430.",
-   "url": "https://doi.org/10.1038/nature08902",
-   "doi": "10.1038/nature08902",
-   "pmid": "20179705",
-   "type": "primary"
-  },
-  {
-   "id": 13,
-   "citation": "Robert C, et al. (2015). Improved overall survival in melanoma with combined dabrafenib and trametinib. New England Journal of Medicine 372(1):30-39.",
-   "url": "https://doi.org/10.1056/NEJMoa1412690",
-   "doi": "10.1056/NEJMoa1412690",
-   "pmid": "25399551",
-   "type": "primary"
-  },
-  {
-   "id": 14,
-   "citation": "US FDA Premarket Approval database. P110020: cobas 4800 BRAF V600 Mutation Test (decision date 17 August 2011).",
-   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?id=P110020",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 15,
-   "citation": "Soda M, et al. (2007). Identification of the transforming EML4-ALK fusion gene in non-small-cell lung cancer. Nature 448(7153):561-566.",
-   "url": "https://doi.org/10.1038/nature05945",
-   "doi": "10.1038/nature05945",
-   "pmid": "17625570",
-   "type": "primary"
-  },
-  {
-   "id": 16,
-   "citation": "Kwak EL, et al. (2010). Anaplastic lymphoma kinase inhibition in non-small-cell lung cancer. New England Journal of Medicine 363(18):1693-1703.",
-   "url": "https://doi.org/10.1056/NEJMoa1006448",
-   "doi": "10.1056/NEJMoa1006448",
-   "pmid": "20979469",
-   "type": "primary"
-  },
-  {
-   "id": 17,
-   "citation": "Choo JR, Lee SC. (2018). CDK4-6 inhibitors in breast cancer: current status and future development. Expert Opinion on Drug Metabolism & Toxicology 14(11):1123-1138.",
-   "url": "https://doi.org/10.1080/17425255.2018.1541347",
-   "doi": "10.1080/17425255.2018.1541347",
-   "pmid": "30360668",
-   "type": "review"
-  },
-  {
-   "id": 18,
-   "citation": "Finn RS, et al. (2016). Palbociclib and letrozole in advanced breast cancer (PALOMA-2). New England Journal of Medicine 375(20):1925-1936.",
-   "url": "https://doi.org/10.1056/NEJMoa1607303",
-   "doi": "10.1056/NEJMoa1607303",
-   "pmid": "27959613",
-   "type": "primary"
-  },
-  {
-   "id": 19,
-   "citation": "André F, et al. (2019). Alpelisib for PIK3CA-mutated, hormone receptor-positive advanced breast cancer (SOLAR-1). New England Journal of Medicine 380(20):1929-1940.",
-   "url": "https://doi.org/10.1056/NEJMoa1813904",
-   "doi": "10.1056/NEJMoa1813904",
-   "pmid": "31091374",
-   "type": "primary"
-  },
-  {
-   "id": 20,
-   "citation": "US Food and Drug Administration. (2019). FDA approves alpelisib for metastatic breast cancer (24 May 2019).",
-   "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-alpelisib-metastatic-breast-cancer",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 21,
-   "citation": "Baselga J, et al. (2012). Everolimus in postmenopausal hormone-receptor-positive advanced breast cancer (BOLERO-2). New England Journal of Medicine 366(6):520-529.",
-   "url": "https://doi.org/10.1056/NEJMoa1109653",
-   "doi": "10.1056/NEJMoa1109653",
-   "pmid": "22149876",
-   "type": "primary"
-  },
-  {
-   "id": 22,
-   "citation": "Turner NC, et al. (2023). Capivasertib in hormone receptor-positive advanced breast cancer (CAPItello-291). New England Journal of Medicine 388(22):2058-2070.",
-   "url": "https://doi.org/10.1056/NEJMoa2214131",
-   "doi": "10.1056/NEJMoa2214131",
-   "pmid": "37256976",
-   "type": "primary"
-  },
-  {
-   "id": 23,
-   "citation": "US Food and Drug Administration. List of cleared or approved companion diagnostic devices (in vitro and imaging tools). Accessed December 2026.",
-   "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-cleared-or-approved-companion-diagnostic-devices-in-vitro-and-imaging-tools",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 25,
-   "citation": "Billard-Sandu C, Tao YG, Sablin MP, Dumitrescu G, Billard D, Deutsch E. (2020). CDK4/6 inhibitors in P16/HPV16-negative squamous cell carcinoma of the head and neck. European Archives of Oto-Rhino-Laryngology 277(5):1273-1280.",
-   "url": "https://doi.org/10.1007/s00405-020-05891-2",
-   "doi": "10.1007/s00405-020-05891-2",
-   "pmid": "32162057",
-   "type": "review"
-  }
- ]
+  ],
+  "flashcards": [
+    {
+      "front": "Imatinib FDA approval date",
+      "back": "10 May 2001 (CML).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Type I vs type II kinase inhibitor",
+      "back": "Type I binds active (DFG-in) kinase; type II binds inactive (DFG-out), e.g. imatinib.",
+      "cite": [
+        5,
+        4
+      ]
+    },
+    {
+      "front": "Asciminib binding site",
+      "back": "Myristoyl pocket of ABL1 (allosteric, not the ATP site).",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Osimertinib",
+      "back": "Third-generation irreversible EGFR inhibitor active against sensitising and T790M mutations.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "Why add a MEK inhibitor to a BRAF inhibitor?",
+      "back": "Better survival and fewer skin cancers; RAF inhibitors paradoxically activate ERK in BRAF-normal cells.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "front": "EML4-ALK",
+      "back": "Lung cancer fusion kinase (chr 2p inversion); targeted by crizotinib.",
+      "cite": [
+        15,
+        16
+      ]
+    },
+    {
+      "front": "CDK4/6 inhibitors: approved setting",
+      "back": "HR+/HER2- metastatic breast cancer, with endocrine therapy.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "front": "Companion diagnostic",
+      "back": "A test or imaging tool giving information essential to use a matching drug safely and effectively.",
+      "cite": [
+        23
+      ]
+    },
+    {
+      "front": "PIK3CA mutation frequency in HR+/HER2- breast cancer",
+      "back": "About 40%.",
+      "cite": [
+        19
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Cohen MH, Williams G, Johnson JR, et al. (2002). Approval summary for imatinib mesylate capsules in the treatment of chronic myelogenous leukemia. Clinical Cancer Research 8(5):935-942.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12006504/",
+      "doi": null,
+      "pmid": "12006504",
+      "type": "regulatory"
+    },
+    {
+      "id": 2,
+      "citation": "Druker BJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. New England Journal of Medicine 344(14):1031-1037.",
+      "url": "https://doi.org/10.1056/NEJM200104053441401",
+      "doi": "10.1056/NEJM200104053441401",
+      "pmid": "11287972",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Schindler T, et al. (2000). Structural mechanism for STI-571 inhibition of Abelson tyrosine kinase. Science 289(5486):1938-1942.",
+      "url": "https://doi.org/10.1126/science.289.5486.1938",
+      "doi": "10.1126/science.289.5486.1938",
+      "pmid": "10988075",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Liu Y, Gray NS. (2006). Rational design of inhibitors that bind to inactive kinase conformations. Nature Chemical Biology 2(7):358-364.",
+      "url": "https://doi.org/10.1038/nchembio799",
+      "doi": "10.1038/nchembio799",
+      "pmid": "16783341",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Roskoski R Jr. (2016). Classification of small molecule protein kinase inhibitors based upon the structures of their drug-enzyme complexes. Pharmacological Research 103:26-48.",
+      "url": "https://doi.org/10.1016/j.phrs.2015.10.021",
+      "doi": "10.1016/j.phrs.2015.10.021",
+      "pmid": "26529477",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Wylie AA, et al. (2017). The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1. Nature 543(7647):733-737.",
+      "url": "https://doi.org/10.1038/nature21702",
+      "doi": "10.1038/nature21702",
+      "pmid": "28329763",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "US Food and Drug Administration. (2021). FDA approves asciminib for Philadelphia chromosome-positive chronic myeloid leukemia (29 October 2021).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-asciminib-philadelphia-chromosome-positive-chronic-myeloid-leukemia",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 8,
+      "citation": "Lynch TJ, et al. (2004). Activating mutations in the epidermal growth factor receptor underlying responsiveness of non-small-cell lung cancer to gefitinib. New England Journal of Medicine 350(21):2129-2139.",
+      "url": "https://doi.org/10.1056/NEJMoa040938",
+      "doi": "10.1056/NEJMoa040938",
+      "pmid": "15118073",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Mok TS, et al. (2009). Gefitinib or carboplatin-paclitaxel in pulmonary adenocarcinoma (IPASS). New England Journal of Medicine 361(10):947-957.",
+      "url": "https://doi.org/10.1056/NEJMoa0810699",
+      "doi": "10.1056/NEJMoa0810699",
+      "pmid": "19692680",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Soria JC, et al. (2018). Osimertinib in untreated EGFR-mutated advanced non-small-cell lung cancer (FLAURA). New England Journal of Medicine 378(2):113-125.",
+      "url": "https://doi.org/10.1056/NEJMoa1713137",
+      "doi": "10.1056/NEJMoa1713137",
+      "pmid": "29151359",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Chapman PB, et al. (2011). Improved survival with vemurafenib in melanoma with BRAF V600E mutation (BRIM-3). New England Journal of Medicine 364(26):2507-2516.",
+      "url": "https://doi.org/10.1056/NEJMoa1103782",
+      "doi": "10.1056/NEJMoa1103782",
+      "pmid": "21639808",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Poulikakos PI, Zhang C, Bollag G, Shokat KM, Rosen N. (2010). RAF inhibitors transactivate RAF dimers and ERK signalling in cells with wild-type BRAF. Nature 464(7287):427-430.",
+      "url": "https://doi.org/10.1038/nature08902",
+      "doi": "10.1038/nature08902",
+      "pmid": "20179705",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Robert C, et al. (2015). Improved overall survival in melanoma with combined dabrafenib and trametinib. New England Journal of Medicine 372(1):30-39.",
+      "url": "https://doi.org/10.1056/NEJMoa1412690",
+      "doi": "10.1056/NEJMoa1412690",
+      "pmid": "25399551",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "US FDA Premarket Approval database. P110020: cobas 4800 BRAF V600 Mutation Test (decision date 17 August 2011).",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?id=P110020",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 15,
+      "citation": "Soda M, et al. (2007). Identification of the transforming EML4-ALK fusion gene in non-small-cell lung cancer. Nature 448(7153):561-566.",
+      "url": "https://doi.org/10.1038/nature05945",
+      "doi": "10.1038/nature05945",
+      "pmid": "17625570",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Kwak EL, et al. (2010). Anaplastic lymphoma kinase inhibition in non-small-cell lung cancer. New England Journal of Medicine 363(18):1693-1703.",
+      "url": "https://doi.org/10.1056/NEJMoa1006448",
+      "doi": "10.1056/NEJMoa1006448",
+      "pmid": "20979469",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "Choo JR, Lee SC. (2018). CDK4-6 inhibitors in breast cancer: current status and future development. Expert Opinion on Drug Metabolism & Toxicology 14(11):1123-1138.",
+      "url": "https://doi.org/10.1080/17425255.2018.1541347",
+      "doi": "10.1080/17425255.2018.1541347",
+      "pmid": "30360668",
+      "type": "review"
+    },
+    {
+      "id": 18,
+      "citation": "Finn RS, et al. (2016). Palbociclib and letrozole in advanced breast cancer (PALOMA-2). New England Journal of Medicine 375(20):1925-1936.",
+      "url": "https://doi.org/10.1056/NEJMoa1607303",
+      "doi": "10.1056/NEJMoa1607303",
+      "pmid": "27959613",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "André F, et al. (2019). Alpelisib for PIK3CA-mutated, hormone receptor-positive advanced breast cancer (SOLAR-1). New England Journal of Medicine 380(20):1929-1940.",
+      "url": "https://doi.org/10.1056/NEJMoa1813904",
+      "doi": "10.1056/NEJMoa1813904",
+      "pmid": "31091374",
+      "type": "primary"
+    },
+    {
+      "id": 20,
+      "citation": "US Food and Drug Administration. (2019). FDA approves alpelisib for metastatic breast cancer (24 May 2019).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-alpelisib-metastatic-breast-cancer",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 21,
+      "citation": "Baselga J, et al. (2012). Everolimus in postmenopausal hormone-receptor-positive advanced breast cancer (BOLERO-2). New England Journal of Medicine 366(6):520-529.",
+      "url": "https://doi.org/10.1056/NEJMoa1109653",
+      "doi": "10.1056/NEJMoa1109653",
+      "pmid": "22149876",
+      "type": "primary"
+    },
+    {
+      "id": 22,
+      "citation": "Turner NC, et al. (2023). Capivasertib in hormone receptor-positive advanced breast cancer (CAPItello-291). New England Journal of Medicine 388(22):2058-2070.",
+      "url": "https://doi.org/10.1056/NEJMoa2214131",
+      "doi": "10.1056/NEJMoa2214131",
+      "pmid": "37256976",
+      "type": "primary"
+    },
+    {
+      "id": 23,
+      "citation": "US Food and Drug Administration. List of cleared or approved companion diagnostic devices (in vitro and imaging tools). Accessed December 2026.",
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-cleared-or-approved-companion-diagnostic-devices-in-vitro-and-imaging-tools",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 25,
+      "citation": "Billard-Sandu C, Tao YG, Sablin MP, Dumitrescu G, Billard D, Deutsch E. (2020). CDK4/6 inhibitors in P16/HPV16-negative squamous cell carcinoma of the head and neck. European Archives of Oto-Rhino-Laryngology 277(5):1273-1280.",
+      "url": "https://doi.org/10.1007/s00405-020-05891-2",
+      "doi": "10.1007/s00405-020-05891-2",
+      "pmid": "32162057",
+      "type": "review"
+    }
+  ]
 }

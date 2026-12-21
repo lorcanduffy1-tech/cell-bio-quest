@@ -224,7 +224,17 @@
           "cite": [
             1,
             14
-          ]
+          ],
+          "predict": {
+            "type": "tf",
+            "q": "Prediction: Different N-glycans on the same protein can have completely different cores.",
+            "answer": false,
+            "explanation": "All N-glycans share the Man3GlcNAc2 pentasaccharide core attached to asparagine; it is the outer branches that vary.",
+            "cite": [
+              1,
+              14
+            ]
+          }
         },
         {
           "type": "text",
@@ -333,7 +343,7 @@
                 "GAG chains via a conserved tetrasaccharide linker"
               ]
             ],
-            "explanation": "See Moremen et al. (2012) Box 1 for N-, O-, glycolipid and GAG classes and Kinoshita (2020) for GPI anchoring.",
+            "explanation": "See the cited reviews for the N-, O-, glycolipid and GAG classes and for GPI anchoring.",
             "cite": [
               1,
               8
@@ -484,7 +494,7 @@
         },
         {
           "type": "pharma",
-          "md": "Drug makers exploit lectins directly. The liver's **asialoglycoprotein receptor (ASGPR)** binds glycoproteins whose terminal galactose is exposed. Attaching a multivalent **GalNAc** ligand to a small interfering RNA (**siRNA**) targets it to **hepatocytes**: Nair et al. (2014) showed robust liver gene silencing after subcutaneous dosing, and **tris-GalNAc** conjugates became the leading delivery platform for RNA interference (RNAi) drugs aimed at the liver.",
+          "md": "Drug makers exploit lectins directly. The liver's **asialoglycoprotein receptor (ASGPR)** binds glycoproteins whose terminal galactose is exposed. Attaching a multivalent **GalNAc** ligand to a small interfering RNA (**siRNA**) targets it to **hepatocytes**: a 2014 study showed robust liver gene silencing after subcutaneous dosing, and **tris-GalNAc** conjugates became the leading delivery platform for RNA interference (RNAi) drugs aimed at the liver.",
           "cite": [
             9,
             10,
@@ -512,7 +522,7 @@
               "Attach heparan sulfate so it binds the glycocalyx of every cell"
             ],
             "answer": 1,
-            "explanation": "Hepatocytes express the asialoglycoprotein receptor, which binds GalNAc; tris-GalNAc conjugates cause rapid endocytosis into hepatocytes (Nair 2014; Springer & Dowdy 2018).",
+            "explanation": "Hepatocytes express the asialoglycoprotein receptor, which binds GalNAc; tris-GalNAc conjugates cause rapid endocytosis into hepatocytes.",
             "cite": [
               10,
               11
@@ -577,7 +587,7 @@
       "type": "tf",
       "q": "About 200 glycosyltransferases are thought to contribute to mammalian glycan synthesis, out of roughly 700 proteins needed overall.",
       "answer": true,
-      "explanation": "Moremen et al. (2012) estimate ~700 proteins are required to generate the full diversity of mammalian glycans, of which ~200 are glycosyltransferases.",
+      "explanation": "A 2012 study estimate ~700 proteins are required to generate the full diversity of mammalian glycans, of which ~200 are glycosyltransferases.",
       "cite": [
         1
       ]
@@ -619,7 +629,7 @@
           "Hold glycoproteins in the ER while they fold"
         ]
       ],
-      "explanation": "Taylor & Drickamer (2019) describe selectin–sLeX binding, the ASGPR, and the ER lectin chaperones; Varki (2017) describes influenza haemagglutinin.",
+      "explanation": "A 2019 study describe selectin–sLeX binding, the ASGPR, and the ER lectin chaperones; a 2017 study describes influenza haemagglutinin.",
       "cite": [
         9,
         2
@@ -670,7 +680,7 @@
         1,
         3
       ],
-      "explanation": "Sialic acids are nine-carbon acidic sugars displayed at the outer ends of glycans (Schnaar 2014) and bound by influenza haemagglutinin (Varki 2017). Neu5Ac is a purple diamond; blue circles are glucose.",
+      "explanation": "Sialic acids are nine-carbon acidic sugars displayed at the outer ends of glycans and bound by influenza haemagglutinin. Neu5Ac is a purple diamond; blue circles are glucose.",
       "cite": [
         6,
         2,

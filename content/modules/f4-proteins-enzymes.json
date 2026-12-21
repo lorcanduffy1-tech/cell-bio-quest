@@ -1,617 +1,633 @@
 {
- "id": "f4-proteins-enzymes",
- "title": "Proteins and enzymes",
- "summary": "How chains of amino acids fold into working machines, how enzymes speed reactions, how to read Km and Vmax, and how drugs inhibit enzymes. Plus the chemical tags (phosphate, ubiquitin, sugars) that switch proteins on and off.",
- "objectives": [
-  "Describe amino acid structure, the peptide bond and the four levels of protein structure",
-  "Explain how enzymes lower activation energy, including active sites and induced fit",
-  "Interpret the Michaelis–Menten equation, Km, Vmax and kcat/Km",
-  "Predict how competitive, non-competitive, uncompetitive and irreversible inhibitors change Km and Vmax",
-  "Describe allostery and three major post-translational modifications: phosphorylation, ubiquitination and glycosylation"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "From amino acids to 3D shape",
-   "blocks": [
+  "id": "f4-proteins-enzymes",
+  "title": "Proteins and enzymes",
+  "summary": "How chains of amino acids fold into working machines, how enzymes speed reactions, how to read Km and Vmax, and how drugs inhibit enzymes. Plus the chemical tags (phosphate, ubiquitin, sugars) that switch proteins on and off.",
+  "objectives": [
+    "Describe amino acid structure, the peptide bond and the four levels of protein structure",
+    "Explain how enzymes lower activation energy, including active sites and induced fit",
+    "Interpret the Michaelis–Menten equation, Km, Vmax and kcat/Km",
+    "Predict how competitive, non-competitive, uncompetitive and irreversible inhibitors change Km and Vmax",
+    "Describe allostery and three major post-translational modifications: phosphorylation, ubiquitination and glycosylation"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "Proteins are built from **amino acids**. Each has a central alpha carbon bonded to an amino group, a carboxyl group, a hydrogen and a variable side chain (**R group**). There are 20 common amino acids, and the R group gives each its chemistry. Amino acids are joined by **peptide bonds** through dehydration synthesis to form a **polypeptide**; a protein is one or more functional polypeptides.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Structure is described in four levels. **Primary**: the amino-acid sequence. **Secondary**: local folds such as the α-helix and β-pleated sheet, held by hydrogen bonds. **Tertiary**: the overall 3D shape, set by interactions among R groups, including ionic bonds, hydrophobic interactions and disulfide bonds. **Quaternary**: how several polypeptide subunits fit together.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "steps",
-      "title": "Four levels of protein structure",
-      "steps": [
-       {
-        "label": "Primary",
-        "detail": "The sequence of amino acids, linked by peptide bonds"
-       },
-       {
-        "label": "Secondary",
-        "detail": "α-helices and β-pleated sheets held by hydrogen bonds"
-       },
-       {
-        "label": "Tertiary",
-        "detail": "Whole-chain 3D fold: ionic, hydrophobic and disulfide interactions between R groups"
-       },
-       {
-        "label": "Quaternary",
-        "detail": "Several polypeptide subunits assembled into one protein"
-       }
+      "id": "l1",
+      "title": "From amino acids to 3D shape",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Proteins are built from **amino acids**. Each has a central alpha carbon bonded to an amino group, a carboxyl group, a hydrogen and a variable side chain (**R group**). There are 20 common amino acids, and the R group gives each its chemistry. Amino acids are joined by **peptide bonds** through dehydration synthesis to form a **polypeptide**; a protein is one or more functional polypeptides.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Structure is described in four levels. **Primary**: the amino-acid sequence. **Secondary**: local folds such as the α-helix and β-pleated sheet, held by hydrogen bonds. **Tertiary**: the overall 3D shape, set by interactions among R groups, including ionic bonds, hydrophobic interactions and disulfide bonds. **Quaternary**: how several polypeptide subunits fit together.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Four levels of protein structure",
+            "steps": [
+              {
+                "label": "Primary",
+                "detail": "The sequence of amino acids, linked by peptide bonds"
+              },
+              {
+                "label": "Secondary",
+                "detail": "α-helices and β-pleated sheets held by hydrogen bonds"
+              },
+              {
+                "label": "Tertiary",
+                "detail": "Whole-chain 3D fold: ionic, hydrophobic and disulfide interactions between R groups"
+              },
+              {
+                "label": "Quaternary",
+                "detail": "Several polypeptide subunits assembled into one protein"
+              }
+            ]
+          },
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Shape is function, and a tiny sequence change can matter: in sickle-cell disease a single amino-acid substitution in haemoglobin's β chain changes its structure and function. Heat, pH or chemicals can **denature** a protein, disrupting its shape, sometimes reversibly and sometimes not (think of cooking an egg). Helper proteins called **chaperones** assist folding and prevent aggregation.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Sequence (primary) → local folds (secondary) → 3D fold (tertiary) → multi-subunit assembly (quaternary).",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A disulfide bond between two cysteine side chains far apart in the sequence mainly stabilises which level of structure?",
+            "options": [
+              "Primary",
+              "Secondary",
+              "Tertiary",
+              "None: disulfides only join separate proteins"
+            ],
+            "answer": 2,
+            "explanation": "Interactions between R groups, including disulfide bonds, shape the tertiary structure.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
-     },
-     "cite": [
-      1
-     ]
     },
     {
-     "type": "text",
-     "md": "Shape is function, and a tiny sequence change can matter: in sickle-cell disease a single amino-acid substitution in haemoglobin's β chain changes its structure and function. Heat, pH or chemicals can **denature** a protein, disrupting its shape, sometimes reversibly and sometimes not (think of cooking an egg). Helper proteins called **chaperones** assist folding and prevent aggregation.",
-     "cite": [
-      1
-     ]
+      "id": "l2",
+      "title": "Enzymes: nature's catalysts",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Enzymes** are protein catalysts that lower the **activation energy** of a reaction. They do not change the reaction's overall free energy (ΔG), so they cannot make an unfavourable reaction favourable; they only speed it up. Enzymes are not consumed by the reaction.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **substrate** binds the **active site**, a pocket whose amino-acid residues create a specific chemical environment, which is why enzymes are highly specific. The old lock-and-key idea has been replaced by **induced fit**: enzyme and substrate both shift shape on binding, which helps reach the transition state. Many enzymes need helpers: **cofactors** are inorganic ions such as Mg²⁺ or Zn²⁺, and **coenzymes** are organic molecules often derived from vitamins.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Because the active site depends on precise shape and charge, enzymes have an optimal temperature and pH. Outside that range substrate binding suffers, and high heat can denature the enzyme.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Enzymes lower activation energy but **do not change ΔG** or the equilibrium of a reaction.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "An enzyme can make a reaction with a positive ΔG (non-spontaneous) proceed spontaneously.",
+            "answer": false,
+            "explanation": "Enzymes lower the activation energy but do not change ΔG, so they do not change whether a reaction is spontaneous.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "keyfact",
-     "md": "Sequence (primary) → local folds (secondary) → 3D fold (tertiary) → multi-subunit assembly (quaternary).",
-     "cite": [
-      1
-     ]
+      "id": "l3",
+      "title": "Measuring enzymes: Michaelis–Menten kinetics",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "In 1913 Leonor Michaelis and Maud Menten, studying the enzyme invertase (which splits sucrose), showed that reaction rate is proportional to the concentration of the **enzyme–substrate (ES) complex**. As substrate increases, the rate rises along a hyperbola and levels off, because every enzyme molecule becomes busy.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In modern form, **v = Vmax·[S] / (Km + [S])**. **Vmax** is the maximum rate at saturating substrate and equals kcat × total enzyme concentration, so Vmax depends on how much enzyme is present. **Km** (the Michaelis constant) is the substrate concentration at which v = Vmax/2; Michaelis and Menten measured it as 16.7 mM for sucrose. **kcat** is the turnover number, and **kcat/Km** is the *specificity constant*, which many enzymologists regard as the most informative measure of enzyme efficiency.",
+          "cite": [
+            3,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "enzyme-kinetics",
+            "caption": "Drag the sliders: see how Vmax sets the plateau and Km sets the substrate concentration at half-maximal rate."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: you double the amount of enzyme but keep substrate the same. What happens to Vmax and Km?",
+            "options": [
+              "Vmax doubles; Km unchanged",
+              "Km doubles; Vmax unchanged",
+              "Both halve",
+              "Neither changes"
+            ],
+            "answer": 0,
+            "explanation": "Vmax depends on the total amount of enzyme; Km is a property of the enzyme–substrate pair and does not change with enzyme amount.",
+            "cite": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "In 1934 Lineweaver and Burk popularised the **double-reciprocal plot** (1/v against 1/[S]), which turns the hyperbola into a straight line. For decades it was the standard way to read Km and Vmax; today, rate data are usually fitted directly by computer.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "At **[S] = Km, v = ½Vmax**. Vmax scales with enzyme amount; kcat/Km measures catalytic efficiency.",
+          "cite": [
+            3,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "An enzyme has Km = 2 mM and Vmax = 100 μmol/min. At [S] = 2 mM the rate is ___ μmol/min.",
+            "accept": [
+              "50"
+            ],
+            "explanation": "When [S] = Km, v = Vmax × Km/(Km + Km) = Vmax/2 = 50.",
+            "cite": [
+              3
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "check",
-     "question": {
-      "type": "mcq",
-      "q": "A disulfide bond between two cysteine side chains far apart in the sequence mainly stabilises which level of structure?",
+      "id": "l4",
+      "title": "Switching enzymes off and on: inhibitors, allostery and PTMs",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **competitive inhibitor** resembles the substrate and blocks the active site; enough substrate can out-compete it, so **Vmax is unchanged but apparent Km rises**. A **non-competitive inhibitor** binds elsewhere and effectively removes a fraction of active enzyme, so **Vmax falls and Km is unchanged**; extra substrate cannot overcome it. An **uncompetitive inhibitor** binds only the enzyme–substrate complex and **lowers both Vmax and Km**. An **irreversible inhibitor** becomes covalently bound to the enzyme; penicillin, for example, covalently links to the bacterial enzyme D-D-transpeptidase.",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Inhibitor types at a glance",
+            "columns": [
+              "Type",
+              "Where it binds",
+              "Vmax",
+              "Apparent Km",
+              "Overcome by more substrate?"
+            ],
+            "rows": [
+              [
+                "Competitive",
+                "Active site (free enzyme)",
+                "Unchanged",
+                "Increases",
+                "Yes"
+              ],
+              [
+                "Non-competitive",
+                "Another (allosteric) site",
+                "Decreases",
+                "Unchanged",
+                "No"
+              ],
+              [
+                "Uncompetitive",
+                "Enzyme–substrate complex only",
+                "Decreases",
+                "Decreases",
+                "No"
+              ],
+              [
+                "Irreversible",
+                "Covalent bond to the enzyme",
+                "Decreases (enzyme lost)",
+                "n/a",
+                "No"
+              ]
+            ]
+          },
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Allosteric regulation** uses sites away from the active site: allosteric inhibitors lower substrate affinity and activators raise it. In **feedback inhibition**, a pathway's end product inhibits an early enzyme; for example, isoleucine inhibits threonine deaminase.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cells also tune proteins with **post-translational modifications (PTMs)**. Reversible **phosphorylation** by protein kinases is central to regulating most aspects of cell function. **Ubiquitination**, the covalent attachment of the small protein ubiquitin, marks many short-lived proteins for selective degradation and controls cell-cycle progression, signalling and transcription. **Glycosylation** adds sugar chains (glycans) that help protein folding and quality control and take part in many recognition events.",
+          "cite": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** many drugs are enzyme inhibitors, and the type of inhibition shapes how they behave at the doses given. Statins inhibit HMG-CoA reductase to lower cholesterol. **Covalent drugs** form a bond with their target; they have been successful therapies for various indications but are often avoided because of safety concerns, and *targeted* covalent inhibitors aim to keep the benefits while reducing risk.",
+          "cite": [
+            2,
+            9
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Competitive: **Km↑, Vmax same**. Non-competitive: **Vmax↓, Km same**. Uncompetitive: **both ↓**.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Adding a large excess of substrate fully restores the activity of an inhibited enzyme. The inhibitor is most likely…",
+            "options": [
+              "Competitive",
+              "Non-competitive",
+              "Uncompetitive",
+              "Irreversible"
+            ],
+            "answer": 0,
+            "explanation": "Only competitive inhibition is overcome by high substrate: Vmax is unchanged, only apparent Km rises.",
+            "cite": [
+              2,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "multi",
+      "q": "Which groups are bonded to the alpha carbon of every amino acid? (Select all that apply.)",
       "options": [
-       "Primary",
-       "Secondary",
-       "Tertiary",
-       "None: disulfides only join separate proteins"
+        "Amino group",
+        "Carboxyl group",
+        "Hydrogen atom",
+        "R group (side chain)",
+        "Phosphate group"
       ],
-      "answer": 2,
-      "explanation": "Interactions between R groups, including disulfide bonds, shape the tertiary structure.",
-      "cite": [
-       1
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "Enzymes: nature's catalysts",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**Enzymes** are protein catalysts that lower the **activation energy** of a reaction. They do not change the reaction's overall free energy (ΔG), so they cannot make an unfavourable reaction favourable; they only speed it up. Enzymes are not consumed by the reaction.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "text",
-     "md": "The **substrate** binds the **active site**, a pocket whose amino-acid residues create a specific chemical environment, which is why enzymes are highly specific. The old lock-and-key idea has been replaced by **induced fit**: enzyme and substrate both shift shape on binding, which helps reach the transition state. Many enzymes need helpers: **cofactors** are inorganic ions such as Mg²⁺ or Zn²⁺, and **coenzymes** are organic molecules often derived from vitamins.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Because the active site depends on precise shape and charge, enzymes have an optimal temperature and pH. Outside that range substrate binding suffers, and high heat can denature the enzyme.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Enzymes lower activation energy but **do not change ΔG** or the equilibrium of a reaction.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "tf",
-      "q": "An enzyme can make a reaction with a positive ΔG (non-spontaneous) proceed spontaneously.",
-      "answer": false,
-      "explanation": "Enzymes lower the activation energy but do not change ΔG, so they do not change whether a reaction is spontaneous.",
-      "cite": [
-       2
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "Measuring enzymes: Michaelis–Menten kinetics",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "In 1913 Leonor Michaelis and Maud Menten, studying the enzyme invertase (which splits sucrose), showed that reaction rate is proportional to the concentration of the **enzyme–substrate (ES) complex**. As substrate increases, the rate rises along a hyperbola and levels off, because every enzyme molecule becomes busy.",
-     "cite": [
-      3
-     ]
-    },
-    {
-     "type": "text",
-     "md": "In modern form, **v = Vmax·[S] / (Km + [S])**. **Vmax** is the maximum rate at saturating substrate and equals kcat × total enzyme concentration, so Vmax depends on how much enzyme is present. **Km** (the Michaelis constant) is the substrate concentration at which v = Vmax/2; Michaelis and Menten measured it as 16.7 mM for sucrose. **kcat** is the turnover number, and **kcat/Km** is the *specificity constant*, which many enzymologists regard as the most informative measure of enzyme efficiency.",
-     "cite": [
-      3,
-      5
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "enzyme-kinetics",
-      "caption": "Drag the sliders: see how Vmax sets the plateau and Km sets the substrate concentration at half-maximal rate."
-     }
-    },
-    {
-     "type": "text",
-     "md": "In 1934 Lineweaver and Burk popularised the **double-reciprocal plot** (1/v against 1/[S]), which turns the hyperbola into a straight line. For decades it was the standard way to read Km and Vmax; today, rate data are usually fitted directly by computer.",
-     "cite": [
-      3
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "At **[S] = Km, v = ½Vmax**. Vmax scales with enzyme amount; kcat/Km measures catalytic efficiency.",
-     "cite": [
-      3,
-      5
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "cloze",
-      "q": "An enzyme has Km = 2 mM and Vmax = 100 μmol/min. At [S] = 2 mM the rate is ___ μmol/min.",
-      "accept": [
-       "50"
+      "answers": [
+        0,
+        1,
+        2,
+        3
       ],
-      "explanation": "When [S] = Km, v = Vmax × Km/(Km + Km) = Vmax/2 = 50.",
+      "explanation": "The alpha carbon carries an amino group, a carboxyl group, a hydrogen and a variable R group. Phosphate is not part of the basic amino-acid structure (it can be added later as a PTM).",
       "cite": [
-       3
+        1
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "Switching enzymes off and on: inhibitors, allostery and PTMs",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "A **competitive inhibitor** resembles the substrate and blocks the active site; enough substrate can out-compete it, so **Vmax is unchanged but apparent Km rises**. A **non-competitive inhibitor** binds elsewhere and effectively removes a fraction of active enzyme, so **Vmax falls and Km is unchanged**; extra substrate cannot overcome it. An **uncompetitive inhibitor** binds only the enzyme–substrate complex and **lowers both Vmax and Km**. An **irreversible inhibitor** becomes covalently bound to the enzyme; penicillin, for example, covalently links to the bacterial enzyme D-D-transpeptidase.",
-     "cite": [
-      2,
-      5
-     ]
     },
     {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Inhibitor types at a glance",
-      "columns": [
-       "Type",
-       "Where it binds",
-       "Vmax",
-       "Apparent Km",
-       "Overcome by more substrate?"
+      "type": "match",
+      "q": "Match each level of protein structure to what defines it.",
+      "pairs": [
+        [
+          "Primary",
+          "Amino-acid sequence"
+        ],
+        [
+          "Secondary",
+          "α-helices and β-sheets (hydrogen bonds)"
+        ],
+        [
+          "Tertiary",
+          "Overall 3D fold from R-group interactions"
+        ],
+        [
+          "Quaternary",
+          "Arrangement of multiple subunits"
+        ]
       ],
-      "rows": [
-       [
-        "Competitive",
-        "Active site (free enzyme)",
-        "Unchanged",
-        "Increases",
-        "Yes"
-       ],
-       [
-        "Non-competitive",
-        "Another (allosteric) site",
-        "Decreases",
-        "Unchanged",
-        "No"
-       ],
-       [
-        "Uncompetitive",
-        "Enzyme–substrate complex only",
-        "Decreases",
-        "Decreases",
-        "No"
-       ],
-       [
-        "Irreversible",
-        "Covalent bond to the enzyme",
-        "Decreases (enzyme lost)",
-        "n/a",
-        "No"
-       ]
+      "explanation": "These are the four classical levels of protein structure.",
+      "cite": [
+        1
       ]
-     },
-     "cite": [
-      2,
-      5
-     ]
     },
     {
-     "type": "text",
-     "md": "**Allosteric regulation** uses sites away from the active site: allosteric inhibitors lower substrate affinity and activators raise it. In **feedback inhibition**, a pathway's end product inhibits an early enzyme; for example, isoleucine inhibits threonine deaminase.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Cells also tune proteins with **post-translational modifications (PTMs)**. Reversible **phosphorylation** by protein kinases is central to regulating most aspects of cell function. **Ubiquitination**, the covalent attachment of the small protein ubiquitin, marks many short-lived proteins for selective degradation and controls cell-cycle progression, signalling and transcription. **Glycosylation** adds sugar chains (glycans) that help protein folding and quality control and take part in many recognition events.",
-     "cite": [
-      6,
-      7,
-      8
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** many drugs are enzyme inhibitors, and the type of inhibition shapes how they behave at the doses given. Statins inhibit HMG-CoA reductase to lower cholesterol. **Covalent drugs** form a bond with their target; they have been successful therapies for various indications but are often avoided because of safety concerns, and *targeted* covalent inhibitors aim to keep the benefits while reducing risk.",
-     "cite": [
-      2,
-      9
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Competitive: **Km↑, Vmax same**. Non-competitive: **Vmax↓, Km same**. Uncompetitive: **both ↓**.",
-     "cite": [
-      5
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "Adding a large excess of substrate fully restores the activity of an inhibited enzyme. The inhibitor is most likely…",
+      "q": "Why does an enzyme's reaction rate level off (saturate) at high substrate concentration?",
       "options": [
-       "Competitive",
-       "Non-competitive",
-       "Uncompetitive",
-       "Irreversible"
+        "The rate is proportional to the enzyme–substrate (ES) complex, and once nearly all enzyme is bound, ES cannot rise further",
+        "Excess substrate destroys the enzyme",
+        "The temperature falls",
+        "Product converts back to substrate"
       ],
       "answer": 0,
-      "explanation": "Only competitive inhibition is overcome by high substrate: Vmax is unchanged, only apparent Km rises.",
+      "explanation": "Michaelis and Menten showed the rate is proportional to the concentration of the ES complex. When almost all enzyme is occupied, adding substrate cannot raise ES further, so the rate approaches Vmax. This gives the hyperbolic Michaelis–Menten curve.",
       "cite": [
-       2,
-       5
+        3
       ]
-     }
+    },
+    {
+      "type": "mcq",
+      "q": "You double the amount of enzyme in an assay but keep everything else the same. What happens?",
+      "options": [
+        "Vmax doubles; Km unchanged",
+        "Km doubles; Vmax unchanged",
+        "Both halve",
+        "Neither changes"
+      ],
+      "answer": 0,
+      "explanation": "Vmax = kcat × enzyme concentration, so it depends on enzyme amount; Km is a constant for a given enzyme.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order how these enzyme-kinetics ideas built on each other.",
+      "items": [
+        "Michaelis and Menten publish their invertase kinetics",
+        "Briggs and Haldane introduce the steady-state approximation",
+        "Lineweaver and Burk popularise the double-reciprocal plot"
+      ],
+      "explanation": "Michaelis–Menten assumed rapid-equilibrium substrate binding; Briggs–Haldane justified initial-rate analysis with the steady-state approximation; Lineweaver–Burk made the linear double-reciprocal plot standard.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A non-competitive inhibitor lowers Vmax, and adding more substrate cannot overcome it.",
+      "answer": true,
+      "explanation": "It binds a site other than the active site and removes a fraction of active enzyme: Vmax falls and high substrate does not rescue it.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Penicillin permanently disables bacterial D-D-transpeptidase. Which kind of inhibitor is it?",
+      "options": [
+        "Competitive",
+        "Uncompetitive",
+        "Irreversible (covalent)",
+        "Allosteric activator"
+      ],
+      "answer": 2,
+      "explanation": "Penicillin becomes covalently linked to the enzyme, which makes it an irreversible (suicide) inhibitor.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Covalent attachment of the small protein ___ targets many short-lived proteins for selective degradation.",
+      "accept": [
+        "ubiquitin"
+      ],
+      "explanation": "The ubiquitin system carries out selective degradation of many short-lived proteins.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Isoleucine inhibits threonine deaminase, the first enzyme in its own synthesis pathway. This is an example of…",
+      "options": [
+        "Competitive inhibition by substrate",
+        "Feedback inhibition",
+        "Denaturation",
+        "Covalent modification"
+      ],
+      "answer": 1,
+      "explanation": "The end product of a pathway inhibiting an upstream enzyme is feedback inhibition, usually via an allosteric site.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each post-translational modification to its role.",
+      "pairs": [
+        [
+          "Phosphorylation",
+          "Reversible switch regulating most cell functions"
+        ],
+        [
+          "Ubiquitination",
+          "Tags proteins for selective degradation"
+        ],
+        [
+          "Glycosylation",
+          "Sugar chains aiding folding, quality control and recognition"
+        ]
+      ],
+      "explanation": "These three PTMs recur throughout signalling, protein turnover and glycobiology.",
+      "cite": [
+        6,
+        7,
+        8
+      ]
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "multi",
-   "q": "Which groups are bonded to the alpha carbon of every amino acid? (Select all that apply.)",
-   "options": [
-    "Amino group",
-    "Carboxyl group",
-    "Hydrogen atom",
-    "R group (side chain)",
-    "Phosphate group"
-   ],
-   "answers": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "explanation": "The alpha carbon carries an amino group, a carboxyl group, a hydrogen and a variable R group. Phosphate is not part of the basic amino-acid structure (it can be added later as a PTM).",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match each level of protein structure to what defines it.",
-   "pairs": [
-    [
-     "Primary",
-     "Amino-acid sequence"
-    ],
-    [
-     "Secondary",
-     "α-helices and β-sheets (hydrogen bonds)"
-    ],
-    [
-     "Tertiary",
-     "Overall 3D fold from R-group interactions"
-    ],
-    [
-     "Quaternary",
-     "Arrangement of multiple subunits"
-    ]
-   ],
-   "explanation": "These are the four classical levels of protein structure.",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Michaelis and Menten's key insight (1913) was that the reaction rate is proportional to…",
-   "options": [
-    "The concentration of free enzyme",
-    "The concentration of the enzyme–substrate complex",
-    "Temperature alone",
-    "The concentration of product"
-   ],
-   "answer": 1,
-   "explanation": "They showed the rate is proportional to the ES complex concentration, giving the hyperbolic Michaelis–Menten equation.",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "You double the amount of enzyme in an assay but keep everything else the same. What happens?",
-   "options": [
-    "Vmax doubles; Km unchanged",
-    "Km doubles; Vmax unchanged",
-    "Both halve",
-    "Neither changes"
-   ],
-   "answer": 0,
-   "explanation": "Vmax = kcat × enzyme concentration, so it depends on enzyme amount; Km is a constant for a given enzyme.",
-   "cite": [
-    3,
-    5
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Put these milestones in enzyme kinetics in chronological order.",
-   "items": [
-    "Michaelis and Menten publish their invertase kinetics (1913)",
-    "Briggs and Haldane introduce the steady-state approximation (1925)",
-    "Lineweaver and Burk popularise the double-reciprocal plot (1934)"
-   ],
-   "explanation": "Michaelis–Menten (1913) assumed rapid-equilibrium substrate binding; Briggs–Haldane (1925) justified initial-rate analysis with the steady-state approximation; Lineweaver–Burk (1934) made the linear double-reciprocal plot standard.",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "A non-competitive inhibitor lowers Vmax, and adding more substrate cannot overcome it.",
-   "answer": true,
-   "explanation": "It binds a site other than the active site and removes a fraction of active enzyme: Vmax falls and high substrate does not rescue it.",
-   "cite": [
-    2,
-    5
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Penicillin permanently disables bacterial D-D-transpeptidase. Which kind of inhibitor is it?",
-   "options": [
-    "Competitive",
-    "Uncompetitive",
-    "Irreversible (covalent)",
-    "Allosteric activator"
-   ],
-   "answer": 2,
-   "explanation": "Penicillin becomes covalently linked to the enzyme, which makes it an irreversible (suicide) inhibitor.",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "Covalent attachment of the small protein ___ targets many short-lived proteins for selective degradation.",
-   "accept": [
-    "ubiquitin"
-   ],
-   "explanation": "The ubiquitin system carries out selective degradation of many short-lived proteins.",
-   "cite": [
-    7
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Isoleucine inhibits threonine deaminase, the first enzyme in its own synthesis pathway. This is an example of…",
-   "options": [
-    "Competitive inhibition by substrate",
-    "Feedback inhibition",
-    "Denaturation",
-    "Covalent modification"
-   ],
-   "answer": 1,
-   "explanation": "The end product of a pathway inhibiting an upstream enzyme is feedback inhibition, usually via an allosteric site.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match each post-translational modification to its role.",
-   "pairs": [
-    [
-     "Phosphorylation",
-     "Reversible switch regulating most cell functions"
-    ],
-    [
-     "Ubiquitination",
-     "Tags proteins for selective degradation"
-    ],
-    [
-     "Glycosylation",
-     "Sugar chains aiding folding, quality control and recognition"
-    ]
-   ],
-   "explanation": "These three PTMs recur throughout signalling, protein turnover and glycobiology.",
-   "cite": [
-    6,
-    7,
-    8
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "Peptide bond",
-   "back": "Covalent bond joining amino acids, formed by dehydration synthesis",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "Chaperones",
-   "back": "Helper proteins that assist folding and prevent aggregation",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "Induced fit",
-   "back": "Enzyme and substrate both change shape on binding, helping reach the transition state",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Michaelis–Menten equation",
-   "back": "v = Vmax[S]/(Km + [S])",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "front": "Km",
-   "back": "Substrate concentration giving half-maximal rate (Vmax/2); constant for a given enzyme",
-   "cite": [
-    3,
-    5
-   ]
-  },
-  {
-   "front": "Specificity constant",
-   "back": "kcat/Km: the key measure of enzyme efficiency and specificity",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "front": "Competitive vs non-competitive inhibition",
-   "back": "Competitive: Km↑, Vmax same, overcome by substrate. Non-competitive: Vmax↓, Km same.",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "front": "Uncompetitive inhibition",
-   "back": "Binds ES complex only; lowers both Vmax and Km",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "front": "Cofactor vs coenzyme",
-   "back": "Cofactor: inorganic ion (Mg²⁺, Zn²⁺). Coenzyme: organic, often vitamin-derived.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Covalent drugs",
-   "back": "Form a bond with their target; successful but historically avoided for safety; targeted covalent inhibitors aim to reduce risk",
-   "cite": [
-    9
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.4: Proteins.",
-   "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 2,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 6.5: Enzymes.",
-   "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 3,
-   "citation": "Johnson KA, Goody RS. (2011). The original Michaelis constant: translation of the 1913 Michaelis–Menten paper. Biochemistry 50(39):8264–8269.",
-   "url": "https://doi.org/10.1021/bi201284u",
-   "doi": "10.1021/bi201284u",
-   "pmid": "21888353",
-   "type": "review"
-  },
-  {
-   "id": 5,
-   "citation": "Ahern K, Rajagopal I. Biochemistry Free and Easy. Biology LibreTexts. Section 4.11: Enzyme Inhibition.",
-   "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Book%3A_Biochemistry_Free_and_Easy_(Ahern_and_Rajagopal)/04%3A_Catalysis/4.11%3A_Enzyme_Inhibition",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 6,
-   "citation": "Cohen P. (2002). The origins of protein phosphorylation. Nat Cell Biol 4(5):E127–E130.",
-   "url": "https://doi.org/10.1038/ncb0502-e127",
-   "doi": "10.1038/ncb0502-e127",
-   "pmid": "11988757",
-   "type": "review"
-  },
-  {
-   "id": 7,
-   "citation": "Hershko A, Ciechanover A. (1998). The ubiquitin system. Annu Rev Biochem 67:425–479.",
-   "url": "https://doi.org/10.1146/annurev.biochem.67.1.425",
-   "doi": "10.1146/annurev.biochem.67.1.425",
-   "pmid": "9759494",
-   "type": "review"
-  },
-  {
-   "id": 8,
-   "citation": "Moremen KW, Tiemeyer M, Nairn AV. (2012). Vertebrate protein glycosylation: diversity, synthesis and function. Nat Rev Mol Cell Biol 13(7):448–462.",
-   "url": "https://doi.org/10.1038/nrm3383",
-   "doi": "10.1038/nrm3383",
-   "pmid": "22722607",
-   "type": "review"
-  },
-  {
-   "id": 9,
-   "citation": "Singh J, Petter RC, Baillie TA, Whitty A. (2011). The resurgence of covalent drugs. Nat Rev Drug Discov 10(4):307–317.",
-   "url": "https://doi.org/10.1038/nrd3410",
-   "doi": "10.1038/nrd3410",
-   "pmid": "21455239",
-   "type": "review"
-  }
- ]
+  ],
+  "flashcards": [
+    {
+      "front": "Peptide bond",
+      "back": "Covalent bond joining amino acids, formed by dehydration synthesis",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Chaperones",
+      "back": "Helper proteins that assist folding and prevent aggregation",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Induced fit",
+      "back": "Enzyme and substrate both change shape on binding, helping reach the transition state",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Michaelis–Menten equation",
+      "back": "v = Vmax[S]/(Km + [S])",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Km",
+      "back": "Substrate concentration giving half-maximal rate (Vmax/2); constant for a given enzyme",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "front": "Specificity constant",
+      "back": "kcat/Km: the key measure of enzyme efficiency and specificity",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Competitive vs non-competitive inhibition",
+      "back": "Competitive: Km↑, Vmax same, overcome by substrate. Non-competitive: Vmax↓, Km same.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Uncompetitive inhibition",
+      "back": "Binds ES complex only; lowers both Vmax and Km",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Cofactor vs coenzyme",
+      "back": "Cofactor: inorganic ion (Mg²⁺, Zn²⁺). Coenzyme: organic, often vitamin-derived.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Covalent drugs",
+      "back": "Form a bond with their target; successful but historically avoided for safety; targeted covalent inhibitors aim to reduce risk",
+      "cite": [
+        9
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.4: Proteins.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 6.5: Enzymes.",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Johnson KA, Goody RS. (2011). The original Michaelis constant: translation of the 1913 Michaelis–Menten paper. Biochemistry 50(39):8264–8269.",
+      "url": "https://doi.org/10.1021/bi201284u",
+      "doi": "10.1021/bi201284u",
+      "pmid": "21888353",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Ahern K, Rajagopal I. Biochemistry Free and Easy. Biology LibreTexts. Section 4.11: Enzyme Inhibition.",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Book%3A_Biochemistry_Free_and_Easy_(Ahern_and_Rajagopal)/04%3A_Catalysis/4.11%3A_Enzyme_Inhibition",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 6,
+      "citation": "Cohen P. (2002). The origins of protein phosphorylation. Nat Cell Biol 4(5):E127–E130.",
+      "url": "https://doi.org/10.1038/ncb0502-e127",
+      "doi": "10.1038/ncb0502-e127",
+      "pmid": "11988757",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Hershko A, Ciechanover A. (1998). The ubiquitin system. Annu Rev Biochem 67:425–479.",
+      "url": "https://doi.org/10.1146/annurev.biochem.67.1.425",
+      "doi": "10.1146/annurev.biochem.67.1.425",
+      "pmid": "9759494",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Moremen KW, Tiemeyer M, Nairn AV. (2012). Vertebrate protein glycosylation: diversity, synthesis and function. Nat Rev Mol Cell Biol 13(7):448–462.",
+      "url": "https://doi.org/10.1038/nrm3383",
+      "doi": "10.1038/nrm3383",
+      "pmid": "22722607",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Singh J, Petter RC, Baillie TA, Whitty A. (2011). The resurgence of covalent drugs. Nat Rev Drug Discov 10(4):307–317.",
+      "url": "https://doi.org/10.1038/nrd3410",
+      "doi": "10.1038/nrd3410",
+      "pmid": "21455239",
+      "type": "review"
+    }
+  ]
 }

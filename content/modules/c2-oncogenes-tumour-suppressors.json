@@ -14,116 +14,799 @@
       "id": "l1",
       "title": "Oncogenes: the stuck accelerator",
       "blocks": [
-        { "type": "text", "md": "A **proto-oncogene** is a normal gene that promotes growth, typically a component of the signalling pathways you met earlier. When it is altered so that it is overactive, it becomes an **oncogene**. Mutant oncogenes act **dominantly**: their effect can be seen when they are introduced into non-malignant cells, because one altered copy is enough to push the accelerator.", "cite": [2] },
-        { "type": "text", "md": "**Point mutation.** The three RAS proteins (HRAS, KRAS, NRAS) promote cancer when mutationally activated at **codon 12, 13 or 61**, and **KRAS** mutations are far more frequent in cancer than the other isoforms. Oncogenic mutations **impair GTP hydrolysis**, so RAS stays in its active, GTP-bound state and keeps signalling.", "cite": [3, 17] },
-        { "type": "text", "md": "**Amplification.** Extra copies of a gene raise the amount of protein. Slamon and colleagues found the **HER-2/neu** gene amplified from 2- to more than 20-fold in **30% of 189 primary breast cancers**, and amplification predicted shorter survival and earlier relapse.", "cite": [4] },
-        { "type": "text", "md": "**Chromosomal translocation.** In 1973 Janet Rowley reported a consistent chromosomal abnormality in chronic myeloid leukaemia (CML). It is the Philadelphia translocation **t(9;22)**, which moves the **c-abl** gene from chromosome 9 onto chromosome 22, producing the **BCR-ABL** fusion, a constitutively activated tyrosine kinase that causes CML. In Burkitt lymphoma, translocations move the **c-myc** region of chromosome 8 next to chromosome 2, 14 or 22.", "cite": [6, 7, 8, 9] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Three ways to activate an oncogene", "columns": ["Mechanism", "Classic example", "Consequence"], "rows": [
-          ["Point mutation", "KRAS at codon 12, 13 or 61", "RAS cannot hydrolyse GTP, stays 'on'"],
-          ["Gene amplification", "HER2 (2- to >20-fold in ~30% of breast cancers studied)", "Too much receptor protein"],
-          ["Translocation", "t(9;22) BCR-ABL in CML; MYC in Burkitt lymphoma", "Fusion kinase always active, or a gene driven by the wrong control elements"]
-        ] }, "cite": [3, 4, 7, 9] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "rtk-cascade", "caption": "HER2 sits at the top of a receptor tyrosine kinase cascade and RAS in the middle: amplify the receptor or lock RAS 'on' and the growth signal never stops." } },
-        { "type": "keyfact", "md": "Oncogenes are activated by **point mutation** (KRAS codon 12/13/61), **amplification** (HER2) or **translocation** (BCR-ABL, t(9;22)). One altered copy is enough: they act dominantly.", "cite": [2, 3, 4, 7] },
-        { "type": "check", "question": { "type": "match", "q": "Match each oncogene to how it is usually activated.", "pairs": [["KRAS", "Point mutation"], ["HER2 in breast cancer", "Gene amplification"], ["ABL in CML", "Translocation creating BCR-ABL"], ["MYC in Burkitt lymphoma", "Translocation involving chromosome 8"]], "explanation": "Prior et al. (RAS codons), Slamon et al. (HER2 amplification), de Klein et al. (c-abl moved to the Philadelphia chromosome) and Dalla-Favera et al. (c-myc on the translocated region of chromosome 8).", "cite": [3, 4, 7, 9] } }
+        {
+          "type": "text",
+          "md": "A **proto-oncogene** is a normal gene that promotes growth, typically a component of the signalling pathways you met earlier. When it is altered so that it is overactive, it becomes an **oncogene**. Mutant oncogenes act **dominantly**: their effect can be seen when they are introduced into non-malignant cells, because one altered copy is enough to push the accelerator.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Point mutation.** The three RAS proteins (HRAS, KRAS, NRAS) promote cancer when mutationally activated at **codon 12, 13 or 61**, and **KRAS** mutations are far more frequent in cancer than the other isoforms. Oncogenic mutations **impair GTP hydrolysis**, so RAS stays in its active, GTP-bound state and keeps signalling.",
+          "cite": [
+            3,
+            17
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Amplification.** Extra copies of a gene raise the amount of protein. Slamon and colleagues found the **HER-2/neu** gene amplified from 2- to more than 20-fold in **30% of 189 primary breast cancers**, and amplification predicted shorter survival and earlier relapse.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Chromosomal translocation.** In 1973 Janet Rowley reported a consistent chromosomal abnormality in chronic myeloid leukaemia (CML). It is the Philadelphia translocation **t(9;22)**, which moves the **c-abl** gene from chromosome 9 onto chromosome 22, producing the **BCR-ABL** fusion, a constitutively activated tyrosine kinase that causes CML. In Burkitt lymphoma, translocations move the **c-myc** region of chromosome 8 next to chromosome 2, 14 or 22.",
+          "cite": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three ways to activate an oncogene",
+            "columns": [
+              "Mechanism",
+              "Classic example",
+              "Consequence"
+            ],
+            "rows": [
+              [
+                "Point mutation",
+                "KRAS at codon 12, 13 or 61",
+                "RAS cannot hydrolyse GTP, stays 'on'"
+              ],
+              [
+                "Gene amplification",
+                "HER2 (2- to >20-fold in ~30% of breast cancers studied)",
+                "Too much receptor protein"
+              ],
+              [
+                "Translocation",
+                "t(9;22) BCR-ABL in CML; MYC in Burkitt lymphoma",
+                "Fusion kinase always active, or a gene driven by the wrong control elements"
+              ]
+            ]
+          },
+          "cite": [
+            3,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "rtk-cascade",
+            "caption": "HER2 sits at the top of a receptor tyrosine kinase cascade and RAS in the middle: amplify the receptor or lock RAS 'on' and the growth signal never stops."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour has KRAS locked in its GTP-bound 'on' state. Will an antibody that blocks the receptor at the top of the cascade stop the growth signal?",
+            "options": [
+              "Yes, blocking the receptor always stops the cascade",
+              "No, because the signal is already switched on below the receptor",
+              "Only if HER2 is amplified",
+              "Yes, because RAS needs the receptor to stay on"
+            ],
+            "answer": 1,
+            "explanation": "If RAS is locked on, signalling continues from RAS downward regardless of the receptor, so an upstream block has little effect.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "Oncogenes are activated by **point mutation** (KRAS codon 12/13/61), **amplification** (HER2) or **translocation** (BCR-ABL, t(9;22)). One altered copy is enough: they act dominantly.",
+          "cite": [
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each oncogene to how it is usually activated.",
+            "pairs": [
+              [
+                "KRAS",
+                "Point mutation"
+              ],
+              [
+                "HER2 in breast cancer",
+                "Gene amplification"
+              ],
+              [
+                "ABL in CML",
+                "Translocation creating BCR-ABL"
+              ],
+              [
+                "MYC in Burkitt lymphoma",
+                "Translocation involving chromosome 8"
+              ]
+            ],
+            "explanation": "KRAS is activated by point mutations (codons 12, 13, 61); HER2 by gene amplification; ABL by the Philadelphia translocation that creates BCR-ABL; MYC in Burkitt lymphoma by translocation of chromosome 8.",
+            "cite": [
+              3,
+              4,
+              7,
+              9
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "Tumour suppressors and Knudson's two hits",
       "blocks": [
-        { "type": "text", "md": "Studying 48 cases of **retinoblastoma**, a childhood eye cancer, Alfred Knudson proposed in 1971 that it is caused by **two mutational events**. In the inherited form, one mutation is inherited through the germline and the second occurs in a somatic cell; in the non-hereditary form, both occur somatically. Carriers of the first hit develop, on average, three tumours, which explains why inherited cases are often bilateral.", "cite": [1] },
-        { "type": "text", "md": "The gene was cloned in 1986 at chromosome band **13q14** (*RB1*). Its tumour-predisposing mutations are **recessive**: each of the two hits causes loss of function of one of the two copies, and no RB transcript was found in retinoblastomas. This is the defining logic of a **tumour suppressor**: you must lose both brakes before the car runs away.", "cite": [2] },
-        { "type": "visual", "visual": { "kind": "steps", "title": "Knudson's two-hit model", "steps": [
-          { "label": "Hereditary case: hit 1 inherited", "detail": "Every cell already carries one mutant RB1 copy." },
-          { "label": "Hereditary case: hit 2 somatic", "detail": "Only one further somatic event is needed, so tumours are frequent, early and often in both eyes." },
-          { "label": "Sporadic case: hit 1 somatic", "detail": "A single retinal cell must acquire the first mutation..." },
-          { "label": "Sporadic case: hit 2 somatic", "detail": "...and then the second in the same lineage, so tumours are rarer and usually single." }
-        ] }, "cite": [1, 2] },
-        { "type": "text", "md": "Forty years later, Berger, Knudson and Pandolfi proposed a **continuum model**: even **partial inactivation** of a tumour suppressor can critically contribute to cancer. When losing just one copy is enough to cause a phenotype, the gene is called **haploinsufficient**. PTEN is a clear example: even a subtle decrease in PTEN levels or activity raises cancer susceptibility.", "cite": [11, 21] },
-        { "type": "keyfact", "md": "Classic tumour suppressors need **two hits** (Knudson 1971), but the **continuum model** shows partial loss, i.e. **haploinsufficiency**, can also promote cancer (Berger et al. 2011).", "cite": [1, 11] },
-        { "type": "check", "question": { "type": "mcq", "q": "Why do children who inherit one mutant RB1 allele often develop tumours in both eyes?", "options": ["Because the inherited mutation is dominant-active like an oncogene", "Because every retinal cell already has the first hit, so only one more somatic event is needed", "Because retinoblastoma is caused by a virus", "Because RB1 is located on the X chromosome"], "answer": 1, "explanation": "Knudson's model: in the inherited form the first mutation is in every cell, so a single somatic second hit suffices; carriers average about three tumours.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "Studying 48 cases of **retinoblastoma**, a childhood eye cancer, Alfred Knudson proposed in 1971 that it is caused by **two mutational events**. In the inherited form, one mutation is inherited through the germline and the second occurs in a somatic cell; in the non-hereditary form, both occur somatically. Carriers of the first hit develop, on average, three tumours, which explains why inherited cases are often bilateral.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The gene was cloned in 1986 at chromosome band **13q14** (*RB1*). Its tumour-predisposing mutations are **recessive**: each of the two hits causes loss of function of one of the two copies, and no RB transcript was found in retinoblastomas. This is the defining logic of a **tumour suppressor**: you must lose both brakes before the car runs away.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Knudson's two-hit model",
+            "steps": [
+              {
+                "label": "Hereditary case: hit 1 inherited",
+                "detail": "Every cell already carries one mutant RB1 copy."
+              },
+              {
+                "label": "Hereditary case: hit 2 somatic",
+                "detail": "Only one further somatic event is needed, so tumours are frequent, early and often in both eyes."
+              },
+              {
+                "label": "Sporadic case: hit 1 somatic",
+                "detail": "A single retinal cell must acquire the first mutation..."
+              },
+              {
+                "label": "Sporadic case: hit 2 somatic",
+                "detail": "...and then the second in the same lineage, so tumours are rarer and usually single."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Forty years later, Berger, Knudson and Pandolfi proposed a **continuum model**: even **partial inactivation** of a tumour suppressor can critically contribute to cancer. When losing just one copy is enough to cause a phenotype, the gene is called **haploinsufficient**. PTEN is a clear example: even a subtle decrease in PTEN levels or activity raises cancer susceptibility.",
+          "cite": [
+            11,
+            21
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Classic tumour suppressors need **two hits**, but the **continuum model** shows partial loss, i.e. **haploinsufficiency**, can also promote cancer.",
+          "cite": [
+            1,
+            11
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why do children who inherit one mutant RB1 allele often develop tumours in both eyes?",
+            "options": [
+              "Because the inherited mutation is dominant-active like an oncogene",
+              "Because every retinal cell already has the first hit, so only one more somatic event is needed",
+              "Because retinoblastoma is caused by a virus",
+              "Because RB1 is located on the X chromosome"
+            ],
+            "answer": 1,
+            "explanation": "Knudson's model: in the inherited form the first mutation is in every cell, so a single somatic second hit suffices; carriers average about three tumours.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "A gallery of brakes: TP53, PTEN, APC, BRCA1/2",
       "blocks": [
-        { "type": "text", "md": "**TP53** is the **most frequently mutated gene in human cancer**. Its protein, p53, is activated by many stress signals and drives an anti-proliferative transcriptional programme with wide-ranging effects, which is why losing it removes a central safety system.", "cite": [12] },
-        { "type": "text", "md": "**PTEN** is a lipid phosphatase. It removes the phosphate at position 3 of **PtdIns(3,4,5)P3** (PIP3), the second messenger made by PI3K. PTEN therefore directly opposes PI3K-AKT growth signalling, and its loss is frequent in both heritable and sporadic cancers.", "cite": [13, 21] },
-        { "type": "text", "md": "**APC** binds **β-catenin**. In APC-deficient colon carcinoma cells, β-catenin forms a constitutively active complex with the transcription factor Tcf-4, switching on Tcf target genes all the time; this is thought to be a crucial early event in colon transformation. **BRCA1** and **BRCA2** are needed for DNA double-strand break repair by **homologous recombination**, and their mutation predisposes to breast and other cancers.", "cite": [14, 15] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "PTEN opposes PI3K signalling", "nodes": [
-          { "id": "rtk", "label": "Growth factor receptor", "detail": "Activated receptor tyrosine kinase recruits PI3K.", "group": "receptor" },
-          { "id": "pi3k", "label": "PI3K", "detail": "Phosphoinositide 3-kinase makes PIP3.", "group": "kinase" },
-          { "id": "pip3", "label": "PIP3", "detail": "PtdIns(3,4,5)P3: lipid second messenger for growth signalling.", "group": "metabolite" },
-          { "id": "pten", "label": "PTEN", "detail": "Tumour suppressor; removes the 3-phosphate from PIP3.", "group": "inhibitor" },
-          { "id": "growth", "label": "Growth and survival signalling", "detail": "Downstream signalling (e.g. AKT) promotes growth.", "group": "outcome" }
-        ], "edges": [
-          { "from": "rtk", "to": "pi3k", "label": "activates", "type": "activates" },
-          { "from": "pi3k", "to": "pip3", "label": "phosphorylates lipid", "type": "converts" },
-          { "from": "pten", "to": "pip3", "label": "dephosphorylates", "type": "inhibits" },
-          { "from": "pip3", "to": "growth", "label": "drives", "type": "leads" }
-        ] }, "cite": [13, 21] },
-        { "type": "pharma", "md": "Why this matters for drugs: you cannot easily 'switch on' a deleted brake, so tumour suppressor loss is usually exploited indirectly. The landmark example is **BRCA1/2**: BRCA-deficient cells are profoundly sensitive to **PARP inhibition**, an approach called synthetic lethality that you will meet later.", "cite": [15] },
-        { "type": "keyfact", "md": "TP53: most frequently mutated cancer gene. PTEN: dephosphorylates PIP3. APC: restrains β-catenin/Tcf. BRCA1/2: homologous recombination repair.", "cite": [12, 13, 14, 15] },
-        { "type": "check", "question": { "type": "mcq", "q": "A colon tumour has lost both copies of APC. What is the most direct molecular consequence?", "options": ["PIP3 accumulates in the membrane", "β-catenin–Tcf complexes constantly activate target genes", "Homologous recombination fails", "RAS cannot hydrolyse GTP"], "answer": 1, "explanation": "Korinek et al. showed that APC-/- colon carcinoma cells contain a constitutively active β-catenin–hTcf-4 complex; reintroducing APC removed β-catenin from Tcf-4.", "cite": [14] } }
+        {
+          "type": "text",
+          "md": "**TP53** is the **most frequently mutated gene in human cancer**. Its protein, p53, is activated by many stress signals and drives an anti-proliferative transcriptional programme with wide-ranging effects, which is why losing it removes a central safety system.",
+          "cite": [
+            12
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**PTEN** is a lipid phosphatase. It removes the phosphate at position 3 of **PtdIns(3,4,5)P3** (PIP3), the second messenger made by PI3K. PTEN therefore directly opposes PI3K-AKT growth signalling, and its loss is frequent in both heritable and sporadic cancers.",
+          "cite": [
+            13,
+            21
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**APC** binds **β-catenin**. In APC-deficient colon carcinoma cells, β-catenin forms a constitutively active complex with the transcription factor Tcf-4, switching on Tcf target genes all the time; this is thought to be a crucial early event in colon transformation. **BRCA1** and **BRCA2** are needed for DNA double-strand break repair by **homologous recombination**, and their mutation predisposes to breast and other cancers.",
+          "cite": [
+            14,
+            15
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "PTEN opposes PI3K signalling",
+            "nodes": [
+              {
+                "id": "rtk",
+                "label": "Growth factor receptor",
+                "detail": "Activated receptor tyrosine kinase recruits PI3K.",
+                "group": "receptor"
+              },
+              {
+                "id": "pi3k",
+                "label": "PI3K",
+                "detail": "Phosphoinositide 3-kinase makes PIP3.",
+                "group": "kinase"
+              },
+              {
+                "id": "pip3",
+                "label": "PIP3",
+                "detail": "PtdIns(3,4,5)P3: lipid second messenger for growth signalling.",
+                "group": "metabolite"
+              },
+              {
+                "id": "pten",
+                "label": "PTEN",
+                "detail": "Tumour suppressor; removes the 3-phosphate from PIP3.",
+                "group": "inhibitor"
+              },
+              {
+                "id": "growth",
+                "label": "Growth and survival signalling",
+                "detail": "Downstream signalling (e.g. AKT) promotes growth.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "rtk",
+                "to": "pi3k",
+                "label": "activates",
+                "type": "activates"
+              },
+              {
+                "from": "pi3k",
+                "to": "pip3",
+                "label": "phosphorylates lipid",
+                "type": "converts"
+              },
+              {
+                "from": "pten",
+                "to": "pip3",
+                "label": "dephosphorylates",
+                "type": "inhibits"
+              },
+              {
+                "from": "pip3",
+                "to": "growth",
+                "label": "drives",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            13,
+            21
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: you cannot easily 'switch on' a deleted brake, so tumour suppressor loss is usually exploited indirectly. The landmark example is **BRCA1/2**: BRCA-deficient cells are profoundly sensitive to **PARP inhibition**, an approach called synthetic lethality that you will meet later.",
+          "cite": [
+            15
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "TP53: most frequently mutated cancer gene. PTEN: dephosphorylates PIP3. APC: restrains β-catenin/Tcf. BRCA1/2: homologous recombination repair.",
+          "cite": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A colon tumour has lost both copies of APC. What is the most direct molecular consequence?",
+            "options": [
+              "PIP3 accumulates in the membrane",
+              "β-catenin–Tcf complexes constantly activate target genes",
+              "Homologous recombination fails",
+              "RAS cannot hydrolyse GTP"
+            ],
+            "answer": 1,
+            "explanation": "Korinek et al. showed that APC-/- colon carcinoma cells contain a constitutively active β-catenin–hTcf-4 complex; reintroducing APC removed β-catenin from Tcf-4.",
+            "cite": [
+              14
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Drivers, passengers and oncogene addiction",
       "blocks": [
-        { "type": "text", "md": "Cancer genomes contain many mutations, but only some matter. Vogelstein and colleagues estimated about **140 driver genes** (altered by intragenic mutations), with a typical tumour carrying **two to eight** driver mutations; the rest are **passengers**. Drivers cluster into **12 signalling pathways** governing cell fate, cell survival and genome maintenance. A larger 2018 TCGA analysis of 9,423 tumour exomes identified **299 driver genes**.", "cite": [16, 19] },
-        { "type": "text", "md": "Bernard Weinstein described **oncogene addiction** as the Achilles heel of cancer: some tumours become dependent on one activated oncogene, so blocking it can be devastating to the cancer. The proof of principle was **imatinib (STI571)**, which inhibits BCR-ABL. In its phase 1 trial, complete haematological responses occurred in **53 of 54** patients with chronic-phase CML given 300 mg or more daily.", "cite": [10, 8] },
-        { "type": "pharma", "md": "KRAS was long called undruggable. In 2013 Ostrem et al. found a new pocket in the **KRAS G12C** mutant that small molecules could bind **covalently via the mutant cysteine**, sparing normal KRAS. The KRAS G12C inhibitor **sotorasib** then produced objective responses in **37.1%** of 124 evaluable patients with previously treated KRAS G12C non-small-cell lung cancer.", "cite": [17, 18] },
-        { "type": "pharma", "md": "Amplified oncogenes can be targeted with antibodies. Adding the anti-HER2 antibody **trastuzumab** to chemotherapy in HER2-overexpressing metastatic breast cancer lengthened median time to progression from **4.6 to 7.4 months** and median survival from **20.3 to 25.1 months**; the key adverse event was cardiac dysfunction.", "cite": [5] },
-        { "type": "keyfact", "md": "**Oncogene addiction** makes a single driver a drug target: imatinib (BCR-ABL), trastuzumab (HER2), sotorasib (KRAS G12C).", "cite": [8, 10, 5, 18] },
-        { "type": "check", "question": { "type": "tf", "q": "Sotorasib works by binding the mutant cysteine in KRAS G12C, which is why it largely spares wild-type KRAS.", "answer": true, "explanation": "Ostrem et al. (2013) designed compounds that rely on the mutant cysteine for binding and therefore do not affect the wild-type protein; sotorasib is a KRAS G12C inhibitor.", "cite": [17, 18] } }
+        {
+          "type": "text",
+          "md": "Cancer genomes contain many mutations, but only some matter. Vogelstein and colleagues estimated about **140 driver genes** (altered by intragenic mutations), with a typical tumour carrying **two to eight** driver mutations; the rest are **passengers**. Drivers cluster into **12 signalling pathways** governing cell fate, cell survival and genome maintenance. A larger 2018 TCGA analysis of 9,423 tumour exomes identified **299 driver genes**.",
+          "cite": [
+            16,
+            19
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Bernard Weinstein described **oncogene addiction** as the Achilles heel of cancer: some tumours become dependent on one activated oncogene, so blocking it can be devastating to the cancer. The proof of principle was **imatinib (STI571)**, which inhibits BCR-ABL. In its phase 1 trial, complete haematological responses occurred in **53 of 54** patients with chronic-phase CML given 300 mg or more daily.",
+          "cite": [
+            10,
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "KRAS was long called undruggable. In 2013 Ostrem et al. found a new pocket in the **KRAS G12C** mutant that small molecules could bind **covalently via the mutant cysteine**, sparing normal KRAS. The KRAS G12C inhibitor **sotorasib** then produced objective responses in **37.1%** of 124 evaluable patients with previously treated KRAS G12C non-small-cell lung cancer.",
+          "cite": [
+            17,
+            18
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Amplified oncogenes can be targeted with antibodies. Adding the anti-HER2 antibody **trastuzumab** to chemotherapy in HER2-overexpressing metastatic breast cancer lengthened median time to progression from **4.6 to 7.4 months** and median survival from **20.3 to 25.1 months**; the key adverse event was cardiac dysfunction.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Oncogene addiction** makes a single driver a drug target: imatinib (BCR-ABL), trastuzumab (HER2), sotorasib (KRAS G12C).",
+          "cite": [
+            8,
+            10,
+            5,
+            18
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Sotorasib works by binding the mutant cysteine in KRAS G12C, which is why it largely spares wild-type KRAS.",
+            "answer": true,
+            "explanation": "A 2013 study designed compounds that rely on the mutant cysteine for binding and therefore do not affect the wild-type protein; sotorasib is a KRAS G12C inhibitor.",
+            "cite": [
+              17,
+              18
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "Which statement best contrasts oncogenes with tumour suppressor genes?", "options": ["Oncogenes are usually recessive; tumour suppressors are dominant", "Oncogene mutations act dominantly; classic tumour suppressor mutations are recessive", "Both require two hits", "Neither can be inherited"], "answer": 1, "explanation": "Friend et al. (1986) contrasted dominantly acting mutant oncogenes with recessive tumour-predisposing mutations such as those in RB1.", "cite": [2] },
-    { "type": "multi", "q": "Which are RAS codons where activating mutations commonly occur? Select all that apply.", "options": ["12", "13", "61", "132"], "answers": [0, 1, 2], "explanation": "Prior et al.: RAS proteins promote oncogenesis when activated at codon 12, 13 or 61. (Codon 132 is the hotspot in IDH1, not RAS.)", "cite": [3] },
-    { "type": "cloze", "q": "The Philadelphia chromosome results from the translocation t(9;___), which creates the BCR-ABL fusion.", "accept": ["22"], "explanation": "de Klein et al. (1982): the Philadelphia translocation t(9;22)(q34;q11) moves c-abl from chromosome 9 to chromosome 22.", "cite": [7] },
-    { "type": "mcq", "q": "A patient's breast tumour has 15 copies of HER2. Which mechanism of oncogene activation is this, and which drug class follows?", "options": ["Translocation; tyrosine kinase inhibitor of ABL", "Amplification; anti-HER2 monoclonal antibody such as trastuzumab", "Point mutation; KRAS G12C inhibitor", "Loss of heterozygosity; PARP inhibitor"], "answer": 1, "explanation": "HER2 is classically activated by amplification (Slamon 1987); trastuzumab improved outcomes in HER2-overexpressing metastatic breast cancer (Slamon 2001).", "cite": [4, 5] },
-    { "type": "tf", "q": "According to the continuum model, a tumour suppressor must always lose both alleles completely to contribute to cancer.", "answer": false, "explanation": "Berger, Knudson and Pandolfi (2011) argue that even partial inactivation of tumour suppressors can critically contribute to tumorigenesis (e.g. haploinsufficiency).", "cite": [11] },
-    { "type": "match", "q": "Match each tumour suppressor to its normal job.", "pairs": [["PTEN", "Dephosphorylates PIP3"], ["APC", "Keeps β-catenin/Tcf signalling in check"], ["BRCA2", "Homologous recombination repair"], ["p53", "Stress-activated anti-proliferative transcription"]], "explanation": "Maehama & Dixon (PTEN), Korinek et al. (APC), Farmer et al. (BRCA), Kastenhuber & Lowe (p53).", "cite": [13, 14, 15, 12] },
-    { "type": "mcq", "q": "In Knudson's analysis, how many mutational events cause retinoblastoma?", "options": ["One", "Two", "Six", "Eight"], "answer": 1, "explanation": "Knudson (1971) proposed that retinoblastoma is caused by two mutational events.", "cite": [1] },
-    { "type": "mcq", "q": "Why did imatinib's phase 1 results strongly support the idea of oncogene addiction?", "options": ["Because it caused no side effects at all", "Because blocking a single kinase (BCR-ABL) produced complete haematological responses in 53 of 54 patients at ≥300 mg/day", "Because it repaired the t(9;22) translocation", "Because it worked equally well in all cancers"], "answer": 1, "explanation": "Druker et al. (2001) concluded the results show the essential role of BCR-ABL kinase activity in CML.", "cite": [8, 10] },
-    { "type": "order", "q": "Order these discoveries chronologically.", "items": ["Knudson's two-hit hypothesis (1971)", "Rowley reports the consistent CML chromosome abnormality (1973)", "c-abl shown to move to the Philadelphia chromosome (1982)", "RB1 gene cloned at 13q14 (1986)", "Imatinib phase 1 results in CML (2001)"], "explanation": "Dates are from the publications: Knudson 1971, Rowley 1973, de Klein 1982, Friend 1986, Druker 2001.", "cite": [1, 6, 7, 2, 8] },
-    { "type": "tf", "q": "Passenger mutations confer no selective growth advantage to the tumour.", "answer": true, "explanation": "Vogelstein et al. (2013) define passengers as mutations that confer no selective growth advantage.", "cite": [16] }
+    {
+      "type": "mcq",
+      "q": "Which statement best contrasts oncogenes with tumour suppressor genes?",
+      "options": [
+        "Oncogenes are usually recessive; tumour suppressors are dominant",
+        "Oncogene mutations act dominantly; classic tumour suppressor mutations are recessive",
+        "Both require two hits",
+        "Neither can be inherited"
+      ],
+      "answer": 1,
+      "explanation": "A 1986 study contrasted dominantly acting mutant oncogenes with recessive tumour-predisposing mutations such as those in RB1.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are RAS codons where activating mutations commonly occur? Select all that apply.",
+      "options": [
+        "12",
+        "13",
+        "61",
+        "132"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "RAS proteins become oncogenic when activated by mutation at codon 12, 13 or 61. Codon 132 is the hotspot in IDH1, not RAS.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The Philadelphia chromosome results from the translocation t(9;___), which creates the BCR-ABL fusion.",
+      "accept": [
+        "22"
+      ],
+      "explanation": "A 1982 study showed the Philadelphia translocation t(9;22)(q34;q11) moves c-abl from chromosome 9 to chromosome 22.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient's breast tumour has 15 copies of HER2. Which mechanism of oncogene activation is this, and which drug class follows?",
+      "options": [
+        "Translocation; tyrosine kinase inhibitor of ABL",
+        "Amplification; anti-HER2 monoclonal antibody such as trastuzumab",
+        "Point mutation; KRAS G12C inhibitor",
+        "Loss of heterozygosity; PARP inhibitor"
+      ],
+      "answer": 1,
+      "explanation": "HER2 is classically activated by amplification; trastuzumab improved outcomes in HER2-overexpressing metastatic breast cancer.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "According to the continuum model, a tumour suppressor must always lose both alleles completely to contribute to cancer.",
+      "answer": false,
+      "explanation": "Berger, Knudson and Pandolfi argue that even partial inactivation of tumour suppressors can critically contribute to tumorigenesis (e.g. haploinsufficiency).",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each tumour suppressor to its normal job.",
+      "pairs": [
+        [
+          "PTEN",
+          "Dephosphorylates PIP3"
+        ],
+        [
+          "APC",
+          "Keeps β-catenin/Tcf signalling in check"
+        ],
+        [
+          "BRCA2",
+          "Homologous recombination repair"
+        ],
+        [
+          "p53",
+          "Stress-activated anti-proliferative transcription"
+        ]
+      ],
+      "explanation": "PTEN removes the phosphate that PI3K adds to make PIP3; APC restrains β-catenin/Tcf signalling; BRCA2 is needed for homologous recombination; p53 is a stress-activated transcription factor that halts proliferation.",
+      "cite": [
+        13,
+        14,
+        15,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In Knudson's analysis, how many mutational events cause retinoblastoma?",
+      "options": [
+        "One",
+        "Two",
+        "Six",
+        "Eight"
+      ],
+      "answer": 1,
+      "explanation": "Knudson proposed that retinoblastoma is caused by two mutational events.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why did imatinib's phase 1 results strongly support the idea of oncogene addiction?",
+      "options": [
+        "Because it caused no side effects at all",
+        "Because blocking a single kinase (BCR-ABL) produced complete haematological responses in 53 of 54 patients at ≥300 mg/day",
+        "Because it repaired the t(9;22) translocation",
+        "Because it worked equally well in all cancers"
+      ],
+      "answer": 1,
+      "explanation": "A 2001 study concluded the results show the essential role of BCR-ABL kinase activity in CML.",
+      "cite": [
+        8,
+        10
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the steps that led from an observation in CML cells to a targeted drug.",
+      "items": [
+        "A consistent chromosome abnormality is seen in CML cells",
+        "The ABL gene is shown to move to the Philadelphia chromosome, creating the BCR-ABL fusion",
+        "A drug that inhibits the BCR-ABL kinase is tested in patients"
+      ],
+      "explanation": "First the abnormal chromosome was observed; then the moved ABL gene showed which kinase was involved; only then could a drug be designed against BCR-ABL. This is the logic of target-based drug discovery.",
+      "cite": [
+        1,
+        6,
+        7,
+        2,
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Passenger mutations confer no selective growth advantage to the tumour.",
+      "answer": true,
+      "explanation": "A 2013 study define passengers as mutations that confer no selective growth advantage.",
+      "cite": [
+        16
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Proto-oncogene → oncogene: three mechanisms", "back": "Point mutation (KRAS), amplification (HER2), translocation (BCR-ABL, MYC).", "cite": [3, 4, 7, 9] },
-    { "front": "Knudson's two-hit hypothesis", "back": "Retinoblastoma needs two mutations: hereditary = 1 germline + 1 somatic; sporadic = 2 somatic.", "cite": [1] },
-    { "front": "Haploinsufficiency", "back": "Loss of one copy is enough to contribute to cancer (continuum model; e.g. PTEN).", "cite": [11, 21] },
-    { "front": "Most frequently mutated gene in human cancer", "back": "TP53", "cite": [12] },
-    { "front": "PTEN's enzymatic job", "back": "Removes the 3-phosphate from PIP3, opposing PI3K signalling.", "cite": [13] },
-    { "front": "Oncogene addiction", "back": "Tumour dependence on one driver oncogene, making it an 'Achilles heel' drug target (e.g. imatinib for BCR-ABL).", "cite": [10, 8] },
-    { "front": "KRAS G12C inhibitors", "back": "Covalently bind the mutant cysteine; sotorasib ORR 37.1% in pretreated KRAS G12C NSCLC.", "cite": [17, 18] },
-    { "front": "How many driver mutations in a typical tumour?", "back": "About 2–8 (Vogelstein 2013).", "cite": [16] }
+    {
+      "front": "Proto-oncogene → oncogene: three mechanisms",
+      "back": "Point mutation (KRAS), amplification (HER2), translocation (BCR-ABL, MYC).",
+      "cite": [
+        3,
+        4,
+        7,
+        9
+      ]
+    },
+    {
+      "front": "Knudson's two-hit hypothesis",
+      "back": "Retinoblastoma needs two mutations: hereditary = 1 germline + 1 somatic; sporadic = 2 somatic.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Haploinsufficiency",
+      "back": "Loss of one copy is enough to contribute to cancer (continuum model; e.g. PTEN).",
+      "cite": [
+        11,
+        21
+      ]
+    },
+    {
+      "front": "Most frequently mutated gene in human cancer",
+      "back": "TP53",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "front": "PTEN's enzymatic job",
+      "back": "Removes the 3-phosphate from PIP3, opposing PI3K signalling.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "front": "Oncogene addiction",
+      "back": "Tumour dependence on one driver oncogene, making it an 'Achilles heel' drug target (e.g. imatinib for BCR-ABL).",
+      "cite": [
+        10,
+        8
+      ]
+    },
+    {
+      "front": "KRAS G12C inhibitors",
+      "back": "Covalently bind the mutant cysteine; sotorasib ORR 37.1% in pretreated KRAS G12C NSCLC.",
+      "cite": [
+        17,
+        18
+      ]
+    },
+    {
+      "front": "How many driver mutations in a typical tumour?",
+      "back": "About 2–8.",
+      "cite": [
+        16
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Knudson AG. (1971). Mutation and cancer: statistical study of retinoblastoma. PNAS 68(4):820-823.", "url": "https://doi.org/10.1073/pnas.68.4.820", "doi": "10.1073/pnas.68.4.820", "pmid": "5279523", "type": "primary" },
-    { "id": 2, "citation": "Friend SH, et al. (1986). A human DNA segment with properties of the gene that predisposes to retinoblastoma and osteosarcoma. Nature 323:643-646.", "url": "https://doi.org/10.1038/323643a0", "doi": "10.1038/323643a0", "pmid": "2877398", "type": "primary" },
-    { "id": 3, "citation": "Prior IA, Lewis PD, Mattos C. (2012). A comprehensive survey of Ras mutations in cancer. Cancer Research 72(10):2457-2467.", "url": "https://doi.org/10.1158/0008-5472.CAN-11-2612", "doi": "10.1158/0008-5472.CAN-11-2612", "pmid": "22589270", "type": "primary" },
-    { "id": 4, "citation": "Slamon DJ, et al. (1987). Human breast cancer: correlation of relapse and survival with amplification of the HER-2/neu oncogene. Science 235:177-182.", "url": "https://doi.org/10.1126/science.3798106", "doi": "10.1126/science.3798106", "pmid": "3798106", "type": "primary" },
-    { "id": 5, "citation": "Slamon DJ, et al. (2001). Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. NEJM 344:783-792.", "url": "https://doi.org/10.1056/NEJM200103153441101", "doi": "10.1056/NEJM200103153441101", "pmid": "11248153", "type": "primary" },
-    { "id": 6, "citation": "Rowley JD. (1973). A new consistent chromosomal abnormality in chronic myelogenous leukaemia identified by quinacrine fluorescence and Giemsa staining. Nature 243:290-293.", "url": "https://doi.org/10.1038/243290a0", "doi": "10.1038/243290a0", "pmid": "4126434", "type": "primary" },
-    { "id": 7, "citation": "de Klein A, et al. (1982). A cellular oncogene is translocated to the Philadelphia chromosome in chronic myelocytic leukaemia. Nature 300:765-767.", "url": "https://doi.org/10.1038/300765a0", "doi": "10.1038/300765a0", "pmid": "6960256", "type": "primary" },
-    { "id": 8, "citation": "Druker BJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. NEJM 344:1031-1037.", "url": "https://doi.org/10.1056/NEJM200104053441401", "doi": "10.1056/NEJM200104053441401", "pmid": "11287972", "type": "primary" },
-    { "id": 9, "citation": "Dalla-Favera R, et al. (1982). Human c-myc onc gene is located on the region of chromosome 8 that is translocated in Burkitt lymphoma cells. PNAS 79:7824-7827.", "url": "https://doi.org/10.1073/pnas.79.24.7824", "doi": "10.1073/pnas.79.24.7824", "pmid": "6961453", "type": "primary" },
-    { "id": 10, "citation": "Weinstein IB. (2002). Addiction to oncogenes – the Achilles heal of cancer. Science 297:63-64.", "url": "https://doi.org/10.1126/science.1073096", "doi": "10.1126/science.1073096", "pmid": "12098689", "type": "review" },
-    { "id": 11, "citation": "Berger AH, Knudson AG, Pandolfi PP. (2011). A continuum model for tumour suppression. Nature 476:163-169.", "url": "https://doi.org/10.1038/nature10275", "doi": "10.1038/nature10275", "pmid": "21833082", "type": "review" },
-    { "id": 12, "citation": "Kastenhuber ER, Lowe SW. (2017). Putting p53 in Context. Cell 170:1062-1078.", "url": "https://doi.org/10.1016/j.cell.2017.08.028", "doi": "10.1016/j.cell.2017.08.028", "pmid": "28886379", "type": "review" },
-    { "id": 13, "citation": "Maehama T, Dixon JE. (1998). The tumor suppressor, PTEN/MMAC1, dephosphorylates the lipid second messenger, phosphatidylinositol 3,4,5-trisphosphate. J Biol Chem 273:13375-13378.", "url": "https://doi.org/10.1074/jbc.273.22.13375", "doi": "10.1074/jbc.273.22.13375", "pmid": "9593664", "type": "primary" },
-    { "id": 14, "citation": "Korinek V, et al. (1997). Constitutive transcriptional activation by a beta-catenin-Tcf complex in APC-/- colon carcinoma. Science 275:1784-1787.", "url": "https://doi.org/10.1126/science.275.5307.1784", "doi": "10.1126/science.275.5307.1784", "pmid": "9065401", "type": "primary" },
-    { "id": 15, "citation": "Farmer H, et al. (2005). Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy. Nature 434:917-921.", "url": "https://doi.org/10.1038/nature03445", "doi": "10.1038/nature03445", "pmid": "15829967", "type": "primary" },
-    { "id": 16, "citation": "Vogelstein B, et al. (2013). Cancer genome landscapes. Science 339:1546-1558.", "url": "https://doi.org/10.1126/science.1235122", "doi": "10.1126/science.1235122", "pmid": "23539594", "type": "review" },
-    { "id": 17, "citation": "Ostrem JM, et al. (2013). K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548-551.", "url": "https://doi.org/10.1038/nature12796", "doi": "10.1038/nature12796", "pmid": "24256730", "type": "primary" },
-    { "id": 18, "citation": "Skoulidis F, et al. (2021). Sotorasib for Lung Cancers with KRAS p.G12C Mutation. NEJM 384:2371-2381.", "url": "https://doi.org/10.1056/NEJMoa2103695", "doi": "10.1056/NEJMoa2103695", "pmid": "34096690", "type": "primary" },
-    { "id": 19, "citation": "Bailey MH, et al. (2018). Comprehensive Characterization of Cancer Driver Genes and Mutations. Cell 173:371-385.", "url": "https://doi.org/10.1016/j.cell.2018.02.060", "doi": "10.1016/j.cell.2018.02.060", "pmid": "29625053", "type": "primary" },
-    { "id": 21, "citation": "Lee YR, Chen M, Pandolfi PP. (2018). The functions and regulation of the PTEN tumour suppressor: new modes and prospects. Nat Rev Mol Cell Biol 19:547-562.", "url": "https://doi.org/10.1038/s41580-018-0015-0", "doi": "10.1038/s41580-018-0015-0", "pmid": "29858604", "type": "review" }
+    {
+      "id": 1,
+      "citation": "Knudson AG. (1971). Mutation and cancer: statistical study of retinoblastoma. PNAS 68(4):820-823.",
+      "url": "https://doi.org/10.1073/pnas.68.4.820",
+      "doi": "10.1073/pnas.68.4.820",
+      "pmid": "5279523",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Friend SH, et al. (1986). A human DNA segment with properties of the gene that predisposes to retinoblastoma and osteosarcoma. Nature 323:643-646.",
+      "url": "https://doi.org/10.1038/323643a0",
+      "doi": "10.1038/323643a0",
+      "pmid": "2877398",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Prior IA, Lewis PD, Mattos C. (2012). A comprehensive survey of Ras mutations in cancer. Cancer Research 72(10):2457-2467.",
+      "url": "https://doi.org/10.1158/0008-5472.CAN-11-2612",
+      "doi": "10.1158/0008-5472.CAN-11-2612",
+      "pmid": "22589270",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Slamon DJ, et al. (1987). Human breast cancer: correlation of relapse and survival with amplification of the HER-2/neu oncogene. Science 235:177-182.",
+      "url": "https://doi.org/10.1126/science.3798106",
+      "doi": "10.1126/science.3798106",
+      "pmid": "3798106",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "Slamon DJ, et al. (2001). Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. NEJM 344:783-792.",
+      "url": "https://doi.org/10.1056/NEJM200103153441101",
+      "doi": "10.1056/NEJM200103153441101",
+      "pmid": "11248153",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Rowley JD. (1973). A new consistent chromosomal abnormality in chronic myelogenous leukaemia identified by quinacrine fluorescence and Giemsa staining. Nature 243:290-293.",
+      "url": "https://doi.org/10.1038/243290a0",
+      "doi": "10.1038/243290a0",
+      "pmid": "4126434",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "de Klein A, et al. (1982). A cellular oncogene is translocated to the Philadelphia chromosome in chronic myelocytic leukaemia. Nature 300:765-767.",
+      "url": "https://doi.org/10.1038/300765a0",
+      "doi": "10.1038/300765a0",
+      "pmid": "6960256",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Druker BJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. NEJM 344:1031-1037.",
+      "url": "https://doi.org/10.1056/NEJM200104053441401",
+      "doi": "10.1056/NEJM200104053441401",
+      "pmid": "11287972",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Dalla-Favera R, et al. (1982). Human c-myc onc gene is located on the region of chromosome 8 that is translocated in Burkitt lymphoma cells. PNAS 79:7824-7827.",
+      "url": "https://doi.org/10.1073/pnas.79.24.7824",
+      "doi": "10.1073/pnas.79.24.7824",
+      "pmid": "6961453",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Weinstein IB. (2002). Addiction to oncogenes – the Achilles heal of cancer. Science 297:63-64.",
+      "url": "https://doi.org/10.1126/science.1073096",
+      "doi": "10.1126/science.1073096",
+      "pmid": "12098689",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Berger AH, Knudson AG, Pandolfi PP. (2011). A continuum model for tumour suppression. Nature 476:163-169.",
+      "url": "https://doi.org/10.1038/nature10275",
+      "doi": "10.1038/nature10275",
+      "pmid": "21833082",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Kastenhuber ER, Lowe SW. (2017). Putting p53 in Context. Cell 170:1062-1078.",
+      "url": "https://doi.org/10.1016/j.cell.2017.08.028",
+      "doi": "10.1016/j.cell.2017.08.028",
+      "pmid": "28886379",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Maehama T, Dixon JE. (1998). The tumor suppressor, PTEN/MMAC1, dephosphorylates the lipid second messenger, phosphatidylinositol 3,4,5-trisphosphate. J Biol Chem 273:13375-13378.",
+      "url": "https://doi.org/10.1074/jbc.273.22.13375",
+      "doi": "10.1074/jbc.273.22.13375",
+      "pmid": "9593664",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Korinek V, et al. (1997). Constitutive transcriptional activation by a beta-catenin-Tcf complex in APC-/- colon carcinoma. Science 275:1784-1787.",
+      "url": "https://doi.org/10.1126/science.275.5307.1784",
+      "doi": "10.1126/science.275.5307.1784",
+      "pmid": "9065401",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Farmer H, et al. (2005). Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy. Nature 434:917-921.",
+      "url": "https://doi.org/10.1038/nature03445",
+      "doi": "10.1038/nature03445",
+      "pmid": "15829967",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Vogelstein B, et al. (2013). Cancer genome landscapes. Science 339:1546-1558.",
+      "url": "https://doi.org/10.1126/science.1235122",
+      "doi": "10.1126/science.1235122",
+      "pmid": "23539594",
+      "type": "review"
+    },
+    {
+      "id": 17,
+      "citation": "Ostrem JM, et al. (2013). K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions. Nature 503:548-551.",
+      "url": "https://doi.org/10.1038/nature12796",
+      "doi": "10.1038/nature12796",
+      "pmid": "24256730",
+      "type": "primary"
+    },
+    {
+      "id": 18,
+      "citation": "Skoulidis F, et al. (2021). Sotorasib for Lung Cancers with KRAS p.G12C Mutation. NEJM 384:2371-2381.",
+      "url": "https://doi.org/10.1056/NEJMoa2103695",
+      "doi": "10.1056/NEJMoa2103695",
+      "pmid": "34096690",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "Bailey MH, et al. (2018). Comprehensive Characterization of Cancer Driver Genes and Mutations. Cell 173:371-385.",
+      "url": "https://doi.org/10.1016/j.cell.2018.02.060",
+      "doi": "10.1016/j.cell.2018.02.060",
+      "pmid": "29625053",
+      "type": "primary"
+    },
+    {
+      "id": 21,
+      "citation": "Lee YR, Chen M, Pandolfi PP. (2018). The functions and regulation of the PTEN tumour suppressor: new modes and prospects. Nat Rev Mol Cell Biol 19:547-562.",
+      "url": "https://doi.org/10.1038/s41580-018-0015-0",
+      "doi": "10.1038/s41580-018-0015-0",
+      "pmid": "29858604",
+      "type": "review"
+    }
   ]
 }

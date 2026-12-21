@@ -81,6 +81,23 @@
             "kind": "bespoke",
             "name": "protac",
             "caption": "Target ligand + linker + E3 ligand. The PROTAC forms a ternary complex, the target is ubiquitinated and destroyed, and the PROTAC is released to act again."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a PROTAC is given at a very high concentration. Why might degradation fall?",
+            "options": [
+              "The PROTAC is used up after one round",
+              "Separate binary complexes (PROTAC–target and PROTAC–E3) outcompete the ternary complex (the hook effect)",
+              "High doses inhibit the proteasome",
+              "The target gains a mutation"
+            ],
+            "answer": 1,
+            "explanation": "Degradation needs the ternary complex. At very high concentrations, each PROTAC binds only one partner, so ternary complexes, and degradation, fall.",
+            "cite": [
+              3,
+              6,
+              7
+            ]
           }
         },
         {
@@ -465,7 +482,7 @@
         "cereblon",
         "CRBN"
       ],
-      "explanation": "Ito et al. (2010) identified cereblon as the primary target of thalidomide.",
+      "explanation": "A 2010 study identified cereblon as the primary target of thalidomide.",
       "cite": [
         8
       ]

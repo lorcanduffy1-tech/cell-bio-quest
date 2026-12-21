@@ -139,7 +139,22 @@
           },
           "cite": [
             3
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a competitive antagonist is added to an agonist dose–response experiment. What happens to the curve?",
+            "options": [
+              "It shifts right, but the maximum response can still be reached",
+              "The maximum falls and the curve does not shift",
+              "It shifts left",
+              "It disappears completely"
+            ],
+            "answer": 0,
+            "explanation": "A competitive antagonist can be overcome by more agonist, so the curve shifts right without lowering Emax; a non-competitive antagonist also lowers Emax.",
+            "cite": [
+              3
+            ]
+          }
         },
         {
           "type": "text",
@@ -178,7 +193,7 @@
         },
         {
           "type": "text",
-          "md": "A **competitive inhibitor** competes with substrate for the free enzyme: **Vmax is unchanged** but the apparent Km rises. A classic **non-competitive inhibitor** binds enzyme and enzyme-substrate complex equally: **Km is unchanged** but **Vmax falls**. Inhibitor strength is usually reported as the **IC50**, the concentration causing 50% inhibition; Cheng and Prusoff (1973) related it mathematically to the inhibition constant **Ki**.",
+          "md": "A **competitive inhibitor** competes with substrate for the free enzyme: **Vmax is unchanged** but the apparent Km rises. A classic **non-competitive inhibitor** binds enzyme and enzyme-substrate complex equally: **Km is unchanged** but **Vmax falls**. Inhibitor strength is usually reported as the **IC50**, the concentration causing 50% inhibition; Cheng and Prusoff related it mathematically to the inhibition constant **Ki**.",
           "cite": [
             12,
             15
@@ -568,7 +583,7 @@
     },
     {
       "type": "multi",
-      "q": "Which statements about cytochrome P450 enzymes are supported by Zanger and Schwab (2013)? (Select all that apply.)",
+      "q": "Which statements about cytochrome P450 (CYP) enzymes are correct? (Select all that apply.)",
       "options": [
         "About a dozen CYPs in families 1, 2 and 3 metabolise 70-80% of clinically used drugs",
         "CYP3A4 is among the most highly expressed CYPs in liver",

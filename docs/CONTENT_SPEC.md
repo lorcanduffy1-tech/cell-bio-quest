@@ -88,7 +88,51 @@ The app renders these interactively. Pick whichever fits; use at least 2 visual 
 - `scale` – orders of magnitude / quantities on a bar chart. `{ "kind": "scale", "title": "...", "unit": "...", "log": true, "items": [ {"label": "...", "value": 3.1e9, "detail": "..."} ] }`
 - `bespoke` – a hand-built animated diagram. `{ "kind": "bespoke", "name": "<one of the list below>", "caption": "..." }`
 
+**Predict-then-reveal (optional).** Any `visual` block may carry a `predict` question (on the block,
+not inside `visual`). The learner answers it first; the feedback and explanation show, then the visual
+is revealed. It follows exactly the same rules as any question object (type, explanation, `cite`).
+Use it where a learner can reason to the answer from earlier cards ("If PTEN is lost, what happens to PIP3?").
+
+```json
+{ "type": "visual", "cite": [3],
+  "predict": { "type": "mcq", "q": "Predict: if PTEN is lost, what happens to PIP3 levels?",
+               "options": ["They rise", "They fall", "No change"], "answer": 0,
+               "explanation": "PTEN removes the 3-phosphate from PIP3, so without it PIP3 accumulates.", "cite": [3] },
+  "visual": { "kind": "flow", "...": "..." } }
+```
+
+**Flow diagrams are interactive.** Learners can *Walk through* the nodes in pathway order (top to bottom,
+then left to right) and use *What if…* toggles. A toggle appears for every node with group `drug` or
+`inhibitor` that has an `inhibits` edge: a `drug` is "added" (its inhibited targets go down), an
+`inhibitor` node (e.g. a tumour suppressor or a brake) is "removed" (its inhibited targets go up). The
+change then follows the drawn arrows (activates/converts/leads keep the direction; inhibits flips it).
+So: use `inhibits` only for real inhibition, put the drug's target as the edge's `to`, and make sure
+the arrows downstream are ones you would defend — the toggles will make them explicit.
+
 Bespoke diagram names available: `cell`, `dna-helix`, `replication-fork`, `central-dogma`, `membrane`,
 `enzyme-kinetics` (interactive Michaelis–Menten plot with sliders), `dose-response` (interactive sigmoid
 with EC50/Emax sliders), `cell-cycle`, `apoptosis`, `rtk-cascade`, `warburg`, `n-glycan`, `antibody`,
 `adc`, `protac`, `checkpoint`, `car-t`, `synthetic-lethality`.
+
+## Glossary (`content/glossary.json`, optional)
+
+An array of entries. The build includes it as `window.CBQ_CONTENT.glossary`; validate with
+`node scripts/validate.mjs` (all files) or `node scripts/validate.mjs content/glossary.json`.
+
+```json
+[
+  { "term": "PCNA", "aliases": ["proliferating cell nuclear antigen"],
+    "definition": "The ring-shaped sliding clamp that holds DNA polymerase on the template.",
+    "module": "m1-dna-replication", "cite": [2] }
+]
+```
+
+- `term` (required), `definition` (required, safe Markdown, no raw HTML), `module` (required: the
+  curriculum id of the module that teaches the term), `aliases` (optional array of strings).
+- `cite` (optional but recommended): source ids from **that module's** `sources`.
+- No term or alias may appear twice (case-insensitive).
+- In lesson `text`, `keyfact` and `pharma` cards, the first occurrence of each term or alias per card
+  becomes a tappable definition. Matching is whole-word, allows a plural `s`/`es`, and is
+  **case-sensitive** for acronyms and symbols (any capital after the first letter, or 3 characters or
+  fewer: `PCNA`, `mTOR`, `Km`, `p53`); other terms match in any case. Prefer the forms the lessons
+  actually use as aliases, and avoid very common words as terms (they would be underlined everywhere).

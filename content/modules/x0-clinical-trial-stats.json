@@ -1,0 +1,831 @@
+{
+  "id": "x0-clinical-trial-stats",
+  "title": "Reading clinical trials",
+  "summary": "How to read an oncology trial result: phases, randomisation and blinding, OS/PFS/ORR, RECIST response, Kaplan–Meier curves, median survival, hazard ratios, confidence intervals, p-values and subgroup caveats.",
+  "objectives": [
+    "Define overall survival, progression-free survival and objective response rate, and give one strength and one weakness of each",
+    "Classify a tumour measurement change using RECIST 1.1 categories",
+    "Read a Kaplan–Meier curve, including censoring and median survival",
+    "Interpret a hazard ratio with its 95% confidence interval and p-value",
+    "Explain why randomisation, blinding, intention-to-treat analysis and pre-specification matter"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "A fair race: how trials are designed",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** A randomised trial is a **fair race** between two groups of patients that differ only in the treatment they get. Every design feature in this lesson exists to keep the race fair, and every statistic in later lessons describes who 'finished' first. Once you can read one trial result, you can read the hazard ratios quoted throughout the drug modules.",
+          "cite": [
+            2,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Phases recap.** **Phase 1** studies about 20–100 people for several months to find a safe dose. **Phase 2** studies up to several hundred patients with the disease for months to 2 years to look for efficacy and side effects. **Phase 3** studies about 300–3,000 patients for 1–4 years to confirm efficacy and monitor adverse reactions. **Phase 4** follows thousands of patients after approval. Roughly 70%, 33% and 25–30% of drugs move on from phases 1, 2 and 3 respectively.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Randomisation** assigns patients to arms by chance, so known and unknown prognostic factors balance out between arms. **Intention-to-treat (ITT)** analysis then keeps every randomised patient in the arm they were assigned to, even if they stopped treatment or broke protocol. This preserves the balance that randomisation created, and its estimate of the treatment effect is generally conservative. A **per-protocol** analysis includes only patients who completed the study without major violations.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Blinding** (masking) means that participants, care providers and/or outcome assessors do not know who got which treatment; reports should say who was blinded and how. It matters most for judgement-based endpoints. FDA guidance warns that progression-free survival is potentially subject to **assessment bias, particularly in open-label studies**, and that tumour assessments should generally be verified by **blinded central reviewers**.",
+          "cite": [
+            1,
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Clinical trial phases (FDA overview)",
+            "columns": [
+              "Phase",
+              "Who / how many",
+              "Length",
+              "Main question",
+              "Move on"
+            ],
+            "rows": [
+              [
+                "1",
+                "20–100 healthy volunteers or people with the disease",
+                "Several months",
+                "Safety and dose",
+                "≈70%"
+              ],
+              [
+                "2",
+                "Up to several hundred with the disease",
+                "Months to 2 years",
+                "Efficacy and side effects",
+                "≈33%"
+              ],
+              [
+                "3",
+                "300–3,000 with the disease",
+                "1–4 years",
+                "Efficacy; adverse reactions",
+                "≈25–30%"
+              ],
+              [
+                "4",
+                "Several thousand with the disease",
+                "After approval",
+                "Safety and efficacy in practice",
+                "n/a"
+              ]
+            ]
+          },
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Randomise to balance prognosis; analyse by **intention to treat** to keep that balance; **blind** assessors to stop bias in judgement-based endpoints.",
+          "cite": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "In a trial, 15% of patients in the new-drug arm stop the drug early because of side effects. The investigators analyse only patients who completed treatment. What is the main problem?",
+            "options": [
+              "Nothing: this is intention-to-treat",
+              "It breaks the balance created by randomisation and can overstate the benefit",
+              "It makes the trial blinded",
+              "It converts the trial to phase 1"
+            ],
+            "answer": 1,
+            "explanation": "Dropping patients after randomisation is a per-protocol analysis. ITT keeps everyone in their assigned arm, preserves prognostic balance and gives a generally conservative estimate.",
+            "cite": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Endpoints: OS, PFS, ORR and RECIST",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Overall survival (OS)** is the time from randomisation until death from any cause. FDA calls survival **the most reliable cancer endpoint**. Its drawbacks are practical: it needs large trials and long follow-up, and later lines of treatment can dilute the difference between arms.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Progression-free survival (PFS)** is the time from randomisation until objective tumour progression **or** death, whichever comes first. It can be read out sooner than OS and is **not confounded by subsequent therapy**, but it is open to assessment bias. **Time to progression (TTP)** is similar but does not count deaths. **Objective response rate (ORR)** is the proportion of patients whose tumours shrink by a predefined amount. FDA generally counts **partial plus complete responses**; stable disease is not included. **Duration of response** runs from first response to documented progression.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Tumour shrinkage is measured with **RECIST 1.1**. At baseline a radiologist picks up to **five target lesions** (at most two per organ) and adds up their longest diameters (the **sum of longest diameters, SLD**). Later scans are compared with this sum.",
+          "cite": [
+            5,
+            6
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "RECIST 1.1 response categories (target lesions)",
+            "columns": [
+              "Category",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Complete response (CR)",
+                "All target lesions disappear (lymph nodes < 10 mm short axis)"
+              ],
+              [
+                "Partial response (PR)",
+                "SLD falls by ≥ 30% versus baseline"
+              ],
+              [
+                "Progressive disease (PD)",
+                "SLD rises by ≥ 20% **and** ≥ 5 mm versus the smallest sum recorded (nadir), or any new lesion"
+              ],
+              [
+                "Stable disease (SD)",
+                "Neither enough shrinkage for PR nor enough growth for PD"
+              ]
+            ]
+          },
+          "cite": [
+            5,
+            6
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: the target-lesion sum falls from 100 mm at baseline to 72 mm. Which category?",
+            "options": [
+              "Complete response",
+              "Partial response",
+              "Stable disease",
+              "Progressive disease"
+            ],
+            "answer": 2,
+            "explanation": "A 28% fall is below the 30% threshold for partial response and is not growth, so it is stable disease. This is close to a worked example in the ESR guidance, where a 28% reduction was SD.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "**OS** = most reliable. **PFS** = faster and not confounded by later therapy, but open to assessment bias. **ORR** = CR + PR (not SD). RECIST: **−30%** for PR, **+20% and +5 mm** from nadir for PD.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Immunotherapy can briefly make tumours look bigger because immune cells flood in before the tumour shrinks (**pseudoprogression**). The exploratory **iRECIST** criteria therefore require a first progression to be confirmed on a later scan. Pseudoprogression is rare, estimated at around 3–5% of patients.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A single-arm phase 2 trial of a new kinase inhibitor reports ORR 45%. Why can it not establish an overall survival benefit?",
+            "options": [
+              "ORR includes stable disease",
+              "Single-arm trials cannot adequately characterise time-to-event endpoints such as OS; a randomised comparison is needed",
+              "OS is not a regulatory endpoint",
+              "RECIST cannot be used in phase 2"
+            ],
+            "answer": 1,
+            "explanation": "FDA guidance notes that single-arm trials do not adequately characterise time-to-event endpoints such as OS; that needs a randomised control.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Kaplan–Meier curves and median survival",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Analogy.** Picture a staircase that only goes down. Everyone starts on the top step, at 100% still event-free. Each time a patient has the event (death for OS, progression or death for PFS), the staircase steps down. A **Kaplan–Meier (KM) curve** is that staircase. It is a step-wise estimate, not a smooth line.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Some patients leave the study before having an event: they are lost to follow-up, or the study ends while they are still well. They are **censored**. Their true time is unknown, but we know they lasted *at least* this long. Censored patients appear as **tick marks** on the curve. They do not cause a step down, but they leave the pool of patients still at risk, so later steps are calculated from fewer patients.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "At each event, the curve multiplies the survival probabilities so far. For example, six patients with events at years 1, 2 and 3 give 5/6 = 0.833, then × 4/5 = 0.667, then × 3/4 = 0.500. The **median survival** is the time at which the curve crosses 50%: draw a horizontal line at 0.5 and drop down to the time axis. The right-hand **tail** rests on few patients and is unreliable, which is why good papers print the **number at risk** under the curve.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Worked KM example (6 patients; events at 1, 2, 3, 4, 4.5 y; one censored at 5 y)",
+            "unit": "% still event-free",
+            "log": false,
+            "items": [
+              {
+                "label": "Start",
+                "value": 100,
+                "detail": "6/6 at risk"
+              },
+              {
+                "label": "After 1 y",
+                "value": 83.3,
+                "detail": "× 5/6"
+              },
+              {
+                "label": "After 2 y",
+                "value": 66.7,
+                "detail": "× 4/5"
+              },
+              {
+                "label": "After 3 y (median)",
+                "value": 50.0,
+                "detail": "× 3/4: the curve reaches 50%, so the median is 3 years"
+              },
+              {
+                "label": "After 4 y",
+                "value": 33.3,
+                "detail": "× 2/3"
+              },
+              {
+                "label": "After 4.5 y",
+                "value": 16.7,
+                "detail": "× 1/2; the patient censored at 5 y causes no further step"
+              }
+            ]
+          },
+          "cite": [
+            2
+          ],
+          "predict": {
+            "type": "tf",
+            "q": "Prediction: in this example, the patient who is censored at 5 years makes the curve drop to 0%.",
+            "answer": false,
+            "explanation": "Censoring never causes a step down; it is shown as a tick mark. The curve stays at 16.7%, telling us survival was at least that long.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "KM curve = a falling staircase; steps = events; **ticks = censored**; **median** = time where the curve crosses 50%; the tail is unreliable.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Two KM curves show median OS of 18 versus 12 months, but only 8 patients remain at risk after 30 months. What is the safest interpretation of the 5-year survival figures?",
+            "options": [
+              "They are as precise as the medians",
+              "They rest on very few patients and should be interpreted cautiously",
+              "Censored patients make them more precise",
+              "They prove a cure"
+            ],
+            "answer": 1,
+            "explanation": "Estimates at the far right of a KM curve are based on few remaining patients and are much less reliable than estimates where most patients are still being followed.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Hazard ratios, confidence intervals and p-values",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **hazard** is the rate at which events occur. The **hazard ratio (HR)** is the hazard in the treated group divided by the hazard in the control group, a kind of relative risk that uses the whole curve. In cancer trials the event is usually death or progression, so **HR < 1 favours the new treatment**. An HR of 0.70 for death means the treated group dies at 70% of the control group's rate at any given time, a 30% lower hazard. Standard (Cox) models **assume the HR is constant over time** (proportional hazards).",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The HR and the ratio of medians answer different questions, so they can disagree. The HR summarises the whole curve, while a median is a single point on it. **Always read the HR with its 95% confidence interval (CI)**. The CI gives a range in which the true value plausibly lies and shows the direction and size of the effect. If the 95% CI for an HR excludes 1, the result is statistically significant at the usual 5% level.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **p-value** tests a null hypothesis that was set **before** the study (usually 'no difference'). It does not say how *big* or how *clinically important* an effect is. That is why CIs and absolute numbers such as median months gained matter. KM curves are usually compared with the **log-rank test**, which uses the entire curve, and small trials can miss real differences (low power).",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Subgroups.** Trial reports often show forest plots of the HR in many subgroups (age, sex, biomarker). Reports should say which analyses were **pre-specified** and which were **exploratory**, and discuss **multiplicity**: run enough comparisons and some will look 'significant' by chance. Treat a post-hoc subgroup win as a hypothesis to test, not a result. The exception is a strong biological reason set out in advance, such as a biomarker-defined population.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Reading a headline result: 'HR 0.70 (95% CI 0.58–0.85), p < 0.001'",
+            "nodes": [
+              {
+                "id": "ep",
+                "label": "Which endpoint? (OS / PFS)",
+                "group": "process",
+                "detail": "OS is the most reliable endpoint; PFS is open to assessment bias, especially in open-label trials."
+              },
+              {
+                "id": "hr",
+                "label": "HR 0.70 < 1",
+                "group": "process",
+                "detail": "The event rate in the treated arm is 70% of the control rate, i.e. a 30% lower hazard."
+              },
+              {
+                "id": "ci",
+                "label": "95% CI 0.58–0.85 excludes 1",
+                "group": "process",
+                "detail": "Statistically significant; the true effect is plausibly between a 15% and a 42% hazard reduction."
+              },
+              {
+                "id": "abs",
+                "label": "Absolute gain (median months)",
+                "group": "process",
+                "detail": "Check whether the gain is clinically meaningful, not just statistically significant."
+              },
+              {
+                "id": "bias",
+                "label": "Randomised? ITT? Blinded review?",
+                "group": "process",
+                "detail": "Design features that keep the race fair."
+              },
+              {
+                "id": "concl",
+                "label": "Conclusion and caveats",
+                "group": "outcome",
+                "detail": "Weigh benefit against harms; treat unplanned subgroup findings as exploratory."
+              }
+            ],
+            "edges": [
+              {
+                "from": "ep",
+                "to": "hr",
+                "type": "leads"
+              },
+              {
+                "from": "hr",
+                "to": "ci",
+                "type": "leads"
+              },
+              {
+                "from": "ci",
+                "to": "abs",
+                "type": "leads"
+              },
+              {
+                "from": "bias",
+                "to": "concl",
+                "type": "leads"
+              },
+              {
+                "from": "abs",
+                "to": "concl",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3,
+            4,
+            7
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: another trial reports HR 0.85 (95% CI 0.68–1.06) for OS. What will the authors conclude?",
+            "options": [
+              "A significant 15% reduction in death",
+              "No statistically significant OS difference, because the CI includes 1",
+              "The drug is harmful",
+              "The trial proves the drugs are equivalent"
+            ],
+            "answer": 1,
+            "explanation": "The CI includes 1 (no difference), so the result is not statistically significant at the 5% level. That is not proof of equivalence either: the CI is compatible with modest benefit or slight harm.",
+            "cite": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "**HR < 1 favours treatment** (for death/progression). Read the **95% CI**: if it excludes 1, the result is significant. A p-value is not an effect size. Treat **post-hoc subgroups** as hypotheses.",
+          "cite": [
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters in pharma:** a typical headline (an invented example: 'PFS HR 0.58; median 9.6 vs 5.5 months') packs the endpoint, effect size, uncertainty and absolute benefit into one line. Regulators, payers and clinicians weigh all four, plus whether OS also improved and what the harms were.",
+          "cite": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which result most strongly supports a real overall survival benefit?",
+            "options": [
+              "OS HR 0.62 (95% CI 0.50–0.77) in the pre-specified primary analysis",
+              "OS HR 0.45 (95% CI 0.20–1.01) in a post-hoc subgroup of 40 patients",
+              "ORR 60% in a single-arm study",
+              "PFS HR 0.80 (95% CI 0.66–0.97) in an open-label trial without central review"
+            ],
+            "answer": 0,
+            "explanation": "A pre-specified primary OS analysis with a CI well below 1 is strongest. The subgroup CI crosses 1 and is post hoc; a single-arm ORR cannot establish survival; open-label PFS without blinded review is open to assessment bias.",
+            "cite": [
+              1,
+              3,
+              8
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "A PFS hazard ratio of 0.60 means:",
+      "options": [
+        "40% of patients were cured",
+        "At any time, the treated arm progresses or dies at 60% of the control arm's rate",
+        "Median PFS is 60% longer",
+        "60% of patients responded"
+      ],
+      "answer": 1,
+      "explanation": "The HR is the ratio of event rates (treated/control). 0.60 means a 40% lower hazard of progression or death; it is not a cure rate, a median ratio or a response rate.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour's target-lesion sum shrank from 80 mm to 50 mm, then grew to 62 mm. What is the RECIST category at the last scan?",
+      "options": [
+        "Partial response",
+        "Stable disease",
+        "Progressive disease",
+        "Complete response"
+      ],
+      "answer": 2,
+      "explanation": "Progression is measured from the nadir (50 mm): 62 mm is +24% and +12 mm, which meets both the ≥20% and ≥5 mm rules.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about overall survival are correct? (Select all that apply.)",
+      "options": [
+        "It is defined as time from randomisation to death from any cause",
+        "FDA considers it the most reliable cancer endpoint",
+        "It can be adequately characterised in a single-arm trial",
+        "It usually needs longer follow-up than PFS"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "OS is death from any cause and the most reliable endpoint. Time-to-event endpoints need a randomised control, and OS needs longer follow-up.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A patient whose tumour stays the same size counts towards the objective response rate.",
+      "answer": false,
+      "explanation": "FDA defines ORR as partial plus complete responses; stable disease is not included.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are censored patients shown as tick marks rather than steps on a Kaplan–Meier curve?",
+      "options": [
+        "They had the event",
+        "Their total time is unknown: they were event-free at least until they left follow-up",
+        "They were excluded from the trial",
+        "They crossed over to the other arm"
+      ],
+      "answer": 1,
+      "explanation": "Censoring means the patient's survival time cannot be fully determined. It removes them from the at-risk pool without causing a step down.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A trial reports OS HR 0.92 (95% CI 0.79–1.07), p = 0.28. Which conclusion is best?",
+      "options": [
+        "The drug improves survival by 8%",
+        "No statistically significant OS difference was shown",
+        "The drug is proven equivalent to control",
+        "The p-value shows the effect is clinically important"
+      ],
+      "answer": 1,
+      "explanation": "The CI includes 1 and p > 0.05, so no significant difference was shown. Absence of significance is not proof of equivalence.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Censoring",
+          "Patient left follow-up before an event; time is at least this long"
+        ],
+        [
+          "Intention to treat",
+          "Analyse every patient in the arm they were randomised to"
+        ],
+        [
+          "Blinded central review",
+          "Independent assessors unaware of treatment judge progression"
+        ],
+        [
+          "Median survival",
+          "Time at which the KM curve crosses 50%"
+        ]
+      ],
+      "explanation": "These are the core vocabulary for reading a trial.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A company highlights that, in a post-hoc analysis of 12 subgroups, women over 65 had HR 0.50. The overall trial was negative. How should you treat this?",
+      "options": [
+        "As confirmed efficacy in older women",
+        "As an exploratory, hypothesis-generating finding prone to multiplicity",
+        "As proof the drug harms men",
+        "As a reason to ignore the overall result"
+      ],
+      "answer": 1,
+      "explanation": "Reports should distinguish pre-specified from exploratory analyses and address multiplicity. One of many post-hoc subgroups can look significant by chance.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the steps for reading a trial headline.",
+      "items": [
+        "Identify the endpoint (OS, PFS, ORR)",
+        "Read the effect size (HR)",
+        "Check the 95% CI and p-value",
+        "Look at absolute benefit (e.g. median months gained) and harms",
+        "Check design: randomisation, ITT, blinding, pre-specification"
+      ],
+      "explanation": "Start with what was measured, then how big the effect is and how certain, then whether it matters clinically, then whether the design makes it trustworthy.",
+      "cite": [
+        1,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might an open-label trial's PFS result be viewed more cautiously than its OS result?",
+      "options": [
+        "PFS is defined as death from any cause",
+        "Progression is a judgement on scans and is open to assessment bias when investigators know the treatment",
+        "OS cannot be measured in open-label trials",
+        "PFS includes stable disease"
+      ],
+      "answer": 1,
+      "explanation": "FDA notes PFS is potentially subject to assessment bias, particularly in open-label studies, and recommends blinded central review. Death is an objective event.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "RECIST 1.1 partial response requires at least a ___% decrease in the sum of target-lesion diameters from baseline.",
+      "accept": [
+        "30",
+        "30%"
+      ],
+      "explanation": "PR = ≥30% decrease from baseline; PD = ≥20% and ≥5 mm increase from nadir.",
+      "cite": [
+        5,
+        6
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "OS vs PFS: one strength each",
+      "back": "OS: most reliable (death is unambiguous). PFS: earlier read-out and not confounded by later therapy.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "ORR includes which RECIST categories?",
+      "back": "Complete + partial responses (not stable disease).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "RECIST 1.1 PR and PD thresholds",
+      "back": "PR: ≥30% fall from baseline. PD: ≥20% and ≥5 mm rise from nadir, or a new lesion.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "front": "What is a censored patient?",
+      "back": "Someone who left follow-up event-free; their time is 'at least this long'. Shown as a tick, not a step.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "How do you read median survival off a KM curve?",
+      "back": "Find where the curve crosses 50% and drop down to the time axis.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "HR 0.75 for death means…",
+      "back": "The treated arm dies at 75% of the control rate at any time: a 25% lower hazard.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "When is an HR statistically significant?",
+      "back": "When its 95% confidence interval excludes 1.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "front": "Why analyse by intention to treat?",
+      "back": "It keeps the prognostic balance that randomisation created; its estimate is generally conservative.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Why be wary of post-hoc subgroups?",
+      "back": "Multiplicity: many comparisons produce chance 'wins'. Treat them as hypotheses.",
+      "cite": [
+        8
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "U.S. Food and Drug Administration. (2018). Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics: Guidance for Industry.",
+      "url": "https://www.fda.gov/media/71195/download",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 2,
+      "citation": "Rich JT, Neely JG, Paniello RC, Voelker CCJ, Nussenbaum B, Wang EW. (2010). A practical guide to understanding Kaplan-Meier curves. Otolaryngol Head Neck Surg 143(3):331-336.",
+      "url": "https://doi.org/10.1016/j.otohns.2010.05.007",
+      "doi": "10.1016/j.otohns.2010.05.007",
+      "pmid": "20723767",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Spruance SL, Reid JE, Grace M, Samore M. (2004). Hazard ratio in clinical trials. Antimicrob Agents Chemother 48(8):2787-2792.",
+      "url": "https://doi.org/10.1128/AAC.48.8.2787-2792.2004",
+      "doi": "10.1128/AAC.48.8.2787-2792.2004",
+      "pmid": "15273082",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "du Prel JB, Hommel G, Röhrig B, Blettner M. (2009). Confidence interval or p-value? Part 4 of a series on evaluation of scientific publications. Dtsch Arztebl Int 106(19):335-339.",
+      "url": "https://doi.org/10.3238/arztebl.2009.0335",
+      "doi": "10.3238/arztebl.2009.0335",
+      "pmid": "19547734",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Zamboni GA, et al. (2025). ESR Essentials: response assessment criteria in oncologic imaging—practice recommendations by the European Society of Oncologic Imaging. Eur Radiol 35(2):674-683.",
+      "url": "https://doi.org/10.1007/s00330-024-11006-w",
+      "doi": "10.1007/s00330-024-11006-w",
+      "pmid": "39136705",
+      "type": "guideline"
+    },
+    {
+      "id": 6,
+      "citation": "Eisenhauer EA, et al. (2009). New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1). Eur J Cancer 45(2):228-247.",
+      "url": "https://doi.org/10.1016/j.ejca.2008.10.026",
+      "doi": "10.1016/j.ejca.2008.10.026",
+      "pmid": "19097774",
+      "type": "guideline"
+    },
+    {
+      "id": 7,
+      "citation": "Gupta SK. (2011). Intention-to-treat concept: a review. Perspect Clin Res 2(3):109-112.",
+      "url": "https://doi.org/10.4103/2229-3485.83221",
+      "doi": "10.4103/2229-3485.83221",
+      "pmid": "21897887",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Schulz KF, Altman DG, Moher D; CONSORT Group. (2010). CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. BMJ 340:c332.",
+      "url": "https://doi.org/10.1136/bmj.c332",
+      "doi": "10.1136/bmj.c332",
+      "pmid": "20332509",
+      "type": "guideline"
+    },
+    {
+      "id": 9,
+      "citation": "U.S. Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (accessed Dec 2026).",
+      "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    }
+  ]
+}

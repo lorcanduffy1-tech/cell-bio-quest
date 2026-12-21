@@ -1,101 +1,559 @@
 {
   "title": "Cell Bio Quest",
   "tracks": [
-    { "id": "foundations", "name": "Foundations", "color": "#4f8cff" },
-    { "id": "molbio", "name": "Molecular biology", "color": "#7c5cff" },
-    { "id": "metabolism", "name": "Metabolism", "color": "#ff9f43" },
-    { "id": "glyco", "name": "Glycobiology", "color": "#e056fd" },
-    { "id": "signalling", "name": "Signalling, cycle & death", "color": "#1dd1a1" },
-    { "id": "cancer", "name": "Cancer biology", "color": "#ff6b6b" },
-    { "id": "pharma", "name": "Pharmacology & cancer drugs", "color": "#feca57" },
-    { "id": "frontier", "name": "Cutting edge", "color": "#00d2d3" }
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "color": "#4f8cff"
+    },
+    {
+      "id": "molbio",
+      "name": "Molecular biology",
+      "color": "#7c5cff"
+    },
+    {
+      "id": "metabolism",
+      "name": "Metabolism",
+      "color": "#ff9f43"
+    },
+    {
+      "id": "glyco",
+      "name": "Glycobiology",
+      "color": "#e056fd"
+    },
+    {
+      "id": "signalling",
+      "name": "Signalling, cycle & death",
+      "color": "#1dd1a1"
+    },
+    {
+      "id": "cancer",
+      "name": "Cancer biology",
+      "color": "#ff6b6b"
+    },
+    {
+      "id": "pharma",
+      "name": "Pharmacology & cancer drugs",
+      "color": "#feca57"
+    },
+    {
+      "id": "frontier",
+      "name": "Cutting edge",
+      "color": "#00d2d3"
+    }
   ],
   "modules": [
-    { "id": "f1-chemistry-of-life", "title": "The chemistry of life", "track": "foundations", "tier": 0, "prereqs": [], "owner": "A",
-      "scope": "Atoms and bonds that matter in biology (covalent, ionic, hydrogen bonds, hydrophobic effect), water, pH and buffers, the four classes of macromolecules (carbohydrates, lipids, proteins, nucleic acids) and their monomers, condensation/hydrolysis." },
-    { "id": "f2-the-cell", "title": "The cell: membranes and organelles", "track": "foundations", "tier": 0, "prereqs": ["f1-chemistry-of-life"], "owner": "A",
-      "scope": "Prokaryotic vs eukaryotic cells, phospholipid bilayer and fluid mosaic model, membrane transport (diffusion, channels, carriers, pumps), organelles (nucleus, ER, Golgi, mitochondria, lysosomes, peroxisomes), cytoskeleton, endomembrane system." },
-    { "id": "f3-dna-and-genome", "title": "DNA and the genome", "track": "foundations", "tier": 0, "prereqs": ["f1-chemistry-of-life"], "owner": "A",
-      "scope": "Nucleotide structure, double helix (Watson-Crick, Franklin), base pairing, antiparallel strands, chromatin and nucleosomes, chromosomes, the human genome (size, gene count, non-coding DNA), genes and alleles, mutations (point, indel, CNV, translocation)." },
-    { "id": "f4-proteins-enzymes", "title": "Proteins and enzymes", "track": "foundations", "tier": 0, "prereqs": ["f1-chemistry-of-life"], "owner": "A",
-      "scope": "Amino acids, peptide bond, primary to quaternary structure, folding, enzymes as catalysts, active site, Michaelis-Menten kinetics (Km, Vmax), inhibition types (competitive, non-competitive, uncompetitive, irreversible), allostery, post-translational modifications overview (phosphorylation, ubiquitination, glycosylation)." },
-    { "id": "m1-dna-replication", "title": "DNA replication", "track": "molbio", "tier": 1, "prereqs": ["f3-dna-and-genome", "f4-proteins-enzymes"], "owner": "A",
-      "scope": "Semi-conservative replication (Meselson-Stahl), origins and licensing (ORC, MCM, CDC6/CDT1), helicase, primase, DNA polymerases (alpha, delta, epsilon), leading vs lagging strand, Okazaki fragments, ligase, proofreading, telomeres and telomerase (and its relevance to cancer)." },
-    { "id": "m2-transcription", "title": "Transcription and RNA processing", "track": "molbio", "tier": 1, "prereqs": ["f3-dna-and-genome", "f4-proteins-enzymes"], "owner": "A",
-      "scope": "RNA polymerases I/II/III, promoters, general transcription factors, enhancers, initiation/elongation/termination, 5' cap, splicing (spliceosome, alternative splicing), polyadenylation, mRNA export, non-coding RNAs (miRNA, lncRNA)." },
-    { "id": "m3-translation-trafficking", "title": "Translation, folding and protein trafficking", "track": "molbio", "tier": 1, "prereqs": ["m2-transcription", "f2-the-cell"], "owner": "A",
-      "scope": "Genetic code, tRNA, ribosome, initiation/elongation/termination, signal peptides and SRP, ER translocation, chaperones, unfolded protein response, Golgi sorting, the ubiquitin-proteasome system (E1/E2/E3) and autophagy." },
-    { "id": "m4-gene-regulation-epigenetics", "title": "Gene regulation and epigenetics", "track": "molbio", "tier": 2, "prereqs": ["m2-transcription"], "owner": "A",
-      "scope": "Transcription factors, chromatin remodelling, histone modifications (acetylation, methylation; writers/readers/erasers), DNA methylation at CpG, imprinting, X-inactivation, microRNA regulation, how epigenetic states are inherited through division." },
-    { "id": "m5-dna-damage-repair", "title": "DNA damage and repair", "track": "molbio", "tier": 2, "prereqs": ["m1-dna-replication"], "owner": "A",
-      "scope": "Sources of damage (ROS, UV, alkylation, replication errors, ionizing radiation), base excision repair, nucleotide excision repair, mismatch repair, homologous recombination (BRCA1/2), non-homologous end joining, the DNA damage response (ATM, ATR, CHK1/2, p53), PARP's role in repair." },
-
-    { "id": "me1-bioenergetics", "title": "Bioenergetics and ATP", "track": "metabolism", "tier": 1, "prereqs": ["f4-proteins-enzymes"], "owner": "B",
-      "scope": "Free energy, coupled reactions, ATP as energy currency, redox reactions and electron carriers (NAD+/NADH, FAD/FADH2, NADPH), overview of catabolism vs anabolism, how metabolic pathways are regulated." },
-    { "id": "me2-glycolysis", "title": "Glycolysis and fermentation", "track": "metabolism", "tier": 1, "prereqs": ["me1-bioenergetics"], "owner": "B",
-      "scope": "Glucose uptake (GLUT transporters), the 10 steps of glycolysis, investment vs payoff phase, key regulated enzymes (hexokinase, PFK-1, pyruvate kinase incl. PKM2), net yield, lactate fermentation via LDH, pentose phosphate pathway branch (NADPH, ribose-5-phosphate), gluconeogenesis in brief." },
-    { "id": "me3-tca-oxphos", "title": "The TCA cycle and oxidative phosphorylation", "track": "metabolism", "tier": 2, "prereqs": ["me2-glycolysis", "f2-the-cell"], "owner": "B",
-      "scope": "Pyruvate dehydrogenase, the TCA cycle steps and products, electron transport chain complexes I-IV, chemiosmosis and ATP synthase, approximate ATP yield, ROS generation, mitochondria as signalling hubs." },
-    { "id": "me4-biosynthesis", "title": "Lipid, amino acid and nucleotide metabolism", "track": "metabolism", "tier": 2, "prereqs": ["me3-tca-oxphos"], "owner": "B",
-      "scope": "Fatty acid synthesis and beta-oxidation, cholesterol/mevalonate pathway, glutamine metabolism and glutaminolysis, one-carbon/folate metabolism, de novo purine and pyrimidine synthesis (relevance to antimetabolite drugs), mTOR as a nutrient sensor." },
-    { "id": "g1-glycan-basics", "title": "Glycobiology basics: sugars and glycans", "track": "glyco", "tier": 1, "prereqs": ["f1-chemistry-of-life"], "owner": "B",
-      "scope": "Monosaccharides (glucose, galactose, mannose, fucose, GlcNAc, GalNAc, sialic acid), glycosidic bonds and linkages, why glycans are non-templated, glycan classes (N-glycans, O-glycans, glycolipids, GAGs/proteoglycans, GPI anchors), glycocalyx, lectins and glycan-binding proteins, the SNFG symbol nomenclature." },
-    { "id": "g2-glycosylation-pathways", "title": "N- and O-linked glycosylation", "track": "glyco", "tier": 2, "prereqs": ["g1-glycan-basics", "m3-translation-trafficking"], "owner": "B",
-      "scope": "Dolichol-linked precursor and oligosaccharyltransferase, N-X-S/T sequon, calnexin/calreticulin folding quality control, Golgi trimming and complex/hybrid/high-mannose glycans, mucin-type O-GalNAc glycosylation, O-GlcNAc as a nutrient-sensing modification (OGT/OGA, hexosamine pathway), congenital disorders of glycosylation, glycosylation of antibodies (Fc N297)." },
-    { "id": "s1-cell-signalling", "title": "Cell signalling and receptors", "track": "signalling", "tier": 2, "prereqs": ["f2-the-cell", "f4-proteins-enzymes"], "owner": "B",
-      "scope": "Signal types (endocrine, paracrine, autocrine, juxtacrine), receptor classes (GPCRs, receptor tyrosine kinases, ion channels, nuclear receptors, cytokine receptors/JAK-STAT), second messengers (cAMP, Ca2+, IP3/DAG), kinases and phosphatases, small GTPases as switches, signal amplification and termination." },
-    { "id": "s2-signalling-pathways", "title": "Growth signalling pathways", "track": "signalling", "tier": 2, "prereqs": ["s1-cell-signalling"], "owner": "B",
-      "scope": "RTK-RAS-RAF-MEK-ERK (MAPK), PI3K-AKT-mTOR and PTEN, JAK-STAT, Wnt/beta-catenin, Notch, Hedgehog, TGF-beta, NF-kB; feedback loops and crosstalk; why these pathways are frequently mutated in cancer." },
-    { "id": "s3-cell-cycle", "title": "The cell cycle and its checkpoints", "track": "signalling", "tier": 2, "prereqs": ["m1-dna-replication", "s1-cell-signalling"], "owner": "B",
-      "scope": "Phases G1/S/G2/M (and G0), cyclins and CDKs, CDK inhibitors (p21, p16), the Rb-E2F restriction point, G1/S, intra-S, G2/M and spindle assembly checkpoints, mitosis stages, cytokinesis, how growth factors drive cyclin D." },
-    { "id": "s4-cell-death", "title": "Cell death: apoptosis and beyond", "track": "signalling", "tier": 3, "prereqs": ["s3-cell-cycle"], "owner": "B",
-      "scope": "Intrinsic (mitochondrial; BCL-2 family, BAX/BAK, cytochrome c, apoptosome, caspase-9) and extrinsic (death receptors, caspase-8) apoptosis, executioner caspases, p53-mediated apoptosis, necroptosis (RIPK1/RIPK3/MLKL), ferroptosis (GPX4, lipid peroxidation), pyroptosis, autophagy's dual role, senescence." },
-
-    { "id": "c1-hallmarks", "title": "What is cancer? The hallmarks", "track": "cancer", "tier": 3, "prereqs": ["s3-cell-cycle", "s4-cell-death", "m5-dna-damage-repair"], "owner": "C",
-      "scope": "Definition of cancer, benign vs malignant, carcinoma/sarcoma/leukaemia/lymphoma, clonal evolution and multi-step tumorigenesis, the hallmarks of cancer (Hanahan & Weinberg 2000, 2011; Hanahan 2022 incl. new dimensions), global cancer statistics (GLOBOCAN/WHO)." },
-    { "id": "c2-oncogenes-tumour-suppressors", "title": "Oncogenes and tumour suppressors", "track": "cancer", "tier": 3, "prereqs": ["c1-hallmarks", "s2-signalling-pathways"], "owner": "C",
-      "scope": "Proto-oncogenes and activation mechanisms (point mutation e.g. KRAS G12, amplification e.g. HER2/MYC, translocation e.g. BCR-ABL), Knudson's two-hit hypothesis (RB1), key tumour suppressors (TP53, RB1, PTEN, APC, BRCA1/2), haploinsufficiency, oncogene addiction, driver vs passenger mutations." },
-    { "id": "c3-genomic-instability", "title": "Genomic instability and tumour evolution", "track": "cancer", "tier": 4, "prereqs": ["c1-hallmarks", "m5-dna-damage-repair"], "owner": "C",
-      "scope": "Chromosomal instability vs microsatellite instability, mismatch-repair deficiency and Lynch syndrome, HR deficiency and BRCAness, mutational signatures (COSMIC/Alexandrov), tumour mutational burden, intratumour heterogeneity and branched evolution (TRACERx), chromothripsis, extrachromosomal DNA." },
-    { "id": "c4-cancer-metabolism", "title": "Cancer metabolism", "track": "cancer", "tier": 4, "prereqs": ["c1-hallmarks", "me4-biosynthesis"], "owner": "C",
-      "scope": "The Warburg effect and modern interpretation (aerobic glycolysis supports biosynthesis), FDG-PET imaging, glutamine addiction, oncogene control of metabolism (MYC, HIF-1, PI3K/AKT), oncometabolites (2-HG from mutant IDH1/2, succinate, fumarate), metabolic heterogeneity and the tumour microenvironment (lactate, hypoxia), nutrient competition with immune cells." },
-    { "id": "c5-glycosylation-in-cancer", "title": "Aberrant glycosylation in cancer", "track": "cancer", "tier": 4, "prereqs": ["c1-hallmarks", "g2-glycosylation-pathways"], "owner": "C",
-      "scope": "Truncated O-glycans (Tn, sialyl-Tn, T antigen; COSMC), increased sialylation and fucosylation, sialyl-Lewis X/A and selectin-mediated metastasis, beta1,6-branching (MGAT5) and galectin lattices, glycan tumour markers (CA19-9, CA-125/MUC16), the sialic acid-Siglec immune checkpoint axis, hypersialylation and immune evasion." },
-    { "id": "c6-microenvironment-metastasis", "title": "Tumour microenvironment, angiogenesis and metastasis", "track": "cancer", "tier": 4, "prereqs": ["c2-oncogenes-tumour-suppressors"], "owner": "C",
-      "scope": "Stroma (CAFs, ECM), hypoxia and HIF, angiogenic switch and VEGF, invasion and EMT, metastatic cascade (intravasation, circulation, extravasation, colonisation), seed and soil (Paget), pre-metastatic niche, dormancy." },
-    { "id": "c7-cancer-immunology", "title": "Cancer immunology and immune evasion", "track": "cancer", "tier": 4, "prereqs": ["c6-microenvironment-metastasis"], "owner": "C",
-      "scope": "Innate vs adaptive immunity basics, antigen presentation (MHC I/II), T cell activation (signal 1/2), the cancer-immunity cycle (Chen & Mellman), immunoediting (elimination, equilibrium, escape), neoantigens, immune checkpoints (CTLA-4, PD-1/PD-L1), immunosuppressive cells (Tregs, MDSCs, M2 macrophages), hot vs cold tumours." },
-    { "id": "c8-epigenetics-heterogeneity", "title": "Cancer epigenetics, stemness and plasticity", "track": "cancer", "tier": 4, "prereqs": ["c2-oncogenes-tumour-suppressors", "m4-gene-regulation-epigenetics"], "owner": "C",
-      "scope": "CpG island promoter hypermethylation silencing tumour suppressors (e.g. MLH1), global hypomethylation, mutations in epigenetic regulators (DNMT3A, TET2, EZH2, IDH), cancer stem cell hypothesis and evidence, phenotypic plasticity, lineage switching." },
-    { "id": "d1-pharmacology-basics", "title": "Pharmacology fundamentals", "track": "pharma", "tier": 1, "prereqs": ["f4-proteins-enzymes"], "owner": "C",
-      "scope": "Drug targets (receptors, enzymes, transporters, ion channels), agonists/antagonists, affinity and efficacy, dose-response, EC50/IC50, potency vs efficacy, pharmacokinetics (ADME, half-life, bioavailability, clearance, CYP450), therapeutic index, small molecules vs biologics, Lipinski's rule of five." },
-
-    { "id": "d2-chemotherapy", "title": "Classic cytotoxic chemotherapy", "track": "pharma", "tier": 3, "prereqs": ["d1-pharmacology-basics", "m1-dna-replication", "s3-cell-cycle"], "owner": "D",
-      "scope": "History (nitrogen mustards, Farber's aminopterin), alkylating agents (cyclophosphamide), platinum agents (cisplatin crosslinks), antimetabolites (methotrexate/DHFR, 5-FU/thymidylate synthase, gemcitabine), topoisomerase inhibitors (irinotecan, etoposide, doxorubicin), microtubule agents (taxanes stabilise, vinca alkaloids destabilise), cell-cycle specificity, toxicities and why (rapidly dividing tissues), log-kill hypothesis." },
-    { "id": "d3-targeted-therapy", "title": "Targeted therapy: kinase inhibitors", "track": "pharma", "tier": 4, "prereqs": ["d1-pharmacology-basics", "c2-oncogenes-tumour-suppressors"], "owner": "D",
-      "scope": "Imatinib and BCR-ABL as the paradigm, ATP-competitive vs allosteric inhibitors (asciminib), type I/II binding modes, EGFR inhibitors in lung cancer (gefitinib, erlotinib, osimertinib), BRAF V600E (vemurafenib, dabrafenib) + MEK inhibitors, ALK inhibitors, CDK4/6 inhibitors (palbociclib), PI3K/AKT/mTOR inhibitors, companion diagnostics." },
-    { "id": "d4-antibodies", "title": "Monoclonal antibodies in oncology", "track": "pharma", "tier": 4, "prereqs": ["d1-pharmacology-basics", "c7-cancer-immunology", "g2-glycosylation-pathways"], "owner": "D",
-      "scope": "Antibody structure (Fab, Fc, IgG subclasses), hybridoma (Kohler & Milstein) to humanised/fully human, nomenclature, mechanisms (receptor blockade, ADCC, ADCP, CDC), trastuzumab (HER2), cetuximab (EGFR), rituximab (CD20), bevacizumab (VEGF), Fc glycoengineering (afucosylation increases FcgammaRIIIa binding; obinutuzumab), biosimilars." },
-    { "id": "d5-hormone-therapy", "title": "Hormone therapies", "track": "pharma", "tier": 4, "prereqs": ["d1-pharmacology-basics", "s1-cell-signalling", "c2-oncogenes-tumour-suppressors"], "owner": "D",
-      "scope": "Nuclear receptor signalling (ER, AR), tamoxifen (SERM), aromatase inhibitors, fulvestrant and oral SERDs (elacestrant), ESR1 mutations, androgen deprivation therapy, GnRH agonists/antagonists, abiraterone (CYP17), enzalutamide and AR antagonists, castration resistance." },
-    { "id": "d6-synthetic-lethality", "title": "Synthetic lethality and DNA damage response drugs", "track": "pharma", "tier": 5, "prereqs": ["d2-chemotherapy", "c3-genomic-instability"], "owner": "D",
-      "scope": "Concept of synthetic lethality (Hartwell/Kaelin), PARP inhibitors in BRCA-mutant cancers (Bryant 2005, Farmer 2005), PARP trapping, olaparib/niraparib/talazoparib approvals, HRD testing, resistance via BRCA reversion, ATR/WEE1/POLQ inhibitors as next wave, MTAP-deleted cancers and PRMT5/MAT2A inhibitors, WRN in MSI-high cancers." },
-    { "id": "d7-immunotherapy", "title": "Immunotherapy: checkpoint inhibitors and cell therapy", "track": "pharma", "tier": 5, "prereqs": ["d4-antibodies", "c7-cancer-immunology"], "owner": "D",
-      "scope": "Ipilimumab (CTLA-4; Allison) and nivolumab/pembrolizumab (PD-1; Honjo), 2018 Nobel Prize, PD-L1/MSI-H/TMB biomarkers, tissue-agnostic approvals, immune-related adverse events, CAR-T cell design (scFv, CD3zeta, costimulatory domains; generations), tisagenlecleucel/axi-cel approvals, cytokine release syndrome and ICANS, TILs (lifileucel), bispecific T-cell engagers (blinatumomab)." },
-    { "id": "d8-drug-resistance", "title": "Drug resistance and combination therapy", "track": "pharma", "tier": 5, "prereqs": ["d3-targeted-therapy", "d6-synthetic-lethality"], "owner": "D",
-      "scope": "Primary vs acquired resistance, on-target mutations (T315I in BCR-ABL, EGFR T790M/C797S), bypass pathway activation (MET amplification), lineage plasticity (e.g. small-cell transformation), drug efflux (ABC transporters/P-gp), persister cells, tumour heterogeneity and Goldie-Coldman, rational combinations, adaptive therapy." },
-
-    { "id": "x1-drug-development", "title": "From target to approval: drug development", "track": "frontier", "tier": 3, "prereqs": ["d1-pharmacology-basics"], "owner": "E",
-      "scope": "Target identification/validation, high-throughput screening, hit-to-lead and lead optimisation, structure-based design, preclinical models (cell lines, PDX, organoids), IND, phase 1/2/3/4 trials and endpoints (ORR, PFS, OS), accelerated approval, attrition rates, regulatory agencies (FDA, EMA), biomarker-driven trial designs (basket, umbrella, platform)." },
-    { "id": "x2-adcs-bispecifics", "title": "Antibody-drug conjugates and bispecifics", "track": "frontier", "tier": 5, "prereqs": ["d4-antibodies", "d2-chemotherapy"], "owner": "E",
-      "scope": "ADC anatomy (antibody, linker cleavable/non-cleavable, payload, drug-to-antibody ratio), mechanism (internalisation, lysosomal release, bystander effect), T-DM1 vs trastuzumab deruxtecan (HER2-low), sacituzumab govitecan, enfortumab vedotin, glycan-site-specific conjugation, bispecific formats, T-cell engagers in solid tumours (tarlatamab, tebentafusp)." },
-    { "id": "x3-protein-degraders", "title": "Targeted protein degradation", "track": "frontier", "tier": 5, "prereqs": ["d3-targeted-therapy", "m3-translation-trafficking"], "owner": "E",
-      "scope": "Ubiquitin-proteasome recap, PROTACs (bifunctional: target ligand + linker + E3 ligase ligand; CRBN, VHL), event-driven catalytic pharmacology, hook effect, molecular glues (thalidomide/lenalidomide and IKZF1/3 via cereblon), clinical degraders (e.g. vepdegestrant, ER) and their trial status, lysosome-targeting approaches (LYTACs)." },
-    { "id": "x4-undruggable-targets", "title": "Drugging the 'undruggable': KRAS and beyond", "track": "frontier", "tier": 5, "prereqs": ["d3-targeted-therapy", "c2-oncogenes-tumour-suppressors"], "owner": "E",
-      "scope": "Why RAS was considered undruggable, KRAS G12C covalent inhibitors (Ostrem/Shokat 2013; sotorasib, adagrasib approvals), switch-II pocket, resistance, next-gen (pan-RAS, RAS(ON) tri-complex inhibitors like daraxonrasib/RMC-6236, G12D inhibitors), MYC and transcription factor targeting, covalent drugs." },
-    { "id": "x5-metabolic-glyco-therapies", "title": "Targeting metabolism and glycans therapeutically", "track": "frontier", "tier": 5, "prereqs": ["c4-cancer-metabolism", "c5-glycosylation-in-cancer", "d1-pharmacology-basics"], "owner": "E",
-      "scope": "Antimetabolites as the original metabolic drugs, IDH1/IDH2 inhibitors (ivosidenib, enasidenib, vorasidenib) and 2-HG, glutaminase inhibitors (and their clinical setbacks), asparaginase in ALL, glyco-immune checkpoint targeting (sialidase-conjugates such as E-602/bi-sialidase, Siglec-7/9 blockade), GD2 antibodies (dinutuximab) as a glycolipid target, glyco-targeted CAR-T (Tn-MUC1), metabolic imaging." },
-    { "id": "x6-precision-oncology-future", "title": "Precision oncology and the frontier", "track": "frontier", "tier": 6, "prereqs": ["x1-drug-development", "c3-genomic-instability", "d7-immunotherapy"], "owner": "E",
-      "scope": "Next-generation sequencing panels, tissue-agnostic approvals (larotrectinib NTRK, pembrolizumab MSI-H), liquid biopsy and ctDNA (MRD detection), personalised mRNA neoantigen vaccines (e.g. mRNA-4157/V940 with pembrolizumab), radioligand therapy (Lu-177 PSMA-617, Lu-177 dotatate), AI in drug discovery and structure prediction (AlphaFold), spatial and single-cell omics." }
+    {
+      "id": "f1-chemistry-of-life",
+      "title": "The chemistry of life",
+      "track": "foundations",
+      "tier": 0,
+      "prereqs": [],
+      "owner": "A",
+      "scope": "Atoms and bonds that matter in biology (covalent, ionic, hydrogen bonds, hydrophobic effect), water, pH and buffers, the four classes of macromolecules (carbohydrates, lipids, proteins, nucleic acids) and their monomers, condensation/hydrolysis."
+    },
+    {
+      "id": "f2-the-cell",
+      "title": "The cell: membranes and organelles",
+      "track": "foundations",
+      "tier": 0,
+      "prereqs": [
+        "f1-chemistry-of-life"
+      ],
+      "owner": "A",
+      "scope": "Prokaryotic vs eukaryotic cells, phospholipid bilayer and fluid mosaic model, membrane transport (diffusion, channels, carriers, pumps), organelles (nucleus, ER, Golgi, mitochondria, lysosomes, peroxisomes), cytoskeleton, endomembrane system."
+    },
+    {
+      "id": "f3-dna-and-genome",
+      "title": "DNA and the genome",
+      "track": "foundations",
+      "tier": 0,
+      "prereqs": [
+        "f1-chemistry-of-life"
+      ],
+      "owner": "A",
+      "scope": "Nucleotide structure, double helix (Watson-Crick, Franklin), base pairing, antiparallel strands, chromatin and nucleosomes, chromosomes, the human genome (size, gene count, non-coding DNA), genes and alleles, mutations (point, indel, CNV, translocation)."
+    },
+    {
+      "id": "f4-proteins-enzymes",
+      "title": "Proteins and enzymes",
+      "track": "foundations",
+      "tier": 0,
+      "prereqs": [
+        "f1-chemistry-of-life"
+      ],
+      "owner": "A",
+      "scope": "Amino acids, peptide bond, primary to quaternary structure, folding, enzymes as catalysts, active site, Michaelis-Menten kinetics (Km, Vmax), inhibition types (competitive, non-competitive, uncompetitive, irreversible), allostery, post-translational modifications overview (phosphorylation, ubiquitination, glycosylation)."
+    },
+    {
+      "id": "i1-immune-basics",
+      "title": "Immune system basics",
+      "track": "foundations",
+      "tier": 1,
+      "prereqs": [
+        "f2-the-cell",
+        "f4-proteins-enzymes"
+      ],
+      "owner": "A",
+      "scope": "Innate vs adaptive immunity (barriers, PRRs/PAMPs, phagocytes, NK cells, complement), B cells, clonal selection, plasma and memory cells, antibody structure and classes and functions, T cells (CD4 helper, CD8 cytotoxic, Th1/Th2/Th17), MHC class I/II and antigen presentation, co-stimulation (signal 1/2), cytokines, central tolerance and regulatory T cells, immunopathology overview."
+    },
+    {
+      "id": "m1-dna-replication",
+      "title": "DNA replication",
+      "track": "molbio",
+      "tier": 1,
+      "prereqs": [
+        "f3-dna-and-genome",
+        "f4-proteins-enzymes"
+      ],
+      "owner": "A",
+      "scope": "Semi-conservative replication (Meselson-Stahl), origins and licensing (ORC, MCM, CDC6/CDT1), helicase, primase, DNA polymerases (alpha, delta, epsilon), leading vs lagging strand, Okazaki fragments, ligase, proofreading, telomeres and telomerase (and its relevance to cancer)."
+    },
+    {
+      "id": "m2-transcription",
+      "title": "Transcription and RNA processing",
+      "track": "molbio",
+      "tier": 1,
+      "prereqs": [
+        "f3-dna-and-genome",
+        "f4-proteins-enzymes"
+      ],
+      "owner": "A",
+      "scope": "RNA polymerases I/II/III, promoters, general transcription factors, enhancers, initiation/elongation/termination, 5' cap, splicing (spliceosome, alternative splicing), polyadenylation, mRNA export, non-coding RNAs (miRNA, lncRNA)."
+    },
+    {
+      "id": "m3-translation-trafficking",
+      "title": "Translation, folding and protein trafficking",
+      "track": "molbio",
+      "tier": 1,
+      "prereqs": [
+        "m2-transcription",
+        "f2-the-cell"
+      ],
+      "owner": "A",
+      "scope": "Genetic code, tRNA, ribosome, initiation/elongation/termination, signal peptides and SRP, ER translocation, chaperones, unfolded protein response, Golgi sorting, the ubiquitin-proteasome system (E1/E2/E3) and autophagy."
+    },
+    {
+      "id": "m4-gene-regulation-epigenetics",
+      "title": "Gene regulation and epigenetics",
+      "track": "molbio",
+      "tier": 2,
+      "prereqs": [
+        "m2-transcription"
+      ],
+      "owner": "A",
+      "scope": "Transcription factors, chromatin remodelling, histone modifications (acetylation, methylation; writers/readers/erasers), DNA methylation at CpG, imprinting, X-inactivation, microRNA regulation, how epigenetic states are inherited through division."
+    },
+    {
+      "id": "m5-dna-damage-repair",
+      "title": "DNA damage and repair",
+      "track": "molbio",
+      "tier": 2,
+      "prereqs": [
+        "m1-dna-replication"
+      ],
+      "owner": "A",
+      "scope": "Sources of damage (ROS, UV, alkylation, replication errors, ionizing radiation), base excision repair, nucleotide excision repair, mismatch repair, homologous recombination (BRCA1/2), non-homologous end joining, the DNA damage response (ATM, ATR, CHK1/2, p53), PARP's role in repair."
+    },
+    {
+      "id": "me1-bioenergetics",
+      "title": "Bioenergetics and ATP",
+      "track": "metabolism",
+      "tier": 1,
+      "prereqs": [
+        "f4-proteins-enzymes"
+      ],
+      "owner": "B",
+      "scope": "Free energy, coupled reactions, ATP as energy currency, redox reactions and electron carriers (NAD+/NADH, FAD/FADH2, NADPH), overview of catabolism vs anabolism, how metabolic pathways are regulated."
+    },
+    {
+      "id": "me2-glycolysis",
+      "title": "Glycolysis and fermentation",
+      "track": "metabolism",
+      "tier": 1,
+      "prereqs": [
+        "me1-bioenergetics"
+      ],
+      "owner": "B",
+      "scope": "Glucose uptake (GLUT transporters), the 10 steps of glycolysis, investment vs payoff phase, key regulated enzymes (hexokinase, PFK-1, pyruvate kinase incl. PKM2), net yield, lactate fermentation via LDH, pentose phosphate pathway branch (NADPH, ribose-5-phosphate), gluconeogenesis in brief."
+    },
+    {
+      "id": "me3-tca-oxphos",
+      "title": "The TCA cycle and oxidative phosphorylation",
+      "track": "metabolism",
+      "tier": 2,
+      "prereqs": [
+        "me2-glycolysis",
+        "f2-the-cell"
+      ],
+      "owner": "B",
+      "scope": "Pyruvate dehydrogenase, the TCA cycle steps and products, electron transport chain complexes I-IV, chemiosmosis and ATP synthase, approximate ATP yield, ROS generation, mitochondria as signalling hubs."
+    },
+    {
+      "id": "me4-biosynthesis",
+      "title": "Lipid, amino acid and nucleotide metabolism",
+      "track": "metabolism",
+      "tier": 2,
+      "prereqs": [
+        "me3-tca-oxphos"
+      ],
+      "owner": "B",
+      "scope": "Fatty acid synthesis and beta-oxidation, cholesterol/mevalonate pathway, glutamine metabolism and glutaminolysis, one-carbon/folate metabolism, de novo purine and pyrimidine synthesis (relevance to antimetabolite drugs), mTOR as a nutrient sensor."
+    },
+    {
+      "id": "g1-glycan-basics",
+      "title": "Glycobiology basics: sugars and glycans",
+      "track": "glyco",
+      "tier": 1,
+      "prereqs": [
+        "f1-chemistry-of-life"
+      ],
+      "owner": "B",
+      "scope": "Monosaccharides (glucose, galactose, mannose, fucose, GlcNAc, GalNAc, sialic acid), glycosidic bonds and linkages, why glycans are non-templated, glycan classes (N-glycans, O-glycans, glycolipids, GAGs/proteoglycans, GPI anchors), glycocalyx, lectins and glycan-binding proteins, the SNFG symbol nomenclature."
+    },
+    {
+      "id": "g2-glycosylation-pathways",
+      "title": "N- and O-linked glycosylation",
+      "track": "glyco",
+      "tier": 2,
+      "prereqs": [
+        "g1-glycan-basics",
+        "m3-translation-trafficking"
+      ],
+      "owner": "B",
+      "scope": "Dolichol-linked precursor and oligosaccharyltransferase, N-X-S/T sequon, calnexin/calreticulin folding quality control, Golgi trimming and complex/hybrid/high-mannose glycans, mucin-type O-GalNAc glycosylation, O-GlcNAc as a nutrient-sensing modification (OGT/OGA, hexosamine pathway), congenital disorders of glycosylation, glycosylation of antibodies (Fc N297)."
+    },
+    {
+      "id": "s1-cell-signalling",
+      "title": "Cell signalling and receptors",
+      "track": "signalling",
+      "tier": 2,
+      "prereqs": [
+        "f2-the-cell",
+        "f4-proteins-enzymes"
+      ],
+      "owner": "B",
+      "scope": "Signal types (endocrine, paracrine, autocrine, juxtacrine), receptor classes (GPCRs, receptor tyrosine kinases, ion channels, nuclear receptors, cytokine receptors/JAK-STAT), second messengers (cAMP, Ca2+, IP3/DAG), kinases and phosphatases, small GTPases as switches, signal amplification and termination."
+    },
+    {
+      "id": "s2-signalling-pathways",
+      "title": "Growth signalling pathways",
+      "track": "signalling",
+      "tier": 2,
+      "prereqs": [
+        "s1-cell-signalling"
+      ],
+      "owner": "B",
+      "scope": "RTK-RAS-RAF-MEK-ERK (MAPK), PI3K-AKT-mTOR and PTEN, JAK-STAT, Wnt/beta-catenin, Notch, Hedgehog, TGF-beta, NF-kB; feedback loops and crosstalk; why these pathways are frequently mutated in cancer."
+    },
+    {
+      "id": "s3-cell-cycle",
+      "title": "The cell cycle and its checkpoints",
+      "track": "signalling",
+      "tier": 2,
+      "prereqs": [
+        "m1-dna-replication",
+        "s1-cell-signalling"
+      ],
+      "owner": "B",
+      "scope": "Phases G1/S/G2/M (and G0), cyclins and CDKs, CDK inhibitors (p21, p16), the Rb-E2F restriction point, G1/S, intra-S, G2/M and spindle assembly checkpoints, mitosis stages, cytokinesis, how growth factors drive cyclin D."
+    },
+    {
+      "id": "s4-cell-death",
+      "title": "Cell death: apoptosis and beyond",
+      "track": "signalling",
+      "tier": 3,
+      "prereqs": [
+        "s3-cell-cycle"
+      ],
+      "owner": "B",
+      "scope": "Intrinsic (mitochondrial; BCL-2 family, BAX/BAK, cytochrome c, apoptosome, caspase-9) and extrinsic (death receptors, caspase-8) apoptosis, executioner caspases, p53-mediated apoptosis, necroptosis (RIPK1/RIPK3/MLKL), ferroptosis (GPX4, lipid peroxidation), pyroptosis, autophagy's dual role, senescence."
+    },
+    {
+      "id": "c1-hallmarks",
+      "title": "What is cancer? The hallmarks",
+      "track": "cancer",
+      "tier": 3,
+      "prereqs": [
+        "s3-cell-cycle",
+        "s4-cell-death",
+        "m5-dna-damage-repair"
+      ],
+      "owner": "C",
+      "scope": "Definition of cancer, benign vs malignant, carcinoma/sarcoma/leukaemia/lymphoma, clonal evolution and multi-step tumorigenesis, the hallmarks of cancer (Hanahan & Weinberg 2000, 2011; Hanahan 2022 incl. new dimensions), global cancer statistics (GLOBOCAN/WHO)."
+    },
+    {
+      "id": "c2-oncogenes-tumour-suppressors",
+      "title": "Oncogenes and tumour suppressors",
+      "track": "cancer",
+      "tier": 3,
+      "prereqs": [
+        "c1-hallmarks",
+        "s2-signalling-pathways"
+      ],
+      "owner": "C",
+      "scope": "Proto-oncogenes and activation mechanisms (point mutation e.g. KRAS G12, amplification e.g. HER2/MYC, translocation e.g. BCR-ABL), Knudson's two-hit hypothesis (RB1), key tumour suppressors (TP53, RB1, PTEN, APC, BRCA1/2), haploinsufficiency, oncogene addiction, driver vs passenger mutations."
+    },
+    {
+      "id": "c3-genomic-instability",
+      "title": "Genomic instability and tumour evolution",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c1-hallmarks",
+        "m5-dna-damage-repair"
+      ],
+      "owner": "C",
+      "scope": "Chromosomal instability vs microsatellite instability, mismatch-repair deficiency and Lynch syndrome, HR deficiency and BRCAness, mutational signatures (COSMIC/Alexandrov), tumour mutational burden, intratumour heterogeneity and branched evolution (TRACERx), chromothripsis, extrachromosomal DNA."
+    },
+    {
+      "id": "c4-cancer-metabolism",
+      "title": "Cancer metabolism",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c1-hallmarks",
+        "me4-biosynthesis"
+      ],
+      "owner": "C",
+      "scope": "The Warburg effect and modern interpretation (aerobic glycolysis supports biosynthesis), FDG-PET imaging, glutamine addiction, oncogene control of metabolism (MYC, HIF-1, PI3K/AKT), oncometabolites (2-HG from mutant IDH1/2, succinate, fumarate), metabolic heterogeneity and the tumour microenvironment (lactate, hypoxia), nutrient competition with immune cells."
+    },
+    {
+      "id": "c5-glycosylation-in-cancer",
+      "title": "Aberrant glycosylation in cancer",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c1-hallmarks",
+        "g2-glycosylation-pathways"
+      ],
+      "owner": "C",
+      "scope": "Truncated O-glycans (Tn, sialyl-Tn, T antigen; COSMC), increased sialylation and fucosylation, sialyl-Lewis X/A and selectin-mediated metastasis, beta1,6-branching (MGAT5) and galectin lattices, glycan tumour markers (CA19-9, CA-125/MUC16), the sialic acid-Siglec immune checkpoint axis, hypersialylation and immune evasion."
+    },
+    {
+      "id": "c6-microenvironment-metastasis",
+      "title": "Tumour microenvironment, angiogenesis and metastasis",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c2-oncogenes-tumour-suppressors"
+      ],
+      "owner": "C",
+      "scope": "Stroma (CAFs, ECM), hypoxia and HIF, angiogenic switch and VEGF, invasion and EMT, metastatic cascade (intravasation, circulation, extravasation, colonisation), seed and soil (Paget), pre-metastatic niche, dormancy."
+    },
+    {
+      "id": "c7-cancer-immunology",
+      "title": "Cancer immunology and immune evasion",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c6-microenvironment-metastasis",
+        "i1-immune-basics"
+      ],
+      "owner": "C",
+      "scope": "Innate vs adaptive immunity basics, antigen presentation (MHC I/II), T cell activation (signal 1/2), the cancer-immunity cycle (Chen & Mellman), immunoediting (elimination, equilibrium, escape), neoantigens, immune checkpoints (CTLA-4, PD-1/PD-L1), immunosuppressive cells (Tregs, MDSCs, M2 macrophages), hot vs cold tumours."
+    },
+    {
+      "id": "c8-epigenetics-heterogeneity",
+      "title": "Cancer epigenetics, stemness and plasticity",
+      "track": "cancer",
+      "tier": 4,
+      "prereqs": [
+        "c2-oncogenes-tumour-suppressors",
+        "m4-gene-regulation-epigenetics"
+      ],
+      "owner": "C",
+      "scope": "CpG island promoter hypermethylation silencing tumour suppressors (e.g. MLH1), global hypomethylation, mutations in epigenetic regulators (DNMT3A, TET2, EZH2, IDH), cancer stem cell hypothesis and evidence, phenotypic plasticity, lineage switching."
+    },
+    {
+      "id": "d1-pharmacology-basics",
+      "title": "Pharmacology fundamentals",
+      "track": "pharma",
+      "tier": 1,
+      "prereqs": [
+        "f4-proteins-enzymes"
+      ],
+      "owner": "C",
+      "scope": "Drug targets (receptors, enzymes, transporters, ion channels), agonists/antagonists, affinity and efficacy, dose-response, EC50/IC50, potency vs efficacy, pharmacokinetics (ADME, half-life, bioavailability, clearance, CYP450), therapeutic index, small molecules vs biologics, Lipinski's rule of five."
+    },
+    {
+      "id": "x0-clinical-trial-stats",
+      "title": "Reading clinical trials",
+      "track": "pharma",
+      "tier": 2,
+      "prereqs": [
+        "d1-pharmacology-basics"
+      ],
+      "owner": "C",
+      "scope": "Trial phases recap, randomisation, blinding, intention-to-treat, endpoints (OS, PFS, TTP, ORR, duration of response), RECIST 1.1 and iRECIST, Kaplan-Meier curves, censoring, median survival, hazard ratio and proportional hazards, confidence intervals and p-values, log-rank test, subgroup analyses and multiplicity."
+    },
+    {
+      "id": "d2-chemotherapy",
+      "title": "Classic cytotoxic chemotherapy",
+      "track": "pharma",
+      "tier": 3,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "m1-dna-replication",
+        "s3-cell-cycle"
+      ],
+      "owner": "D",
+      "scope": "History (nitrogen mustards, Farber's aminopterin), alkylating agents (cyclophosphamide), platinum agents (cisplatin crosslinks), antimetabolites (methotrexate/DHFR, 5-FU/thymidylate synthase, gemcitabine), topoisomerase inhibitors (irinotecan, etoposide, doxorubicin), microtubule agents (taxanes stabilise, vinca alkaloids destabilise), cell-cycle specificity, toxicities and why (rapidly dividing tissues), log-kill hypothesis."
+    },
+    {
+      "id": "d3-targeted-therapy",
+      "title": "Targeted therapy: kinase inhibitors",
+      "track": "pharma",
+      "tier": 4,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "c2-oncogenes-tumour-suppressors",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "D",
+      "scope": "Imatinib and BCR-ABL as the paradigm, ATP-competitive vs allosteric inhibitors (asciminib), type I/II binding modes, EGFR inhibitors in lung cancer (gefitinib, erlotinib, osimertinib), BRAF V600E (vemurafenib, dabrafenib) + MEK inhibitors, ALK inhibitors, CDK4/6 inhibitors (palbociclib), PI3K/AKT/mTOR inhibitors, companion diagnostics."
+    },
+    {
+      "id": "d4-antibodies",
+      "title": "Monoclonal antibodies in oncology",
+      "track": "pharma",
+      "tier": 4,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "c7-cancer-immunology",
+        "g2-glycosylation-pathways",
+        "i1-immune-basics",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "D",
+      "scope": "Antibody structure (Fab, Fc, IgG subclasses), hybridoma (Kohler & Milstein) to humanised/fully human, nomenclature, mechanisms (receptor blockade, ADCC, ADCP, CDC), trastuzumab (HER2), cetuximab (EGFR), rituximab (CD20), bevacizumab (VEGF), Fc glycoengineering (afucosylation increases FcgammaRIIIa binding; obinutuzumab), biosimilars."
+    },
+    {
+      "id": "d5-hormone-therapy",
+      "title": "Hormone therapies",
+      "track": "pharma",
+      "tier": 4,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "s1-cell-signalling",
+        "c2-oncogenes-tumour-suppressors",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "D",
+      "scope": "Nuclear receptor signalling (ER, AR), tamoxifen (SERM), aromatase inhibitors, fulvestrant and oral SERDs (elacestrant), ESR1 mutations, androgen deprivation therapy, GnRH agonists/antagonists, abiraterone (CYP17), enzalutamide and AR antagonists, castration resistance."
+    },
+    {
+      "id": "d6-synthetic-lethality",
+      "title": "Synthetic lethality and DNA damage response drugs",
+      "track": "pharma",
+      "tier": 5,
+      "prereqs": [
+        "d2-chemotherapy",
+        "c3-genomic-instability",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "D",
+      "scope": "Concept of synthetic lethality (Hartwell/Kaelin), PARP inhibitors in BRCA-mutant cancers (Bryant 2005, Farmer 2005), PARP trapping, olaparib/niraparib/talazoparib approvals, HRD testing, resistance via BRCA reversion, ATR/WEE1/POLQ inhibitors as next wave, MTAP-deleted cancers and PRMT5/MAT2A inhibitors, WRN in MSI-high cancers."
+    },
+    {
+      "id": "d7-immunotherapy",
+      "title": "Immunotherapy: checkpoint inhibitors and cell therapy",
+      "track": "pharma",
+      "tier": 5,
+      "prereqs": [
+        "d4-antibodies",
+        "c7-cancer-immunology",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "D",
+      "scope": "Ipilimumab (CTLA-4; Allison) and nivolumab/pembrolizumab (PD-1; Honjo), 2018 Nobel Prize, PD-L1/MSI-H/TMB biomarkers, tissue-agnostic approvals, immune-related adverse events, CAR-T cell design (scFv, CD3zeta, costimulatory domains; generations), tisagenlecleucel/axi-cel approvals, cytokine release syndrome and ICANS, TILs (lifileucel), bispecific T-cell engagers (blinatumomab)."
+    },
+    {
+      "id": "d8-drug-resistance",
+      "title": "Drug resistance and combination therapy",
+      "track": "pharma",
+      "tier": 5,
+      "prereqs": [
+        "d3-targeted-therapy",
+        "d6-synthetic-lethality"
+      ],
+      "owner": "D",
+      "scope": "Primary vs acquired resistance, on-target mutations (T315I in BCR-ABL, EGFR T790M/C797S), bypass pathway activation (MET amplification), lineage plasticity (e.g. small-cell transformation), drug efflux (ABC transporters/P-gp), persister cells, tumour heterogeneity and Goldie-Coldman, rational combinations, adaptive therapy."
+    },
+    {
+      "id": "x1-drug-development",
+      "title": "From target to approval: drug development",
+      "track": "pharma",
+      "tier": 3,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "E",
+      "scope": "Target identification/validation, high-throughput screening, hit-to-lead and lead optimisation, structure-based design, preclinical models (cell lines, PDX, organoids), IND, phase 1/2/3/4 trials and endpoints (ORR, PFS, OS), accelerated approval, attrition rates, regulatory agencies (FDA, EMA), biomarker-driven trial designs (basket, umbrella, platform)."
+    },
+    {
+      "id": "x2-adcs-bispecifics",
+      "title": "Antibody-drug conjugates and bispecifics",
+      "track": "frontier",
+      "tier": 5,
+      "prereqs": [
+        "d4-antibodies",
+        "d2-chemotherapy"
+      ],
+      "owner": "E",
+      "scope": "ADC anatomy (antibody, linker cleavable/non-cleavable, payload, drug-to-antibody ratio), mechanism (internalisation, lysosomal release, bystander effect), T-DM1 vs trastuzumab deruxtecan (HER2-low), sacituzumab govitecan, enfortumab vedotin, glycan-site-specific conjugation, bispecific formats, T-cell engagers in solid tumours (tarlatamab, tebentafusp)."
+    },
+    {
+      "id": "x3-protein-degraders",
+      "title": "Targeted protein degradation",
+      "track": "frontier",
+      "tier": 5,
+      "prereqs": [
+        "d3-targeted-therapy",
+        "m3-translation-trafficking"
+      ],
+      "owner": "E",
+      "scope": "Ubiquitin-proteasome recap, PROTACs (bifunctional: target ligand + linker + E3 ligase ligand; CRBN, VHL), event-driven catalytic pharmacology, hook effect, molecular glues (thalidomide/lenalidomide and IKZF1/3 via cereblon), clinical degraders (e.g. vepdegestrant, ER) and their trial status, lysosome-targeting approaches (LYTACs)."
+    },
+    {
+      "id": "x4-undruggable-targets",
+      "title": "Drugging the 'undruggable': KRAS and beyond",
+      "track": "frontier",
+      "tier": 5,
+      "prereqs": [
+        "d3-targeted-therapy",
+        "c2-oncogenes-tumour-suppressors"
+      ],
+      "owner": "E",
+      "scope": "Why RAS was considered undruggable, KRAS G12C covalent inhibitors (Ostrem/Shokat 2013; sotorasib, adagrasib approvals), switch-II pocket, resistance, next-gen (pan-RAS, RAS(ON) tri-complex inhibitors like daraxonrasib/RMC-6236, G12D inhibitors), MYC and transcription factor targeting, covalent drugs."
+    },
+    {
+      "id": "x5-metabolic-glyco-therapies",
+      "title": "Targeting metabolism and glycans therapeutically",
+      "track": "frontier",
+      "tier": 5,
+      "prereqs": [
+        "c4-cancer-metabolism",
+        "c5-glycosylation-in-cancer",
+        "d1-pharmacology-basics",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "E",
+      "scope": "Antimetabolites as the original metabolic drugs, IDH1/IDH2 inhibitors (ivosidenib, enasidenib, vorasidenib) and 2-HG, glutaminase inhibitors (and their clinical setbacks), asparaginase in ALL, glyco-immune checkpoint targeting (sialidase-conjugates such as E-602/bi-sialidase, Siglec-7/9 blockade), GD2 antibodies (dinutuximab) as a glycolipid target, glyco-targeted CAR-T (Tn-MUC1), metabolic imaging."
+    },
+    {
+      "id": "x6-precision-oncology-future",
+      "title": "Precision oncology and the frontier",
+      "track": "frontier",
+      "tier": 6,
+      "prereqs": [
+        "x1-drug-development",
+        "c3-genomic-instability",
+        "d7-immunotherapy"
+      ],
+      "owner": "E",
+      "scope": "Next-generation sequencing panels, tissue-agnostic approvals (larotrectinib NTRK, pembrolizumab MSI-H), liquid biopsy and ctDNA (MRD detection), personalised mRNA neoantigen vaccines (e.g. mRNA-4157/V940 with pembrolizumab), radioligand therapy (Lu-177 PSMA-617, Lu-177 dotatate), AI in drug discovery and structure prediction (AlphaFold), spatial and single-cell omics."
+    }
   ]
 }

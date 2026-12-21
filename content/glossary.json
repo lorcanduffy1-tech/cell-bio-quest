@@ -1,0 +1,2717 @@
+[
+  {
+    "term": "Covalent bond",
+    "aliases": [
+      "covalent bonds"
+    ],
+    "definition": "A bond in which two atoms share a pair of electrons; the strong bonds that hold biomolecules together.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Hydrogen bond",
+    "aliases": [
+      "hydrogen bonds",
+      "H-bond",
+      "H-bonds"
+    ],
+    "definition": "A weak attraction between a hydrogen atom bonded to an electronegative atom (O or N) and another electronegative atom; holds DNA strands together and shapes proteins.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Hydrophobic effect",
+    "aliases": [],
+    "definition": "The tendency of nonpolar molecules to cluster together in water; drives membrane formation and protein folding.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "pH",
+    "aliases": [],
+    "definition": "A logarithmic measure of acidity, −log₁₀[H⁺]; each unit is a 10-fold change in H⁺ concentration.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Buffer",
+    "aliases": [
+      "buffers"
+    ],
+    "definition": "A solution that resists changes in pH, such as the carbonic acid–bicarbonate system in blood.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Hydrolysis",
+    "aliases": [],
+    "definition": "Breaking a bond by adding water; how polymers are split into monomers.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Dehydration synthesis",
+    "aliases": [
+      "condensation reaction"
+    ],
+    "definition": "Joining two monomers with the release of a water molecule (also called condensation).",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Macromolecule",
+    "aliases": [
+      "macromolecules"
+    ],
+    "definition": "A large biological polymer: carbohydrate, lipid, protein or nucleic acid.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Lipinski's rule of five",
+    "aliases": [
+      "rule of five",
+      "rule of 5"
+    ],
+    "definition": "A rule of thumb that poor oral absorption is more likely if a molecule has >5 H-bond donors, >10 acceptors, molecular weight >500 or cLogP >5.",
+    "module": "f1-chemistry-of-life"
+  },
+  {
+    "term": "Prokaryote",
+    "aliases": [
+      "prokaryotes",
+      "prokaryotic"
+    ],
+    "definition": "A cell without a nucleus or membrane-bound organelles, such as a bacterium.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Eukaryote",
+    "aliases": [
+      "eukaryotes",
+      "eukaryotic"
+    ],
+    "definition": "A cell with a membrane-bound nucleus and organelles, such as animal, plant and fungal cells.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Phospholipid bilayer",
+    "aliases": [
+      "lipid bilayer"
+    ],
+    "definition": "The two-layer sheet of phospholipids that forms cell membranes, with hydrophobic tails inside and hydrophilic heads outside.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Endoplasmic reticulum",
+    "aliases": [],
+    "definition": "A network of membranes where many proteins and lipids are made; the rough ER carries ribosomes.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Golgi apparatus",
+    "aliases": [
+      "Golgi"
+    ],
+    "definition": "An organelle that modifies, sorts and packages proteins and lipids from the ER.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Mitochondrion",
+    "aliases": [
+      "mitochondria"
+    ],
+    "definition": "The organelle that makes most of the cell's ATP by oxidative phosphorylation.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Lysosome",
+    "aliases": [
+      "lysosomes"
+    ],
+    "definition": "A membrane-bound organelle containing digestive enzymes that break down macromolecules and worn-out parts.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Cytoskeleton",
+    "aliases": [],
+    "definition": "The network of protein filaments (actin, microtubules, intermediate filaments) that shapes and moves the cell.",
+    "module": "f2-the-cell"
+  },
+  {
+    "term": "Nucleotide",
+    "aliases": [
+      "nucleotides"
+    ],
+    "definition": "The building block of DNA and RNA: a sugar, a phosphate and a nitrogenous base.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Purine",
+    "aliases": [
+      "purines"
+    ],
+    "definition": "A two-ring base: adenine (A) or guanine (G).",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Pyrimidine",
+    "aliases": [
+      "pyrimidines"
+    ],
+    "definition": "A one-ring base: cytosine (C), thymine (T) or uracil (U).",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Double helix",
+    "aliases": [],
+    "definition": "The structure of DNA: two antiparallel strands wound around each other, paired A–T and G–C.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Antiparallel",
+    "aliases": [],
+    "definition": "Running in opposite directions: one DNA strand runs 5′→3′ and its partner 3′→5′.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Chromatin",
+    "aliases": [],
+    "definition": "DNA packaged with histone proteins in the nucleus.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Nucleosome",
+    "aliases": [
+      "nucleosomes"
+    ],
+    "definition": "The basic unit of chromatin: DNA wrapped around a core of eight histone proteins.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Copy-number variation",
+    "aliases": [
+      "CNV",
+      "copy number variation"
+    ],
+    "definition": "A change in the number of copies of a stretch of DNA, such as a gene amplification or deletion.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Translocation",
+    "aliases": [
+      "translocations"
+    ],
+    "definition": "A rearrangement that moves part of one chromosome to another, sometimes creating a fusion gene.",
+    "module": "f3-dna-and-genome"
+  },
+  {
+    "term": "Peptide bond",
+    "aliases": [
+      "peptide bonds"
+    ],
+    "definition": "The covalent bond linking amino acids in a protein, formed by dehydration synthesis.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Active site",
+    "aliases": [],
+    "definition": "The pocket of an enzyme where the substrate binds and the reaction happens.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Km",
+    "aliases": [
+      "Michaelis constant"
+    ],
+    "definition": "The Michaelis constant: the substrate concentration that gives half the maximum reaction rate.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Vmax",
+    "aliases": [],
+    "definition": "The maximum rate of an enzyme reaction when the enzyme is saturated with substrate.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Competitive inhibitor",
+    "aliases": [
+      "competitive inhibition"
+    ],
+    "definition": "An inhibitor that competes with substrate for the active site; enough substrate can overcome it.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Allosteric",
+    "aliases": [
+      "allostery",
+      "allosteric site"
+    ],
+    "definition": "Acting at a site other than the active site to change a protein's shape and activity.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Post-translational modification",
+    "aliases": [
+      "PTM",
+      "post-translational modifications"
+    ],
+    "definition": "A chemical change to a protein after it is made, such as phosphorylation, ubiquitination or glycosylation.",
+    "module": "f4-proteins-enzymes"
+  },
+  {
+    "term": "Innate immunity",
+    "aliases": [
+      "innate immune system"
+    ],
+    "definition": "The fast, non-specific first line of defence, with no immunological memory.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Adaptive immunity",
+    "aliases": [
+      "adaptive immune system"
+    ],
+    "definition": "The antigen-specific immune response of B and T cells, slower at first but with memory.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Antigen",
+    "aliases": [
+      "antigens"
+    ],
+    "definition": "Any molecule that can be recognised by an antibody or T-cell receptor.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Epitope",
+    "aliases": [
+      "epitopes"
+    ],
+    "definition": "The small part of an antigen that an antibody or T-cell receptor actually binds.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "PAMP",
+    "aliases": [
+      "PAMPs"
+    ],
+    "definition": "Pathogen-associated molecular pattern: a molecular signature shared by microbes (e.g. lipopolysaccharide) and recognised by innate receptors.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Pattern recognition receptor",
+    "aliases": [
+      "PRR",
+      "PRRs",
+      "pattern recognition receptors"
+    ],
+    "definition": "An innate immune receptor, such as a Toll-like receptor, that detects PAMPs.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "NK cell",
+    "aliases": [
+      "NK cells",
+      "natural killer cell",
+      "natural killer cells"
+    ],
+    "definition": "Natural killer cell: an innate lymphocyte that kills virus-infected and tumour cells, especially those with reduced MHC class I.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Complement",
+    "aliases": [
+      "complement system"
+    ],
+    "definition": "A cascade of blood proteins that coats microbes for phagocytosis and can punch holes in their membranes.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Opsonisation",
+    "aliases": [
+      "opsonization",
+      "opsonise"
+    ],
+    "definition": "Coating a microbe with antibody or complement so phagocytes engulf it more readily.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "B cell",
+    "aliases": [
+      "B cells",
+      "B lymphocyte"
+    ],
+    "definition": "A lymphocyte that matures in the bone marrow and, when activated, becomes an antibody-secreting plasma cell or memory cell.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Plasma cell",
+    "aliases": [
+      "plasma cells"
+    ],
+    "definition": "The antibody-secreting effector form of an activated B cell.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "T cell",
+    "aliases": [
+      "T cells",
+      "T lymphocyte"
+    ],
+    "definition": "A lymphocyte that matures in the thymus and recognises peptide fragments displayed on MHC molecules.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "TCR",
+    "aliases": [
+      "T-cell receptor"
+    ],
+    "definition": "T-cell receptor: the antigen receptor on a T cell; it binds a peptide held in an MHC molecule.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "MHC",
+    "aliases": [
+      "HLA",
+      "MHC class I",
+      "MHC class II",
+      "MHC I",
+      "MHC II"
+    ],
+    "definition": "Major histocompatibility complex proteins (HLA in humans) that display peptide fragments to T cells; class I on all nucleated cells, class II on antigen-presenting cells.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "CD8",
+    "aliases": [
+      "CD8+",
+      "CD8 T cell",
+      "CD8 T cells"
+    ],
+    "definition": "A co-receptor on cytotoxic T cells, which recognise peptide on MHC class I and kill target cells.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "CD4",
+    "aliases": [
+      "CD4+",
+      "CD4 T cell",
+      "CD4 T cells",
+      "helper T cell",
+      "helper T cells"
+    ],
+    "definition": "A co-receptor on helper T cells, which recognise peptide on MHC class II and direct other immune cells through cytokines.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Antigen-presenting cell",
+    "aliases": [
+      "APC",
+      "APCs",
+      "antigen-presenting cells"
+    ],
+    "definition": "A cell, such as a dendritic cell, macrophage or B cell, that displays antigen on MHC class II to T cells.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Dendritic cell",
+    "aliases": [
+      "dendritic cells",
+      "DC",
+      "DCs"
+    ],
+    "definition": "An innate cell that captures antigen and carries it to lymph nodes to start T-cell responses.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Macrophage",
+    "aliases": [
+      "macrophages"
+    ],
+    "definition": "A long-lived phagocytic white blood cell that engulfs microbes and debris and presents antigen.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Cytokine",
+    "aliases": [
+      "cytokines"
+    ],
+    "definition": "A small signalling protein used by immune and other cells to communicate, such as TNF, IL-6 or interferon.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Interleukin",
+    "aliases": [
+      "interleukins",
+      "IL"
+    ],
+    "definition": "A cytokine that carries messages between white blood cells (abbreviated IL).",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Interferon",
+    "aliases": [
+      "interferons",
+      "IFN",
+      "IFN-γ"
+    ],
+    "definition": "A cytokine family; type I interferons induce antiviral defences, and IFN-γ activates macrophages.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Co-stimulation",
+    "aliases": [
+      "costimulation",
+      "co-stimulatory",
+      "signal 2"
+    ],
+    "definition": "The second signal (e.g. CD28 binding B7) that, together with antigen recognition, decides whether a T cell is fully activated.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Regulatory T cell",
+    "aliases": [
+      "Treg",
+      "Tregs",
+      "regulatory T cells"
+    ],
+    "definition": "A FOXP3+ CD4 T cell that suppresses immune responses, maintaining tolerance and dampening anti-tumour immunity.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Tolerance",
+    "aliases": [
+      "immune tolerance",
+      "self-tolerance"
+    ],
+    "definition": "The immune system's failure to attack self, maintained by deleting self-reactive T cells in the thymus and by regulatory T cells.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Clonal selection",
+    "aliases": [],
+    "definition": "Activation and expansion of only those lymphocytes whose receptors match the antigen present.",
+    "module": "i1-immune-basics"
+  },
+  {
+    "term": "Semi-conservative replication",
+    "aliases": [
+      "semi-conservative"
+    ],
+    "definition": "DNA copying in which each daughter helix keeps one parental strand and one new strand.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Helicase",
+    "aliases": [
+      "helicases",
+      "MCM"
+    ],
+    "definition": "An enzyme that unwinds the DNA double helix at the replication fork; MCM in eukaryotes.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Primase",
+    "aliases": [],
+    "definition": "An enzyme that lays down a short RNA primer so DNA polymerase can start.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "DNA polymerase",
+    "aliases": [
+      "DNA polymerases"
+    ],
+    "definition": "An enzyme that adds nucleotides to a growing DNA strand, using a template and a primer.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Okazaki fragment",
+    "aliases": [
+      "Okazaki fragments"
+    ],
+    "definition": "A short DNA piece made on the lagging strand, later joined by DNA ligase.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Leading strand",
+    "aliases": [],
+    "definition": "The new DNA strand made continuously towards the replication fork.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Lagging strand",
+    "aliases": [],
+    "definition": "The new DNA strand made discontinuously, as Okazaki fragments, away from the fork.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Telomere",
+    "aliases": [
+      "telomeres"
+    ],
+    "definition": "A repetitive TTAGGG DNA cap at chromosome ends that shortens with each division unless telomerase restores it.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Telomerase",
+    "aliases": [
+      "TERT"
+    ],
+    "definition": "A reverse transcriptase (TERT) with its own RNA template that extends telomeres; reactivated in most cancers.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "Licensing",
+    "aliases": [
+      "origin licensing"
+    ],
+    "definition": "Loading of MCM helicases onto origins in G1 (via ORC, CDC6 and CDT1) so each origin fires only once per cycle.",
+    "module": "m1-dna-replication"
+  },
+  {
+    "term": "RNA polymerase II",
+    "aliases": [
+      "Pol II",
+      "RNA Pol II"
+    ],
+    "definition": "The enzyme that transcribes protein-coding genes into mRNA.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Promoter",
+    "aliases": [
+      "promoters"
+    ],
+    "definition": "The DNA region where RNA polymerase and general transcription factors assemble to start transcription.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Enhancer",
+    "aliases": [
+      "enhancers"
+    ],
+    "definition": "A DNA element that boosts transcription of a gene, often from a distance.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Splicing",
+    "aliases": [
+      "spliceosome",
+      "alternative splicing"
+    ],
+    "definition": "Removal of introns and joining of exons in pre-mRNA by the spliceosome.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Intron",
+    "aliases": [
+      "introns"
+    ],
+    "definition": "A non-coding sequence removed from pre-mRNA by splicing.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Exon",
+    "aliases": [
+      "exons"
+    ],
+    "definition": "A sequence retained in the mature mRNA after splicing.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "microRNA",
+    "aliases": [
+      "miRNA",
+      "miRNAs",
+      "microRNAs"
+    ],
+    "definition": "A ~22-nucleotide RNA that represses target mRNAs after transcription.",
+    "module": "m2-transcription"
+  },
+  {
+    "term": "Codon",
+    "aliases": [
+      "codons"
+    ],
+    "definition": "A three-nucleotide unit of mRNA that specifies one amino acid or a stop signal.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Ribosome",
+    "aliases": [
+      "ribosomes"
+    ],
+    "definition": "The RNA–protein machine that translates mRNA into protein.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "tRNA",
+    "aliases": [
+      "transfer RNA"
+    ],
+    "definition": "Transfer RNA: an adaptor that carries an amino acid and reads a codon with its anticodon.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Signal sequence",
+    "aliases": [
+      "signal peptide",
+      "signal sequences"
+    ],
+    "definition": "An N-terminal peptide that directs a new protein to the ER via the signal recognition particle.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "SRP",
+    "aliases": [
+      "signal recognition particle"
+    ],
+    "definition": "Signal recognition particle: binds a signal sequence and brings the ribosome to the ER membrane.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Chaperone",
+    "aliases": [
+      "chaperones"
+    ],
+    "definition": "A protein that helps other proteins fold correctly.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Unfolded protein response",
+    "aliases": [
+      "UPR"
+    ],
+    "definition": "A stress response triggered by misfolded proteins in the ER.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Ubiquitin",
+    "aliases": [
+      "ubiquitination",
+      "polyubiquitin"
+    ],
+    "definition": "A small protein tag; chains of ubiquitin mark proteins for destruction by the proteasome.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "E3 ligase",
+    "aliases": [
+      "E3 ligases",
+      "E3 ubiquitin ligase"
+    ],
+    "definition": "The enzyme that picks the target protein and attaches ubiquitin to it (with E1 and E2).",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Proteasome",
+    "aliases": [
+      "proteasomes"
+    ],
+    "definition": "A barrel-shaped protease complex that degrades ubiquitin-tagged proteins.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Autophagy",
+    "aliases": [],
+    "definition": "'Self-eating': delivery of cell components to lysosomes for recycling.",
+    "module": "m3-translation-trafficking"
+  },
+  {
+    "term": "Transcription factor",
+    "aliases": [
+      "transcription factors",
+      "TF"
+    ],
+    "definition": "A protein that binds specific DNA sequences to switch genes on or off.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "Histone acetylation",
+    "aliases": [
+      "acetylation"
+    ],
+    "definition": "Addition of acetyl groups to histone tails, which loosens chromatin and generally promotes transcription.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "DNA methylation",
+    "aliases": [],
+    "definition": "Addition of a methyl group to cytosine, mainly at CpG sites; promoter methylation usually silences genes.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "CpG island",
+    "aliases": [
+      "CpG islands",
+      "CpG"
+    ],
+    "definition": "A CpG-rich DNA region, often at gene promoters, usually unmethylated in normal cells.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "DNMT",
+    "aliases": [
+      "DNMT1",
+      "DNMT3A",
+      "DNMTs"
+    ],
+    "definition": "DNA methyltransferase: enzymes (e.g. DNMT1, DNMT3A) that add methyl groups to DNA.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "HDAC",
+    "aliases": [
+      "HDACs",
+      "histone deacetylase"
+    ],
+    "definition": "Histone deacetylase: removes acetyl groups from histones; HDAC inhibitors such as vorinostat are cancer drugs.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "Epigenetics",
+    "aliases": [
+      "epigenetic"
+    ],
+    "definition": "Heritable changes in gene activity that do not change the DNA sequence, such as DNA methylation and histone marks.",
+    "module": "m4-gene-regulation-epigenetics"
+  },
+  {
+    "term": "Base excision repair",
+    "aliases": [
+      "BER"
+    ],
+    "definition": "Repair pathway that removes a single damaged base and replaces it; PARP helps repair the single-strand breaks involved.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "Nucleotide excision repair",
+    "aliases": [
+      "NER"
+    ],
+    "definition": "Repair pathway that removes bulky DNA lesions such as UV damage.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "Mismatch repair",
+    "aliases": [
+      "MMR"
+    ],
+    "definition": "Repair pathway that fixes base mispairs left by replication; its loss causes microsatellite instability.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "Homologous recombination",
+    "aliases": [
+      "HR repair",
+      "HRR"
+    ],
+    "definition": "Accurate repair of double-strand breaks using the sister chromatid as a template; needs BRCA1 and BRCA2.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "Non-homologous end joining",
+    "aliases": [
+      "NHEJ"
+    ],
+    "definition": "Error-prone repair that directly rejoins broken DNA ends.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "PARP",
+    "aliases": [
+      "PARP1",
+      "PARP inhibitor",
+      "PARP inhibitors",
+      "PARPi"
+    ],
+    "definition": "Poly(ADP-ribose) polymerase: an enzyme that senses DNA breaks and recruits repair proteins; PARP inhibitors exploit BRCA loss.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "BRCA1",
+    "aliases": [
+      "BRCA",
+      "BRCA2"
+    ],
+    "definition": "BRCA1 and BRCA2: tumour-suppressor genes needed for homologous recombination repair; inherited mutations raise breast and ovarian cancer risk.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "ATM",
+    "aliases": [],
+    "definition": "A kinase that senses double-strand breaks and activates the DNA damage response.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "ATR",
+    "aliases": [],
+    "definition": "A kinase that responds to stalled replication forks and single-stranded DNA; ATR inhibitors are in development.",
+    "module": "m5-dna-damage-repair"
+  },
+  {
+    "term": "ATP",
+    "aliases": [
+      "adenosine triphosphate"
+    ],
+    "definition": "Adenosine triphosphate: the cell's main energy currency.",
+    "module": "me1-bioenergetics"
+  },
+  {
+    "term": "NADH",
+    "aliases": [
+      "NAD+"
+    ],
+    "definition": "Reduced electron carrier produced by catabolism; donates electrons to the electron transport chain.",
+    "module": "me1-bioenergetics"
+  },
+  {
+    "term": "NADPH",
+    "aliases": [],
+    "definition": "Reduced electron carrier used for reductive biosynthesis and antioxidant defence.",
+    "module": "me1-bioenergetics"
+  },
+  {
+    "term": "Catabolism",
+    "aliases": [
+      "catabolic"
+    ],
+    "definition": "Pathways that break molecules down and release energy.",
+    "module": "me1-bioenergetics"
+  },
+  {
+    "term": "Anabolism",
+    "aliases": [
+      "anabolic"
+    ],
+    "definition": "Pathways that build molecules and consume energy.",
+    "module": "me1-bioenergetics"
+  },
+  {
+    "term": "Glycolysis",
+    "aliases": [],
+    "definition": "The 10-step pathway that splits glucose into two pyruvate, making net 2 ATP and 2 NADH.",
+    "module": "me2-glycolysis"
+  },
+  {
+    "term": "GLUT",
+    "aliases": [
+      "GLUT1",
+      "glucose transporter"
+    ],
+    "definition": "Glucose transporter proteins (e.g. GLUT1) that move glucose across the plasma membrane.",
+    "module": "me2-glycolysis"
+  },
+  {
+    "term": "PKM2",
+    "aliases": [],
+    "definition": "An isoform of pyruvate kinase common in proliferating and cancer cells; supports aerobic glycolysis.",
+    "module": "me2-glycolysis"
+  },
+  {
+    "term": "Lactate",
+    "aliases": [
+      "LDH",
+      "lactate dehydrogenase"
+    ],
+    "definition": "The product of pyruvate reduction by lactate dehydrogenase (LDH); a fuel and signal in tumours.",
+    "module": "me2-glycolysis"
+  },
+  {
+    "term": "Pentose phosphate pathway",
+    "aliases": [
+      "PPP"
+    ],
+    "definition": "A glucose branch pathway that makes NADPH and ribose-5-phosphate for nucleotides.",
+    "module": "me2-glycolysis"
+  },
+  {
+    "term": "TCA cycle",
+    "aliases": [
+      "Krebs cycle",
+      "citric acid cycle",
+      "TCA"
+    ],
+    "definition": "The tricarboxylic acid (Krebs) cycle in mitochondria that oxidises acetyl-CoA to CO₂, producing NADH and FADH₂.",
+    "module": "me3-tca-oxphos"
+  },
+  {
+    "term": "Electron transport chain",
+    "aliases": [
+      "ETC"
+    ],
+    "definition": "Inner mitochondrial membrane complexes I–IV that pass electrons to oxygen and pump protons.",
+    "module": "me3-tca-oxphos"
+  },
+  {
+    "term": "ATP synthase",
+    "aliases": [],
+    "definition": "The enzyme that uses the proton gradient across the inner mitochondrial membrane to make ATP.",
+    "module": "me3-tca-oxphos"
+  },
+  {
+    "term": "Oxidative phosphorylation",
+    "aliases": [
+      "OXPHOS"
+    ],
+    "definition": "ATP production driven by the electron transport chain and ATP synthase.",
+    "module": "me3-tca-oxphos"
+  },
+  {
+    "term": "ROS",
+    "aliases": [
+      "reactive oxygen species"
+    ],
+    "definition": "Reactive oxygen species: reactive oxygen by-products (e.g. superoxide) that can damage DNA, lipids and proteins.",
+    "module": "me3-tca-oxphos"
+  },
+  {
+    "term": "Glutaminolysis",
+    "aliases": [
+      "glutamine metabolism"
+    ],
+    "definition": "Breakdown of glutamine to glutamate and α-ketoglutarate to feed the TCA cycle and biosynthesis.",
+    "module": "me4-biosynthesis"
+  },
+  {
+    "term": "One-carbon metabolism",
+    "aliases": [
+      "folate metabolism"
+    ],
+    "definition": "Folate-dependent reactions that supply carbon units for purine and thymidine synthesis.",
+    "module": "me4-biosynthesis"
+  },
+  {
+    "term": "mTOR",
+    "aliases": [
+      "mTORC1",
+      "mTORC2"
+    ],
+    "definition": "A kinase (in mTORC1 and mTORC2) that links nutrient and growth-factor signals to cell growth.",
+    "module": "me4-biosynthesis"
+  },
+  {
+    "term": "AMPK",
+    "aliases": [],
+    "definition": "An energy-sensing kinase activated when ATP is low; inhibits mTORC1.",
+    "module": "me4-biosynthesis"
+  },
+  {
+    "term": "Glycan",
+    "aliases": [
+      "glycans"
+    ],
+    "definition": "A sugar chain, free or attached to a protein or lipid.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "Glycosidic bond",
+    "aliases": [
+      "glycosidic bonds",
+      "glycosidic linkage"
+    ],
+    "definition": "The covalent link between two sugars, or between a sugar and another molecule.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "N-glycan",
+    "aliases": [
+      "N-glycans",
+      "N-linked glycan",
+      "N-linked glycosylation"
+    ],
+    "definition": "A glycan attached to the nitrogen of an asparagine in an N-X-S/T sequon; all share a Man3GlcNAc2 core.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "O-glycan",
+    "aliases": [
+      "O-glycans",
+      "O-linked glycosylation",
+      "O-GalNAc"
+    ],
+    "definition": "A glycan attached to the oxygen of a serine or threonine, as in mucins.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "Sialic acid",
+    "aliases": [
+      "sialic acids",
+      "sialylation"
+    ],
+    "definition": "A negatively charged nine-carbon sugar that often caps glycans.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "Lectin",
+    "aliases": [
+      "lectins"
+    ],
+    "definition": "A protein that binds specific glycans.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "Glycocalyx",
+    "aliases": [],
+    "definition": "The dense sugar coat on the surface of a cell.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "GlcNAc",
+    "aliases": [
+      "N-acetylglucosamine"
+    ],
+    "definition": "N-acetylglucosamine, a common monosaccharide in glycans.",
+    "module": "g1-glycan-basics"
+  },
+  {
+    "term": "Oligosaccharyltransferase",
+    "aliases": [
+      "OST"
+    ],
+    "definition": "The ER enzyme complex that transfers a pre-made glycan onto asparagine in nascent proteins.",
+    "module": "g2-glycosylation-pathways"
+  },
+  {
+    "term": "Sequon",
+    "aliases": [],
+    "definition": "The N-X-S/T amino-acid motif where N-glycans can be attached (X is any amino acid except proline).",
+    "module": "g2-glycosylation-pathways"
+  },
+  {
+    "term": "O-GlcNAc",
+    "aliases": [
+      "OGT",
+      "OGA"
+    ],
+    "definition": "A single GlcNAc added to serine/threonine on nuclear and cytoplasmic proteins by OGT and removed by OGA; a nutrient sensor.",
+    "module": "g2-glycosylation-pathways"
+  },
+  {
+    "term": "Afucosylation",
+    "aliases": [
+      "afucosylated"
+    ],
+    "definition": "Absence of core fucose on an antibody's Fc glycan, which increases FcγRIIIa binding and ADCC.",
+    "module": "g2-glycosylation-pathways"
+  },
+  {
+    "term": "Receptor tyrosine kinase",
+    "aliases": [
+      "RTK",
+      "RTKs",
+      "receptor tyrosine kinases"
+    ],
+    "definition": "A cell-surface receptor that dimerises on ligand binding and phosphorylates tyrosines, e.g. EGFR or HER2.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "GPCR",
+    "aliases": [
+      "GPCRs",
+      "G-protein-coupled receptor"
+    ],
+    "definition": "G-protein-coupled receptor: a seven-transmembrane receptor that signals via G proteins; targets of about a third of drugs.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "Second messenger",
+    "aliases": [
+      "second messengers",
+      "cAMP"
+    ],
+    "definition": "A small intracellular signal, such as cAMP, Ca²⁺, IP3 or DAG, that relays a receptor signal.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "Kinase",
+    "aliases": [
+      "kinases",
+      "protein kinase"
+    ],
+    "definition": "An enzyme that adds phosphate groups to other molecules, often proteins.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "Phosphatase",
+    "aliases": [
+      "phosphatases"
+    ],
+    "definition": "An enzyme that removes phosphate groups.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "Small GTPase",
+    "aliases": [
+      "GTPase",
+      "GTPases"
+    ],
+    "definition": "A molecular switch that is on with GTP bound and off with GDP, such as RAS.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "JAK–STAT",
+    "aliases": [
+      "JAK-STAT",
+      "JAK",
+      "STAT"
+    ],
+    "definition": "A pathway in which receptor-associated JAK kinases phosphorylate STAT transcription factors.",
+    "module": "s1-cell-signalling"
+  },
+  {
+    "term": "RAS",
+    "aliases": [
+      "KRAS",
+      "NRAS",
+      "HRAS"
+    ],
+    "definition": "A small GTPase (KRAS, NRAS, HRAS) that relays growth signals to RAF and PI3K; one of the most commonly mutated oncogenes.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "MAPK pathway",
+    "aliases": [
+      "MAPK",
+      "RAS–RAF–MEK–ERK"
+    ],
+    "definition": "The RAS–RAF–MEK–ERK kinase cascade that drives proliferation.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "RAF",
+    "aliases": [
+      "BRAF"
+    ],
+    "definition": "A kinase activated by RAS that phosphorylates MEK; BRAF V600E is a common cancer mutation.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "MEK",
+    "aliases": [
+      "MEK1/2"
+    ],
+    "definition": "A kinase between RAF and ERK in the MAPK cascade; target of MEK inhibitors such as trametinib.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "ERK",
+    "aliases": [
+      "ERK1/2"
+    ],
+    "definition": "The final kinase of the MAPK cascade; enters the nucleus to drive proliferation genes.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "PI3K",
+    "aliases": [
+      "PIK3CA",
+      "PI3K–AKT–mTOR"
+    ],
+    "definition": "Phosphoinositide 3-kinase: makes the lipid PIP3, which activates AKT; PIK3CA is often mutated in cancer.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "AKT",
+    "aliases": [],
+    "definition": "A kinase activated by PIP3 that promotes cell survival, growth and metabolism.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "PTEN",
+    "aliases": [],
+    "definition": "A tumour-suppressor phosphatase that removes the phosphate PI3K adds, turning PIP3 back into PIP2.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "Wnt",
+    "aliases": [
+      "β-catenin",
+      "Wnt/β-catenin"
+    ],
+    "definition": "A signalling pathway that stabilises β-catenin; often over-active in colorectal cancer through APC loss.",
+    "module": "s2-signalling-pathways"
+  },
+  {
+    "term": "Cyclin",
+    "aliases": [
+      "cyclins",
+      "cyclin D"
+    ],
+    "definition": "A protein whose level rises and falls through the cell cycle and activates partner CDKs.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "CDK",
+    "aliases": [
+      "CDKs",
+      "CDK4/6",
+      "cyclin-dependent kinase"
+    ],
+    "definition": "Cyclin-dependent kinase: drives cell-cycle transitions when bound to a cyclin.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "RB",
+    "aliases": [
+      "pRB",
+      "RB1"
+    ],
+    "definition": "Retinoblastoma protein: a tumour suppressor that holds E2F in check until CDK4/6 phosphorylates it.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "E2F",
+    "aliases": [],
+    "definition": "A family of transcription factors that switch on S-phase genes once released from RB.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "Restriction point",
+    "aliases": [],
+    "definition": "The point in late G1 after which a cell is committed to dividing without further growth signals.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "Checkpoint (cell cycle)",
+    "aliases": [
+      "cell-cycle checkpoint",
+      "spindle assembly checkpoint"
+    ],
+    "definition": "A control point (G1/S, intra-S, G2/M, spindle) that halts the cycle if something is wrong.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "p53",
+    "aliases": [
+      "TP53"
+    ],
+    "definition": "A tumour-suppressor transcription factor activated by stress and DNA damage; triggers arrest or apoptosis. Encoded by TP53.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "p21",
+    "aliases": [],
+    "definition": "A CDK inhibitor induced by p53 that halts the cell cycle.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "p16",
+    "aliases": [
+      "CDKN2A"
+    ],
+    "definition": "A CDK4/6 inhibitor (CDKN2A) that keeps RB active; often lost in cancer.",
+    "module": "s3-cell-cycle"
+  },
+  {
+    "term": "Apoptosis",
+    "aliases": [],
+    "definition": "Programmed cell death carried out by caspases, leaving no inflammation.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Caspase",
+    "aliases": [
+      "caspases",
+      "caspase-9",
+      "caspase-8"
+    ],
+    "definition": "A protease that executes apoptosis; initiators (8, 9) activate executioners (3, 7).",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "BCL-2",
+    "aliases": [
+      "BCL2",
+      "BCL-2 family"
+    ],
+    "definition": "An anti-apoptotic protein that restrains BAX/BAK; target of venetoclax.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "BAX/BAK",
+    "aliases": [
+      "BAX",
+      "BAK"
+    ],
+    "definition": "Pro-apoptotic proteins that permeabilise the mitochondrial outer membrane to release cytochrome c.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "BH3 mimetic",
+    "aliases": [
+      "BH3 mimetics"
+    ],
+    "definition": "A drug that mimics BH3-only proteins to block BCL-2 family survival proteins, e.g. venetoclax.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Apoptosome",
+    "aliases": [],
+    "definition": "A complex of cytochrome c, APAF1 and caspase-9 that triggers the caspase cascade.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Ferroptosis",
+    "aliases": [
+      "GPX4"
+    ],
+    "definition": "Iron-dependent cell death driven by lipid peroxidation; restrained by GPX4.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Necroptosis",
+    "aliases": [],
+    "definition": "A programmed, inflammatory form of necrosis driven by RIPK1, RIPK3 and MLKL.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Senescence",
+    "aliases": [
+      "senescent"
+    ],
+    "definition": "A stable arrest of cell division in response to stress or damage.",
+    "module": "s4-cell-death"
+  },
+  {
+    "term": "Hallmarks of cancer",
+    "aliases": [
+      "hallmark",
+      "hallmarks"
+    ],
+    "definition": "The set of capabilities, such as sustained proliferative signalling and resisting cell death, that cells acquire on the way to cancer.",
+    "module": "c1-hallmarks"
+  },
+  {
+    "term": "Carcinoma",
+    "aliases": [
+      "carcinomas"
+    ],
+    "definition": "A cancer arising from epithelial cells; the commonest type.",
+    "module": "c1-hallmarks"
+  },
+  {
+    "term": "Sarcoma",
+    "aliases": [
+      "sarcomas"
+    ],
+    "definition": "A cancer arising from connective tissue such as bone or muscle.",
+    "module": "c1-hallmarks"
+  },
+  {
+    "term": "Clonal evolution",
+    "aliases": [],
+    "definition": "The model in which tumours arise from one cell and progress by acquiring variation and selecting fitter sublines.",
+    "module": "c1-hallmarks"
+  },
+  {
+    "term": "Metastasis",
+    "aliases": [
+      "metastases",
+      "metastatic"
+    ],
+    "definition": "Spread of cancer from its primary site to distant organs; causes most cancer deaths.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Oncogene",
+    "aliases": [
+      "oncogenes",
+      "proto-oncogene"
+    ],
+    "definition": "A mutated or over-active gene that drives cancer, such as KRAS or HER2; activated from a normal proto-oncogene.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Tumour suppressor",
+    "aliases": [
+      "tumour suppressors",
+      "tumor suppressor"
+    ],
+    "definition": "A gene whose loss promotes cancer, such as TP53, RB1 or PTEN; usually both copies must be inactivated.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Two-hit hypothesis",
+    "aliases": [
+      "two hits"
+    ],
+    "definition": "Knudson's model that both copies of a tumour-suppressor gene must be inactivated for cancer to develop.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Driver mutation",
+    "aliases": [
+      "driver",
+      "drivers",
+      "driver mutations"
+    ],
+    "definition": "A mutation that gives a cancer cell a growth advantage.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Passenger mutation",
+    "aliases": [
+      "passenger",
+      "passengers"
+    ],
+    "definition": "A mutation present in a tumour that gives no selective advantage.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Oncogene addiction",
+    "aliases": [],
+    "definition": "Dependence of a cancer on one driver oncogene, so blocking it can kill the tumour.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "BCR-ABL",
+    "aliases": [
+      "BCR–ABL",
+      "Philadelphia chromosome"
+    ],
+    "definition": "The fusion kinase made by the Philadelphia chromosome translocation in CML; target of imatinib.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "HER2",
+    "aliases": [
+      "ERBB2"
+    ],
+    "definition": "A receptor tyrosine kinase (ERBB2) amplified in a subset of breast cancers; target of trastuzumab.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "MYC",
+    "aliases": [
+      "c-MYC"
+    ],
+    "definition": "A transcription-factor oncogene often amplified or translocated in cancer.",
+    "module": "c2-oncogenes-tumour-suppressors"
+  },
+  {
+    "term": "Microsatellite instability",
+    "aliases": [
+      "MSI",
+      "MSI-H"
+    ],
+    "definition": "Accumulation of length changes in short repeated DNA sequences, caused by mismatch-repair deficiency.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "dMMR",
+    "aliases": [
+      "MMR-deficient",
+      "mismatch-repair deficient"
+    ],
+    "definition": "Mismatch-repair deficient: a tumour lacking working mismatch repair, usually MSI-high and hypermutated.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Chromosomal instability",
+    "aliases": [
+      "CIN"
+    ],
+    "definition": "Ongoing gain and loss of whole chromosomes or large segments in cancer cells.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Lynch syndrome",
+    "aliases": [],
+    "definition": "An inherited mismatch-repair gene defect that raises colorectal and other cancer risks.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Mutational signature",
+    "aliases": [
+      "mutational signatures"
+    ],
+    "definition": "A characteristic pattern of mutations left in the genome by a particular mutational process.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "TMB",
+    "aliases": [
+      "tumour mutational burden",
+      "TMB-H"
+    ],
+    "definition": "Tumour mutational burden: the number of mutations per megabase of tumour DNA.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Chromothripsis",
+    "aliases": [],
+    "definition": "A one-off catastrophe in which a chromosome region shatters and is stitched back together with many rearrangements.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "ecDNA",
+    "aliases": [
+      "extrachromosomal DNA"
+    ],
+    "definition": "Extrachromosomal DNA: circular DNA outside chromosomes that often carries amplified oncogenes.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Intratumour heterogeneity",
+    "aliases": [
+      "heterogeneity"
+    ],
+    "definition": "Genetic and phenotypic differences between cancer cells within one tumour.",
+    "module": "c3-genomic-instability"
+  },
+  {
+    "term": "Warburg effect",
+    "aliases": [
+      "aerobic glycolysis"
+    ],
+    "definition": "Cancer cells' use of glycolysis to make lactate even when oxygen is present (aerobic glycolysis).",
+    "module": "c4-cancer-metabolism"
+  },
+  {
+    "term": "FDG-PET",
+    "aliases": [
+      "FDG"
+    ],
+    "definition": "Imaging with radioactive glucose analogue (¹⁸F-FDG) that highlights glucose-hungry tumours.",
+    "module": "c4-cancer-metabolism"
+  },
+  {
+    "term": "Oncometabolite",
+    "aliases": [
+      "oncometabolites"
+    ],
+    "definition": "A metabolite that accumulates in cancer and drives it, such as 2-HG from mutant IDH.",
+    "module": "c4-cancer-metabolism"
+  },
+  {
+    "term": "IDH",
+    "aliases": [
+      "IDH1",
+      "IDH2",
+      "mutant IDH"
+    ],
+    "definition": "Isocitrate dehydrogenase: mutant IDH1 or IDH2 makes the oncometabolite 2-HG.",
+    "module": "c4-cancer-metabolism"
+  },
+  {
+    "term": "2-HG",
+    "aliases": [
+      "2-hydroxyglutarate"
+    ],
+    "definition": "2-hydroxyglutarate: an oncometabolite made by mutant IDH that inhibits TET and other α-KG-dependent enzymes.",
+    "module": "c4-cancer-metabolism"
+  },
+  {
+    "term": "HIF",
+    "aliases": [
+      "HIF-1",
+      "HIF-1α"
+    ],
+    "definition": "Hypoxia-inducible factor: a transcription factor stabilised at low oxygen that switches on genes such as VEGF.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Hypoxia",
+    "aliases": [
+      "hypoxic"
+    ],
+    "definition": "Low oxygen, common inside tumours.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Tn antigen",
+    "aliases": [
+      "Tn",
+      "sialyl-Tn",
+      "STn"
+    ],
+    "definition": "A truncated O-glycan (GalNAc on Ser/Thr) found on many cancers.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "Sialyl-Lewis X",
+    "aliases": [
+      "sialyl Lewis X",
+      "sialyl-Lewis A",
+      "CA19-9"
+    ],
+    "definition": "A sialylated glycan that binds selectins and helps cancer cells adhere to blood vessels.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "Selectin",
+    "aliases": [
+      "selectins",
+      "E-selectin"
+    ],
+    "definition": "A lectin on blood vessels or blood cells (E-, P-, L-selectin) that binds sialyl-Lewis glycans.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "Galectin",
+    "aliases": [
+      "galectins",
+      "galectin-3"
+    ],
+    "definition": "A lectin that binds β-galactoside glycans and can form lattices on the cell surface.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "Siglec",
+    "aliases": [
+      "Siglecs",
+      "Siglec-9",
+      "Siglec-7"
+    ],
+    "definition": "Sialic-acid-binding immunoglobulin-like lectins: inhibitory receptors on immune cells, e.g. Siglec-7 and Siglec-9.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "CA-125",
+    "aliases": [
+      "CA125",
+      "MUC16"
+    ],
+    "definition": "A serum tumour marker (from the mucin MUC16) used to monitor ovarian cancer.",
+    "module": "c5-glycosylation-in-cancer"
+  },
+  {
+    "term": "Tumour microenvironment",
+    "aliases": [
+      "TME",
+      "microenvironment"
+    ],
+    "definition": "The non-cancer cells, vessels and matrix around tumour cells that shape tumour behaviour.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "CAF",
+    "aliases": [
+      "CAFs",
+      "cancer-associated fibroblast"
+    ],
+    "definition": "Cancer-associated fibroblast: an activated stromal fibroblast that remodels matrix and supports tumours.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "ECM",
+    "aliases": [
+      "extracellular matrix"
+    ],
+    "definition": "Extracellular matrix: the protein network (e.g. collagen) between cells.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Angiogenesis",
+    "aliases": [
+      "angiogenic switch"
+    ],
+    "definition": "Growth of new blood vessels from existing ones; tumours trigger it via VEGF.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "VEGF",
+    "aliases": [
+      "VEGFR"
+    ],
+    "definition": "Vascular endothelial growth factor: the main signal driving angiogenesis; target of bevacizumab.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "EMT",
+    "aliases": [
+      "epithelial–mesenchymal transition"
+    ],
+    "definition": "Epithelial–mesenchymal transition: epithelial cells lose adhesion and become motile, aiding invasion.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Pre-metastatic niche",
+    "aliases": [],
+    "definition": "A distant site prepared by tumour signals before cancer cells arrive.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Dormancy",
+    "aliases": [],
+    "definition": "A state in which disseminated tumour cells survive without growing and can evade therapy.",
+    "module": "c6-microenvironment-metastasis"
+  },
+  {
+    "term": "Cancer-immunity cycle",
+    "aliases": [],
+    "definition": "The seven steps from tumour antigen release to T-cell killing that must all work for immune control of cancer.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "Immunoediting",
+    "aliases": [
+      "cancer immunoediting"
+    ],
+    "definition": "The process by which immunity both eliminates tumours and selects resistant variants: elimination, equilibrium, escape.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "Neoantigen",
+    "aliases": [
+      "neoantigens"
+    ],
+    "definition": "A new antigen created by a tumour mutation and displayed on MHC, recognisable as non-self.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "Immune checkpoint",
+    "aliases": [
+      "immune checkpoints"
+    ],
+    "definition": "An inhibitory pathway (e.g. CTLA-4, PD-1) that limits T-cell activity and maintains self-tolerance.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "CTLA-4",
+    "aliases": [],
+    "definition": "An inhibitory receptor on T cells that competes with CD28 for B7; target of ipilimumab.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "PD-1",
+    "aliases": [
+      "PD1"
+    ],
+    "definition": "Programmed death-1: an inhibitory receptor on activated T cells; binding PD-L1 switches them off.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "PD-L1",
+    "aliases": [
+      "PDL1"
+    ],
+    "definition": "A ligand for PD-1, expressed by tumour and immune cells; target of atezolizumab and durvalumab.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "MDSC",
+    "aliases": [
+      "MDSCs",
+      "myeloid-derived suppressor cell"
+    ],
+    "definition": "Myeloid-derived suppressor cell: an immature myeloid cell that suppresses T cells in tumours.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "Hot tumour",
+    "aliases": [
+      "hot tumours",
+      "cold tumour",
+      "cold tumours"
+    ],
+    "definition": "A tumour infiltrated by T cells, more likely to respond to checkpoint blockade; 'cold' tumours lack T cells.",
+    "module": "c7-cancer-immunology"
+  },
+  {
+    "term": "Cancer stem cell",
+    "aliases": [
+      "cancer stem cells",
+      "CSC",
+      "leukaemia stem cell"
+    ],
+    "definition": "A tumour cell subpopulation proposed to sustain tumour growth long term, like a stem cell.",
+    "module": "c8-epigenetics-heterogeneity"
+  },
+  {
+    "term": "TET",
+    "aliases": [
+      "TET2"
+    ],
+    "definition": "Enzymes (e.g. TET2) that start DNA demethylation by oxidising 5-methylcytosine; inhibited by 2-HG.",
+    "module": "c8-epigenetics-heterogeneity"
+  },
+  {
+    "term": "EZH2",
+    "aliases": [
+      "PRC2"
+    ],
+    "definition": "The catalytic subunit of PRC2, which methylates histone H3K27; target of tazemetostat.",
+    "module": "c8-epigenetics-heterogeneity"
+  },
+  {
+    "term": "Phenotypic plasticity",
+    "aliases": [
+      "plasticity",
+      "lineage switching"
+    ],
+    "definition": "The ability of cancer cells to change identity or differentiation state, for example to escape therapy.",
+    "module": "c8-epigenetics-heterogeneity"
+  },
+  {
+    "term": "Agonist",
+    "aliases": [
+      "agonists"
+    ],
+    "definition": "A drug that binds a receptor and activates it.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Antagonist",
+    "aliases": [
+      "antagonists"
+    ],
+    "definition": "A drug that binds a receptor without activating it, blocking the agonist.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Affinity",
+    "aliases": [
+      "Kd"
+    ],
+    "definition": "How tightly a drug binds its target; often expressed as a dissociation constant (Kd).",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Efficacy",
+    "aliases": [
+      "Emax"
+    ],
+    "definition": "The maximum effect a drug can produce (Emax).",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Potency",
+    "aliases": [],
+    "definition": "How much drug is needed for a given effect; a more potent drug has a lower EC50.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "EC50",
+    "aliases": [
+      "EC₅₀"
+    ],
+    "definition": "The concentration giving 50% of the maximum effect.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "IC50",
+    "aliases": [
+      "IC₅₀"
+    ],
+    "definition": "The inhibitor concentration that reduces activity by 50%.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Pharmacokinetics",
+    "aliases": [
+      "PK",
+      "ADME"
+    ],
+    "definition": "What the body does to a drug: absorption, distribution, metabolism and excretion.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Pharmacodynamics",
+    "aliases": [],
+    "definition": "What a drug does to the body: its effects and mechanism.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Half-life",
+    "aliases": [
+      "t½",
+      "half life"
+    ],
+    "definition": "The time for the drug concentration in plasma to fall by half.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Bioavailability",
+    "aliases": [],
+    "definition": "The fraction of a dose that reaches the systemic circulation unchanged.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Clearance",
+    "aliases": [],
+    "definition": "The volume of plasma cleared of drug per unit time.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "CYP450",
+    "aliases": [
+      "CYP",
+      "CYP3A4",
+      "cytochrome P450",
+      "CYPs"
+    ],
+    "definition": "Cytochrome P450 enzymes, mainly in the liver, that metabolise most drugs; CYP3A4 is a major one.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Therapeutic index",
+    "aliases": [
+      "therapeutic window"
+    ],
+    "definition": "The ratio between a toxic dose and an effective dose; a measure of a drug's safety margin.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Biologic",
+    "aliases": [
+      "biologics"
+    ],
+    "definition": "A drug made by living cells, usually a large protein such as an antibody.",
+    "module": "d1-pharmacology-basics"
+  },
+  {
+    "term": "Alkylating agent",
+    "aliases": [
+      "alkylating agents"
+    ],
+    "definition": "A chemotherapy drug that attaches alkyl groups to DNA, e.g. cyclophosphamide.",
+    "module": "d2-chemotherapy"
+  },
+  {
+    "term": "Antimetabolite",
+    "aliases": [
+      "antimetabolites"
+    ],
+    "definition": "A drug that mimics a metabolite to block nucleotide or DNA synthesis, e.g. methotrexate or 5-FU.",
+    "module": "d2-chemotherapy"
+  },
+  {
+    "term": "Topoisomerase",
+    "aliases": [
+      "topoisomerase inhibitor",
+      "topoisomerases"
+    ],
+    "definition": "An enzyme that cuts and rejoins DNA to relieve tangles; target of irinotecan, etoposide and doxorubicin.",
+    "module": "d2-chemotherapy"
+  },
+  {
+    "term": "Taxane",
+    "aliases": [
+      "taxanes"
+    ],
+    "definition": "A microtubule-stabilising chemotherapy drug, such as paclitaxel.",
+    "module": "d2-chemotherapy"
+  },
+  {
+    "term": "Log-kill hypothesis",
+    "aliases": [
+      "log kill"
+    ],
+    "definition": "The idea that each chemotherapy dose kills a constant fraction, not a constant number, of tumour cells.",
+    "module": "d2-chemotherapy"
+  },
+  {
+    "term": "Kinase inhibitor",
+    "aliases": [
+      "kinase inhibitors",
+      "TKI",
+      "TKIs",
+      "tyrosine kinase inhibitor"
+    ],
+    "definition": "A drug that blocks a kinase, usually by competing with ATP; the main class of targeted cancer drugs.",
+    "module": "d3-targeted-therapy"
+  },
+  {
+    "term": "Imatinib",
+    "aliases": [
+      "STI571"
+    ],
+    "definition": "An ATP-competitive BCR-ABL inhibitor that transformed CML treatment; the paradigm targeted drug.",
+    "module": "d3-targeted-therapy"
+  },
+  {
+    "term": "EGFR",
+    "aliases": [],
+    "definition": "Epidermal growth factor receptor: an RTK mutated in some lung cancers and targeted by gefitinib, erlotinib and osimertinib.",
+    "module": "d3-targeted-therapy"
+  },
+  {
+    "term": "ALK",
+    "aliases": [
+      "EML4-ALK"
+    ],
+    "definition": "Anaplastic lymphoma kinase; EML4-ALK fusions drive some lung cancers and respond to ALK inhibitors.",
+    "module": "d3-targeted-therapy"
+  },
+  {
+    "term": "Companion diagnostic",
+    "aliases": [
+      "CDx",
+      "companion diagnostics"
+    ],
+    "definition": "A test required to select patients for a specific drug, e.g. a BRCA or EGFR mutation test.",
+    "module": "d3-targeted-therapy"
+  },
+  {
+    "term": "Monoclonal antibody",
+    "aliases": [
+      "monoclonal antibodies",
+      "mAb",
+      "mAbs"
+    ],
+    "definition": "An antibody of a single specificity made by one B-cell clone (originally a hybridoma); suffix -mab.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "Fab",
+    "aliases": [
+      "Fab arm",
+      "Fab arms"
+    ],
+    "definition": "The antigen-binding arm of an antibody.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "Fc",
+    "aliases": [
+      "Fc region",
+      "FcγR",
+      "FcRn"
+    ],
+    "definition": "The stem of an antibody that engages Fc receptors, complement and FcRn.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "ADCC",
+    "aliases": [
+      "antibody-dependent cellular cytotoxicity"
+    ],
+    "definition": "Antibody-dependent cellular cytotoxicity: NK cells kill antibody-coated target cells via FcγRIIIa.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "ADCP",
+    "aliases": [],
+    "definition": "Antibody-dependent cellular phagocytosis by macrophages.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "CDC",
+    "aliases": [],
+    "definition": "Complement-dependent cytotoxicity: antibody-triggered complement lysis of target cells.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "Hybridoma",
+    "aliases": [
+      "hybridomas"
+    ],
+    "definition": "A fused B cell–myeloma cell that secretes one monoclonal antibody indefinitely.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "Biosimilar",
+    "aliases": [
+      "biosimilars"
+    ],
+    "definition": "A biologic highly similar to an approved reference product, with no clinically meaningful differences.",
+    "module": "d4-antibodies"
+  },
+  {
+    "term": "SERM",
+    "aliases": [
+      "SERMs"
+    ],
+    "definition": "Selective oestrogen receptor modulator, e.g. tamoxifen: blocks ER in breast but can activate it elsewhere.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "SERD",
+    "aliases": [
+      "SERDs"
+    ],
+    "definition": "Selective oestrogen receptor degrader, e.g. fulvestrant or elacestrant: blocks and degrades ER.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "Aromatase inhibitor",
+    "aliases": [
+      "aromatase inhibitors"
+    ],
+    "definition": "A drug that blocks oestrogen synthesis from androgens, e.g. letrozole or anastrozole.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "ESR1",
+    "aliases": [
+      "oestrogen receptor",
+      "estrogen receptor"
+    ],
+    "definition": "The gene encoding oestrogen receptor α; ESR1 mutations cause resistance to aromatase inhibitors.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "Androgen deprivation therapy",
+    "aliases": [
+      "ADT"
+    ],
+    "definition": "Lowering testosterone, surgically or with drugs, to treat prostate cancer.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "Castration resistance",
+    "aliases": [
+      "castration-resistant",
+      "CRPC"
+    ],
+    "definition": "Prostate cancer that progresses despite castrate testosterone levels.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "AR",
+    "aliases": [
+      "androgen receptor",
+      "AR-V7"
+    ],
+    "definition": "Androgen receptor: a nuclear receptor driving prostate cancer; blocked by enzalutamide.",
+    "module": "d5-hormone-therapy"
+  },
+  {
+    "term": "Synthetic lethality",
+    "aliases": [
+      "synthetically lethal"
+    ],
+    "definition": "When loss of either of two genes is survivable but loss of both kills the cell; basis of PARP inhibitors in BRCA-mutant cancer.",
+    "module": "d6-synthetic-lethality"
+  },
+  {
+    "term": "PARP trapping",
+    "aliases": [
+      "trapping"
+    ],
+    "definition": "Locking PARP onto damaged DNA by an inhibitor, creating toxic DNA–protein complexes.",
+    "module": "d6-synthetic-lethality"
+  },
+  {
+    "term": "HRD",
+    "aliases": [
+      "HR deficiency",
+      "BRCAness"
+    ],
+    "definition": "Homologous recombination deficiency: loss of HR repair, e.g. through BRCA mutation.",
+    "module": "d6-synthetic-lethality"
+  },
+  {
+    "term": "MTAP",
+    "aliases": [
+      "PRMT5"
+    ],
+    "definition": "A gene co-deleted with CDKN2A in many cancers; its loss makes cells vulnerable to PRMT5 inhibitors.",
+    "module": "d6-synthetic-lethality"
+  },
+  {
+    "term": "Checkpoint inhibitor",
+    "aliases": [
+      "checkpoint inhibitors",
+      "immune checkpoint inhibitor",
+      "ICI"
+    ],
+    "definition": "An antibody that blocks an immune checkpoint (CTLA-4, PD-1 or PD-L1) to release anti-tumour T cells.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "irAE",
+    "aliases": [
+      "irAEs",
+      "immune-related adverse event"
+    ],
+    "definition": "Immune-related adverse event: inflammatory side effect of checkpoint inhibitors on normal tissues.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "CAR-T",
+    "aliases": [
+      "CAR T",
+      "CAR-T cell",
+      "chimeric antigen receptor"
+    ],
+    "definition": "Chimeric antigen receptor T cells: a patient's T cells engineered to recognise a tumour antigen such as CD19.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "CRS",
+    "aliases": [
+      "cytokine release syndrome"
+    ],
+    "definition": "Cytokine release syndrome: a systemic inflammatory reaction to T-cell therapies; tocilizumab is used to treat it.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "ICANS",
+    "aliases": [],
+    "definition": "Immune effector cell-associated neurotoxicity syndrome, a side effect of CAR-T therapy.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "Tissue-agnostic",
+    "aliases": [
+      "tissue agnostic",
+      "site-agnostic"
+    ],
+    "definition": "An approval based on a biomarker regardless of where the tumour arose, e.g. MSI-H/dMMR.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "Bispecific T-cell engager",
+    "aliases": [
+      "BiTE",
+      "T-cell engager",
+      "T-cell engagers"
+    ],
+    "definition": "An antibody-like molecule that binds a tumour antigen and CD3 on T cells, e.g. blinatumomab.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "TIL",
+    "aliases": [
+      "TILs",
+      "tumour-infiltrating lymphocytes"
+    ],
+    "definition": "Tumour-infiltrating lymphocytes; TIL therapy expands a patient's own tumour T cells for reinfusion.",
+    "module": "d7-immunotherapy"
+  },
+  {
+    "term": "Acquired resistance",
+    "aliases": [
+      "primary resistance"
+    ],
+    "definition": "Resistance that develops during treatment in a tumour that first responded.",
+    "module": "d8-drug-resistance"
+  },
+  {
+    "term": "Gatekeeper mutation",
+    "aliases": [
+      "T315I",
+      "T790M"
+    ],
+    "definition": "A mutation in a kinase's ATP pocket that blocks drug binding, e.g. T315I in BCR-ABL or T790M in EGFR.",
+    "module": "d8-drug-resistance"
+  },
+  {
+    "term": "Bypass signalling",
+    "aliases": [
+      "bypass",
+      "bypass track"
+    ],
+    "definition": "Resistance in which another pathway (e.g. MET amplification) takes over from the inhibited target.",
+    "module": "d8-drug-resistance"
+  },
+  {
+    "term": "P-glycoprotein",
+    "aliases": [
+      "P-gp",
+      "MDR1",
+      "ABCB1",
+      "ABC transporter"
+    ],
+    "definition": "An ABC efflux pump (MDR1, ABCB1) that pumps drugs out of cells.",
+    "module": "d8-drug-resistance"
+  },
+  {
+    "term": "Persister cells",
+    "aliases": [
+      "drug-tolerant persister",
+      "persisters"
+    ],
+    "definition": "A small, reversible drug-tolerant subpopulation that survives therapy without fixed mutations.",
+    "module": "d8-drug-resistance"
+  },
+  {
+    "term": "Overall survival",
+    "aliases": [
+      "OS"
+    ],
+    "definition": "Time from randomisation until death from any cause; the most reliable cancer endpoint.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Progression-free survival",
+    "aliases": [
+      "PFS"
+    ],
+    "definition": "Time from randomisation until tumour progression or death, whichever comes first.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Objective response rate",
+    "aliases": [
+      "ORR",
+      "response rate"
+    ],
+    "definition": "The proportion of patients whose tumours shrink by a predefined amount (partial + complete responses).",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "RECIST",
+    "aliases": [
+      "RECIST 1.1",
+      "iRECIST"
+    ],
+    "definition": "Response Evaluation Criteria in Solid Tumours (v1.1): rules for classifying tumour shrinkage or growth on scans.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Hazard ratio",
+    "aliases": [
+      "hazard ratios"
+    ],
+    "definition": "The ratio of event rates in the treated versus the control group; below 1 favours treatment when the event is death or progression.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Kaplan–Meier curve",
+    "aliases": [
+      "Kaplan-Meier",
+      "KM curve",
+      "Kaplan–Meier"
+    ],
+    "definition": "A step-down plot of the fraction of patients still event-free over time.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Censoring",
+    "aliases": [
+      "censored"
+    ],
+    "definition": "Removing a patient from the at-risk pool when they leave follow-up event-free; shown as a tick on a KM curve.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Median survival",
+    "aliases": [
+      "median overall survival",
+      "median PFS"
+    ],
+    "definition": "The time at which half the patients have had the event: where the KM curve crosses 50%.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Confidence interval",
+    "aliases": [
+      "CI",
+      "95% CI"
+    ],
+    "definition": "A range that plausibly contains the true effect; a 95% CI for an HR that excludes 1 is statistically significant.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "p-value",
+    "aliases": [
+      "p value"
+    ],
+    "definition": "The probability-based test of a pre-specified null hypothesis; it does not measure effect size or clinical importance.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Intention to treat",
+    "aliases": [
+      "ITT",
+      "intention-to-treat"
+    ],
+    "definition": "Analysing every randomised patient in the arm they were assigned to, preserving the balance from randomisation.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Randomisation",
+    "aliases": [
+      "randomised",
+      "randomization",
+      "randomized"
+    ],
+    "definition": "Assigning patients to trial arms by chance so prognostic factors balance out.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Blinding",
+    "aliases": [
+      "blinded",
+      "open-label"
+    ],
+    "definition": "Keeping participants, carers or assessors unaware of treatment allocation to prevent bias.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Pseudoprogression",
+    "aliases": [],
+    "definition": "Apparent tumour growth on scans during immunotherapy caused by immune infiltration, followed by shrinkage.",
+    "module": "x0-clinical-trial-stats"
+  },
+  {
+    "term": "Phase 1 trial",
+    "aliases": [
+      "phase 1",
+      "phase I"
+    ],
+    "definition": "First-in-human study focused on safety and dose.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Phase 3 trial",
+    "aliases": [
+      "phase 3",
+      "phase III"
+    ],
+    "definition": "A large randomised trial confirming efficacy against standard treatment, usually the basis for approval.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Accelerated approval",
+    "aliases": [],
+    "definition": "An FDA pathway allowing approval on a surrogate endpoint (e.g. ORR), with confirmatory trials required.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "IND",
+    "aliases": [
+      "Investigational New Drug"
+    ],
+    "definition": "Investigational New Drug application: the FDA submission needed before first-in-human trials.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "High-throughput screening",
+    "aliases": [
+      "HTS"
+    ],
+    "definition": "Robotic testing of large compound libraries against a target assay to find hits.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Hit-to-lead",
+    "aliases": [
+      "lead optimisation"
+    ],
+    "definition": "Chemistry that turns screening hits into lead compounds with better potency, selectivity and PK.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "PDX",
+    "aliases": [
+      "patient-derived xenograft"
+    ],
+    "definition": "Patient-derived xenograft: a patient's tumour grown in immunodeficient mice.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Organoid",
+    "aliases": [
+      "organoids"
+    ],
+    "definition": "A 3D mini-tissue grown from stem or tumour cells in culture.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Basket trial",
+    "aliases": [
+      "basket trials"
+    ],
+    "definition": "A trial testing one drug in many tumour types that share a biomarker.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Umbrella trial",
+    "aliases": [
+      "umbrella trials"
+    ],
+    "definition": "A trial testing several targeted drugs within one tumour type, assigned by biomarker.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "Platform trial",
+    "aliases": [
+      "platform trials"
+    ],
+    "definition": "A trial with a master protocol that adds and drops arms over time.",
+    "module": "x1-drug-development"
+  },
+  {
+    "term": "ADC",
+    "aliases": [
+      "ADCs",
+      "antibody–drug conjugate",
+      "antibody-drug conjugate"
+    ],
+    "definition": "Antibody–drug conjugate: an antibody linked to a cytotoxic payload, delivering it to antigen-bearing cells.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "Linker",
+    "aliases": [
+      "linkers",
+      "cleavable linker"
+    ],
+    "definition": "The chemical connection between an ADC's antibody and payload; cleavable or non-cleavable.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "Payload",
+    "aliases": [
+      "payloads"
+    ],
+    "definition": "The cytotoxic drug carried by an ADC.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "DAR",
+    "aliases": [
+      "drug-to-antibody ratio"
+    ],
+    "definition": "Drug-to-antibody ratio: the average number of payload molecules per antibody in an ADC.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "Bystander effect",
+    "aliases": [
+      "bystander killing"
+    ],
+    "definition": "Killing of neighbouring antigen-negative cells by membrane-permeable payload released from an ADC.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "Bispecific antibody",
+    "aliases": [
+      "bispecific",
+      "bispecifics",
+      "bispecific antibodies"
+    ],
+    "definition": "An antibody engineered to bind two different targets.",
+    "module": "x2-adcs-bispecifics"
+  },
+  {
+    "term": "PROTAC",
+    "aliases": [
+      "PROTACs"
+    ],
+    "definition": "Proteolysis-targeting chimera: a two-headed molecule linking a target protein to an E3 ligase so the target is degraded.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "Molecular glue",
+    "aliases": [
+      "molecular glues"
+    ],
+    "definition": "A small molecule that makes an E3 ligase bind a new target protein, e.g. lenalidomide with cereblon.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "Cereblon",
+    "aliases": [
+      "CRBN"
+    ],
+    "definition": "An E3 ligase substrate receptor (CRBN) used by thalidomide-like drugs and many PROTACs.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "VHL",
+    "aliases": [],
+    "definition": "Von Hippel–Lindau E3 ligase, used by many PROTACs.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "Hook effect",
+    "aliases": [],
+    "definition": "Loss of PROTAC activity at high concentration because binary complexes outcompete the productive ternary complex.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "Ternary complex",
+    "aliases": [],
+    "definition": "The three-part complex of target, PROTAC and E3 ligase needed for degradation.",
+    "module": "x3-protein-degraders"
+  },
+  {
+    "term": "Covalent inhibitor",
+    "aliases": [
+      "covalent drug",
+      "covalent drugs",
+      "covalent inhibitors"
+    ],
+    "definition": "A drug that forms a chemical bond with its target, such as sotorasib with KRAS G12C cysteine.",
+    "module": "x4-undruggable-targets"
+  },
+  {
+    "term": "G12C",
+    "aliases": [
+      "KRAS G12C"
+    ],
+    "definition": "A KRAS mutation replacing glycine 12 with cysteine; target of sotorasib and adagrasib.",
+    "module": "x4-undruggable-targets"
+  },
+  {
+    "term": "Switch II pocket",
+    "aliases": [
+      "switch-II pocket"
+    ],
+    "definition": "A pocket under the switch II region of KRAS(GDP) where G12C inhibitors bind.",
+    "module": "x4-undruggable-targets"
+  },
+  {
+    "term": "Undruggable",
+    "aliases": [],
+    "definition": "Describes targets, such as RAS or MYC, long thought to lack sites where a drug could bind.",
+    "module": "x4-undruggable-targets"
+  },
+  {
+    "term": "Asparaginase",
+    "aliases": [],
+    "definition": "An enzyme drug that depletes asparagine, used in acute lymphoblastic leukaemia.",
+    "module": "x5-metabolic-glyco-therapies"
+  },
+  {
+    "term": "GD2",
+    "aliases": [],
+    "definition": "A disialoganglioside (glycolipid) on neuroblastoma cells; target of dinutuximab.",
+    "module": "x5-metabolic-glyco-therapies"
+  },
+  {
+    "term": "Liquid biopsy",
+    "aliases": [
+      "liquid biopsies"
+    ],
+    "definition": "Testing blood for tumour-derived material such as ctDNA.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "ctDNA",
+    "aliases": [
+      "circulating tumour DNA"
+    ],
+    "definition": "Circulating tumour DNA: tumour DNA fragments in the blood.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "MRD",
+    "aliases": [
+      "minimal residual disease"
+    ],
+    "definition": "Minimal residual disease: small amounts of cancer remaining after treatment, detectable for example by ctDNA.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "NGS",
+    "aliases": [
+      "next-generation sequencing"
+    ],
+    "definition": "Next-generation sequencing: massively parallel DNA sequencing used for tumour gene panels.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "Radioligand therapy",
+    "aliases": [
+      "radioligand",
+      "radiopharmaceutical"
+    ],
+    "definition": "A radioactive isotope attached to a targeting molecule that delivers radiation to cancer cells, e.g. ¹⁷⁷Lu-PSMA-617.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "NTRK fusion",
+    "aliases": [
+      "NTRK",
+      "TRK"
+    ],
+    "definition": "A gene fusion activating TRK kinases; a tissue-agnostic target of larotrectinib.",
+    "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "AlphaFold",
+    "aliases": [],
+    "definition": "An AI system that predicts protein structures from sequence.",
+    "module": "x6-precision-oncology-future"
+  }
+]

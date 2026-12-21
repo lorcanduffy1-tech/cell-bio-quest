@@ -14,112 +14,763 @@
       "id": "l1",
       "title": "The Warburg effect, revisited",
       "blocks": [
-        { "type": "text", "md": "Most normal differentiated cells rely mainly on mitochondrial **oxidative phosphorylation** for energy. Otto Warburg observed that many cancer cells instead rely on **aerobic glycolysis** – converting glucose to lactate even when oxygen is available. This is now called the **Warburg effect**. It is puzzling because glycolysis is an **inefficient** way to make ATP compared with full oxidation.", "cite": [2, 1] },
-        { "type": "text", "md": "Vander Heiden, Cantley and Thompson (2009) proposed the modern interpretation: the metabolism of cancer cells – and indeed of **all proliferating cells** – is adapted to take up nutrients and incorporate them into **biomass** (nucleotides, amino acids and lipids) needed to build a new cell, rather than to maximise ATP yield. Signalling pathways that drive proliferation also regulate these metabolic pathways.", "cite": [2] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "warburg", "caption": "Normal differentiated cells mostly oxidise glucose in mitochondria; proliferating cancer cells divert much of it to lactate and to biosynthetic side branches." } },
-        { "type": "text", "md": "Pavlova and Thompson (2016) organised cancer metabolism into six hallmarks: **deregulated uptake of glucose and amino acids**, **opportunistic nutrient acquisition**, use of glycolysis/TCA intermediates for **biosynthesis and NADPH**, **increased nitrogen demand**, **metabolite-driven gene regulation**, and **metabolic interactions with the microenvironment**. Few tumours show all six, but most show several.", "cite": [3] },
-        { "type": "pharma", "md": "**FDG-PET imaging** turns the Warburg effect into a scan. The glucose analogue fluorine-18 fluorodeoxyglucose (FDG) enters cells via **glucose transporters**, is **phosphorylated by hexokinase and trapped** inside. Tumours with enhanced glycolysis light up – but uptake is relatively non-specific, since all living cells need glucose.", "cite": [5] },
-        { "type": "keyfact", "md": "The Warburg effect is **aerobic glycolysis**; its modern explanation is that it supports **biomass production** for proliferation, not efficient ATP generation (Vander Heiden et al., 2009).", "cite": [2] },
-        { "type": "check", "question": { "type": "mcq", "q": "Why does FDG accumulate in tumour cells on a PET scan?", "options": ["It is metabolised fully to CO2 in mitochondria", "It enters via glucose transporters and is trapped after hexokinase phosphorylation", "It binds DNA in dividing cells", "It is actively secreted by normal cells"], "answer": 1, "explanation": "Pauwels et al.: FDG uptake relies on glucose transporters, and highly active hexokinase traps phosphorylated FDG in the cell.", "cite": [5] } }
+        {
+          "type": "text",
+          "md": "Most normal differentiated cells rely mainly on mitochondrial **oxidative phosphorylation** for energy. Otto Warburg observed that many cancer cells instead rely on **aerobic glycolysis** – converting glucose to lactate even when oxygen is available. This is now called the **Warburg effect**. It is puzzling because glycolysis is an **inefficient** way to make ATP compared with full oxidation.",
+          "cite": [
+            2,
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A 2009 review proposed the modern interpretation: the metabolism of cancer cells – and indeed of **all proliferating cells** – is adapted to take up nutrients and incorporate them into **biomass** (nucleotides, amino acids and lipids) needed to build a new cell, rather than to maximise ATP yield. Signalling pathways that drive proliferation also regulate these metabolic pathways.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "warburg",
+            "caption": "Normal differentiated cells mostly oxidise glucose in mitochondria; proliferating cancer cells divert much of it to lactate and to biosynthetic side branches."
+          },
+          "predict": {
+            "type": "tf",
+            "q": "Prediction: Proliferating cancer cells make lactate from glucose only because they lack oxygen.",
+            "answer": false,
+            "explanation": "Cancer cells divert glucose to lactate even when oxygen is present (aerobic glycolysis), and use side branches for biosynthesis.",
+            "cite": [
+              14,
+              15
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "A 2016 study organised cancer metabolism into six hallmarks: **deregulated uptake of glucose and amino acids**, **opportunistic nutrient acquisition**, use of glycolysis/TCA intermediates for **biosynthesis and NADPH**, **increased nitrogen demand**, **metabolite-driven gene regulation**, and **metabolic interactions with the microenvironment**. Few tumours show all six, but most show several.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**FDG-PET imaging** turns the Warburg effect into a scan. The glucose analogue fluorine-18 fluorodeoxyglucose (FDG) enters cells via **glucose transporters**, is **phosphorylated by hexokinase and trapped** inside. Tumours with enhanced glycolysis light up – but uptake is relatively non-specific, since all living cells need glucose.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "The Warburg effect is **aerobic glycolysis**; its modern explanation is that it supports **biomass production** for proliferation, not efficient ATP generation (Vander Heiden et al., 2009).",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why does FDG accumulate in tumour cells on a PET scan?",
+            "options": [
+              "It is metabolised fully to CO2 in mitochondria",
+              "It enters via glucose transporters and is trapped after hexokinase phosphorylation",
+              "It binds DNA in dividing cells",
+              "It is actively secreted by normal cells"
+            ],
+            "answer": 1,
+            "explanation": "Pauwels et al.: FDG uptake relies on glucose transporters, and highly active hexokinase traps phosphorylated FDG in the cell.",
+            "cite": [
+              5
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "Oncogenes rewire metabolism",
       "blocks": [
-        { "type": "text", "md": "Proliferating cells fuel growth mainly with two substrates: **glucose and glutamine**. The **PI3K/AKT** pathway directly stimulates glucose uptake and metabolism, rendering transformed cells 'addicted' to glucose for survival. The oncogenic transcription factor **MYC** coordinates expression of genes for **glutamine catabolism** (glutaminolysis) beyond what protein and nucleotide synthesis require, making cells **addicted to glutamine** to keep the TCA cycle topped up (anaplerosis).", "cite": [6] },
-        { "type": "text", "md": "One mechanism: MYC **represses the microRNAs miR-23a and miR-23b**, which normally restrain **mitochondrial glutaminase**. More glutaminase means more conversion of glutamine to **glutamate**, which feeds the TCA cycle for ATP or supports **glutathione** synthesis.", "cite": [7] },
-        { "type": "text", "md": "**Hypoxia-inducible factor 1 (HIF-1)** activates genes involved in **angiogenesis, cell survival, glucose metabolism and invasion**. Intratumoural hypoxia and genetic alterations can raise HIF-1α levels, which has been associated with increased patient mortality in several cancer types.", "cite": [8] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "Oncogenic drivers of nutrient use", "nodes": [
-          { "id": "pi3k", "label": "PI3K / AKT", "detail": "Stimulates glucose uptake and metabolism.", "group": "kinase" },
-          { "id": "myc", "label": "MYC", "detail": "Transcription factor that programs glutaminolysis.", "group": "tf" },
-          { "id": "hif", "label": "HIF-1", "detail": "Activates glucose-metabolism, angiogenesis and survival genes under hypoxia.", "group": "tf" },
-          { "id": "mir", "label": "miR-23a/b", "detail": "Repressed by MYC; normally limits glutaminase.", "group": "inhibitor" },
-          { "id": "gls", "label": "Glutaminase", "detail": "Converts glutamine to glutamate.", "group": "process" },
-          { "id": "glc", "label": "Glucose uptake and glycolysis", "detail": "Raised in many tumours; seen on FDG-PET.", "group": "process" },
-          { "id": "tca", "label": "TCA anaplerosis, glutathione", "detail": "Glutamate refills TCA intermediates and supports redox defence.", "group": "outcome" }
-        ], "edges": [
-          { "from": "pi3k", "to": "glc", "label": "stimulates", "type": "activates" },
-          { "from": "hif", "to": "glc", "label": "induces genes", "type": "activates" },
-          { "from": "myc", "to": "mir", "label": "represses", "type": "inhibits" },
-          { "from": "mir", "to": "gls", "label": "restrains", "type": "inhibits" },
-          { "from": "gls", "to": "tca", "label": "feeds", "type": "converts" }
-        ] }, "cite": [6, 7, 8] },
-        { "type": "keyfact", "md": "**PI3K/AKT** → glucose addiction; **MYC** → glutamine addiction (via glutaminase, partly by repressing miR-23a/b); **HIF-1** → glycolytic and angiogenic genes.", "cite": [6, 7, 8] },
-        { "type": "check", "question": { "type": "tf", "q": "In Wise et al. (2008), MYC-driven glutaminolysis required simultaneous activation of PI3K or AKT.", "answer": false, "explanation": "Wise et al. reported that MYC-driven glutaminolysis did not depend on concomitant PI3K or AKT activation.", "cite": [6] } }
+        {
+          "type": "text",
+          "md": "Proliferating cells fuel growth mainly with two substrates: **glucose and glutamine**. The **PI3K/AKT** pathway directly stimulates glucose uptake and metabolism, rendering transformed cells 'addicted' to glucose for survival. The oncogenic transcription factor **MYC** coordinates expression of genes for **glutamine catabolism** (glutaminolysis) beyond what protein and nucleotide synthesis require, making cells **addicted to glutamine** to keep the TCA cycle topped up (anaplerosis).",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "One mechanism: MYC **represses the microRNAs miR-23a and miR-23b**, which normally restrain **mitochondrial glutaminase**. More glutaminase means more conversion of glutamine to **glutamate**, which feeds the TCA cycle for ATP or supports **glutathione** synthesis.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Hypoxia-inducible factor 1 (HIF-1)** activates genes involved in **angiogenesis, cell survival, glucose metabolism and invasion**. Intratumoural hypoxia and genetic alterations can raise HIF-1α levels, which has been associated with increased patient mortality in several cancer types.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Oncogenic drivers of nutrient use",
+            "nodes": [
+              {
+                "id": "pi3k",
+                "label": "PI3K / AKT",
+                "detail": "Stimulates glucose uptake and metabolism.",
+                "group": "kinase"
+              },
+              {
+                "id": "myc",
+                "label": "MYC",
+                "detail": "Transcription factor that programs glutaminolysis.",
+                "group": "tf"
+              },
+              {
+                "id": "hif",
+                "label": "HIF-1",
+                "detail": "Activates glucose-metabolism, angiogenesis and survival genes under hypoxia.",
+                "group": "tf"
+              },
+              {
+                "id": "mir",
+                "label": "miR-23a/b",
+                "detail": "Repressed by MYC; normally limits glutaminase.",
+                "group": "inhibitor"
+              },
+              {
+                "id": "gls",
+                "label": "Glutaminase",
+                "detail": "Converts glutamine to glutamate.",
+                "group": "process"
+              },
+              {
+                "id": "glc",
+                "label": "Glucose uptake and glycolysis",
+                "detail": "Raised in many tumours; seen on FDG-PET.",
+                "group": "process"
+              },
+              {
+                "id": "tca",
+                "label": "TCA anaplerosis, glutathione",
+                "detail": "Glutamate refills TCA intermediates and supports redox defence.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "pi3k",
+                "to": "glc",
+                "label": "stimulates",
+                "type": "activates"
+              },
+              {
+                "from": "hif",
+                "to": "glc",
+                "label": "induces genes",
+                "type": "activates"
+              },
+              {
+                "from": "myc",
+                "to": "mir",
+                "label": "represses",
+                "type": "inhibits"
+              },
+              {
+                "from": "mir",
+                "to": "gls",
+                "label": "restrains",
+                "type": "inhibits"
+              },
+              {
+                "from": "gls",
+                "to": "tca",
+                "label": "feeds",
+                "type": "converts"
+              }
+            ]
+          },
+          "cite": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**PI3K/AKT** → glucose addiction; **MYC** → glutamine addiction (via glutaminase, partly by repressing miR-23a/b); **HIF-1** → glycolytic and angiogenic genes.",
+          "cite": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "MYC-driven glutaminolysis requires simultaneous activation of PI3K or AKT.",
+            "answer": false,
+            "explanation": "MYC-driven glutaminolysis was found not to depend on concomitant PI3K or AKT activation.",
+            "cite": [
+              6
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "Oncometabolites: when metabolism rewrites the epigenome",
       "blocks": [
-        { "type": "text", "md": "**Isocitrate dehydrogenase 1 (IDH1)** normally converts isocitrate to α-ketoglutarate (α-KG). Cancer-associated mutations at a single active-site residue, **arginine 132** (e.g. R132H), give the enzyme a **new (neomorphic) activity**: NADPH-dependent reduction of α-KG to **R(−)-2-hydroxyglutarate (2-HG)**. Gliomas with IDH1 mutations contain markedly elevated 2-HG.", "cite": [9] },
-        { "type": "text", "md": "In acute myeloid leukaemia (AML), mutations in **IDH1** or its mitochondrial homologue **IDH2** share this feature: production of the **oncometabolite 2-HG**. Because 2-HG resembles α-KG, it acts as a **competitive inhibitor of α-KG-dependent dioxygenases**, including histone demethylases and the **TET** 5-methylcytosine hydroxylases, causing genome-wide histone and DNA methylation changes.", "cite": [10, 11] },
-        { "type": "text", "md": "Two other TCA enzymes are tumour suppressors. Loss of **succinate dehydrogenase (SDH)** makes **succinate** accumulate, and loss of **fumarate hydratase (FH)** makes **fumarate** accumulate. Both metabolites inhibit **HIF prolyl hydroxylases**, so HIF-α is stabilised even in normal oxygen – a 'pseudohypoxic' state linking mitochondrial defects to tumour formation.", "cite": [12, 13] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Three oncometabolites", "columns": ["Oncometabolite", "Genetic cause", "Key target inhibited", "Consequence"], "rows": [
-          ["2-hydroxyglutarate (2-HG)", "Neomorphic IDH1 (R132) or IDH2 mutation", "α-KG-dependent dioxygenases (TET, histone demethylases)", "DNA and histone hypermethylation"],
-          ["Succinate", "SDH loss", "HIF prolyl hydroxylases", "HIF-1α stabilisation"],
-          ["Fumarate", "FH loss (e.g. hereditary renal cancer)", "HIF prolyl hydroxylases (competitive)", "HIF upregulation"]
-        ] }, "cite": [9, 11, 12, 13] },
-        { "type": "pharma", "md": "Mutant IDH is drugged directly. **Ivosidenib** (mutant-IDH1 inhibitor) gave a complete remission rate of **21.6%** and overall response rate of **41.6%** in relapsed/refractory IDH1-mutant AML; **enasidenib** (mutant-IDH2 inhibitor) gave an overall response rate of **40.3%** in relapsed/refractory IDH2-mutant AML. Responses came via **differentiation** of leukaemic cells, and both drugs can cause an IDH-inhibitor-associated **differentiation syndrome**.", "cite": [18, 19] },
-        { "type": "keyfact", "md": "Mutant IDH1/2 makes **2-HG**, which competitively inhibits α-KG-dependent enzymes (TET, histone demethylases). Succinate and fumarate stabilise **HIF** by inhibiting prolyl hydroxylases.", "cite": [9, 11, 12, 13] },
-        { "type": "check", "question": { "type": "mcq", "q": "Why is mutant IDH1 described as 'neomorphic' rather than simply loss-of-function?", "options": ["It is overexpressed tenfold", "It gains a new activity: reducing α-KG to 2-HG", "It moves from the cytosol into the nucleus", "It binds DNA directly"], "answer": 1, "explanation": "Dang et al. (2009): R132-mutant IDH1 acquires the ability to convert α-KG to 2-HG; only one copy is mutated, consistent with a gain of function.", "cite": [9] } }
+        {
+          "type": "text",
+          "md": "**Isocitrate dehydrogenase 1 (IDH1)** normally converts isocitrate to α-ketoglutarate (α-KG). Cancer-associated mutations at a single active-site residue, **arginine 132** (e.g. R132H), give the enzyme a **new (neomorphic) activity**: NADPH-dependent reduction of α-KG to **R(−)-2-hydroxyglutarate (2-HG)**. Gliomas with IDH1 mutations contain markedly elevated 2-HG.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In acute myeloid leukaemia (AML), mutations in **IDH1** or its mitochondrial homologue **IDH2** share this feature: production of the **oncometabolite 2-HG**. Because 2-HG resembles α-KG, it acts as a **competitive inhibitor of α-KG-dependent dioxygenases**, including histone demethylases and the **TET** 5-methylcytosine hydroxylases, causing genome-wide histone and DNA methylation changes.",
+          "cite": [
+            10,
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two other TCA enzymes are tumour suppressors. Loss of **succinate dehydrogenase (SDH)** makes **succinate** accumulate, and loss of **fumarate hydratase (FH)** makes **fumarate** accumulate. Both metabolites inhibit **HIF prolyl hydroxylases**, so HIF-α is stabilised even in normal oxygen – a 'pseudohypoxic' state linking mitochondrial defects to tumour formation.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three oncometabolites",
+            "columns": [
+              "Oncometabolite",
+              "Genetic cause",
+              "Key target inhibited",
+              "Consequence"
+            ],
+            "rows": [
+              [
+                "2-hydroxyglutarate (2-HG)",
+                "Neomorphic IDH1 (R132) or IDH2 mutation",
+                "α-KG-dependent dioxygenases (TET, histone demethylases)",
+                "DNA and histone hypermethylation"
+              ],
+              [
+                "Succinate",
+                "SDH loss",
+                "HIF prolyl hydroxylases",
+                "HIF-1α stabilisation"
+              ],
+              [
+                "Fumarate",
+                "FH loss (e.g. hereditary renal cancer)",
+                "HIF prolyl hydroxylases (competitive)",
+                "HIF upregulation"
+              ]
+            ]
+          },
+          "cite": [
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Mutant IDH is drugged directly. **Ivosidenib** (mutant-IDH1 inhibitor) gave a complete remission rate of **21.6%** and overall response rate of **41.6%** in relapsed/refractory IDH1-mutant AML; **enasidenib** (mutant-IDH2 inhibitor) gave an overall response rate of **40.3%** in relapsed/refractory IDH2-mutant AML. Responses came via **differentiation** of leukaemic cells, and both drugs can cause an IDH-inhibitor-associated **differentiation syndrome**.",
+          "cite": [
+            18,
+            19
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Mutant IDH1/2 makes **2-HG**, which competitively inhibits α-KG-dependent enzymes (TET, histone demethylases). Succinate and fumarate stabilise **HIF** by inhibiting prolyl hydroxylases.",
+          "cite": [
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why is mutant IDH1 described as 'neomorphic' rather than simply loss-of-function?",
+            "options": [
+              "It is overexpressed tenfold",
+              "It gains a new activity: reducing α-KG to 2-HG",
+              "It moves from the cytosol into the nucleus",
+              "It binds DNA directly"
+            ],
+            "answer": 1,
+            "explanation": "A 2009 study: R132-mutant IDH1 acquires the ability to convert α-KG to 2-HG; only one copy is mutated, consistent with a gain of function.",
+            "cite": [
+              9
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Lactate, hypoxia and the hungry microenvironment",
       "blocks": [
-        { "type": "text", "md": "Lactate is not just waste. Isotope-tracing in mice showed that circulating **lactate** has the highest turnover flux of any circulating metabolite and is a **primary carbon source for the TCA cycle** in most tissues; in mouse lung and pancreatic tumours it contributed more TCA-cycle carbon than glucose (although glutamine contributed even more in the pancreatic tumours). In human non-small-cell lung cancers infused with ¹³C-lactate, lactate extensively labelled TCA metabolites, especially in aggressive, high-FDG tumours.", "cite": [14, 15] },
-        { "type": "text", "md": "Tumours and immune cells compete for the same nutrients. In a mouse sarcoma model, **tumour glucose consumption metabolically restricted T cells**, dampening their mTOR activity, glycolysis and **IFN-γ** production. Checkpoint-blocking antibodies against **CTLA-4, PD-1 and PD-L1** restored glucose in the microenvironment and T cell glycolysis.", "cite": [16] },
-        { "type": "text", "md": "Lactic acid itself is immunosuppressive. Melanomas producing high levels of lactic acid via **LDHA** grew faster in immune-competent mice; pathophysiological lactic acid concentrations blocked **NFAT** upregulation in T cells and NK cells, reducing IFN-γ and allowing **immune escape**.", "cite": [17] },
-        { "type": "pharma", "md": "Why this matters for drugs: metabolism is now a bridge between targeted therapy and immunotherapy. Pavlova and Thompson's 2022 update stresses that tumours deplete local nutrients and accumulate metabolic waste, and that metabolites can change the behaviour of non-cancer cells nearby – a rationale for combining metabolic and immune drugs.", "cite": [4] },
-        { "type": "keyfact", "md": "Tumour glucose consumption and **lactic acid** suppress T cell and NK cell function (Chang 2015; Brand 2016).", "cite": [16, 17] },
-        { "type": "check", "question": { "type": "multi", "q": "Which statements about lactate are supported by the studies in this lesson? Select all that apply.", "options": ["Circulating lactate can be a major TCA-cycle fuel in tumours", "Lactic acid can blunt T cell and NK cell IFN-γ production", "Lactate is never taken up by cancer cells in vivo", "Lactate infused into NSCLC patients labelled TCA-cycle metabolites"], "answers": [0, 1, 3], "explanation": "Hui (2017) and Faubert (2017) showed lactate is used as a TCA fuel in vivo; Brand (2016) showed lactic acid suppresses T/NK cells.", "cite": [14, 15, 17] } }
+        {
+          "type": "text",
+          "md": "Lactate is not just waste. Isotope-tracing in mice showed that circulating **lactate** has the highest turnover flux of any circulating metabolite and is a **primary carbon source for the TCA cycle** in most tissues; in mouse lung and pancreatic tumours it contributed more TCA-cycle carbon than glucose (although glutamine contributed even more in the pancreatic tumours). In human non-small-cell lung cancers infused with ¹³C-lactate, lactate extensively labelled TCA metabolites, especially in aggressive, high-FDG tumours.",
+          "cite": [
+            14,
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Tumours and immune cells compete for the same nutrients. In a mouse sarcoma model, **tumour glucose consumption metabolically restricted T cells**, dampening their mTOR activity, glycolysis and **IFN-γ** production. Checkpoint-blocking antibodies against **CTLA-4, PD-1 and PD-L1** restored glucose in the microenvironment and T cell glycolysis.",
+          "cite": [
+            16
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Lactic acid itself is immunosuppressive. Melanomas producing high levels of lactic acid via **LDHA** grew faster in immune-competent mice; pathophysiological lactic acid concentrations blocked **NFAT** upregulation in T cells and NK cells, reducing IFN-γ and allowing **immune escape**.",
+          "cite": [
+            17
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: metabolism is now a bridge between targeted therapy and immunotherapy. Pavlova and Thompson's 2022 update stresses that tumours deplete local nutrients and accumulate metabolic waste, and that metabolites can change the behaviour of non-cancer cells nearby – a rationale for combining metabolic and immune drugs.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Tumour glucose consumption and **lactic acid** suppress T cell and NK cell function.",
+          "cite": [
+            16,
+            17
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which statements about lactate are supported by the studies in this lesson? Select all that apply.",
+            "options": [
+              "Circulating lactate can be a major TCA-cycle fuel in tumours",
+              "Lactic acid can blunt T cell and NK cell IFN-γ production",
+              "Lactate is never taken up by cancer cells in vivo",
+              "Lactate infused into NSCLC patients labelled TCA-cycle metabolites"
+            ],
+            "answers": [
+              0,
+              1,
+              3
+            ],
+            "explanation": "Two 2017 studies showed lactate is used as a TCA fuel in vivo; a 2016 study showed lactic acid suppresses T/NK cells.",
+            "cite": [
+              14,
+              15,
+              17
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "What is the main modern explanation for why proliferating cells use aerobic glycolysis?", "options": ["Mitochondria are always destroyed in cancer cells", "It maximises ATP yield per glucose", "It supports uptake and incorporation of nutrients into biomass", "Oxygen is toxic to cancer cells"], "answer": 2, "explanation": "Vander Heiden et al. (2009): metabolism of proliferating cells is adapted for biomass production; aerobic glycolysis is an inefficient way to make ATP.", "cite": [2] },
-    { "type": "cloze", "q": "Mutant IDH1 converts α-ketoglutarate into the oncometabolite ___.", "accept": ["2-hydroxyglutarate", "2-HG", "2HG", "R-2-hydroxyglutarate", "D-2-hydroxyglutarate"], "explanation": "Dang et al. (2009) identified 2-HG as the product of R132-mutant IDH1.", "cite": [9] },
-    { "type": "match", "q": "Match each oncometabolite or driver to its effect.", "pairs": [["2-HG", "Inhibits TET enzymes and histone demethylases"], ["Succinate", "Inhibits HIF prolyl hydroxylases"], ["MYC", "Drives glutaminolysis"], ["PI3K/AKT", "Stimulates glucose uptake"]], "explanation": "Xu 2011; Selak 2005; Wise 2008.", "cite": [11, 12, 6] },
-    { "type": "tf", "q": "FDG uptake is highly specific for cancer because normal cells do not take up glucose.", "answer": false, "explanation": "Pauwels et al. note FDG uptake is relatively non-specific because all living cells need glucose; clinical use is recommended in carefully selected patients.", "cite": [5] },
-    { "type": "mcq", "q": "A patient with relapsed AML has an IDH2 mutation. Which drug was developed to target this lesion?", "options": ["Ivosidenib", "Enasidenib", "Imatinib", "Bevacizumab"], "answer": 1, "explanation": "Enasidenib is a first-in-class oral selective inhibitor of mutant IDH2 (ORR 40.3% in R/R AML). Ivosidenib targets mutant IDH1.", "cite": [19, 18] },
-    { "type": "multi", "q": "Which are among Pavlova & Thompson's (2016) hallmarks of cancer metabolism? Select all that apply.", "options": ["Deregulated uptake of glucose and amino acids", "Increased demand for nitrogen", "Metabolic interactions with the microenvironment", "Complete loss of mitochondrial function"], "answers": [0, 1, 2], "explanation": "Loss of mitochondrial function is not one of the six; tumours often retain mitochondrial metabolism (e.g. glutaminolysis, lactate oxidation).", "cite": [3] },
-    { "type": "order", "q": "Order the chain linking FH loss to hypoxia-like signalling.", "items": ["Loss of fumarate hydratase", "Fumarate accumulates", "Fumarate competitively inhibits HIF prolyl hydroxylase", "HIF-α escapes VHL-mediated degradation", "HIF target genes are upregulated"], "explanation": "Isaacs et al. (2005) showed fumarate is a competitive inhibitor of HIF prolyl hydroxylase, stabilising HIF.", "cite": [13] },
-    { "type": "mcq", "q": "In Chang et al. (2015), how did checkpoint-blocking antibodies affect tumour metabolism?", "options": ["They increased tumour glucose uptake", "They restored glucose in the microenvironment, permitting T cell glycolysis and IFN-γ production", "They blocked lactate export", "They inhibited IDH1"], "answer": 1, "explanation": "Anti-CTLA-4, anti-PD-1 and anti-PD-L1 restored glucose in the tumour microenvironment; PD-L1 blockade also dampened tumour glycolysis.", "cite": [16] },
-    { "type": "tf", "q": "MYC increases mitochondrial glutaminase partly by repressing miR-23a and miR-23b.", "answer": true, "explanation": "Gao et al. (2009) showed MYC transcriptionally represses miR-23a/b, raising glutaminase expression.", "cite": [7] },
-    { "type": "mcq", "q": "Which response pattern is characteristic of mutant-IDH inhibitors in AML?", "options": ["Rapid marrow aplasia like intensive chemotherapy", "Differentiation of leukaemic cells, with a risk of differentiation syndrome", "No effect on 2-HG levels", "Immediate cure in all patients"], "answer": 1, "explanation": "Enasidenib responses were associated with differentiation without aplasia; both enasidenib and ivosidenib trials reported IDH differentiation syndrome.", "cite": [19, 18] }
+    {
+      "type": "mcq",
+      "q": "What is the main modern explanation for why proliferating cells use aerobic glycolysis?",
+      "options": [
+        "Mitochondria are always destroyed in cancer cells",
+        "It maximises ATP yield per glucose",
+        "It supports uptake and incorporation of nutrients into biomass",
+        "Oxygen is toxic to cancer cells"
+      ],
+      "answer": 2,
+      "explanation": "A 2009 study: metabolism of proliferating cells is adapted for biomass production; aerobic glycolysis is an inefficient way to make ATP.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Mutant IDH1 converts α-ketoglutarate into the oncometabolite ___.",
+      "accept": [
+        "2-hydroxyglutarate",
+        "2-HG",
+        "2HG",
+        "R-2-hydroxyglutarate",
+        "D-2-hydroxyglutarate"
+      ],
+      "explanation": "A 2009 study identified 2-HG as the product of R132-mutant IDH1.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each oncometabolite or driver to its effect.",
+      "pairs": [
+        [
+          "2-HG",
+          "Inhibits TET enzymes and histone demethylases"
+        ],
+        [
+          "Succinate",
+          "Inhibits HIF prolyl hydroxylases"
+        ],
+        [
+          "MYC",
+          "Drives glutaminolysis"
+        ],
+        [
+          "PI3K/AKT",
+          "Stimulates glucose uptake"
+        ]
+      ],
+      "explanation": "Xu 2011; Selak 2005; Wise 2008.",
+      "cite": [
+        11,
+        12,
+        6
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "FDG uptake is highly specific for cancer because normal cells do not take up glucose.",
+      "answer": false,
+      "explanation": "Pauwels et al. note FDG uptake is relatively non-specific because all living cells need glucose; clinical use is recommended in carefully selected patients.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient with relapsed AML has an IDH2 mutation. Which drug was developed to target this lesion?",
+      "options": [
+        "Ivosidenib",
+        "Enasidenib",
+        "Imatinib",
+        "Bevacizumab"
+      ],
+      "answer": 1,
+      "explanation": "Enasidenib is a first-in-class oral selective inhibitor of mutant IDH2 (ORR 40.3% in R/R AML). Ivosidenib targets mutant IDH1.",
+      "cite": [
+        19,
+        18
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are recognised hallmarks of cancer metabolism? Select all that apply.",
+      "options": [
+        "Deregulated uptake of glucose and amino acids",
+        "Increased demand for nitrogen",
+        "Metabolic interactions with the microenvironment",
+        "Complete loss of mitochondrial function"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Loss of mitochondrial function is not one of the six; tumours often retain mitochondrial metabolism (e.g. glutaminolysis, lactate oxidation).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the chain linking FH loss to hypoxia-like signalling.",
+      "items": [
+        "Loss of fumarate hydratase",
+        "Fumarate accumulates",
+        "Fumarate competitively inhibits HIF prolyl hydroxylase",
+        "HIF-α escapes VHL-mediated degradation",
+        "HIF target genes are upregulated"
+      ],
+      "explanation": "A 2005 study showed fumarate is a competitive inhibitor of HIF prolyl hydroxylase, stabilising HIF.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Checkpoint-blocking antibodies were found to restore glucose in the tumour microenvironment. Why would that help anti-tumour immunity?",
+      "options": [
+        "Tumour cells stop dividing without glucose",
+        "Tumour cells compete glucose away from T cells; with glucose restored, T cells can run glycolysis and make IFN-γ",
+        "Glucose directly kills tumour cells",
+        "It blocks IDH1"
+      ],
+      "answer": 1,
+      "explanation": "Tumour competition for glucose restricts T cells metabolically, dampening their glycolysis and IFN-γ production. Anti-CTLA-4, anti-PD-1 and anti-PD-L1 restored glucose, permitting T-cell glycolysis; PD-L1 blockade also dampened tumour glycolysis.",
+      "cite": [
+        16
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "MYC increases mitochondrial glutaminase partly by repressing miR-23a and miR-23b.",
+      "answer": true,
+      "explanation": "A 2009 study showed MYC transcriptionally represses miR-23a/b, raising glutaminase expression.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which response pattern is characteristic of mutant-IDH inhibitors in AML?",
+      "options": [
+        "Rapid marrow aplasia like intensive chemotherapy",
+        "Differentiation of leukaemic cells, with a risk of differentiation syndrome",
+        "No effect on 2-HG levels",
+        "Immediate cure in all patients"
+      ],
+      "answer": 1,
+      "explanation": "Enasidenib responses were associated with differentiation without aplasia; both enasidenib and ivosidenib trials reported IDH differentiation syndrome.",
+      "cite": [
+        19,
+        18
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Warburg effect", "back": "Aerobic glycolysis: glucose → lactate despite oxygen; supports biomass production.", "cite": [2] },
-    { "front": "How FDG-PET works", "back": "Glucose analogue FDG enters via GLUTs, is phosphorylated by hexokinase and trapped.", "cite": [5] },
-    { "front": "MYC and metabolism", "back": "Drives glutaminolysis → glutamine addiction (e.g. via glutaminase, miR-23a/b repression).", "cite": [6, 7] },
-    { "front": "2-HG", "back": "Oncometabolite from mutant IDH1/2; competitive inhibitor of α-KG-dependent dioxygenases (TET, histone demethylases).", "cite": [9, 11] },
-    { "front": "Succinate and fumarate as oncometabolites", "back": "Accumulate after SDH or FH loss; inhibit HIF prolyl hydroxylases → HIF stabilised.", "cite": [12, 13] },
-    { "front": "Ivosidenib / enasidenib", "back": "Mutant IDH1 / mutant IDH2 inhibitors for AML; act by inducing differentiation.", "cite": [18, 19] },
-    { "front": "Lactate in vivo", "back": "A major circulating TCA fuel for tissues and tumours (Hui 2017; Faubert 2017).", "cite": [14, 15] },
-    { "front": "Metabolic competition", "back": "Tumour glucose consumption and lactic acid suppress T/NK cell IFN-γ.", "cite": [16, 17] }
+    {
+      "front": "Warburg effect",
+      "back": "Aerobic glycolysis: glucose → lactate despite oxygen; supports biomass production.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "How FDG-PET works",
+      "back": "Glucose analogue FDG enters via GLUTs, is phosphorylated by hexokinase and trapped.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "MYC and metabolism",
+      "back": "Drives glutaminolysis → glutamine addiction (e.g. via glutaminase, miR-23a/b repression).",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "front": "2-HG",
+      "back": "Oncometabolite from mutant IDH1/2; competitive inhibitor of α-KG-dependent dioxygenases (TET, histone demethylases).",
+      "cite": [
+        9,
+        11
+      ]
+    },
+    {
+      "front": "Succinate and fumarate as oncometabolites",
+      "back": "Accumulate after SDH or FH loss; inhibit HIF prolyl hydroxylases → HIF stabilised.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "front": "Ivosidenib / enasidenib",
+      "back": "Mutant IDH1 / mutant IDH2 inhibitors for AML; act by inducing differentiation.",
+      "cite": [
+        18,
+        19
+      ]
+    },
+    {
+      "front": "Lactate in vivo",
+      "back": "A major circulating TCA fuel for tissues and tumours.",
+      "cite": [
+        14,
+        15
+      ]
+    },
+    {
+      "front": "Metabolic competition",
+      "back": "Tumour glucose consumption and lactic acid suppress T/NK cell IFN-γ.",
+      "cite": [
+        16,
+        17
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Warburg O. (1956). On the origin of cancer cells. Science 123(3191):309-314.", "url": "https://doi.org/10.1126/science.123.3191.309", "doi": "10.1126/science.123.3191.309", "pmid": "13298683", "type": "primary" },
-    { "id": 2, "citation": "Vander Heiden MG, Cantley LC, Thompson CB. (2009). Understanding the Warburg effect: the metabolic requirements of cell proliferation. Science 324:1029-1033.", "url": "https://doi.org/10.1126/science.1160809", "doi": "10.1126/science.1160809", "pmid": "19460998", "type": "review" },
-    { "id": 3, "citation": "Pavlova NN, Thompson CB. (2016). The Emerging Hallmarks of Cancer Metabolism. Cell Metab 23:27-47.", "url": "https://doi.org/10.1016/j.cmet.2015.12.006", "doi": "10.1016/j.cmet.2015.12.006", "pmid": "26771115", "type": "review" },
-    { "id": 4, "citation": "Pavlova NN, Zhu J, Thompson CB. (2022). The hallmarks of cancer metabolism: Still emerging. Cell Metab 34:355-377.", "url": "https://doi.org/10.1016/j.cmet.2022.01.007", "doi": "10.1016/j.cmet.2022.01.007", "pmid": "35123658", "type": "review" },
-    { "id": 5, "citation": "Pauwels EK, et al. (1998). FDG accumulation and tumor biology. Nucl Med Biol 25:317-322.", "url": "https://doi.org/10.1016/s0969-8051(97)00226-6", "doi": "10.1016/s0969-8051(97)00226-6", "pmid": "9639291", "type": "review" },
-    { "id": 6, "citation": "Wise DR, et al. (2008). Myc regulates a transcriptional program that stimulates mitochondrial glutaminolysis and leads to glutamine addiction. PNAS 105:18782-18787.", "url": "https://doi.org/10.1073/pnas.0810199105", "doi": "10.1073/pnas.0810199105", "pmid": "19033189", "type": "primary" },
-    { "id": 7, "citation": "Gao P, et al. (2009). c-Myc suppression of miR-23a/b enhances mitochondrial glutaminase expression and glutamine metabolism. Nature 458:762-765.", "url": "https://doi.org/10.1038/nature07823", "doi": "10.1038/nature07823", "pmid": "19219026", "type": "primary" },
-    { "id": 8, "citation": "Semenza GL. (2003). Targeting HIF-1 for cancer therapy. Nat Rev Cancer 3:721-732.", "url": "https://doi.org/10.1038/nrc1187", "doi": "10.1038/nrc1187", "pmid": "13130303", "type": "review" },
-    { "id": 9, "citation": "Dang L, et al. (2009). Cancer-associated IDH1 mutations produce 2-hydroxyglutarate. Nature 462:739-744.", "url": "https://doi.org/10.1038/nature08617", "doi": "10.1038/nature08617", "pmid": "19935646", "type": "primary" },
-    { "id": 10, "citation": "Ward PS, et al. (2010). The common feature of leukemia-associated IDH1 and IDH2 mutations is a neomorphic enzyme activity converting alpha-ketoglutarate to 2-hydroxyglutarate. Cancer Cell 17:225-234.", "url": "https://doi.org/10.1016/j.ccr.2010.01.020", "doi": "10.1016/j.ccr.2010.01.020", "pmid": "20171147", "type": "primary" },
-    { "id": 11, "citation": "Xu W, et al. (2011). Oncometabolite 2-hydroxyglutarate is a competitive inhibitor of α-ketoglutarate-dependent dioxygenases. Cancer Cell 19:17-30.", "url": "https://doi.org/10.1016/j.ccr.2010.12.014", "doi": "10.1016/j.ccr.2010.12.014", "pmid": "21251613", "type": "primary" },
-    { "id": 12, "citation": "Selak MA, et al. (2005). Succinate links TCA cycle dysfunction to oncogenesis by inhibiting HIF-alpha prolyl hydroxylase. Cancer Cell 7:77-85.", "url": "https://doi.org/10.1016/j.ccr.2004.11.022", "doi": "10.1016/j.ccr.2004.11.022", "pmid": "15652751", "type": "primary" },
-    { "id": 13, "citation": "Isaacs JS, et al. (2005). HIF overexpression correlates with biallelic loss of fumarate hydratase in renal cancer: novel role of fumarate in regulation of HIF stability. Cancer Cell 8:143-153.", "url": "https://doi.org/10.1016/j.ccr.2005.06.017", "doi": "10.1016/j.ccr.2005.06.017", "pmid": "16098467", "type": "primary" },
-    { "id": 14, "citation": "Hui S, et al. (2017). Glucose feeds the TCA cycle via circulating lactate. Nature 551:115-118.", "url": "https://doi.org/10.1038/nature24057", "doi": "10.1038/nature24057", "pmid": "29045397", "type": "primary" },
-    { "id": 15, "citation": "Faubert B, et al. (2017). Lactate Metabolism in Human Lung Tumors. Cell 171:358-371.", "url": "https://doi.org/10.1016/j.cell.2017.09.019", "doi": "10.1016/j.cell.2017.09.019", "pmid": "28985563", "type": "primary" },
-    { "id": 16, "citation": "Chang CH, et al. (2015). Metabolic Competition in the Tumor Microenvironment Is a Driver of Cancer Progression. Cell 162:1229-1241.", "url": "https://doi.org/10.1016/j.cell.2015.08.016", "doi": "10.1016/j.cell.2015.08.016", "pmid": "26321679", "type": "primary" },
-    { "id": 17, "citation": "Brand A, et al. (2016). LDHA-Associated Lactic Acid Production Blunts Tumor Immunosurveillance by T and NK Cells. Cell Metab 24:657-671.", "url": "https://doi.org/10.1016/j.cmet.2016.08.011", "doi": "10.1016/j.cmet.2016.08.011", "pmid": "27641098", "type": "primary" },
-    { "id": 18, "citation": "DiNardo CD, et al. (2018). Durable Remissions with Ivosidenib in IDH1-Mutated Relapsed or Refractory AML. NEJM 378:2386-2398.", "url": "https://doi.org/10.1056/NEJMoa1716984", "doi": "10.1056/NEJMoa1716984", "pmid": "29860938", "type": "primary" },
-    { "id": 19, "citation": "Stein EM, et al. (2017). Enasidenib in mutant IDH2 relapsed or refractory acute myeloid leukemia. Blood 130:722-731.", "url": "https://doi.org/10.1182/blood-2017-04-779405", "doi": "10.1182/blood-2017-04-779405", "pmid": "28588020", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "Warburg O. (1956). On the origin of cancer cells. Science 123(3191):309-314.",
+      "url": "https://doi.org/10.1126/science.123.3191.309",
+      "doi": "10.1126/science.123.3191.309",
+      "pmid": "13298683",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Vander Heiden MG, Cantley LC, Thompson CB. (2009). Understanding the Warburg effect: the metabolic requirements of cell proliferation. Science 324:1029-1033.",
+      "url": "https://doi.org/10.1126/science.1160809",
+      "doi": "10.1126/science.1160809",
+      "pmid": "19460998",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Pavlova NN, Thompson CB. (2016). The Emerging Hallmarks of Cancer Metabolism. Cell Metab 23:27-47.",
+      "url": "https://doi.org/10.1016/j.cmet.2015.12.006",
+      "doi": "10.1016/j.cmet.2015.12.006",
+      "pmid": "26771115",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Pavlova NN, Zhu J, Thompson CB. (2022). The hallmarks of cancer metabolism: Still emerging. Cell Metab 34:355-377.",
+      "url": "https://doi.org/10.1016/j.cmet.2022.01.007",
+      "doi": "10.1016/j.cmet.2022.01.007",
+      "pmid": "35123658",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Pauwels EK, et al. (1998). FDG accumulation and tumor biology. Nucl Med Biol 25:317-322.",
+      "url": "https://doi.org/10.1016/s0969-8051(97)00226-6",
+      "doi": "10.1016/s0969-8051(97)00226-6",
+      "pmid": "9639291",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Wise DR, et al. (2008). Myc regulates a transcriptional program that stimulates mitochondrial glutaminolysis and leads to glutamine addiction. PNAS 105:18782-18787.",
+      "url": "https://doi.org/10.1073/pnas.0810199105",
+      "doi": "10.1073/pnas.0810199105",
+      "pmid": "19033189",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Gao P, et al. (2009). c-Myc suppression of miR-23a/b enhances mitochondrial glutaminase expression and glutamine metabolism. Nature 458:762-765.",
+      "url": "https://doi.org/10.1038/nature07823",
+      "doi": "10.1038/nature07823",
+      "pmid": "19219026",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Semenza GL. (2003). Targeting HIF-1 for cancer therapy. Nat Rev Cancer 3:721-732.",
+      "url": "https://doi.org/10.1038/nrc1187",
+      "doi": "10.1038/nrc1187",
+      "pmid": "13130303",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Dang L, et al. (2009). Cancer-associated IDH1 mutations produce 2-hydroxyglutarate. Nature 462:739-744.",
+      "url": "https://doi.org/10.1038/nature08617",
+      "doi": "10.1038/nature08617",
+      "pmid": "19935646",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Ward PS, et al. (2010). The common feature of leukemia-associated IDH1 and IDH2 mutations is a neomorphic enzyme activity converting alpha-ketoglutarate to 2-hydroxyglutarate. Cancer Cell 17:225-234.",
+      "url": "https://doi.org/10.1016/j.ccr.2010.01.020",
+      "doi": "10.1016/j.ccr.2010.01.020",
+      "pmid": "20171147",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Xu W, et al. (2011). Oncometabolite 2-hydroxyglutarate is a competitive inhibitor of α-ketoglutarate-dependent dioxygenases. Cancer Cell 19:17-30.",
+      "url": "https://doi.org/10.1016/j.ccr.2010.12.014",
+      "doi": "10.1016/j.ccr.2010.12.014",
+      "pmid": "21251613",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Selak MA, et al. (2005). Succinate links TCA cycle dysfunction to oncogenesis by inhibiting HIF-alpha prolyl hydroxylase. Cancer Cell 7:77-85.",
+      "url": "https://doi.org/10.1016/j.ccr.2004.11.022",
+      "doi": "10.1016/j.ccr.2004.11.022",
+      "pmid": "15652751",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Isaacs JS, et al. (2005). HIF overexpression correlates with biallelic loss of fumarate hydratase in renal cancer: novel role of fumarate in regulation of HIF stability. Cancer Cell 8:143-153.",
+      "url": "https://doi.org/10.1016/j.ccr.2005.06.017",
+      "doi": "10.1016/j.ccr.2005.06.017",
+      "pmid": "16098467",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Hui S, et al. (2017). Glucose feeds the TCA cycle via circulating lactate. Nature 551:115-118.",
+      "url": "https://doi.org/10.1038/nature24057",
+      "doi": "10.1038/nature24057",
+      "pmid": "29045397",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Faubert B, et al. (2017). Lactate Metabolism in Human Lung Tumors. Cell 171:358-371.",
+      "url": "https://doi.org/10.1016/j.cell.2017.09.019",
+      "doi": "10.1016/j.cell.2017.09.019",
+      "pmid": "28985563",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Chang CH, et al. (2015). Metabolic Competition in the Tumor Microenvironment Is a Driver of Cancer Progression. Cell 162:1229-1241.",
+      "url": "https://doi.org/10.1016/j.cell.2015.08.016",
+      "doi": "10.1016/j.cell.2015.08.016",
+      "pmid": "26321679",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "Brand A, et al. (2016). LDHA-Associated Lactic Acid Production Blunts Tumor Immunosurveillance by T and NK Cells. Cell Metab 24:657-671.",
+      "url": "https://doi.org/10.1016/j.cmet.2016.08.011",
+      "doi": "10.1016/j.cmet.2016.08.011",
+      "pmid": "27641098",
+      "type": "primary"
+    },
+    {
+      "id": 18,
+      "citation": "DiNardo CD, et al. (2018). Durable Remissions with Ivosidenib in IDH1-Mutated Relapsed or Refractory AML. NEJM 378:2386-2398.",
+      "url": "https://doi.org/10.1056/NEJMoa1716984",
+      "doi": "10.1056/NEJMoa1716984",
+      "pmid": "29860938",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "Stein EM, et al. (2017). Enasidenib in mutant IDH2 relapsed or refractory acute myeloid leukemia. Blood 130:722-731.",
+      "url": "https://doi.org/10.1182/blood-2017-04-779405",
+      "doi": "10.1182/blood-2017-04-779405",
+      "pmid": "28588020",
+      "type": "primary"
+    }
   ]
 }

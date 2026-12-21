@@ -18,38 +18,53 @@
         {
           "type": "text",
           "md": "**Precision oncology** means choosing treatment from a tumour's molecular features, not only from where in the body it started. The workhorse is **next-generation sequencing (NGS)** of a panel of cancer genes. Memorial Sloan Kettering's **MSK-IMPACT** assay sequenced tumour and matched normal DNA from more than 10,000 patients with advanced cancer. It found targetable alterations shared across common and rare tumour types, and 11% of patients enrolled in genomically matched trials.",
-          "cite": [1]
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
           "md": "If the same alteration drives cancers in different organs, a drug could be approved for the alteration itself. That happened on **23 May 2017**: the FDA's first **tissue/site-agnostic** approval, for **pembrolizumab** (an anti-PD-1 antibody). It covered unresectable or metastatic solid tumours that are **MSI-H** (microsatellite instability-high) or **dMMR** (mismatch repair-deficient). The approval drew on 149 patients across 15 cancer types, with an objective response rate of 39.6%.",
-          "cite": [2]
+          "cite": [
+            2
+          ]
         },
         {
           "type": "text",
           "md": "Why would DNA-repair failure predict an immunotherapy response? Mismatch repair-deficient tumours carry exceptionally high numbers of mutations. Across 12 tumour types, PD-1 blockade produced responses in 53% of patients and complete responses in 21%. In one responder, neoantigen-specific T-cell clones expanded rapidly. The working explanation: more mutations mean more **neoantigens** (mutant peptides the immune system can recognise as foreign), regardless of tissue of origin.",
-          "cite": [3]
+          "cite": [
+            3
+          ]
         },
         {
           "type": "text",
           "md": "The second tissue-agnostic approval (**26 November 2018**, accelerated) was **larotrectinib** (Vitrakvi), a highly selective inhibitor of TRK kinases, for solid tumours with an **NTRK gene fusion**. In 55 patients aged 4 months to 76 years with 17 different tumour types, the overall response rate was 75% by independent review. No patient stopped the drug because of drug-related adverse events.",
-          "cite": [4, 5]
+          "cite": [
+            4,
+            5
+          ]
         },
         {
           "type": "keyfact",
           "md": "Tissue-agnostic approvals: **pembrolizumab** for MSI-H/dMMR solid tumours (2017, the FDA's first) and **larotrectinib** for NTRK fusion-positive solid tumours (2018, the second).",
-          "cite": [2, 4]
+          "cite": [
+            2,
+            4
+          ]
         },
         {
           "type": "pharma",
           "md": "Why this matters for drugs: a tissue-agnostic label depends on a **biomarker test**, so drug and diagnostic are developed together. These approvals were based on single-arm studies pooled across many tumour types (149 and 55 patients) rather than one large randomised trial per cancer. Both were granted as accelerated approvals, so continued approval depended on confirmatory evidence.",
-          "cite": [2, 4]
+          "cite": [
+            2,
+            4
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
-            "q": "What links pembrolizumab's response to mismatch repair deficiency, according to Le et al. (2017)?",
+            "q": "What links mismatch-repair deficiency to response to pembrolizumab?",
             "options": [
               "dMMR tumours carry many mutations, producing many neoantigens that T cells can recognise",
               "dMMR tumours overexpress PD-1 on the cancer cells",
@@ -58,7 +73,9 @@
             ],
             "answer": 0,
             "explanation": "The authors propose that the large number of mutant neoantigens makes dMMR cancers sensitive to checkpoint blockade regardless of tissue of origin.",
-            "cite": [3]
+            "cite": [
+              3
+            ]
           }
         }
       ]
@@ -70,17 +87,23 @@
         {
           "type": "text",
           "md": "Tumours shed fragments of their DNA into the bloodstream: **circulating tumour DNA (ctDNA)**. A **liquid biopsy** detects it from a blood draw. One use is genotyping. For example, the FDA approval of sotorasib for KRAS G12C lung cancer named both a tissue test and a plasma test (Guardant360 CDx), and advised testing tumour tissue if no mutation is found in plasma.",
-          "cite": [7]
+          "cite": [
+            7
+          ]
         },
         {
           "type": "text",
           "md": "A second use is **minimal residual disease (MRD)**: after surgery, finding ctDNA suggests cancer cells remain. In stage II colon cancer, ctDNA after surgery predicts very poor recurrence-free survival, and its absence predicts low risk. The randomised **DYNAMIC** trial (455 patients) tested whether ctDNA could decide who gets adjuvant chemotherapy (extra chemotherapy after surgery).",
-          "cite": [6]
+          "cite": [
+            6
+          ]
         },
         {
           "type": "text",
           "md": "In the ctDNA-guided arm, only ctDNA-positive patients received chemotherapy. Fewer patients got chemotherapy (15% vs 28%), and 2-year recurrence-free survival was **non-inferior** (93.5% vs 92.4%). In other words, ctDNA testing spared many patients chemotherapy without increasing recurrences.",
-          "cite": [6]
+          "cite": [
+            6
+          ]
         },
         {
           "type": "visual",
@@ -88,19 +111,53 @@
             "kind": "steps",
             "title": "ctDNA-guided adjuvant therapy (DYNAMIC design)",
             "steps": [
-              { "label": "Surgery", "detail": "Stage II colon cancer is resected." },
-              { "label": "Blood draws", "detail": "ctDNA tested at 4 and 7 weeks after surgery." },
-              { "label": "ctDNA positive", "detail": "Suggests residual disease → oxaliplatin-based or fluoropyrimidine chemotherapy." },
-              { "label": "ctDNA negative", "detail": "Low recurrence risk → no adjuvant chemotherapy." },
-              { "label": "Outcome", "detail": "Chemotherapy use fell from 28% to 15%; 2-year RFS non-inferior (93.5% vs 92.4%)." }
+              {
+                "label": "Surgery",
+                "detail": "Stage II colon cancer is resected."
+              },
+              {
+                "label": "Blood draws",
+                "detail": "ctDNA tested at 4 and 7 weeks after surgery."
+              },
+              {
+                "label": "ctDNA positive",
+                "detail": "Suggests residual disease → oxaliplatin-based or fluoropyrimidine chemotherapy."
+              },
+              {
+                "label": "ctDNA negative",
+                "detail": "Low recurrence risk → no adjuvant chemotherapy."
+              },
+              {
+                "label": "Outcome",
+                "detail": "Chemotherapy use fell from 28% to 15%; 2-year RFS non-inferior (93.5% vs 92.4%)."
+              }
             ]
           },
-          "cite": [6]
+          "cite": [
+            6
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: after surgery for stage II colon cancer, a patient's ctDNA is negative at 4 and 7 weeks. Under the DYNAMIC approach, what happens?",
+            "options": [
+              "Oxaliplatin chemotherapy",
+              "No adjuvant chemotherapy, because the recurrence risk is low",
+              "Immediate radiotherapy",
+              "Repeat surgery"
+            ],
+            "answer": 1,
+            "explanation": "In the ctDNA-guided arm only ctDNA-positive patients received chemotherapy; 2-year recurrence-free survival was non-inferior with less chemotherapy.",
+            "cite": [
+              6
+            ]
+          }
         },
         {
           "type": "keyfact",
           "md": "**MRD** = minimal residual disease: cancer left after treatment at levels too low to see on scans, which ctDNA can sometimes detect.",
-          "cite": [6]
+          "cite": [
+            6
+          ]
         },
         {
           "type": "check",
@@ -109,7 +166,9 @@
             "q": "In the DYNAMIC trial, ctDNA-guided management reduced chemotherapy use but led to clearly worse 2-year recurrence-free survival.",
             "answer": false,
             "explanation": "Chemotherapy use fell (15% vs 28%) and 2-year RFS was non-inferior (93.5% vs 92.4%).",
-            "cite": [6]
+            "cite": [
+              6
+            ]
           }
         }
       ]
@@ -121,32 +180,51 @@
         {
           "type": "text",
           "md": "**Individualised neoantigen therapy** turns each patient's tumour mutations into a custom drug. The tumour is sequenced, mutations predicted to produce neoantigens are chosen, and an mRNA encoding them is made for that one patient. **Intismeran autogene** (formerly mRNA-4157/V940, Moderna and Merck) is designed to induce new T-cell responses, and expand existing ones, against the patient's own neoantigens. It is given with pembrolizumab.",
-          "cite": [10, 11]
+          "cite": [
+            10,
+            11
+          ]
         },
         {
           "type": "text",
           "md": "In the phase 2b **KEYNOTE-942** trial (157 patients with resected high-risk melanoma), adding the vaccine to pembrolizumab gave a recurrence-free survival hazard ratio of 0.561. The 95% confidence interval was 0.309–1.017 (two-sided p = 0.053), so the result was promising but not conclusive. The 5-year update (2026) reported a hazard ratio of 0.510 (0.294–0.887), though these analyses were descriptive.",
-          "cite": [8, 9]
+          "cite": [
+            8,
+            9
+          ]
         },
         {
           "type": "text",
           "md": "The phase 3 **INTerpath-001** trial (NEJM, published online November 2026) randomised 1,137 patients with resected stage IIB–IV melanoma. Recurrence-free survival at 24 months was **82.2% vs 70.0%** with vaccine plus pembrolizumab versus placebo plus pembrolizumab (P<0.001). Grade 3 or higher adverse events occurred in 23.6% vs 20.3%. The regulatory status was not covered by the sources used here.",
-          "cite": [10]
+          "cite": [
+            10
+          ]
         },
         {
           "type": "text",
           "md": "A telling detail: the benefit appeared only **after about 6 months** (hazard ratio 0.99 before, 0.42 after), consistent with a therapy that must prime the immune system first. Caveats remain. Fewer than 1 in 200 screened mutations is confirmed immunogenic, and a different mRNA neoantigen vaccine given alone, without checkpoint blockade, was stopped for futility in a phase II colorectal trial. One reviewer calls the comparison hypothesis-generating.",
-          "cite": [10, 11]
+          "cite": [
+            10,
+            11
+          ]
         },
         {
           "type": "text",
           "md": "**Radioligand therapy** attaches a radioactive atom to a molecule that homes in on a tumour protein. **¹⁷⁷Lu-PSMA-617** delivers beta-particle radiation to cells expressing PSMA (prostate-specific membrane antigen). In the phase 3 VISION trial (831 patients with metastatic castration-resistant prostate cancer), median overall survival was 15.3 vs 11.3 months (HR 0.62). The FDA approved it (Pluvicto) on **23 March 2022**, together with a PSMA PET imaging agent used to select patients.",
-          "cite": [12, 13]
+          "cite": [
+            12,
+            13
+          ]
         },
         {
           "type": "text",
           "md": "On **31 July 2026** the FDA extended Pluvicto, combined with an androgen receptor pathway inhibitor, to earlier-stage metastatic hormone-sensitive prostate cancer, based on the PSMAddition trial (radiographic PFS HR 0.72; overall survival immature). The older radioligand **¹⁷⁷Lu-dotatate** (Lutathera) binds somatostatin receptors on neuroendocrine tumours. In NETTER-1, 20-month progression-free survival was 65.2% vs 10.8%, and it was approved on 26 January 2018.",
-          "cite": [14, 15, 16, 21]
+          "cite": [
+            14,
+            15,
+            16,
+            21
+          ]
         },
         {
           "type": "visual",
@@ -154,20 +232,58 @@
             "kind": "timeline",
             "title": "Frontier milestones",
             "events": [
-              { "year": "2017", "label": "First tissue-agnostic approval", "detail": "Pembrolizumab for MSI-H/dMMR solid tumours (23 May)." },
-              { "year": "2018", "label": "Lutathera; larotrectinib", "detail": "¹⁷⁷Lu-dotatate for GEP-NETs (26 Jan); larotrectinib for NTRK fusions (26 Nov)." },
-              { "year": "2021", "label": "AlphaFold", "detail": "Structure prediction with atomic accuracy published." },
-              { "year": "2022", "label": "Pluvicto; DYNAMIC", "detail": "¹⁷⁷Lu-PSMA-617 approved (23 Mar); ctDNA-guided adjuvant therapy trial published." },
-              { "year": "2024", "label": "AlphaFold 3", "detail": "Joint structure prediction of proteins with nucleic acids, ligands and ions." },
-              { "year": "2026", "label": "INTerpath-001; Pluvicto expanded", "detail": "Phase 3 mRNA neoantigen therapy positive; Pluvicto approved in hormone-sensitive disease (31 Jul)." }
+              {
+                "year": "2017",
+                "label": "First tissue-agnostic approval",
+                "detail": "Pembrolizumab for MSI-H/dMMR solid tumours (23 May)."
+              },
+              {
+                "year": "2018",
+                "label": "Lutathera; larotrectinib",
+                "detail": "¹⁷⁷Lu-dotatate for GEP-NETs (26 Jan); larotrectinib for NTRK fusions (26 Nov)."
+              },
+              {
+                "year": "2021",
+                "label": "AlphaFold",
+                "detail": "Structure prediction with atomic accuracy published."
+              },
+              {
+                "year": "2022",
+                "label": "Pluvicto; DYNAMIC",
+                "detail": "¹⁷⁷Lu-PSMA-617 approved (23 Mar); ctDNA-guided adjuvant therapy trial published."
+              },
+              {
+                "year": "2024",
+                "label": "AlphaFold 3",
+                "detail": "Joint structure prediction of proteins with nucleic acids, ligands and ions."
+              },
+              {
+                "year": "2026",
+                "label": "INTerpath-001; Pluvicto expanded",
+                "detail": "Phase 3 mRNA neoantigen therapy positive; Pluvicto approved in hormone-sensitive disease (31 Jul)."
+              }
             ]
           },
-          "cite": [2, 4, 6, 10, 13, 14, 16, 17, 18, 21]
+          "cite": [
+            2,
+            4,
+            6,
+            10,
+            13,
+            14,
+            16,
+            17,
+            18,
+            21
+          ]
         },
         {
           "type": "pharma",
           "md": "Why this matters for drugs: radioligands are **theranostics**. The same target is used to *image* the patient (for example a PSMA PET scan) and to *treat* them, so patient selection is built into the product.",
-          "cite": [12, 13]
+          "cite": [
+            12,
+            13
+          ]
         },
         {
           "type": "check",
@@ -182,7 +298,10 @@
             ],
             "answer": 0,
             "explanation": "The delayed separation fits a therapy that needs immune priming rather than immediate target engagement.",
-            "cite": [10, 11]
+            "cite": [
+              10,
+              11
+            ]
           }
         }
       ]
@@ -194,54 +313,115 @@
         {
           "type": "text",
           "md": "Structure-based drug design needs 3D protein structures, but experiments had solved only about 100,000 unique proteins out of billions of known sequences. In 2021, **AlphaFold** (DeepMind) was shown to regularly predict protein structures with **atomic accuracy**, even when no similar structure is known. In the CASP14 blind assessment it was competitive with experimental structures in most cases.",
-          "cite": [17]
+          "cite": [
+            17
+          ]
         },
         {
           "type": "text",
           "md": "**AlphaFold 3** (2024) uses a diffusion-based architecture to predict the joint structure of complexes: proteins with nucleic acids, small molecules, ions and modified residues. It was far more accurate for protein–ligand interactions than state-of-the-art docking tools, and substantially more accurate for antibody–antigen complexes than its predecessor. Both are central tasks for small-molecule and biologic drug design.",
-          "cite": [18]
+          "cite": [
+            18
+          ]
         },
         {
           "type": "text",
           "md": "**Single-cell RNA sequencing** measures gene expression in individual cells rather than averaging over a whole tumour, revealing heterogeneity. Single-cell **multi-omics** adds layers such as immune receptor repertoire, surface proteins and **spatial information** (where each cell sits in the tissue). These tools are used to map tumour atlases, study drug-resistance mechanisms and design treatment strategies.",
-          "cite": [19]
+          "cite": [
+            19
+          ]
         },
         {
           "type": "text",
           "md": "In immunotherapy, most patients with advanced hepatocellular carcinoma do not get durable benefit from checkpoint inhibitors. Reviewers point to single-cell RNA sequencing, spatial transcriptomics and integrated 'big data' analysis as ways to find **predictive biomarkers** that select the patients most likely to benefit. These are still being developed rather than in routine use.",
-          "cite": [20]
+          "cite": [
+            20
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Precision-oncology tools and what they answer",
-            "columns": ["", "Question it answers", "Example in this module"],
+            "columns": [
+              "",
+              "Question it answers",
+              "Example in this module"
+            ],
             "rows": [
-              ["NGS tumour panel", "Which targetable alterations does this tumour have?", "MSK-IMPACT (>10,000 patients)"],
-              ["ctDNA liquid biopsy", "Is cancer DNA in the blood, now or after surgery?", "DYNAMIC MRD-guided chemotherapy"],
-              ["Neoantigen vaccine", "Can we train T cells on this patient's mutations?", "Intismeran autogene + pembrolizumab"],
-              ["Radioligand", "Can we deliver radiation to cells with target X?", "¹⁷⁷Lu-PSMA-617, ¹⁷⁷Lu-dotatate"],
-              ["AlphaFold", "What does the target (and its complex) look like in 3D?", "AlphaFold 2 (2021), AlphaFold 3 (2024)"],
-              ["Single-cell/spatial omics", "Which cells are where, doing what?", "Tumour atlases, resistance mechanisms"]
+              [
+                "NGS tumour panel",
+                "Which targetable alterations does this tumour have?",
+                "MSK-IMPACT (>10,000 patients)"
+              ],
+              [
+                "ctDNA liquid biopsy",
+                "Is cancer DNA in the blood, now or after surgery?",
+                "DYNAMIC MRD-guided chemotherapy"
+              ],
+              [
+                "Neoantigen vaccine",
+                "Can we train T cells on this patient's mutations?",
+                "Intismeran autogene + pembrolizumab"
+              ],
+              [
+                "Radioligand",
+                "Can we deliver radiation to cells with target X?",
+                "¹⁷⁷Lu-PSMA-617, ¹⁷⁷Lu-dotatate"
+              ],
+              [
+                "AlphaFold",
+                "What does the target (and its complex) look like in 3D?",
+                "AlphaFold 2 (2021), AlphaFold 3 (2024)"
+              ],
+              [
+                "Single-cell/spatial omics",
+                "Which cells are where, doing what?",
+                "Tumour atlases, resistance mechanisms"
+              ]
             ]
           },
-          "cite": [1, 6, 10, 12, 15, 17, 18, 19]
+          "cite": [
+            1,
+            6,
+            10,
+            12,
+            15,
+            17,
+            18,
+            19
+          ]
         },
         {
           "type": "keyfact",
           "md": "AlphaFold 2 predicts single protein structures; **AlphaFold 3** predicts **complexes**, including protein–small-molecule binding, which is directly relevant to drug design.",
-          "cite": [17, 18]
+          "cite": [
+            17,
+            18
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "multi",
             "q": "Which kinds of molecules can AlphaFold 3 model together with proteins? (Select all that apply.)",
-            "options": ["Nucleic acids", "Small molecules", "Ions", "Modified residues", "Whole living cells"],
-            "answers": [0, 1, 2, 3],
+            "options": [
+              "Nucleic acids",
+              "Small molecules",
+              "Ions",
+              "Modified residues",
+              "Whole living cells"
+            ],
+            "answers": [
+              0,
+              1,
+              2,
+              3
+            ],
             "explanation": "AlphaFold 3 predicts joint structures of complexes including proteins, nucleic acids, small molecules, ions and modified residues, but not whole cells.",
-            "cite": [18]
+            "cite": [
+              18
+            ]
           }
         }
       ]
@@ -259,50 +439,95 @@
       ],
       "answer": 0,
       "explanation": "Pembrolizumab (MSI-H/dMMR) and larotrectinib (NTRK fusions) are approved by biomarker across solid tumours.",
-      "cite": [2, 4]
+      "cite": [
+        2,
+        4
+      ]
     },
     {
       "type": "match",
       "q": "Match each therapy to its target or biomarker.",
       "pairs": [
-        ["Larotrectinib", "NTRK gene fusions"],
-        ["Pembrolizumab (tissue-agnostic)", "MSI-H / dMMR"],
-        ["¹⁷⁷Lu-PSMA-617", "Prostate-specific membrane antigen"],
-        ["¹⁷⁷Lu-dotatate", "Somatostatin receptors"],
-        ["Intismeran autogene", "Patient-specific tumour neoantigens"]
+        [
+          "Larotrectinib",
+          "NTRK gene fusions"
+        ],
+        [
+          "Pembrolizumab (tissue-agnostic)",
+          "MSI-H / dMMR"
+        ],
+        [
+          "¹⁷⁷Lu-PSMA-617",
+          "Prostate-specific membrane antigen"
+        ],
+        [
+          "¹⁷⁷Lu-dotatate",
+          "Somatostatin receptors"
+        ],
+        [
+          "Intismeran autogene",
+          "Patient-specific tumour neoantigens"
+        ]
       ],
       "explanation": "Each precision therapy is paired with a biomarker or target used to select patients.",
-      "cite": [2, 4, 10, 12, 16]
+      "cite": [
+        2,
+        4,
+        10,
+        12,
+        16
+      ]
     },
     {
       "type": "tf",
       "q": "In KEYNOTE-942, the recurrence-free survival benefit of mRNA-4157 plus pembrolizumab reached conventional statistical significance (two-sided p<0.05).",
       "answer": false,
       "explanation": "HR 0.561 with 95% CI 0.309–1.017 and two-sided p = 0.053: promising, but the interval crossed 1. The phase 3 INTerpath-001 trial later met its primary endpoint.",
-      "cite": [8, 10]
+      "cite": [
+        8,
+        10
+      ]
     },
     {
       "type": "mcq",
       "q": "In the DYNAMIC trial, what happened to adjuvant chemotherapy use with ctDNA guidance?",
-      "options": ["Fell from 28% to 15%", "Rose from 15% to 28%", "Unchanged at about 50%", "Fell to 0%"],
+      "options": [
+        "Fell from 28% to 15%",
+        "Rose from 15% to 28%",
+        "Unchanged at about 50%",
+        "Fell to 0%"
+      ],
       "answer": 0,
       "explanation": "ctDNA-guided management reduced chemotherapy use (15% vs 28%) with non-inferior 2-year recurrence-free survival.",
-      "cite": [6]
+      "cite": [
+        6
+      ]
     },
     {
       "type": "cloze",
       "q": "Leftover cancer after treatment that is too small to see on scans is called minimal ___ disease.",
-      "accept": ["residual"],
+      "accept": [
+        "residual"
+      ],
       "explanation": "Minimal residual disease (MRD) can sometimes be detected as ctDNA after surgery.",
-      "cite": [6]
+      "cite": [
+        6
+      ]
     },
     {
       "type": "mcq",
       "q": "What was median overall survival in VISION with ¹⁷⁷Lu-PSMA-617 plus standard care versus standard care alone?",
-      "options": ["15.3 vs 11.3 months", "13.2 vs 6.6 months", "27.7 vs 11.1 months", "8.7 vs 3.4 months"],
+      "options": [
+        "15.3 vs 11.3 months",
+        "13.2 vs 6.6 months",
+        "27.7 vs 11.1 months",
+        "8.7 vs 3.4 months"
+      ],
       "answer": 0,
       "explanation": "OS 15.3 vs 11.3 months (HR 0.62). 8.7 vs 3.4 months was imaging-based progression-free survival.",
-      "cite": [12]
+      "cite": [
+        12
+      ]
     },
     {
       "type": "order",
@@ -315,7 +540,13 @@
         "Pluvicto + ARPI for hormone-sensitive prostate cancer"
       ],
       "explanation": "May 2017 → Jan 2018 → Nov 2018 → Mar 2022 → Jul 2026.",
-      "cite": [2, 4, 13, 14, 16]
+      "cite": [
+        2,
+        4,
+        13,
+        14,
+        16
+      ]
     },
     {
       "type": "multi",
@@ -326,59 +557,288 @@
         "The INTerpath-001 benefit emerged only after about 6 months",
         "They have been shown to work without any tumour sequencing"
       ],
-      "answers": [0, 1, 2],
+      "answers": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Target selection is inefficient, combination context may matter, and the benefit is delayed. The vaccines depend on tumour sequencing.",
-      "cite": [10, 11]
+      "cite": [
+        10,
+        11
+      ]
     },
     {
       "type": "mcq",
       "q": "A company wants to know whether its small molecule fits a pocket on a newly discovered cancer protein with no experimental structure. Which tool from this module fits best?",
-      "options": ["AlphaFold 3", "ctDNA liquid biopsy", "¹⁷⁷Lu-dotatate", "MSK-IMPACT"],
+      "options": [
+        "AlphaFold 3",
+        "ctDNA liquid biopsy",
+        "¹⁷⁷Lu-dotatate",
+        "MSK-IMPACT"
+      ],
       "answer": 0,
       "explanation": "AlphaFold 3 predicts protein–small-molecule complexes, outperforming state-of-the-art docking tools in its benchmarks.",
-      "cite": [18]
+      "cite": [
+        18
+      ]
     },
     {
       "type": "tf",
       "q": "In MSK-IMPACT, most sequenced patients (over half) were enrolled in genomically matched clinical trials.",
       "answer": false,
       "explanation": "Patients were enrolled in genomically matched trials at a rate of 11%. Finding a target is not the same as getting a matched therapy.",
-      "cite": [1]
+      "cite": [
+        1
+      ]
     }
   ],
   "flashcards": [
-    { "front": "First tissue-agnostic FDA approval", "back": "Pembrolizumab, MSI-H/dMMR solid tumours, 23 May 2017.", "cite": [2] },
-    { "front": "Larotrectinib", "back": "Selective TRK inhibitor; NTRK fusion-positive solid tumours (FDA 26 Nov 2018); ORR 75% in 55 patients.", "cite": [4, 5] },
-    { "front": "Why dMMR predicts PD-1 response", "back": "Many mutations → many neoantigens for T cells to recognise.", "cite": [3] },
-    { "front": "ctDNA", "back": "Circulating tumour DNA: tumour DNA fragments in blood, detected by liquid biopsy.", "cite": [6, 7] },
-    { "front": "DYNAMIC trial", "back": "ctDNA-guided adjuvant chemo in stage II colon cancer: chemo use 15% vs 28%, RFS non-inferior.", "cite": [6] },
-    { "front": "INTerpath-001", "back": "Intismeran + pembrolizumab, resected melanoma: 24-mo RFS 82.2% vs 70.0% (NEJM 2026).", "cite": [10] },
-    { "front": "¹⁷⁷Lu-PSMA-617 (Pluvicto)", "back": "Beta-emitting radioligand to PSMA; VISION OS 15.3 vs 11.3 mo; FDA 23 Mar 2022.", "cite": [12, 13] },
-    { "front": "¹⁷⁷Lu-dotatate (Lutathera)", "back": "Radioligand to somatostatin receptors on NETs; FDA 26 Jan 2018 (NETTER-1).", "cite": [15, 16, 21] },
-    { "front": "AlphaFold 3 vs AlphaFold 2", "back": "AF2: single protein structures (2021). AF3: complexes with DNA/RNA, ligands, ions (2024).", "cite": [17, 18] },
-    { "front": "Single-cell multi-omics", "back": "Per-cell measurement of transcriptome plus layers like spatial position, immune repertoire and epitopes.", "cite": [19] }
+    {
+      "front": "First tissue-agnostic FDA approval",
+      "back": "Pembrolizumab, MSI-H/dMMR solid tumours, 23 May 2017.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Larotrectinib",
+      "back": "Selective TRK inhibitor; NTRK fusion-positive solid tumours (FDA 26 Nov 2018); ORR 75% in 55 patients.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "front": "Why dMMR predicts PD-1 response",
+      "back": "Many mutations → many neoantigens for T cells to recognise.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "ctDNA",
+      "back": "Circulating tumour DNA: tumour DNA fragments in blood, detected by liquid biopsy.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "front": "DYNAMIC trial",
+      "back": "ctDNA-guided adjuvant chemo in stage II colon cancer: chemo use 15% vs 28%, RFS non-inferior.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "INTerpath-001",
+      "back": "Intismeran + pembrolizumab, resected melanoma: 24-mo RFS 82.2% vs 70.0%.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "¹⁷⁷Lu-PSMA-617 (Pluvicto)",
+      "back": "Beta-emitting radioligand to PSMA; VISION OS 15.3 vs 11.3 mo; FDA 23 Mar 2022.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "front": "¹⁷⁷Lu-dotatate (Lutathera)",
+      "back": "Radioligand to somatostatin receptors on NETs; FDA 26 Jan 2018 (NETTER-1).",
+      "cite": [
+        15,
+        16,
+        21
+      ]
+    },
+    {
+      "front": "AlphaFold 3 vs AlphaFold 2",
+      "back": "AF2: single protein structures (2021). AF3: complexes with DNA/RNA, ligands, ions (2024).",
+      "cite": [
+        17,
+        18
+      ]
+    },
+    {
+      "front": "Single-cell multi-omics",
+      "back": "Per-cell measurement of transcriptome plus layers like spatial position, immune repertoire and epitopes.",
+      "cite": [
+        19
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Zehir A, Benayed R, Shah RH, et al. (2017). Mutational landscape of metastatic cancer revealed from prospective clinical sequencing of 10,000 patients. Nature Medicine 23(6):703-713. (Correction: Nat Med 2017;23(8):1004.)", "url": "https://doi.org/10.1038/nm.4333", "doi": "10.1038/nm.4333", "pmid": "28481359", "type": "primary" },
-    { "id": 2, "citation": "U.S. Food and Drug Administration. (2017). FDA grants accelerated approval to pembrolizumab for first tissue/site agnostic indication.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-pembrolizumab-first-tissuesite-agnostic-indication", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 3, "citation": "Le DT, Durham JN, Smith KN, et al. (2017). Mismatch repair deficiency predicts response of solid tumors to PD-1 blockade. Science 357(6349):409-413.", "url": "https://doi.org/10.1126/science.aan6733", "doi": "10.1126/science.aan6733", "pmid": "28596308", "type": "primary" },
-    { "id": 4, "citation": "U.S. Food and Drug Administration. (2018). FDA approves larotrectinib for solid tumors with NTRK gene fusions.", "url": "https://www.fda.gov/drugs/fda-approves-larotrectinib-solid-tumors-ntrk-gene-fusions", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 5, "citation": "Drilon A, Laetsch TW, Kummar S, et al. (2018). Efficacy of Larotrectinib in TRK Fusion-Positive Cancers in Adults and Children. New England Journal of Medicine 378(8):731-739.", "url": "https://doi.org/10.1056/NEJMoa1714448", "doi": "10.1056/NEJMoa1714448", "pmid": "29466156", "type": "primary" },
-    { "id": 6, "citation": "Tie J, Cohen JD, Lahouel K, et al. (2022). Circulating Tumor DNA Analysis Guiding Adjuvant Therapy in Stage II Colon Cancer. New England Journal of Medicine 386(24):2261-2272.", "url": "https://doi.org/10.1056/NEJMoa2200075", "doi": "10.1056/NEJMoa2200075", "pmid": "35657320", "type": "primary" },
-    { "id": 7, "citation": "U.S. Food and Drug Administration. (2021). FDA grants accelerated approval to sotorasib for KRAS G12C mutated NSCLC.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-sotorasib-kras-g12c-mutated-nsclc", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 8, "citation": "Weber JS, Carlino MS, Khattak A, et al. (2024). Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942): a randomised, phase 2b study. Lancet 403(10427):632-644.", "url": "https://doi.org/10.1016/S0140-6736(23)02268-7", "doi": "10.1016/S0140-6736(23)02268-7", "pmid": "38246194", "type": "primary" },
-    { "id": 9, "citation": "Khattak A, Carlino MS, Meniawy T, et al. (2026). Intismeran Autogene Plus Pembrolizumab Versus Pembrolizumab Alone in High-Risk Resected Melanoma: 5-Year Update of the Randomized Phase IIb KEYNOTE-942 Study. Journal of Clinical Oncology 44(26):2482-2489.", "url": "https://doi.org/10.1200/JCO-26-00835", "doi": "10.1200/JCO-26-00835", "pmid": "42223134", "type": "primary" },
-    { "id": 10, "citation": "Long GV, Khattak MA, Gogas HJ, et al.; INTerpath-001 Investigators. (2026). Intismeran Autogene plus Pembrolizumab for Resected Stage IIB to IV Melanoma. New England Journal of Medicine 395(24):2401-2411.", "url": "https://doi.org/10.1056/NEJMoa2609762", "doi": "10.1056/NEJMoa2609762", "pmid": "43013837", "type": "primary" },
-    { "id": 11, "citation": "Dabiry G, Imeri V, Farhin J, et al. (2026). Clinical Pharmacology of Personalized mRNA Neoantigen Vaccines in Oncology: Molecular Design, Cellular Disposition and Combination Chemotherapy Strategy. Cancer Chemotherapy and Pharmacology 96(1).", "url": "https://doi.org/10.1007/s00280-026-04987-6", "doi": "10.1007/s00280-026-04987-6", "pmid": "43097163", "type": "review" },
-    { "id": 12, "citation": "Sartor O, de Bono J, Chi KN, et al. (2021). Lutetium-177-PSMA-617 for Metastatic Castration-Resistant Prostate Cancer. New England Journal of Medicine 385(12):1091-1103.", "url": "https://doi.org/10.1056/NEJMoa2107322", "doi": "10.1056/NEJMoa2107322", "pmid": "34161051", "type": "primary" },
-    { "id": 13, "citation": "U.S. Food and Drug Administration. (2022). FDA approves Pluvicto for metastatic castration-resistant prostate cancer.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pluvicto-metastatic-castration-resistant-prostate-cancer", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 14, "citation": "U.S. Food and Drug Administration. (2026). FDA approves lutetium Lu 177 vipivotide tetraxetan with androgen receptor pathway inhibitor therapy.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-lutetium-lu-177-vipivotide-tetraxetan-androgen-receptor-pathway-inhibitor-therapy", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 15, "citation": "Strosberg J, El-Haddad G, Wolin E, et al. (2017). Phase 3 Trial of 177Lu-Dotatate for Midgut Neuroendocrine Tumors. New England Journal of Medicine 376(2):125-135.", "url": "https://doi.org/10.1056/NEJMoa1607427", "doi": "10.1056/NEJMoa1607427", "pmid": "28076709", "type": "primary" },
-    { "id": 16, "citation": "National Cancer Institute. (2018). FDA approves Lutathera for gastrointestinal neuroendocrine tumors. Cancer Currents Blog.", "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2018/lutathera-fda-gastrointestinal-nets", "doi": null, "pmid": null, "type": "web" },
-    { "id": 17, "citation": "Jumper J, Evans R, Pritzel A, et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature 596(7873):583-589.", "url": "https://doi.org/10.1038/s41586-021-03819-2", "doi": "10.1038/s41586-021-03819-2", "pmid": "34265844", "type": "primary" },
-    { "id": 18, "citation": "Abramson J, Adler J, Dunger J, et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630(8016):493-500.", "url": "https://doi.org/10.1038/s41586-024-07487-w", "doi": "10.1038/s41586-024-07487-w", "pmid": "38718835", "type": "primary" },
-    { "id": 19, "citation": "Wu X, Yang X, Dai Y, et al. (2024). Single-cell sequencing to multi-omics: technologies and applications. Biomarker Research 12(1):110.", "url": "https://doi.org/10.1186/s40364-024-00643-4", "doi": "10.1186/s40364-024-00643-4", "pmid": "39334490", "type": "review" },
-    { "id": 20, "citation": "Greten TF, Villanueva A, Korangy F, et al. (2023). Biomarkers for immunotherapy of hepatocellular carcinoma. Nature Reviews Clinical Oncology 20(11):780-798.", "url": "https://doi.org/10.1038/s41571-023-00816-4", "doi": "10.1038/s41571-023-00816-4", "pmid": "37726418", "type": "review" },
-    { "id": 21, "citation": "Drugs.com. (2018, January 26). FDA Approves Lutathera (lutetium Lu 177 dotatate) for Gastroenteropancreatic Neuroendocrine Tumors [reproduces the FDA news release].", "url": "https://www.drugs.com/newdrugs/fda-approves-lutathera-lutetium-lu-177-dotatate-gastroenteropancreatic-neuroendocrine-tumors-4686.html", "doi": null, "pmid": null, "type": "web" }
+    {
+      "id": 1,
+      "citation": "Zehir A, Benayed R, Shah RH, et al. (2017). Mutational landscape of metastatic cancer revealed from prospective clinical sequencing of 10,000 patients. Nature Medicine 23(6):703-713. (Correction: Nat Med 2017;23(8):1004.)",
+      "url": "https://doi.org/10.1038/nm.4333",
+      "doi": "10.1038/nm.4333",
+      "pmid": "28481359",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "U.S. Food and Drug Administration. (2017). FDA grants accelerated approval to pembrolizumab for first tissue/site agnostic indication.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-pembrolizumab-first-tissuesite-agnostic-indication",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 3,
+      "citation": "Le DT, Durham JN, Smith KN, et al. (2017). Mismatch repair deficiency predicts response of solid tumors to PD-1 blockade. Science 357(6349):409-413.",
+      "url": "https://doi.org/10.1126/science.aan6733",
+      "doi": "10.1126/science.aan6733",
+      "pmid": "28596308",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "U.S. Food and Drug Administration. (2018). FDA approves larotrectinib for solid tumors with NTRK gene fusions.",
+      "url": "https://www.fda.gov/drugs/fda-approves-larotrectinib-solid-tumors-ntrk-gene-fusions",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 5,
+      "citation": "Drilon A, Laetsch TW, Kummar S, et al. (2018). Efficacy of Larotrectinib in TRK Fusion-Positive Cancers in Adults and Children. New England Journal of Medicine 378(8):731-739.",
+      "url": "https://doi.org/10.1056/NEJMoa1714448",
+      "doi": "10.1056/NEJMoa1714448",
+      "pmid": "29466156",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Tie J, Cohen JD, Lahouel K, et al. (2022). Circulating Tumor DNA Analysis Guiding Adjuvant Therapy in Stage II Colon Cancer. New England Journal of Medicine 386(24):2261-2272.",
+      "url": "https://doi.org/10.1056/NEJMoa2200075",
+      "doi": "10.1056/NEJMoa2200075",
+      "pmid": "35657320",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "U.S. Food and Drug Administration. (2021). FDA grants accelerated approval to sotorasib for KRAS G12C mutated NSCLC.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-sotorasib-kras-g12c-mutated-nsclc",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 8,
+      "citation": "Weber JS, Carlino MS, Khattak A, et al. (2024). Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942): a randomised, phase 2b study. Lancet 403(10427):632-644.",
+      "url": "https://doi.org/10.1016/S0140-6736(23)02268-7",
+      "doi": "10.1016/S0140-6736(23)02268-7",
+      "pmid": "38246194",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Khattak A, Carlino MS, Meniawy T, et al. (2026). Intismeran Autogene Plus Pembrolizumab Versus Pembrolizumab Alone in High-Risk Resected Melanoma: 5-Year Update of the Randomized Phase IIb KEYNOTE-942 Study. Journal of Clinical Oncology 44(26):2482-2489.",
+      "url": "https://doi.org/10.1200/JCO-26-00835",
+      "doi": "10.1200/JCO-26-00835",
+      "pmid": "42223134",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Long GV, Khattak MA, Gogas HJ, et al.; INTerpath-001 Investigators. (2026). Intismeran Autogene plus Pembrolizumab for Resected Stage IIB to IV Melanoma. New England Journal of Medicine 395(24):2401-2411.",
+      "url": "https://doi.org/10.1056/NEJMoa2609762",
+      "doi": "10.1056/NEJMoa2609762",
+      "pmid": "43013837",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Dabiry G, Imeri V, Farhin J, et al. (2026). Clinical Pharmacology of Personalized mRNA Neoantigen Vaccines in Oncology: Molecular Design, Cellular Disposition and Combination Chemotherapy Strategy. Cancer Chemotherapy and Pharmacology 96(1).",
+      "url": "https://doi.org/10.1007/s00280-026-04987-6",
+      "doi": "10.1007/s00280-026-04987-6",
+      "pmid": "43097163",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Sartor O, de Bono J, Chi KN, et al. (2021). Lutetium-177-PSMA-617 for Metastatic Castration-Resistant Prostate Cancer. New England Journal of Medicine 385(12):1091-1103.",
+      "url": "https://doi.org/10.1056/NEJMoa2107322",
+      "doi": "10.1056/NEJMoa2107322",
+      "pmid": "34161051",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "U.S. Food and Drug Administration. (2022). FDA approves Pluvicto for metastatic castration-resistant prostate cancer.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pluvicto-metastatic-castration-resistant-prostate-cancer",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 14,
+      "citation": "U.S. Food and Drug Administration. (2026). FDA approves lutetium Lu 177 vipivotide tetraxetan with androgen receptor pathway inhibitor therapy.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-lutetium-lu-177-vipivotide-tetraxetan-androgen-receptor-pathway-inhibitor-therapy",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 15,
+      "citation": "Strosberg J, El-Haddad G, Wolin E, et al. (2017). Phase 3 Trial of 177Lu-Dotatate for Midgut Neuroendocrine Tumors. New England Journal of Medicine 376(2):125-135.",
+      "url": "https://doi.org/10.1056/NEJMoa1607427",
+      "doi": "10.1056/NEJMoa1607427",
+      "pmid": "28076709",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "National Cancer Institute. (2018). FDA approves Lutathera for gastrointestinal neuroendocrine tumors. Cancer Currents Blog.",
+      "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2018/lutathera-fda-gastrointestinal-nets",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 17,
+      "citation": "Jumper J, Evans R, Pritzel A, et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature 596(7873):583-589.",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "doi": "10.1038/s41586-021-03819-2",
+      "pmid": "34265844",
+      "type": "primary"
+    },
+    {
+      "id": 18,
+      "citation": "Abramson J, Adler J, Dunger J, et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630(8016):493-500.",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "doi": "10.1038/s41586-024-07487-w",
+      "pmid": "38718835",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "Wu X, Yang X, Dai Y, et al. (2024). Single-cell sequencing to multi-omics: technologies and applications. Biomarker Research 12(1):110.",
+      "url": "https://doi.org/10.1186/s40364-024-00643-4",
+      "doi": "10.1186/s40364-024-00643-4",
+      "pmid": "39334490",
+      "type": "review"
+    },
+    {
+      "id": 20,
+      "citation": "Greten TF, Villanueva A, Korangy F, et al. (2023). Biomarkers for immunotherapy of hepatocellular carcinoma. Nature Reviews Clinical Oncology 20(11):780-798.",
+      "url": "https://doi.org/10.1038/s41571-023-00816-4",
+      "doi": "10.1038/s41571-023-00816-4",
+      "pmid": "37726418",
+      "type": "review"
+    },
+    {
+      "id": 21,
+      "citation": "Drugs.com. (2018, January 26). FDA Approves Lutathera (lutetium Lu 177 dotatate) for Gastroenteropancreatic Neuroendocrine Tumors [reproduces the FDA news release].",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-lutathera-lutetium-lu-177-dotatate-gastroenteropancreatic-neuroendocrine-tumors-4686.html",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    }
   ]
 }

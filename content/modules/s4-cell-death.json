@@ -48,7 +48,7 @@
             "type": "tf",
             "q": "Apoptosis was first described as a process that works in the opposite direction to mitosis in controlling cell populations.",
             "answer": true,
-            "explanation": "Kerr, Wyllie and Currie (1972) described apoptosis as playing a complementary but opposite role to mitosis.",
+            "explanation": "Kerr, Wyllie and Currie described apoptosis as playing a complementary but opposite role to mitosis.",
             "cite": [
               1
             ]
@@ -88,6 +88,24 @@
             "kind": "bespoke",
             "name": "apoptosis",
             "caption": "Intrinsic and extrinsic routes to apoptosis: BH3-only proteins activate BAX/BAK, cytochrome c forms the apoptosome with APAF1 and caspase-9, and caspase-8 links death receptors to the same executioner caspases."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: venetoclax inhibits BCL-2 in a leukaemia cell primed for death. What follows?",
+            "options": [
+              "BAX/BAK stay blocked",
+              "BAX/BAK are freed, cytochrome c is released and caspase-9 is activated via the apoptosome",
+              "Caspase-8 is inhibited",
+              "Necroptosis is blocked"
+            ],
+            "answer": 1,
+            "explanation": "BCL-2 restrains BAX/BAK; freeing them lets mitochondria release cytochrome c, which forms the apoptosome with APAF1 and caspase-9.",
+            "cite": [
+              2,
+              4,
+              6,
+              7
+            ]
           }
         },
         {

@@ -14,116 +14,755 @@
       "id": "l1",
       "title": "Three polymerases, one genome",
       "blocks": [
-        { "type": "text", "md": "**Transcription** is copying a stretch of DNA into RNA. It is the first step of the **central dogma**: DNA → RNA → protein. RNA polymerase reads the template strand and builds RNA in the **5′→3′** direction, using uracil (U) where DNA has thymine (T).", "cite": [1] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "central-dogma", "caption": "DNA is transcribed into RNA in the nucleus; processed mRNA is exported and translated into protein in the cytoplasm." } },
-        { "type": "text", "md": "Eukaryotes use three nuclear RNA polymerases. **RNA polymerase I** works in the nucleolus and makes the ribosomal RNAs (rRNAs) except 5S rRNA. **RNA polymerase II** transcribes all protein-coding **pre-mRNAs** (precursor mRNAs). **RNA polymerase III** makes 5S rRNA, transfer RNAs (tRNAs) and some other small RNAs, such as U6 small nuclear RNA (snRNA); most spliceosomal snRNAs (U1, U2, U4, U5) are made by Pol II. The mushroom toxin **α-amanitin** is a useful experimental tool: Pol II is extremely sensitive to it, Pol III moderately and Pol I not at all.", "cite": [1, 13] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Eukaryotic RNA polymerases", "columns": ["", "Location", "Main products", "α-amanitin sensitivity"], "rows": [
-          ["Pol I", "Nucleolus", "All rRNAs except 5S", "Insensitive"],
-          ["Pol II", "Nucleus", "All protein-coding pre-mRNAs", "Extremely sensitive"],
-          ["Pol III", "Nucleus", "5S rRNA, tRNAs, U6 snRNA and other small RNAs", "Moderately sensitive"]
-        ] }, "cite": [1, 13] },
-        { "type": "keyfact", "md": "**Pol II makes mRNA.** Pol I makes most rRNA (in the nucleolus); Pol III makes tRNA, 5S rRNA and some small RNAs (e.g. U6 snRNA).", "cite": [1, 13] },
-        { "type": "check", "question": { "type": "mcq", "q": "A cell is treated with a low dose of α-amanitin that blocks only the most sensitive polymerase. Which RNA class stops being made first?", "options": ["rRNA (except 5S)", "Protein-coding pre-mRNA", "tRNA", "5S rRNA"], "answer": 1, "explanation": "Pol II, which makes protein-coding pre-mRNAs, is extremely sensitive to α-amanitin; Pol III is only moderately sensitive and Pol I is insensitive.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "**Transcription** is copying a stretch of DNA into RNA. It is the first step of the **central dogma**: DNA → RNA → protein. RNA polymerase reads the template strand and builds RNA in the **5′→3′** direction, using uracil (U) where DNA has thymine (T).",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "central-dogma",
+            "caption": "DNA is transcribed into RNA in the nucleus; processed mRNA is exported and translated into protein in the cytoplasm."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a drug blocks mRNA export from the nucleus. What happens to protein production from new transcripts?",
+            "options": [
+              "It increases",
+              "It falls, because translation happens in the cytoplasm",
+              "It is unchanged",
+              "DNA is translated directly instead"
+            ],
+            "answer": 1,
+            "explanation": "Processed mRNA must be exported to the cytoplasm to be translated by ribosomes.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "Eukaryotes use three nuclear RNA polymerases. **RNA polymerase I** works in the nucleolus and makes the ribosomal RNAs (rRNAs) except 5S rRNA. **RNA polymerase II** transcribes all protein-coding **pre-mRNAs** (precursor mRNAs). **RNA polymerase III** makes 5S rRNA, transfer RNAs (tRNAs) and some other small RNAs, such as U6 small nuclear RNA (snRNA); most spliceosomal snRNAs (U1, U2, U4, U5) are made by Pol II. The mushroom toxin **α-amanitin** is a useful experimental tool: Pol II is extremely sensitive to it, Pol III moderately and Pol I not at all.",
+          "cite": [
+            1,
+            13
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Eukaryotic RNA polymerases",
+            "columns": [
+              "",
+              "Location",
+              "Main products",
+              "α-amanitin sensitivity"
+            ],
+            "rows": [
+              [
+                "Pol I",
+                "Nucleolus",
+                "All rRNAs except 5S",
+                "Insensitive"
+              ],
+              [
+                "Pol II",
+                "Nucleus",
+                "All protein-coding pre-mRNAs",
+                "Extremely sensitive"
+              ],
+              [
+                "Pol III",
+                "Nucleus",
+                "5S rRNA, tRNAs, U6 snRNA and other small RNAs",
+                "Moderately sensitive"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Pol II makes mRNA.** Pol I makes most rRNA (in the nucleolus); Pol III makes tRNA, 5S rRNA and some small RNAs (e.g. U6 snRNA).",
+          "cite": [
+            1,
+            13
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A cell is treated with a low dose of α-amanitin that blocks only the most sensitive polymerase. Which RNA class stops being made first?",
+            "options": [
+              "rRNA (except 5S)",
+              "Protein-coding pre-mRNA",
+              "tRNA",
+              "5S rRNA"
+            ],
+            "answer": 1,
+            "explanation": "Pol II, which makes protein-coding pre-mRNAs, is extremely sensitive to α-amanitin; Pol III is only moderately sensitive and Pol I is insensitive.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "Switching a gene on: promoters, factors and enhancers",
       "blocks": [
-        { "type": "text", "md": "RNA polymerase II cannot find genes on its own. It needs **general (basal) transcription factors**, named TFII plus a letter (TFIIA, TFIIB, TFIID…). Many promoters contain a **TATA box** (consensus TATAAA) about 25–35 bases upstream of the start site. **TFIID**, which contains the TATA-binding protein (TBP), binds first; the other factors then assemble into a **preinitiation complex** that recruits Pol II.", "cite": [1, 3] },
-        { "type": "text", "md": "How often a gene fires is set by **specific transcription factors**. Some bind promoter-proximal elements (such as CAAT and GC boxes); others bind **enhancers**, which can sit upstream, inside or downstream of a gene, sometimes thousands of nucleotides away. The DNA bends so that **activators** on the enhancer can contact the general factors and polymerase at the promoter (via mediator proteins). **Repressors** can bind the same regions to block transcription.", "cite": [1, 3] },
-        { "type": "text", "md": "Genome-wide studies show that genes are often controlled by **several enhancers** whose activities are integrated, with transcription factors cooperating with one another. This combinatorial logic helps make gene expression both specific and robust.", "cite": [11] },
-        { "type": "text", "md": "Once initiated, Pol II is released from the initiation factors and **elongates** the RNA 5′→3′. In the nucleus DNA is wrapped on nucleosomes, so a complex called **FACT** removes histones ahead of the polymerase and replaces them behind it. Pol II **terminates** by running 1,000–2,000 nucleotides past the end of the gene; the extra tail is cut off during processing.", "cite": [1] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "Building the Pol II preinitiation complex", "nodes": [
-          { "id": "tata", "label": "TATA box", "detail": "Promoter element ~25–35 bases upstream of +1", "group": "process" },
-          { "id": "tfiid", "label": "TFIID (contains TBP)", "detail": "Binds the TATA box first", "group": "tf" },
-          { "id": "gtfs", "label": "Other TFII factors", "detail": "Assemble into the preinitiation complex", "group": "tf" },
-          { "id": "pol2", "label": "RNA polymerase II", "detail": "Recruited to the promoter", "group": "process" },
-          { "id": "enh", "label": "Enhancer + activator", "detail": "Can be thousands of nucleotides away; DNA bends to contact the promoter", "group": "tf" },
-          { "id": "rep", "label": "Repressor", "detail": "Binds promoter or enhancer to block transcription", "group": "inhibitor" },
-          { "id": "rna", "label": "Pre-mRNA", "detail": "Synthesised 5′→3′", "group": "outcome" }
-        ], "edges": [
-          { "from": "tata", "to": "tfiid", "label": "bound by", "type": "leads" },
-          { "from": "tfiid", "to": "gtfs", "label": "recruits", "type": "leads" },
-          { "from": "gtfs", "to": "pol2", "label": "recruit", "type": "leads" },
-          { "from": "enh", "to": "pol2", "label": "boosts", "type": "activates" },
-          { "from": "rep", "to": "pol2", "label": "blocks", "type": "inhibits" },
-          { "from": "pol2", "to": "rna", "label": "transcribes", "type": "leads" }
-        ] }, "cite": [1, 3] },
-        { "type": "keyfact", "md": "**General** transcription factors (e.g. TFIID/TBP at the TATA box) position Pol II at every promoter; **specific** factors on enhancers set how often a particular gene is transcribed.", "cite": [3] },
-        { "type": "check", "question": { "type": "tf", "q": "Enhancers must lie immediately upstream of the promoter they regulate.", "answer": false, "explanation": "Enhancers can be upstream, within or downstream of the gene and can be thousands of nucleotides away; DNA bending brings them into contact with the promoter.", "cite": [3] } }
+        {
+          "type": "text",
+          "md": "RNA polymerase II cannot find genes on its own. It needs **general (basal) transcription factors**, named TFII plus a letter (TFIIA, TFIIB, TFIID…). Many promoters contain a **TATA box** (consensus TATAAA) about 25–35 bases upstream of the start site. **TFIID**, which contains the TATA-binding protein (TBP), binds first; the other factors then assemble into a **preinitiation complex** that recruits Pol II.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "How often a gene fires is set by **specific transcription factors**. Some bind promoter-proximal elements (such as CAAT and GC boxes); others bind **enhancers**, which can sit upstream, inside or downstream of a gene, sometimes thousands of nucleotides away. The DNA bends so that **activators** on the enhancer can contact the general factors and polymerase at the promoter (via mediator proteins). **Repressors** can bind the same regions to block transcription.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Genome-wide studies show that genes are often controlled by **several enhancers** whose activities are integrated, with transcription factors cooperating with one another. This combinatorial logic helps make gene expression both specific and robust.",
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Once initiated, Pol II is released from the initiation factors and **elongates** the RNA 5′→3′. In the nucleus DNA is wrapped on nucleosomes, so a complex called **FACT** removes histones ahead of the polymerase and replaces them behind it. Pol II **terminates** by running 1,000–2,000 nucleotides past the end of the gene; the extra tail is cut off during processing.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Building the Pol II preinitiation complex",
+            "nodes": [
+              {
+                "id": "tata",
+                "label": "TATA box",
+                "detail": "Promoter element ~25–35 bases upstream of +1",
+                "group": "process"
+              },
+              {
+                "id": "tfiid",
+                "label": "TFIID (contains TBP)",
+                "detail": "Binds the TATA box first",
+                "group": "tf"
+              },
+              {
+                "id": "gtfs",
+                "label": "Other TFII factors",
+                "detail": "Assemble into the preinitiation complex",
+                "group": "tf"
+              },
+              {
+                "id": "pol2",
+                "label": "RNA polymerase II",
+                "detail": "Recruited to the promoter",
+                "group": "process"
+              },
+              {
+                "id": "enh",
+                "label": "Enhancer + activator",
+                "detail": "Can be thousands of nucleotides away; DNA bends to contact the promoter",
+                "group": "tf"
+              },
+              {
+                "id": "rep",
+                "label": "Repressor",
+                "detail": "Binds promoter or enhancer to block transcription",
+                "group": "inhibitor"
+              },
+              {
+                "id": "rna",
+                "label": "Pre-mRNA",
+                "detail": "Synthesised 5′→3′",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "tata",
+                "to": "tfiid",
+                "label": "bound by",
+                "type": "leads"
+              },
+              {
+                "from": "tfiid",
+                "to": "gtfs",
+                "label": "recruits",
+                "type": "leads"
+              },
+              {
+                "from": "gtfs",
+                "to": "pol2",
+                "label": "recruit",
+                "type": "leads"
+              },
+              {
+                "from": "enh",
+                "to": "pol2",
+                "label": "boosts",
+                "type": "activates"
+              },
+              {
+                "from": "rep",
+                "to": "pol2",
+                "label": "blocks",
+                "type": "inhibits"
+              },
+              {
+                "from": "pol2",
+                "to": "rna",
+                "label": "transcribes",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**General** transcription factors (e.g. TFIID/TBP at the TATA box) position Pol II at every promoter; **specific** factors on enhancers set how often a particular gene is transcribed.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Enhancers must lie immediately upstream of the promoter they regulate.",
+            "answer": false,
+            "explanation": "Enhancers can be upstream, within or downstream of the gene and can be thousands of nucleotides away; DNA bending brings them into contact with the promoter.",
+            "cite": [
+              3
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "Processing: cap, splice, tail, export",
       "blocks": [
-        { "type": "text", "md": "A fresh Pol II transcript is a **pre-mRNA** that must be processed before it can be translated. While it is still being made, a **7-methylguanosine cap** is added to its 5′ end. The cap protects the RNA from degradation and is recognised by the factors that start translation.", "cite": [2] },
-        { "type": "text", "md": "At the 3′ end, an endonuclease cuts the pre-mRNA between an **AAUAAA** signal and a downstream GU-rich sequence. **Poly(A) polymerase** then adds about **200 adenines**, the **poly(A) tail**. The tail protects the mRNA and binds a protein involved in exporting it to the cytoplasm.", "cite": [2] },
-        { "type": "text", "md": "Most eukaryotic genes are split into **exons** (kept) and **introns** (removed). Introns almost always begin with **GU** and end with **AG**. They are cut out by the **spliceosome**, a large machine made of proteins and small nuclear RNAs. Unusually for an enzyme, the spliceosome repeatedly changes its composition and structure as it assembles, activates and catalyses splicing, balancing accuracy with flexibility in choosing splice sites. A one-nucleotide splicing error would shift the reading frame.", "cite": [2, 4] },
-        { "type": "text", "md": "Processing and export are coupled: mRNA export through the **nuclear pores** is intrinsically linked to co-transcriptional processing of Pol II transcripts, so mostly fully processed mRNAs reach the cytoplasm. Export of mRNA uses complexes containing the export protein **NXF1**. Mature eukaryotic mRNAs typically last several hours, versus minutes for a typical *E. coli* mRNA (about 80% have half-lives of 3–8 minutes).", "cite": [2, 6, 12, 14] },
-        { "type": "visual", "visual": { "kind": "steps", "title": "From pre-mRNA to exported mRNA", "steps": [
-          { "label": "Transcription by Pol II", "detail": "Pre-mRNA with exons and introns" },
-          { "label": "5′ cap", "detail": "7-methylguanosine added while transcription is ongoing" },
-          { "label": "Splicing", "detail": "Spliceosome removes introns (GU…AG) and joins exons" },
-          { "label": "3′ cleavage", "detail": "Cut between AAUAAA and a GU-rich sequence" },
-          { "label": "Polyadenylation", "detail": "Poly(A) polymerase adds ~200 A residues" },
-          { "label": "Export", "detail": "Processed mRNA leaves via nuclear pores (NXF1-containing complexes)" }
-        ] }, "cite": [2, 4, 12] },
-        { "type": "keyfact", "md": "Pre-mRNA processing = **5′ m⁷G cap** + **splicing** (introns GU…AG, by the spliceosome) + **3′ poly(A) tail** (~200 A).", "cite": [2] },
-        { "type": "check", "question": { "type": "cloze", "q": "Introns in pre-mRNA usually start with the dinucleotide GU and end with ___.", "accept": ["AG"], "explanation": "The GU…AG rule: introns begin with GU at their 5′ end and end with AG at their 3′ end.", "cite": [2] } }
+        {
+          "type": "text",
+          "md": "A fresh Pol II transcript is a **pre-mRNA** that must be processed before it can be translated. While it is still being made, a **7-methylguanosine cap** is added to its 5′ end. The cap protects the RNA from degradation and is recognised by the factors that start translation.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "At the 3′ end, an endonuclease cuts the pre-mRNA between an **AAUAAA** signal and a downstream GU-rich sequence. **Poly(A) polymerase** then adds about **200 adenines**, the **poly(A) tail**. The tail protects the mRNA and binds a protein involved in exporting it to the cytoplasm.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Most eukaryotic genes are split into **exons** (kept) and **introns** (removed). Introns almost always begin with **GU** and end with **AG**. They are cut out by the **spliceosome**, a large machine made of proteins and small nuclear RNAs. Unusually for an enzyme, the spliceosome repeatedly changes its composition and structure as it assembles, activates and catalyses splicing, balancing accuracy with flexibility in choosing splice sites. A one-nucleotide splicing error would shift the reading frame.",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Processing and export are coupled: mRNA export through the **nuclear pores** is intrinsically linked to co-transcriptional processing of Pol II transcripts, so mostly fully processed mRNAs reach the cytoplasm. Export of mRNA uses complexes containing the export protein **NXF1**. Mature eukaryotic mRNAs typically last several hours, versus minutes for a typical *E. coli* mRNA (about 80% have half-lives of 3–8 minutes).",
+          "cite": [
+            2,
+            6,
+            12,
+            14
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "From pre-mRNA to exported mRNA",
+            "steps": [
+              {
+                "label": "Transcription by Pol II",
+                "detail": "Pre-mRNA with exons and introns"
+              },
+              {
+                "label": "5′ cap",
+                "detail": "7-methylguanosine added while transcription is ongoing"
+              },
+              {
+                "label": "Splicing",
+                "detail": "Spliceosome removes introns (GU…AG) and joins exons"
+              },
+              {
+                "label": "3′ cleavage",
+                "detail": "Cut between AAUAAA and a GU-rich sequence"
+              },
+              {
+                "label": "Polyadenylation",
+                "detail": "Poly(A) polymerase adds ~200 A residues"
+              },
+              {
+                "label": "Export",
+                "detail": "Processed mRNA leaves via nuclear pores (NXF1-containing complexes)"
+              }
+            ]
+          },
+          "cite": [
+            2,
+            4,
+            12
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Pre-mRNA processing = **5′ m⁷G cap** + **splicing** (introns GU…AG, by the spliceosome) + **3′ poly(A) tail** (~200 A).",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "Introns in pre-mRNA usually start with the dinucleotide GU and end with ___.",
+            "accept": [
+              "AG"
+            ],
+            "explanation": "The GU…AG rule: introns begin with GU at their 5′ end and end with AG at their 3′ end.",
+            "cite": [
+              2
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Alternative splicing and non-coding RNAs",
       "blocks": [
-        { "type": "text", "md": "**Alternative splicing** lets one gene produce several mRNAs by including or skipping different exons. Combining RNA sequencing (mRNA-Seq) with older sequence data, Pan and colleagues (2008) estimated that transcripts from about **95% of human multi-exon genes** are alternatively spliced, with about 100,000 intermediate- to high-abundance alternative splicing events across major tissues.", "cite": [5] },
-        { "type": "text", "md": "Not all RNA codes for protein. **MicroRNAs (miRNAs)** are RNAs of about **22 nucleotides** that repress target mRNAs after transcription; in mammals they help shape the expression of most mRNAs. The first was **lin-4** in the worm *C. elegans* (1993): it encodes no protein, and its small RNAs pair with repeated sequences in the 3′ untranslated region (3′ UTR) of *lin-14* mRNA to lower LIN-14 protein.", "cite": [7, 8] },
-        { "type": "text", "md": "**Long non-coding RNAs (lncRNAs)** are widely expressed and regulate genes in many ways depending on where they sit in the cell: they can modulate chromatin, organise membraneless nuclear bodies, alter the stability and translation of cytoplasmic mRNAs, and interfere with signalling. Their tissue-specific expression makes them candidate **biomarkers** and possible drug targets, including in cancer.", "cite": [9] },
-        { "type": "pharma", "md": "Why this matters for drugs: splicing itself can be a cancer driver. In 2011 recurrent somatic mutations in the splicing-factor gene **SF3B1** were found in **20%** (72/354) of patients with myelodysplastic syndromes (MDS), and in **65%** (53/82) of those with ring sideroblasts. The mutations appeared to alter rather than destroy protein function, pointing to abnormal mRNA splicing as a disease mechanism and to the spliceosome as a potential target.", "cite": [10] },
-        { "type": "keyfact", "md": "~**95%** of human multi-exon genes are alternatively spliced; miRNAs (~22 nt) repress target mRNAs; **SF3B1** is mutated in ~20% of MDS.", "cite": [5, 8, 10] },
-        { "type": "check", "question": { "type": "multi", "q": "Which statements about non-coding RNAs are supported? Select all that apply.", "options": ["miRNAs are about 22 nt and repress target mRNAs", "lin-4 encodes a small protein that degrades lin-14", "lncRNAs can modulate chromatin and mRNA stability", "lncRNAs are being explored as biomarkers"], "answers": [0, 2, 3], "explanation": "lin-4 does not encode a protein; its small RNAs pair with the lin-14 3′ UTR. The other three statements match Bartel (2018) and Statello et al. (2021).", "cite": [7, 8, 9] } }
+        {
+          "type": "text",
+          "md": "**Alternative splicing** lets one gene produce several mRNAs by including or skipping different exons. Combining RNA sequencing (mRNA-Seq) with older sequence data, Pan and colleagues (2008) estimated that transcripts from about **95% of human multi-exon genes** are alternatively spliced, with about 100,000 intermediate- to high-abundance alternative splicing events across major tissues.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Not all RNA codes for protein. **MicroRNAs (miRNAs)** are RNAs of about **22 nucleotides** that repress target mRNAs after transcription; in mammals they help shape the expression of most mRNAs. The first was **lin-4** in the worm *C. elegans* (1993): it encodes no protein, and its small RNAs pair with repeated sequences in the 3′ untranslated region (3′ UTR) of *lin-14* mRNA to lower LIN-14 protein.",
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Long non-coding RNAs (lncRNAs)** are widely expressed and regulate genes in many ways depending on where they sit in the cell: they can modulate chromatin, organise membraneless nuclear bodies, alter the stability and translation of cytoplasmic mRNAs, and interfere with signalling. Their tissue-specific expression makes them candidate **biomarkers** and possible drug targets, including in cancer.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: splicing itself can be a cancer driver. In 2011 recurrent somatic mutations in the splicing-factor gene **SF3B1** were found in **20%** (72/354) of patients with myelodysplastic syndromes (MDS), and in **65%** (53/82) of those with ring sideroblasts. The mutations appeared to alter rather than destroy protein function, pointing to abnormal mRNA splicing as a disease mechanism and to the spliceosome as a potential target.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "~**95%** of human multi-exon genes are alternatively spliced; miRNAs (~22 nt) repress target mRNAs; **SF3B1** is mutated in ~20% of MDS.",
+          "cite": [
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which statements about non-coding RNAs are supported? Select all that apply.",
+            "options": [
+              "miRNAs are about 22 nt and repress target mRNAs",
+              "lin-4 encodes a small protein that degrades lin-14",
+              "lncRNAs can modulate chromatin and mRNA stability",
+              "lncRNAs are being explored as biomarkers"
+            ],
+            "answers": [
+              0,
+              2,
+              3
+            ],
+            "explanation": "lin-4 does not encode a protein; its small RNAs pair with the lin-14 3′ UTR. The other three statements match the cited reviews.",
+            "cite": [
+              7,
+              8,
+              9
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "match", "q": "Match each RNA polymerase to a product.", "pairs": [["RNA polymerase I", "Most rRNAs (not 5S), in the nucleolus"], ["RNA polymerase II", "Protein-coding pre-mRNA"], ["RNA polymerase III", "tRNA and 5S rRNA"]], "explanation": "Pol I: rRNAs except 5S; Pol II: pre-mRNA; Pol III: tRNAs, 5S rRNA and some small RNAs such as U6 snRNA.", "cite": [1, 13] },
-    { "type": "mcq", "q": "Which protein first recognises the TATA box during Pol II initiation?", "options": ["TFIID (via TBP)", "Poly(A) polymerase", "NXF1", "The spliceosome"], "answer": 0, "explanation": "TFIID, containing the TATA-binding protein, binds the TATA box and nucleates the preinitiation complex.", "cite": [1, 3] },
-    { "type": "order", "q": "Order these events in making a mature mRNA (simplified).", "items": ["General factors and Pol II assemble at the promoter", "Pol II elongates and the 5′ cap is added", "Introns are removed by the spliceosome", "The 3′ end is cleaved and polyadenylated", "The mRNA is exported through nuclear pores"], "explanation": "Initiation precedes elongation; capping happens co-transcriptionally; splicing and 3′ processing follow (splicing can overlap transcription); export comes last.", "cite": [1, 2, 12] },
-    { "type": "tf", "q": "Activators bound to a distant enhancer can influence transcription because the DNA bends to bring them close to the promoter.", "answer": true, "explanation": "OpenStax: because enhancers can be distant, the DNA must bend so activator proteins contact general transcription factors and RNA polymerase.", "cite": [3] },
-    { "type": "mcq", "q": "A mutation changes the AAUAAA sequence near the end of a gene. Which step is most directly affected?", "options": ["5′ capping", "3′ cleavage and polyadenylation", "TATA-box recognition", "Intron 5′ splice site recognition"], "answer": 1, "explanation": "The pre-mRNA is cut between AAUAAA and a GU-rich sequence before poly(A) polymerase adds the tail.", "cite": [2] },
-    { "type": "cloze", "q": "Poly(A) polymerase adds approximately ___ adenine residues to the 3′ end of pre-mRNA.", "accept": ["200", "two hundred", "~200"], "explanation": "OpenStax gives about 200 A residues.", "cite": [2] },
-    { "type": "mcq", "q": "Approximately what fraction of human multi-exon genes are alternatively spliced, according to Pan et al. (2008)?", "options": ["~5%", "~35%", "~60%", "~95%"], "answer": 3, "explanation": "Combining mRNA-Seq and EST-cDNA data, they estimated ~95% of multi-exon genes undergo alternative splicing.", "cite": [5] },
-    { "type": "multi", "q": "Which are functions of the 5′ cap and/or poly(A) tail? Select all that apply.", "options": ["Protect mRNA from degradation", "Help translation factors recognise the mRNA (cap)", "Bind a protein involved in nuclear export (tail)", "Specify where introns begin"], "answers": [0, 1, 2], "explanation": "Both protect mRNA; the cap aids translation initiation; the tail binds an export protein. Intron boundaries are defined by GU…AG splice sites.", "cite": [2] },
-    { "type": "mcq", "q": "SF3B1 mutations in myelodysplastic syndromes were especially frequent in which subgroup?", "options": ["Patients with ring sideroblasts", "Patients with BCR-ABL fusions", "Patients with TERT promoter mutations", "Paediatric patients only"], "answer": 0, "explanation": "53 of 82 (65%) of patients with ring sideroblasts carried SF3B1 mutations, versus 20% of MDS overall.", "cite": [10] },
-    { "type": "tf", "q": "lin-4 was the first microRNA discovered; it acts by pairing with the 3′ UTR of lin-14 mRNA.", "answer": true, "explanation": "Lee, Feinbaum and Ambros (1993) found lin-4 encodes ~22 and ~61 nt RNAs complementary to repeated elements in the lin-14 3′ UTR.", "cite": [7] }
+    {
+      "type": "match",
+      "q": "Match each RNA polymerase to a product.",
+      "pairs": [
+        [
+          "RNA polymerase I",
+          "Most rRNAs (not 5S), in the nucleolus"
+        ],
+        [
+          "RNA polymerase II",
+          "Protein-coding pre-mRNA"
+        ],
+        [
+          "RNA polymerase III",
+          "tRNA and 5S rRNA"
+        ]
+      ],
+      "explanation": "Pol I: rRNAs except 5S; Pol II: pre-mRNA; Pol III: tRNAs, 5S rRNA and some small RNAs such as U6 snRNA.",
+      "cite": [
+        1,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which protein first recognises the TATA box during Pol II initiation?",
+      "options": [
+        "TFIID (via TBP)",
+        "Poly(A) polymerase",
+        "NXF1",
+        "The spliceosome"
+      ],
+      "answer": 0,
+      "explanation": "TFIID, containing the TATA-binding protein, binds the TATA box and nucleates the preinitiation complex.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order these events in making a mature mRNA (simplified).",
+      "items": [
+        "General factors and Pol II assemble at the promoter",
+        "Pol II elongates and the 5′ cap is added",
+        "Introns are removed by the spliceosome",
+        "The 3′ end is cleaved and polyadenylated",
+        "The mRNA is exported through nuclear pores"
+      ],
+      "explanation": "Initiation precedes elongation; capping happens co-transcriptionally; splicing and 3′ processing follow (splicing can overlap transcription); export comes last.",
+      "cite": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Activators bound to a distant enhancer can influence transcription because the DNA bends to bring them close to the promoter.",
+      "answer": true,
+      "explanation": "OpenStax: because enhancers can be distant, the DNA must bend so activator proteins contact general transcription factors and RNA polymerase.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A mutation changes the AAUAAA sequence near the end of a gene. Which step is most directly affected?",
+      "options": [
+        "5′ capping",
+        "3′ cleavage and polyadenylation",
+        "TATA-box recognition",
+        "Intron 5′ splice site recognition"
+      ],
+      "answer": 1,
+      "explanation": "The pre-mRNA is cut between AAUAAA and a GU-rich sequence before poly(A) polymerase adds the tail.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Poly(A) polymerase adds approximately ___ adenine residues to the 3′ end of pre-mRNA.",
+      "accept": [
+        "200",
+        "two hundred",
+        "~200"
+      ],
+      "explanation": "OpenStax gives about 200 A residues.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Roughly what fraction of human multi-exon genes are alternatively spliced?",
+      "options": [
+        "~5%",
+        "~35%",
+        "~60%",
+        "~95%"
+      ],
+      "answer": 3,
+      "explanation": "Combining mRNA-Seq and EST-cDNA data, they estimated ~95% of multi-exon genes undergo alternative splicing.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are functions of the 5′ cap and/or poly(A) tail? Select all that apply.",
+      "options": [
+        "Protect mRNA from degradation",
+        "Help translation factors recognise the mRNA (cap)",
+        "Bind a protein involved in nuclear export (tail)",
+        "Specify where introns begin"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Both protect mRNA; the cap aids translation initiation; the tail binds an export protein. Intron boundaries are defined by GU…AG splice sites.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "SF3B1 mutations in myelodysplastic syndromes were especially frequent in which subgroup?",
+      "options": [
+        "Patients with ring sideroblasts",
+        "Patients with BCR-ABL fusions",
+        "Patients with TERT promoter mutations",
+        "Paediatric patients only"
+      ],
+      "answer": 0,
+      "explanation": "53 of 82 (65%) of patients with ring sideroblasts carried SF3B1 mutations, versus 20% of MDS overall.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "lin-4 was the first microRNA discovered; it acts by pairing with the 3′ UTR of lin-14 mRNA.",
+      "answer": true,
+      "explanation": "A 1993 study found lin-4 encodes ~22 and ~61 nt RNAs complementary to repeated elements in the lin-14 3′ UTR.",
+      "cite": [
+        7
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Pol I / Pol II / Pol III", "back": "rRNA (not 5S) / pre-mRNA (plus most snRNAs) / tRNA, 5S rRNA, U6 snRNA", "cite": [1, 13] },
-    { "front": "TATA box", "back": "TATAAA, ~25–35 bases upstream of +1; bound by TFIID (TBP).", "cite": [1] },
-    { "front": "Enhancer", "back": "Binding site for specific activators; can be thousands of nucleotides away; acts via DNA looping/bending.", "cite": [3] },
-    { "front": "5′ cap", "back": "7-methylguanosine added co-transcriptionally; protects mRNA and helps start translation.", "cite": [2] },
-    { "front": "Poly(A) tail", "back": "~200 A added by poly(A) polymerase after cleavage downstream of AAUAAA.", "cite": [2] },
-    { "front": "GU–AG rule", "back": "Introns begin with GU and end with AG.", "cite": [2] },
-    { "front": "Alternative splicing prevalence", "back": "~95% of human multi-exon genes (Pan et al., 2008).", "cite": [5] },
-    { "front": "microRNA", "back": "~22 nt RNA that represses target mRNAs post-transcriptionally; first found: lin-4 (1993).", "cite": [7, 8] },
-    { "front": "SF3B1 in MDS", "back": "Splicing-factor gene mutated in ~20% of MDS, ~65% with ring sideroblasts.", "cite": [10] }
+    {
+      "front": "Pol I / Pol II / Pol III",
+      "back": "rRNA (not 5S) / pre-mRNA (plus most snRNAs) / tRNA, 5S rRNA, U6 snRNA",
+      "cite": [
+        1,
+        13
+      ]
+    },
+    {
+      "front": "TATA box",
+      "back": "TATAAA, ~25–35 bases upstream of +1; bound by TFIID (TBP).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Enhancer",
+      "back": "Binding site for specific activators; can be thousands of nucleotides away; acts via DNA looping/bending.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "5′ cap",
+      "back": "7-methylguanosine added co-transcriptionally; protects mRNA and helps start translation.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Poly(A) tail",
+      "back": "~200 A added by poly(A) polymerase after cleavage downstream of AAUAAA.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "GU–AG rule",
+      "back": "Introns begin with GU and end with AG.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Alternative splicing prevalence",
+      "back": "~95% of human multi-exon genes.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "microRNA",
+      "back": "~22 nt RNA that represses target mRNAs post-transcriptionally; first found: lin-4 (1993).",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "front": "SF3B1 in MDS",
+      "back": "Splicing-factor gene mutated in ~20% of MDS, ~65% with ring sideroblasts.",
+      "cite": [
+        10
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.3: Eukaryotic Transcription.", "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.4: RNA Processing in Eukaryotes.", "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 3, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 16.4: Eukaryotic Transcriptional Gene Regulation.", "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 4, "citation": "Wahl MC, Will CL, Lührmann R. (2009). The spliceosome: design principles of a dynamic RNP machine. Cell 136(4):701–718.", "url": "https://doi.org/10.1016/j.cell.2009.02.009", "doi": "10.1016/j.cell.2009.02.009", "pmid": "19239890", "type": "review" },
-    { "id": 5, "citation": "Pan Q, Shai O, Lee LJ, Frey BJ, Blencowe BJ. (2008). Deep surveying of alternative splicing complexity in the human transcriptome by high-throughput sequencing. Nat Genet 40(12):1413–1415.", "url": "https://doi.org/10.1038/ng.259", "doi": "10.1038/ng.259", "pmid": "18978789", "type": "primary" },
-    { "id": 6, "citation": "Boehringer A, Bowser R. (2018). RNA nucleocytoplasmic transport defects in neurodegenerative diseases. Adv Neurobiol 20:85–101.", "url": "https://doi.org/10.1007/978-3-319-89689-2_4", "doi": "10.1007/978-3-319-89689-2_4", "pmid": "29916017", "type": "review" },
-    { "id": 7, "citation": "Lee RC, Feinbaum RL, Ambros V. (1993). The C. elegans heterochronic gene lin-4 encodes small RNAs with antisense complementarity to lin-14. Cell 75(5):843–854.", "url": "https://doi.org/10.1016/0092-8674(93)90529-y", "doi": "10.1016/0092-8674(93)90529-y", "pmid": "8252621", "type": "primary" },
-    { "id": 8, "citation": "Bartel DP. (2018). Metazoan microRNAs. Cell 173(1):20–51.", "url": "https://doi.org/10.1016/j.cell.2018.03.006", "doi": "10.1016/j.cell.2018.03.006", "pmid": "29570994", "type": "review" },
-    { "id": 9, "citation": "Statello L, Guo CJ, Chen LL, Huarte M. (2021). Gene regulation by long non-coding RNAs and its biological functions. Nat Rev Mol Cell Biol 22(2):96–118.", "url": "https://doi.org/10.1038/s41580-020-00315-9", "doi": "10.1038/s41580-020-00315-9", "pmid": "33353982", "type": "review" },
-    { "id": 10, "citation": "Papaemmanuil E, Cazzola M, Boultwood J, et al. (2011). Somatic SF3B1 mutation in myelodysplasia with ring sideroblasts. N Engl J Med 365(15):1384–1395.", "url": "https://doi.org/10.1056/NEJMoa1103283", "doi": "10.1056/NEJMoa1103283", "pmid": "21995386", "type": "primary" },
-    { "id": 11, "citation": "Spitz F, Furlong EEM. (2012). Transcription factors: from enhancer binding to developmental control. Nat Rev Genet 13(9):613–626.", "url": "https://doi.org/10.1038/nrg3207", "doi": "10.1038/nrg3207", "pmid": "22868264", "type": "review" },
-    { "id": 12, "citation": "Hautbergue GM. (2017). RNA nuclear export: from neurological disorders to cancer. Adv Exp Med Biol 1007:89–109.", "url": "https://doi.org/10.1007/978-3-319-60733-7_6", "doi": "10.1007/978-3-319-60733-7_6", "pmid": "28840554", "type": "review" },
-    { "id": 13, "citation": "Guiro J, Murphy S. (2017). Regulation of expression of human RNA polymerase II-transcribed snRNA genes. Open Biol 7(6):170073.", "url": "https://doi.org/10.1098/rsob.170073", "doi": "10.1098/rsob.170073", "pmid": "28615474", "type": "review" },
-    { "id": 14, "citation": "Bernstein JA, Khodursky AB, Lin PH, Lin-Chao S, Cohen SN. (2002). Global analysis of mRNA decay and abundance in Escherichia coli at single-gene resolution using two-color fluorescent DNA microarrays. Proc Natl Acad Sci USA 99(15):9697–9702.", "url": "https://doi.org/10.1073/pnas.112318199", "doi": "10.1073/pnas.112318199", "pmid": "12119387", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.3: Eukaryotic Transcription.",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.4: RNA Processing in Eukaryotes.",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 16.4: Eukaryotic Transcriptional Gene Regulation.",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Wahl MC, Will CL, Lührmann R. (2009). The spliceosome: design principles of a dynamic RNP machine. Cell 136(4):701–718.",
+      "url": "https://doi.org/10.1016/j.cell.2009.02.009",
+      "doi": "10.1016/j.cell.2009.02.009",
+      "pmid": "19239890",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Pan Q, Shai O, Lee LJ, Frey BJ, Blencowe BJ. (2008). Deep surveying of alternative splicing complexity in the human transcriptome by high-throughput sequencing. Nat Genet 40(12):1413–1415.",
+      "url": "https://doi.org/10.1038/ng.259",
+      "doi": "10.1038/ng.259",
+      "pmid": "18978789",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Boehringer A, Bowser R. (2018). RNA nucleocytoplasmic transport defects in neurodegenerative diseases. Adv Neurobiol 20:85–101.",
+      "url": "https://doi.org/10.1007/978-3-319-89689-2_4",
+      "doi": "10.1007/978-3-319-89689-2_4",
+      "pmid": "29916017",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Lee RC, Feinbaum RL, Ambros V. (1993). The C. elegans heterochronic gene lin-4 encodes small RNAs with antisense complementarity to lin-14. Cell 75(5):843–854.",
+      "url": "https://doi.org/10.1016/0092-8674(93)90529-y",
+      "doi": "10.1016/0092-8674(93)90529-y",
+      "pmid": "8252621",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Bartel DP. (2018). Metazoan microRNAs. Cell 173(1):20–51.",
+      "url": "https://doi.org/10.1016/j.cell.2018.03.006",
+      "doi": "10.1016/j.cell.2018.03.006",
+      "pmid": "29570994",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Statello L, Guo CJ, Chen LL, Huarte M. (2021). Gene regulation by long non-coding RNAs and its biological functions. Nat Rev Mol Cell Biol 22(2):96–118.",
+      "url": "https://doi.org/10.1038/s41580-020-00315-9",
+      "doi": "10.1038/s41580-020-00315-9",
+      "pmid": "33353982",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Papaemmanuil E, Cazzola M, Boultwood J, et al. (2011). Somatic SF3B1 mutation in myelodysplasia with ring sideroblasts. N Engl J Med 365(15):1384–1395.",
+      "url": "https://doi.org/10.1056/NEJMoa1103283",
+      "doi": "10.1056/NEJMoa1103283",
+      "pmid": "21995386",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Spitz F, Furlong EEM. (2012). Transcription factors: from enhancer binding to developmental control. Nat Rev Genet 13(9):613–626.",
+      "url": "https://doi.org/10.1038/nrg3207",
+      "doi": "10.1038/nrg3207",
+      "pmid": "22868264",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Hautbergue GM. (2017). RNA nuclear export: from neurological disorders to cancer. Adv Exp Med Biol 1007:89–109.",
+      "url": "https://doi.org/10.1007/978-3-319-60733-7_6",
+      "doi": "10.1007/978-3-319-60733-7_6",
+      "pmid": "28840554",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Guiro J, Murphy S. (2017). Regulation of expression of human RNA polymerase II-transcribed snRNA genes. Open Biol 7(6):170073.",
+      "url": "https://doi.org/10.1098/rsob.170073",
+      "doi": "10.1098/rsob.170073",
+      "pmid": "28615474",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Bernstein JA, Khodursky AB, Lin PH, Lin-Chao S, Cohen SN. (2002). Global analysis of mRNA decay and abundance in Escherichia coli at single-gene resolution using two-color fluorescent DNA microarrays. Proc Natl Acad Sci USA 99(15):9697–9702.",
+      "url": "https://doi.org/10.1073/pnas.112318199",
+      "doi": "10.1073/pnas.112318199",
+      "pmid": "12119387",
+      "type": "primary"
+    }
   ]
 }

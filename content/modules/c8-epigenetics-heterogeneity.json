@@ -16,43 +16,79 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**Epigenetics** means heritable control of gene activity without changing the DNA sequence. A key mark is **DNA methylation** – a methyl group on cytosine, usually where C is followed by G (a **CpG** site). Many gene promoters sit in **CpG islands**, CpG-rich stretches that are normally **unmethylated** so the gene can be read. Baylin and Jones (2011) describe abnormal **gains** of methylation at these promoter CpG islands as a hallmark of the cancer epigenome, silencing genes such as **CDKN2A** in several tumour types.",
-          "cite": [1]
+          "md": "**Epigenetics** means heritable control of gene activity without changing the DNA sequence. A key mark is **DNA methylation** – a methyl group on cytosine, usually where C is followed by G (a **CpG** site). Many gene promoters sit in **CpG islands**, CpG-rich stretches that are normally **unmethylated** so the gene can be read. A 2011 study describe abnormal **gains** of methylation at these promoter CpG islands as a hallmark of the cancer epigenome, silencing genes such as **CDKN2A** in several tumour types.",
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
-          "md": "A classic example is the mismatch-repair gene **MLH1**. Herman et al. (1998) found that **hypermethylation of the MLH1 CpG island** occurs in the majority of **sporadic** colorectal cancers with **microsatellite instability (MSI)**, often with loss of MLH1 protein. Treating MSI cell lines with the demethylating drug **5-aza-2'-deoxycytidine** (decitabine) restored MLH1 protein and mismatch-repair capacity – proof that the gene was silenced, not destroyed.",
-          "cite": [3]
+          "md": "A classic example is the mismatch-repair gene **MLH1**. A 1998 study found that **hypermethylation of the MLH1 CpG island** occurs in the majority of **sporadic** colorectal cancers with **microsatellite instability (MSI)**, often with loss of MLH1 protein. Treating MSI cell lines with the demethylating drug **5-aza-2'-deoxycytidine** (decitabine) restored MLH1 protein and mismatch-repair capacity – proof that the gene was silenced, not destroyed.",
+          "cite": [
+            3
+          ]
         },
         {
           "type": "text",
-          "md": "At the same time, cancer genomes lose methylation elsewhere. Feinberg and Vogelstein (1983) compared human cancers with adjacent normal tissue and found **substantial hypomethylation** of genes in cancer cells in four of five patients, progressive in one metastasis. Baylin and Jones note that such losses are **even more widespread** than the focal gains.",
-          "cite": [2, 1]
+          "md": "At the same time, cancer genomes lose methylation elsewhere. A 1983 study compared human cancers with adjacent normal tissue and found **substantial hypomethylation** of genes in cancer cells in four of five patients, progressive in one metastasis. Baylin and Jones note that such losses are **even more widespread** than the focal gains.",
+          "cite": [
+            2,
+            1
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Two faces of DNA methylation in cancer",
-            "columns": ["", "Focal hypermethylation", "Global hypomethylation"],
+            "columns": [
+              "",
+              "Focal hypermethylation",
+              "Global hypomethylation"
+            ],
             "rows": [
-              ["Where", "Promoter CpG islands (normally unmethylated)", "Widespread across the genome"],
-              ["Effect", "Silences genes, e.g. MLH1, CDKN2A, MGMT", "Loss of normal methylation patterns"],
-              ["Landmark evidence", "Herman et al. 1998 (MLH1 in MSI colorectal cancer)", "Feinberg & Vogelstein 1983"],
-              ["Reversible by drugs?", "Yes – demethylating agents re-expressed MLH1 in cell lines", "Not a drug target in itself"]
+              [
+                "Where",
+                "Promoter CpG islands (normally unmethylated)",
+                "Widespread across the genome"
+              ],
+              [
+                "Effect",
+                "Silences genes, e.g. MLH1, CDKN2A, MGMT",
+                "Loss of normal methylation patterns"
+              ],
+              [
+                "Landmark evidence",
+                "Herman et al. 1998 (MLH1 in MSI colorectal cancer)",
+                "Feinberg & Vogelstein 1983"
+              ],
+              [
+                "Reversible by drugs?",
+                "Yes – demethylating agents re-expressed MLH1 in cell lines",
+                "Not a drug target in itself"
+              ]
             ]
           },
-          "cite": [1, 2, 3]
+          "cite": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "type": "pharma",
-          "md": "Methylation is both a **target** and a **biomarker**. The DNA methyltransferase inhibitors **azacitidine** and **decitabine** are FDA-approved for **myelodysplastic syndromes (MDS)**. Hypermethylation that silences the DNA-repair gene **MGMT** predicts the best response to the alkylating drug **temozolomide** (Baylin & Jones, 2011).",
-          "cite": [1]
+          "md": "Methylation is both a **target** and a **biomarker**. The DNA methyltransferase inhibitors **azacitidine** and **decitabine** are FDA-approved for **myelodysplastic syndromes (MDS)**. Hypermethylation that silences the DNA-repair gene **MGMT** predicts the best response to the alkylating drug **temozolomide**.",
+          "cite": [
+            1
+          ]
         },
         {
           "type": "keyfact",
           "md": "Cancer methylomes show **focal promoter hypermethylation** (silencing tumour suppressors like **MLH1**) plus **widespread hypomethylation**. Unlike mutations, methylation can be **reversed by drugs**.",
-          "cite": [1, 3]
+          "cite": [
+            1,
+            3
+          ]
         },
         {
           "type": "check",
@@ -66,8 +102,10 @@
               "Amplification of MLH1"
             ],
             "answer": 0,
-            "explanation": "Herman et al. (1998): MLH1 promoter hypermethylation is found in most sporadic MSI colorectal cancers and is associated with loss of MLH1 protein.",
-            "cite": [3]
+            "explanation": "A 1998 study: MLH1 promoter hypermethylation is found in most sporadic MSI colorectal cancers and is associated with loss of MLH1 protein.",
+            "cite": [
+              3
+            ]
           }
         }
       ]
@@ -78,18 +116,26 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Sequencing revealed a surprise: genes that **write, erase or read** epigenetic marks are themselves frequently mutated in cancer (Baylin & Jones, 2011). **DNMT3A**, a DNA methyltransferase, was mutated in **62 of 281 (22.1%)** patients with de novo **acute myeloid leukaemia (AML)**, most often at amino acid **R882**, and mutations were linked to shorter survival (12.3 vs 41.1 months) (Ley et al., 2010).",
-          "cite": [1, 4]
+          "md": "Sequencing revealed a surprise: genes that **write, erase or read** epigenetic marks are themselves frequently mutated in cancer. **DNMT3A**, a DNA methyltransferase, was mutated in **62 of 281 (22.1%)** patients with de novo **acute myeloid leukaemia (AML)**, most often at amino acid **R882**, and mutations were linked to shorter survival (12.3 vs 41.1 months).",
+          "cite": [
+            1,
+            4
+          ]
         },
         {
           "type": "text",
-          "md": "**TET2** encodes an enzyme in the pathway that removes DNA methylation. Delhommeau et al. (2009) found somatic TET2 mutations in **about 15%** of patients with various **myeloid cancers**, present in **haematopoietic stem cells** and preceding the JAK2 V617F mutation in the myeloproliferative samples analysed. **IDH1/IDH2** mutations produce **2-hydroxyglutarate (2HG)**; Figueroa et al. (2010) showed IDH-mutant AML has **global DNA hypermethylation**, that IDH mutations are **mutually exclusive** with TET2 mutations and impair TET2 function, and that both block blood-cell differentiation.",
-          "cite": [5, 7]
+          "md": "**TET2** encodes an enzyme in the pathway that removes DNA methylation. A 2009 study found somatic TET2 mutations in **about 15%** of patients with various **myeloid cancers**, present in **haematopoietic stem cells** and preceding the JAK2 V617F mutation in the myeloproliferative samples analysed. **IDH1/IDH2** mutations produce **2-hydroxyglutarate (2HG)**; a 2010 study showed IDH-mutant AML has **global DNA hypermethylation**, that IDH mutations are **mutually exclusive** with TET2 mutations and impair TET2 function, and that both block blood-cell differentiation.",
+          "cite": [
+            5,
+            7
+          ]
         },
         {
           "type": "text",
-          "md": "Histone marks are affected too. **EZH2** is a histone methyltransferase that adds three methyl groups to lysine 27 of histone H3 (**H3K27me3**), a repressive mark. Morin et al. (2010) found recurrent EZH2 mutations at **Tyr641** in **21.7%** of germinal-centre B-cell-like diffuse large B-cell lymphomas and **7.2%** of follicular lymphomas.",
-          "cite": [6]
+          "md": "Histone marks are affected too. **EZH2** is a histone methyltransferase that adds three methyl groups to lysine 27 of histone H3 (**H3K27me3**), a repressive mark. A 2010 study found recurrent EZH2 mutations at **Tyr641** in **21.7%** of germinal-centre B-cell-like diffuse large B-cell lymphomas and **7.2%** of follicular lymphomas.",
+          "cite": [
+            6
+          ]
         },
         {
           "type": "visual",
@@ -97,39 +143,111 @@
             "kind": "flow",
             "title": "How IDH mutations rewire the methylome",
             "nodes": [
-              { "id": "idh", "label": "Mutant IDH1/2", "detail": "Neomorphic enzyme activity.", "group": "process" },
-              { "id": "hg", "label": "2-hydroxyglutarate (2HG)", "detail": "Oncometabolite produced by mutant IDH.", "group": "metabolite" },
-              { "id": "tet", "label": "TET2 function", "detail": "α-ketoglutarate-dependent enzyme in the demethylation pathway; also directly mutated in myeloid cancers.", "group": "process" },
-              { "id": "meth", "label": "DNA hypermethylation", "detail": "Global and specific hypermethylation signature in IDH-mutant AML.", "group": "process" },
-              { "id": "diff", "label": "Blocked differentiation", "detail": "More stem/progenitor marker expression – pro-leukaemic.", "group": "outcome" }
+              {
+                "id": "idh",
+                "label": "Mutant IDH1/2",
+                "detail": "Neomorphic enzyme activity.",
+                "group": "process"
+              },
+              {
+                "id": "hg",
+                "label": "2-hydroxyglutarate (2HG)",
+                "detail": "Oncometabolite produced by mutant IDH.",
+                "group": "metabolite"
+              },
+              {
+                "id": "tet",
+                "label": "TET2 function",
+                "detail": "α-ketoglutarate-dependent enzyme in the demethylation pathway; also directly mutated in myeloid cancers.",
+                "group": "process"
+              },
+              {
+                "id": "meth",
+                "label": "DNA hypermethylation",
+                "detail": "Global and specific hypermethylation signature in IDH-mutant AML.",
+                "group": "process"
+              },
+              {
+                "id": "diff",
+                "label": "Blocked differentiation",
+                "detail": "More stem/progenitor marker expression – pro-leukaemic.",
+                "group": "outcome"
+              }
             ],
             "edges": [
-              { "from": "idh", "to": "hg", "label": "produces", "type": "converts" },
-              { "from": "hg", "to": "tet", "label": "impairs", "type": "inhibits" },
-              { "from": "tet", "to": "meth", "label": "loss leads to", "type": "leads" },
-              { "from": "meth", "to": "diff", "label": "contributes to", "type": "leads" }
+              {
+                "from": "idh",
+                "to": "hg",
+                "label": "produces",
+                "type": "converts"
+              },
+              {
+                "from": "hg",
+                "to": "tet",
+                "label": "impairs",
+                "type": "inhibits"
+              },
+              {
+                "from": "tet",
+                "to": "meth",
+                "label": "loss leads to",
+                "type": "leads"
+              },
+              {
+                "from": "meth",
+                "to": "diff",
+                "label": "contributes to",
+                "type": "leads"
+              }
             ]
           },
-          "cite": [7]
+          "cite": [
+            7
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a leukaemia acquires an IDH1 mutation. What happens to TET enzymes and DNA methylation?",
+            "options": [
+              "TET is activated and methylation falls",
+              "2-HG inhibits TET, so DNA methylation rises and differentiation is impaired",
+              "Nothing changes",
+              "IDH1 directly methylates DNA"
+            ],
+            "answer": 1,
+            "explanation": "Mutant IDH makes 2-HG, which inhibits TET demethylases; methylation increases and cells fail to differentiate.",
+            "cite": [
+              7
+            ]
+          }
         },
         {
           "type": "pharma",
-          "md": "Some tumours depend on an epigenetic enzyme. Over 90% of epithelioid sarcomas have lost **INI1 (SMARCB1)**, creating dependence on **EZH2**. The oral selective EZH2 inhibitor **tazemetostat** gave objective responses in **15%** of 62 patients in a phase 2 study (Gounder et al., 2020), and on **23 January 2020** the US FDA granted it **accelerated approval** for advanced epithelioid sarcoma.",
-          "cite": [9, 8]
+          "md": "Some tumours depend on an epigenetic enzyme. Over 90% of epithelioid sarcomas have lost **INI1 (SMARCB1)**, creating dependence on **EZH2**. The oral selective EZH2 inhibitor **tazemetostat** gave objective responses in **15%** of 62 patients in a phase 2 study, and on **23 January 2020** the US FDA granted it **accelerated approval** for advanced epithelioid sarcoma.",
+          "cite": [
+            9,
+            8
+          ]
         },
         {
           "type": "keyfact",
           "md": "Recurrently mutated epigenetic regulators: **DNMT3A** (~22% of de novo AML), **TET2** (~15% of myeloid cancers), **IDH1/2** (make 2HG → hypermethylation), **EZH2 Y641** (GCB-DLBCL, follicular lymphoma).",
-          "cite": [4, 5, 7, 6]
+          "cite": [
+            4,
+            5,
+            7,
+            6
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "tf",
-            "q": "In Figueroa et al. (2010), IDH1/2 mutations and TET2 mutations usually occurred together in the same AML patients.",
+            "q": "In AML, IDH1/2 mutations and TET2 mutations usually occur together in the same patients.",
             "answer": false,
             "explanation": "They were **mutually exclusive** – consistent with acting in the same pathway, since mutant IDH impairs TET2 function.",
-            "cite": [7]
+            "cite": [
+              7
+            ]
           }
         }
       ]
@@ -140,13 +258,19 @@
       "blocks": [
         {
           "type": "text",
-          "md": "The **cancer stem cell (CSC) hypothesis** proposes that tumour growth, like healthy tissue renewal, is fuelled by a **small number of dedicated stem cells** (Batlle & Clevers, 2017). Bonnet and Dick (1997) found that the cell able to start human AML in immunodeficient mice was exclusively **CD34++CD38−**, could self-renew and differentiated into leukaemic blasts – so the leukaemia was organised as a **hierarchy**.",
-          "cite": [12, 10]
+          "md": "The **cancer stem cell (CSC) hypothesis** proposes that tumour growth, like healthy tissue renewal, is fuelled by a **small number of dedicated stem cells**. A 1997 study found that the cell able to start human AML in immunodeficient mice was exclusively **CD34++CD38−**, could self-renew and differentiated into leukaemic blasts – so the leukaemia was organised as a **hierarchy**.",
+          "cite": [
+            12,
+            10
+          ]
         },
         {
           "type": "text",
-          "md": "Al-Hajj et al. (2003) extended this to a solid tumour: in breast cancer, as few as **100 CD44+CD24−/low Lineage−** cells formed tumours in mice, while tens of thousands of other cancer cells failed. But the result depends on the assay. Quintana et al. (2008) used more highly immunodeficient mice and found that about **25%** of unselected melanoma cells could form tumours – so in melanoma, tumorigenic cells are **common**, not rare.",
-          "cite": [11, 13]
+          "md": "A 2003 study extended this to a solid tumour: in breast cancer, as few as **100 CD44+CD24−/low Lineage−** cells formed tumours in mice, while tens of thousands of other cancer cells failed. But the result depends on the assay. A 2008 study used more highly immunodeficient mice and found that about **25%** of unselected melanoma cells could form tumours – so in melanoma, tumorigenic cells are **common**, not rare.",
+          "cite": [
+            11,
+            13
+          ]
         },
         {
           "type": "visual",
@@ -154,29 +278,57 @@
             "kind": "timeline",
             "title": "The cancer stem cell debate",
             "events": [
-              { "year": "1997", "label": "Leukaemic stem cells", "detail": "Bonnet & Dick: CD34++CD38− cells initiate human AML in NOD/SCID mice." },
-              { "year": "2003", "label": "Breast CSCs", "detail": "Al-Hajj et al.: 100 CD44+CD24−/low cells form tumours." },
-              { "year": "2008", "label": "Not always rare", "detail": "Quintana et al.: ~25% of melanoma cells form tumours in more permissive mice." },
-              { "year": "2017", "label": "CSCs revisited", "detail": "Batlle & Clevers: lineage tracing reveals CSC plasticity; expectations more realistic." }
+              {
+                "year": "1997",
+                "label": "Leukaemic stem cells",
+                "detail": "Bonnet & Dick: CD34++CD38− cells initiate human AML in NOD/SCID mice."
+              },
+              {
+                "year": "2003",
+                "label": "Breast CSCs",
+                "detail": "Al-Hajj et al.: 100 CD44+CD24−/low cells form tumours."
+              },
+              {
+                "year": "2008",
+                "label": "Not always rare",
+                "detail": "Quintana et al.: ~25% of melanoma cells form tumours in more permissive mice."
+              },
+              {
+                "year": "2017",
+                "label": "CSCs revisited",
+                "detail": "Batlle & Clevers: lineage tracing reveals CSC plasticity; expectations more realistic."
+              }
             ]
           },
-          "cite": [10, 11, 13, 12]
+          "cite": [
+            10,
+            11,
+            13,
+            12
+          ]
         },
         {
           "type": "text",
-          "md": "The current view is more nuanced. Batlle and Clevers (2017) report that many tumours do harbour CSCs in dedicated **niches**, but lineage-tracing and cell-ablation studies reveal **plasticity, quiescence and renewal** behaviours that make CSCs harder to identify and eradicate than first hoped. Whether a CSC hierarchy exists – and how rigid it is – varies by cancer type and is still debated.",
-          "cite": [12, 13]
+          "md": "The current view is more nuanced. A 2017 study report that many tumours do harbour CSCs in dedicated **niches**, but lineage-tracing and cell-ablation studies reveal **plasticity, quiescence and renewal** behaviours that make CSCs harder to identify and eradicate than first hoped. Whether a CSC hierarchy exists – and how rigid it is – varies by cancer type and is still debated.",
+          "cite": [
+            12,
+            13
+          ]
         },
         {
           "type": "keyfact",
-          "md": "The **CSC hypothesis** is well supported in AML (Bonnet & Dick 1997) but **not universal**: in melanoma ~25% of cells can form tumours (Quintana 2008). CSC frequency depends on the tumour and the assay.",
-          "cite": [10, 13, 12]
+          "md": "The **CSC hypothesis** is well supported in AML but **not universal**: in melanoma ~25% of cells can form tumours. CSC frequency depends on the tumour and the assay.",
+          "cite": [
+            10,
+            13,
+            12
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
-            "q": "Why did Quintana et al. (2008) detect far more tumorigenic melanoma cells than earlier studies?",
+            "q": "Why did a 2008 melanoma study detect far more tumour-forming cells than earlier studies, and what does that imply for the cancer stem-cell model?",
             "options": [
               "They used cells from cell lines only",
               "They used more highly immunocompromised mice and modified assay conditions",
@@ -184,8 +336,10 @@
               "They treated cells with decitabine"
             ],
             "answer": 1,
-            "explanation": "Using NOD/SCID Il2rg−/− mice and modified xenotransplantation increased detection by orders of magnitude; ~25% of unselected cells formed tumours.",
-            "cite": [13]
+            "explanation": "Using more immunocompromised NOD/SCID Il2rg−/− mice and modified xenotransplantation increased detection by orders of magnitude; about 25% of unselected cells formed tumours. So how rare 'cancer stem cells' appear depends partly on the assay.",
+            "cite": [
+              13
+            ]
           }
         }
       ]
@@ -197,12 +351,16 @@
         {
           "type": "text",
           "md": "In 2022 Hanahan proposed **phenotypic plasticity and disrupted differentiation** as a new hallmark capability of cancer, and **non-mutational epigenetic reprogramming** as an enabling characteristic. In other words, cancer cells can change identity – de-differentiate, block differentiation or trans-differentiate into another lineage – without needing new mutations.",
-          "cite": [14]
+          "cite": [
+            14
+          ]
         },
         {
           "type": "text",
-          "md": "A dramatic clinical example is **lineage switching** under drug pressure. Sequist et al. (2011) biopsied 37 EGFR-mutant non-small cell lung cancers (NSCLC) that had become resistant to EGFR inhibitors. All kept their original EGFR mutation, but **five (14%) had transformed into small cell lung cancer (SCLC)** and responded to standard SCLC treatment; others underwent **epithelial-to-mesenchymal transition**. Some genetic resistance mechanisms were lost when drug pressure was removed.",
-          "cite": [15]
+          "md": "A dramatic clinical example is **lineage switching** under drug pressure. A 2011 study biopsied 37 EGFR-mutant non-small cell lung cancers (NSCLC) that had become resistant to EGFR inhibitors. All kept their original EGFR mutation, but **five (14%) had transformed into small cell lung cancer (SCLC)** and responded to standard SCLC treatment; others underwent **epithelial-to-mesenchymal transition**. Some genetic resistance mechanisms were lost when drug pressure was removed.",
+          "cite": [
+            15
+          ]
         },
         {
           "type": "visual",
@@ -210,33 +368,63 @@
             "kind": "steps",
             "title": "Lineage switching as drug resistance (EGFR-mutant lung cancer)",
             "steps": [
-              { "label": "EGFR-mutant NSCLC", "detail": "Tumour depends on mutant EGFR and responds to EGFR inhibitors." },
-              { "label": "Drug pressure", "detail": "EGFR inhibitor treatment selects for resistant cells." },
-              { "label": "Resistance emerges", "detail": "Some via T790M or MET amplification; others via EMT." },
-              { "label": "Histological transformation", "detail": "14% of resistant biopsies had become small cell lung cancer while keeping the EGFR mutation." },
-              { "label": "Treatment change", "detail": "Transformed tumours responded to standard SCLC therapy – re-biopsy changes management." }
+              {
+                "label": "EGFR-mutant NSCLC",
+                "detail": "Tumour depends on mutant EGFR and responds to EGFR inhibitors."
+              },
+              {
+                "label": "Drug pressure",
+                "detail": "EGFR inhibitor treatment selects for resistant cells."
+              },
+              {
+                "label": "Resistance emerges",
+                "detail": "Some via T790M or MET amplification; others via EMT."
+              },
+              {
+                "label": "Histological transformation",
+                "detail": "14% of resistant biopsies had become small cell lung cancer while keeping the EGFR mutation."
+              },
+              {
+                "label": "Treatment change",
+                "detail": "Transformed tumours responded to standard SCLC therapy – re-biopsy changes management."
+              }
             ]
           },
-          "cite": [15]
+          "cite": [
+            15
+          ]
         },
         {
           "type": "pharma",
           "md": "Plasticity means a targeted drug can lose its target without any new mutation in it. Sequist et al. stress the importance of **repeatedly assessing cancers** (re-biopsy) throughout the disease. Hanahan's framework suggests a drug-discovery agenda aimed at the **epigenetic reprogramming** that enables these state changes.",
-          "cite": [15, 14]
+          "cite": [
+            15,
+            14
+          ]
         },
         {
           "type": "keyfact",
-          "md": "**Phenotypic plasticity** is now considered a cancer hallmark (Hanahan 2022). Example: **14%** of EGFR-inhibitor-resistant NSCLC biopsies had transformed to **SCLC** (Sequist 2011).",
-          "cite": [14, 15]
+          "md": "**Phenotypic plasticity** is now considered a cancer hallmark. Example: **14%** of EGFR-inhibitor-resistant NSCLC biopsies had transformed to **SCLC**.",
+          "cite": [
+            14,
+            15
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "cloze",
-            "q": "In Sequist et al. (2011), five resistant EGFR-mutant lung adenocarcinomas had transformed into ___ lung cancer.",
-            "accept": ["small cell", "small-cell", "SCLC", "small cell lung cancer"],
+            "q": "Some EGFR-mutant lung adenocarcinomas that become resistant to EGFR inhibitors transform into ___ lung cancer, which changes their treatment.",
+            "accept": [
+              "small cell",
+              "small-cell",
+              "SCLC",
+              "small cell lung cancer"
+            ],
             "explanation": "Five resistant tumours (14%) transformed from NSCLC into SCLC and were sensitive to standard SCLC treatments.",
-            "cite": [15]
+            "cite": [
+              15
+            ]
           }
         }
       ]
@@ -247,17 +435,34 @@
       "type": "match",
       "q": "Match each epigenetic regulator to its finding.",
       "pairs": [
-        ["DNMT3A", "Mutated in 22.1% of de novo AML, often at R882"],
-        ["TET2", "Mutated in about 15% of myeloid cancers"],
-        ["IDH1/2", "Mutant enzyme makes 2HG and causes hypermethylation"],
-        ["EZH2", "Tyr641 mutations in germinal-centre lymphomas"]
+        [
+          "DNMT3A",
+          "Mutated in 22.1% of de novo AML, often at R882"
+        ],
+        [
+          "TET2",
+          "Mutated in about 15% of myeloid cancers"
+        ],
+        [
+          "IDH1/2",
+          "Mutant enzyme makes 2HG and causes hypermethylation"
+        ],
+        [
+          "EZH2",
+          "Tyr641 mutations in germinal-centre lymphomas"
+        ]
       ],
       "explanation": "Ley 2010; Delhommeau 2009; Figueroa 2010; Morin 2010.",
-      "cite": [4, 5, 7, 6]
+      "cite": [
+        4,
+        5,
+        7,
+        6
+      ]
     },
     {
       "type": "mcq",
-      "q": "In Herman et al. (1998), what happened when MSI colorectal cancer cell lines with MLH1 hypermethylation were treated with 5-aza-2'-deoxycytidine?",
+      "q": "Mismatch-repair-deficient colorectal cancer cells whose MLH1 promoter is silenced by methylation are treated with the demethylating drug 5-aza-2'-deoxycytidine. What happens?",
       "options": [
         "MLH1 was deleted",
         "MLH1 protein was re-expressed and mismatch-repair capacity restored",
@@ -266,30 +471,54 @@
       ],
       "answer": 1,
       "explanation": "Reversal of methylation resulted in re-expression of MLH1 and restoration of mismatch-repair capacity.",
-      "cite": [3]
+      "cite": [
+        3
+      ]
     },
     {
       "type": "tf",
-      "q": "Feinberg and Vogelstein (1983) found that genes in human cancers were often hypomethylated compared with matched normal tissue.",
+      "q": "Compared with matched normal tissue, cancer genomes often show widespread loss of DNA methylation (hypomethylation).",
       "answer": true,
       "explanation": "Substantial hypomethylation was found in four of five patients, progressive in one metastasis.",
-      "cite": [2]
+      "cite": [
+        2
+      ]
     },
     {
       "type": "multi",
       "q": "Which are FDA-approved epigenetic drugs mentioned in this module? (Select all that apply.)",
-      "options": ["Azacitidine", "Decitabine", "Tazemetostat", "Bevacizumab"],
-      "answers": [0, 1, 2],
+      "options": [
+        "Azacitidine",
+        "Decitabine",
+        "Tazemetostat",
+        "Bevacizumab"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Azacitidine and decitabine (DNMT inhibitors, MDS) per Baylin & Jones 2011; tazemetostat (EZH2 inhibitor) accelerated approval 2020 per FDA. Bevacizumab is anti-VEGF.",
-      "cite": [1, 8, 9]
+      "cite": [
+        1,
+        8,
+        9
+      ]
     },
     {
       "type": "mcq",
-      "q": "Bonnet and Dick (1997) found that the cells able to initiate human AML in NOD/SCID mice were…",
-      "options": ["CD34++CD38−", "CD44+CD24−/low", "All leukaemic blasts equally", "CD38++CD34−"],
+      "q": "When human AML cells were sorted and transplanted into immunodeficient mice, only CD34++CD38− cells could initiate leukaemia. What does this support?",
+      "options": [
+        "A hierarchy in which a rare CD34++CD38− subpopulation (leukaemia stem cells) sustains the disease",
+        "Every leukaemic blast is equally able to start the disease",
+        "AML is not clonal",
+        "CD44+CD24− is the AML stem-cell marker"
+      ],
       "answer": 0,
-      "explanation": "SCID leukaemia-initiating cells were exclusively CD34++CD38−, similar to normal primitive cells.",
-      "cite": [10]
+      "explanation": "Leukaemia-initiating cells were exclusively CD34++CD38−, like primitive normal haematopoietic cells. This was key evidence for the cancer stem-cell hierarchy model in AML.",
+      "cite": [
+        10
+      ]
     },
     {
       "type": "mcq",
@@ -302,14 +531,21 @@
       ],
       "answer": 2,
       "explanation": "Quintana et al. found ~25% of unselected melanoma cells formed tumours in more permissive mice.",
-      "cite": [13]
+      "cite": [
+        13
+      ]
     },
     {
       "type": "cloze",
       "q": "EZH2 trimethylates lysine 27 of histone H3, a mark written as ___.",
-      "accept": ["H3K27me3", "H3K27me"],
-      "explanation": "Morin et al. (2010): EZH2 trimethylates Lys27 of histone H3 (H3K27).",
-      "cite": [6]
+      "accept": [
+        "H3K27me3",
+        "H3K27me"
+      ],
+      "explanation": "A 2010 study: EZH2 trimethylates Lys27 of histone H3 (H3K27).",
+      "cite": [
+        6
+      ]
     },
     {
       "type": "order",
@@ -321,19 +557,23 @@
         "DNA becomes hypermethylated",
         "Haematopoietic differentiation is impaired"
       ],
-      "explanation": "Figueroa et al. (2010).",
-      "cite": [7]
+      "explanation": "A 2010 study.",
+      "cite": [
+        7
+      ]
     },
     {
       "type": "tf",
-      "q": "Hanahan (2022) proposed phenotypic plasticity and disrupted differentiation as a new hallmark capability.",
+      "q": "Phenotypic plasticity and disrupted differentiation have been proposed as a hallmark capability of cancer.",
       "answer": true,
       "explanation": "Hanahan raised plasticity as a discrete hallmark and non-mutational epigenetic reprogramming as an enabling characteristic.",
-      "cite": [14]
+      "cite": [
+        14
+      ]
     },
     {
       "type": "mcq",
-      "q": "What practical lesson does Sequist et al. (2011) draw for managing EGFR-mutant lung cancer?",
+      "q": "EGFR-mutant lung cancers that become resistant to EGFR inhibitors can keep the EGFR mutation yet change histology, for example to small-cell lung cancer. What practical lesson follows?",
       "options": [
         "Never re-biopsy resistant tumours",
         "Repeatedly assess cancers throughout the disease, because resistance can change histology",
@@ -342,34 +582,193 @@
       ],
       "answer": 1,
       "explanation": "All resistant tumours kept their EGFR mutation; some transformed to SCLC; the authors underscore repeated assessment.",
-      "cite": [15]
+      "cite": [
+        15
+      ]
     }
   ],
   "flashcards": [
-    { "front": "CpG island", "back": "CpG-rich promoter region, normally unmethylated; hypermethylated and silenced in cancer.", "cite": [1] },
-    { "front": "MLH1 hypermethylation", "back": "Main cause of MSI in sporadic colorectal cancer; reversible with 5-aza-2'-deoxycytidine in cell lines.", "cite": [3] },
-    { "front": "Global hypomethylation", "back": "Widespread loss of DNA methylation in cancer genomes (Feinberg & Vogelstein 1983).", "cite": [2, 1] },
-    { "front": "DNMT3A", "back": "DNA methyltransferase mutated in ~22% of de novo AML (hotspot R882); poor prognosis.", "cite": [4] },
-    { "front": "TET2", "back": "Methylation-removal pathway enzyme; mutated in ~15% of myeloid cancers, already in stem cells.", "cite": [5] },
-    { "front": "EZH2", "back": "H3K27 methyltransferase; Y641 mutations in GCB-DLBCL/FL; inhibited by tazemetostat.", "cite": [6, 9] },
-    { "front": "Cancer stem cell hypothesis", "back": "Tumours are fuelled by a small population of self-renewing stem cells; strong in AML, not universal.", "cite": [12, 10, 13] },
-    { "front": "Lineage switching", "back": "Cancer changes cell identity under therapy, e.g. EGFR-mutant NSCLC → SCLC (14% in Sequist 2011).", "cite": [15] }
+    {
+      "front": "CpG island",
+      "back": "CpG-rich promoter region, normally unmethylated; hypermethylated and silenced in cancer.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "MLH1 hypermethylation",
+      "back": "Main cause of MSI in sporadic colorectal cancer; reversible with 5-aza-2'-deoxycytidine in cell lines.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Global hypomethylation",
+      "back": "Widespread loss of DNA methylation in cancer genomes.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "front": "DNMT3A",
+      "back": "DNA methyltransferase mutated in ~22% of de novo AML (hotspot R882); poor prognosis.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "TET2",
+      "back": "Methylation-removal pathway enzyme; mutated in ~15% of myeloid cancers, already in stem cells.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "EZH2",
+      "back": "H3K27 methyltransferase; Y641 mutations in GCB-DLBCL/FL; inhibited by tazemetostat.",
+      "cite": [
+        6,
+        9
+      ]
+    },
+    {
+      "front": "Cancer stem cell hypothesis",
+      "back": "Tumours are fuelled by a small population of self-renewing stem cells; strong in AML, not universal.",
+      "cite": [
+        12,
+        10,
+        13
+      ]
+    },
+    {
+      "front": "Lineage switching",
+      "back": "Cancer changes cell identity under therapy, e.g. EGFR-mutant NSCLC → SCLC (14% in Sequist 2011).",
+      "cite": [
+        15
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Baylin SB, Jones PA. (2011). A decade of exploring the cancer epigenome – biological and translational implications. Nat Rev Cancer 11(10):726-734.", "url": "https://doi.org/10.1038/nrc3130", "doi": "10.1038/nrc3130", "pmid": "21941284", "type": "review" },
-    { "id": 2, "citation": "Feinberg AP, Vogelstein B. (1983). Hypomethylation distinguishes genes of some human cancers from their normal counterparts. Nature 301(5895):89-92.", "url": "https://doi.org/10.1038/301089a0", "doi": "10.1038/301089a0", "pmid": "6185846", "type": "primary" },
-    { "id": 3, "citation": "Herman JG, et al. (1998). Incidence and functional consequences of hMLH1 promoter hypermethylation in colorectal carcinoma. PNAS 95(12):6870-6875.", "url": "https://doi.org/10.1073/pnas.95.12.6870", "doi": "10.1073/pnas.95.12.6870", "pmid": "9618505", "type": "primary" },
-    { "id": 4, "citation": "Ley TJ, et al. (2010). DNMT3A mutations in acute myeloid leukemia. N Engl J Med 363(25):2424-2433.", "url": "https://doi.org/10.1056/NEJMoa1005143", "doi": "10.1056/NEJMoa1005143", "pmid": "21067377", "type": "primary" },
-    { "id": 5, "citation": "Delhommeau F, et al. (2009). Mutation in TET2 in myeloid cancers. N Engl J Med 360(22):2289-2301.", "url": "https://doi.org/10.1056/NEJMoa0810069", "doi": "10.1056/NEJMoa0810069", "pmid": "19474426", "type": "primary" },
-    { "id": 6, "citation": "Morin RD, et al. (2010). Somatic mutations altering EZH2 (Tyr641) in follicular and diffuse large B-cell lymphomas of germinal-center origin. Nat Genet 42(2):181-185.", "url": "https://doi.org/10.1038/ng.518", "doi": "10.1038/ng.518", "pmid": "20081860", "type": "primary" },
-    { "id": 7, "citation": "Figueroa ME, et al. (2010). Leukemic IDH1 and IDH2 mutations result in a hypermethylation phenotype, disrupt TET2 function, and impair hematopoietic differentiation. Cancer Cell 18(6):553-567.", "url": "https://doi.org/10.1016/j.ccr.2010.11.015", "doi": "10.1016/j.ccr.2010.11.015", "pmid": "21130701", "type": "primary" },
-    { "id": 8, "citation": "US Food and Drug Administration. (2020). FDA approves tazemetostat for advanced epithelioid sarcoma (accelerated approval, 23 January 2020).", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-tazemetostat-advanced-epithelioid-sarcoma", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 9, "citation": "Gounder M, et al. (2020). Tazemetostat in advanced epithelioid sarcoma with loss of INI1/SMARCB1: an international, open-label, phase 2 basket study. Lancet Oncol 21(11):1423-1432.", "url": "https://doi.org/10.1016/S1470-2045(20)30451-4", "doi": "10.1016/S1470-2045(20)30451-4", "pmid": "33035459", "type": "primary" },
-    { "id": 10, "citation": "Bonnet D, Dick JE. (1997). Human acute myeloid leukemia is organized as a hierarchy that originates from a primitive hematopoietic cell. Nat Med 3(7):730-737.", "url": "https://doi.org/10.1038/nm0797-730", "doi": "10.1038/nm0797-730", "pmid": "9212098", "type": "primary" },
-    { "id": 11, "citation": "Al-Hajj M, Wicha MS, Benito-Hernandez A, Morrison SJ, Clarke MF. (2003). Prospective identification of tumorigenic breast cancer cells. PNAS 100(7):3983-3988.", "url": "https://doi.org/10.1073/pnas.0530291100", "doi": "10.1073/pnas.0530291100", "pmid": "12629218", "type": "primary" },
-    { "id": 12, "citation": "Batlle E, Clevers H. (2017). Cancer stem cells revisited. Nat Med 23(10):1124-1134.", "url": "https://doi.org/10.1038/nm.4409", "doi": "10.1038/nm.4409", "pmid": "28985214", "type": "review" },
-    { "id": 13, "citation": "Quintana E, et al. (2008). Efficient tumour formation by single human melanoma cells. Nature 456(7222):593-598.", "url": "https://doi.org/10.1038/nature07567", "doi": "10.1038/nature07567", "pmid": "19052619", "type": "primary" },
-    { "id": 14, "citation": "Hanahan D. (2022). Hallmarks of Cancer: New Dimensions. Cancer Discov 12(1):31-46.", "url": "https://doi.org/10.1158/2159-8290.CD-21-1059", "doi": "10.1158/2159-8290.CD-21-1059", "pmid": "35022204", "type": "review" },
-    { "id": 15, "citation": "Sequist LV, et al. (2011). Genotypic and histological evolution of lung cancers acquiring resistance to EGFR inhibitors. Sci Transl Med 3(75):75ra26.", "url": "https://doi.org/10.1126/scitranslmed.3002003", "doi": "10.1126/scitranslmed.3002003", "pmid": "21430269", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "Baylin SB, Jones PA. (2011). A decade of exploring the cancer epigenome – biological and translational implications. Nat Rev Cancer 11(10):726-734.",
+      "url": "https://doi.org/10.1038/nrc3130",
+      "doi": "10.1038/nrc3130",
+      "pmid": "21941284",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Feinberg AP, Vogelstein B. (1983). Hypomethylation distinguishes genes of some human cancers from their normal counterparts. Nature 301(5895):89-92.",
+      "url": "https://doi.org/10.1038/301089a0",
+      "doi": "10.1038/301089a0",
+      "pmid": "6185846",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Herman JG, et al. (1998). Incidence and functional consequences of hMLH1 promoter hypermethylation in colorectal carcinoma. PNAS 95(12):6870-6875.",
+      "url": "https://doi.org/10.1073/pnas.95.12.6870",
+      "doi": "10.1073/pnas.95.12.6870",
+      "pmid": "9618505",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Ley TJ, et al. (2010). DNMT3A mutations in acute myeloid leukemia. N Engl J Med 363(25):2424-2433.",
+      "url": "https://doi.org/10.1056/NEJMoa1005143",
+      "doi": "10.1056/NEJMoa1005143",
+      "pmid": "21067377",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "Delhommeau F, et al. (2009). Mutation in TET2 in myeloid cancers. N Engl J Med 360(22):2289-2301.",
+      "url": "https://doi.org/10.1056/NEJMoa0810069",
+      "doi": "10.1056/NEJMoa0810069",
+      "pmid": "19474426",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Morin RD, et al. (2010). Somatic mutations altering EZH2 (Tyr641) in follicular and diffuse large B-cell lymphomas of germinal-center origin. Nat Genet 42(2):181-185.",
+      "url": "https://doi.org/10.1038/ng.518",
+      "doi": "10.1038/ng.518",
+      "pmid": "20081860",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Figueroa ME, et al. (2010). Leukemic IDH1 and IDH2 mutations result in a hypermethylation phenotype, disrupt TET2 function, and impair hematopoietic differentiation. Cancer Cell 18(6):553-567.",
+      "url": "https://doi.org/10.1016/j.ccr.2010.11.015",
+      "doi": "10.1016/j.ccr.2010.11.015",
+      "pmid": "21130701",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "US Food and Drug Administration. (2020). FDA approves tazemetostat for advanced epithelioid sarcoma (accelerated approval, 23 January 2020).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-tazemetostat-advanced-epithelioid-sarcoma",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 9,
+      "citation": "Gounder M, et al. (2020). Tazemetostat in advanced epithelioid sarcoma with loss of INI1/SMARCB1: an international, open-label, phase 2 basket study. Lancet Oncol 21(11):1423-1432.",
+      "url": "https://doi.org/10.1016/S1470-2045(20)30451-4",
+      "doi": "10.1016/S1470-2045(20)30451-4",
+      "pmid": "33035459",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Bonnet D, Dick JE. (1997). Human acute myeloid leukemia is organized as a hierarchy that originates from a primitive hematopoietic cell. Nat Med 3(7):730-737.",
+      "url": "https://doi.org/10.1038/nm0797-730",
+      "doi": "10.1038/nm0797-730",
+      "pmid": "9212098",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Al-Hajj M, Wicha MS, Benito-Hernandez A, Morrison SJ, Clarke MF. (2003). Prospective identification of tumorigenic breast cancer cells. PNAS 100(7):3983-3988.",
+      "url": "https://doi.org/10.1073/pnas.0530291100",
+      "doi": "10.1073/pnas.0530291100",
+      "pmid": "12629218",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Batlle E, Clevers H. (2017). Cancer stem cells revisited. Nat Med 23(10):1124-1134.",
+      "url": "https://doi.org/10.1038/nm.4409",
+      "doi": "10.1038/nm.4409",
+      "pmid": "28985214",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Quintana E, et al. (2008). Efficient tumour formation by single human melanoma cells. Nature 456(7222):593-598.",
+      "url": "https://doi.org/10.1038/nature07567",
+      "doi": "10.1038/nature07567",
+      "pmid": "19052619",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Hanahan D. (2022). Hallmarks of Cancer: New Dimensions. Cancer Discov 12(1):31-46.",
+      "url": "https://doi.org/10.1158/2159-8290.CD-21-1059",
+      "doi": "10.1158/2159-8290.CD-21-1059",
+      "pmid": "35022204",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Sequist LV, et al. (2011). Genotypic and histological evolution of lung cancers acquiring resistance to EGFR inhibitors. Sci Transl Med 3(75):75ra26.",
+      "url": "https://doi.org/10.1126/scitranslmed.3002003",
+      "doi": "10.1126/scitranslmed.3002003",
+      "pmid": "21430269",
+      "type": "primary"
+    }
   ]
 }

@@ -33,7 +33,7 @@
       const list = h('div', { class: 'options', role: multi ? 'group' : 'radiogroup', 'aria-labelledby': id + '-p' });
       const inputs = opts2.map((txt, i) => {
         const inp = h('input', { type: multi ? 'checkbox' : 'radio', name: id, value: String(i), class: 'opt-input', id: id + '-o' + i });
-        const lab = h('label', { class: 'option', for: id + '-o' + i }, inp, h('span', { class: 'opt-key', 'aria-hidden': 'true' }, String.fromCharCode(65 + i)), md(txt, { inline: true, cls: 'opt-text' }));
+        const lab = h('label', { class: 'option', for: id + '-o' + i }, inp, h('span', { class: 'opt-key', 'aria-hidden': 'true' }, String(i + 1)), md(txt, { inline: true, cls: 'opt-text' }));
         inp.addEventListener('change', () => setReady(inputs.some((x) => x.checked)));
         list.appendChild(lab);
         return inp;
@@ -228,6 +228,7 @@
         h('div', { class: 'fb-title' }, h('span', { 'aria-hidden': 'true' }, res.correct ? '✓ ' : '✗ '), res.correct ? pick(['Correct!', 'Nice!', 'Spot on!', 'Exactly right!']) : 'Not quite.'),
         !res.correct && q.type !== 'cloze' ? h('p', { class: 'fb-answer' }, h('strong', null, 'Answer: '), md(L.correctAnswerText(q), { inline: true })) : null,
         h('div', { class: 'fb-expl' }, md(q.explanation || ''), citeChips(q.cite, o.sources))));
+      if (CBQ.sfx) CBQ.sfx(res.correct ? 'correct' : 'wrong');
       if (o.onResult) o.onResult(res, response);
     });
 

@@ -263,7 +263,23 @@
           "cite": [
             3,
             4
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a protein is digested in the stomach. Which reaction breaks its peptide bonds?",
+            "options": [
+              "Dehydration synthesis, releasing water",
+              "Hydrolysis, adding water",
+              "Ionisation",
+              "Hydrogen bonding"
+            ],
+            "answer": 1,
+            "explanation": "Polymers are built by dehydration synthesis (water released) and broken by hydrolysis (water added).",
+            "cite": [
+              3,
+              4
+            ]
+          }
         },
         {
           "type": "text",
@@ -528,10 +544,10 @@
   ],
   "flashcards": [
     {
-      "front": "Four most abundant elements in the human body",
-      "back": "O (~65%), C (~18%), H (~10%), N (~3%)",
+      "front": "Why does a one-unit drop in pH matter so much?",
+      "back": "pH is logarithmic: one unit lower means 10 times more H⁺.",
       "cite": [
-        1
+        2
       ]
     },
     {

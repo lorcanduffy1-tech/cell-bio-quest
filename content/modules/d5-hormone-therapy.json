@@ -140,7 +140,24 @@
             6,
             13,
             2
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a postmenopausal woman takes an aromatase inhibitor. Which step in the flow is cut?",
+            "options": [
+              "The pituitary signal to the ovaries",
+              "Synthesis of oestrogen",
+              "The receptor itself",
+              "Gene transcription directly"
+            ],
+            "answer": 1,
+            "explanation": "Aromatase inhibitors block hormone synthesis; GnRH drugs act on the brain–gonad axis and SERMs/SERDs act at the receptor.",
+            "cite": [
+              6,
+              13,
+              2
+            ]
+          }
         },
         {
           "type": "keyfact",
@@ -491,7 +508,7 @@
     },
     {
       "type": "mcq",
-      "q": "In the 2011 EBCTCG meta-analysis, which factor most importantly predicted the proportional benefit of tamoxifen?",
+      "q": "Which tumour feature best predicts whether adjuvant tamoxifen will reduce breast cancer recurrence?",
       "options": [
         "Age",
         "Nodal status",
@@ -683,10 +700,12 @@
       ]
     },
     {
-      "front": "Huggins",
-      "back": "1966 Nobel Prize for hormonal treatment of prostatic cancer.",
+      "front": "Why does lowering androgens control many prostate cancers?",
+      "back": "Most prostate cancers need androgens to grow, so lowering testosterone (surgically or medically) is the basis of androgen deprivation therapy. Huggins' work on hormonal treatment of prostatic cancer won the 1966 Nobel Prize.",
       "cite": [
-        12
+        12,
+        13,
+        20
       ]
     }
   ],

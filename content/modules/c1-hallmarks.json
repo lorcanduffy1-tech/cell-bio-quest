@@ -14,105 +14,674 @@
       "id": "l1",
       "title": "What counts as cancer?",
       "blocks": [
-        { "type": "text", "md": "The US National Cancer Institute (NCI) defines cancer as *a disease in which some of the body's cells grow uncontrollably and spread to other parts of the body*. It is not one disease: NCI notes there are **more than 100 types** of cancer. The spread of cancer cells to other parts of the body is called **metastasis**, and it is the feature that makes cancer so dangerous.", "cite": [1] },
-        { "type": "text", "md": "A **tumour** is a lump of abnormal cells, but not every tumour is cancer. **Benign** tumours do not spread into, or invade, nearby tissues. **Malignant** tumours (cancers) can invade surrounding tissue and can metastasise. In the clinic, that distinction between 'stays put' and 'invades and spreads' is what separates a nuisance from a life-threatening disease.", "cite": [1] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Main classes of cancer by the tissue they start in", "columns": ["Class", "Where it begins", "Note"], "rows": [
-          ["Carcinoma", "Epithelial cells (linings and surfaces of organs)", "The most common type of cancer"],
-          ["Sarcoma", "Bone and soft tissues", "e.g. muscle, fat, blood vessels"],
-          ["Leukaemia", "Blood-forming tissue of the bone marrow", "Does not form a solid tumour"],
-          ["Lymphoma", "Lymphocytes (T cells or B cells)", "A cancer of immune cells"]
-        ] }, "cite": [1] },
-        { "type": "keyfact", "md": "**Benign** tumours do not invade nearby tissue; **malignant** tumours (cancers) can invade and **metastasise**. Carcinomas, which start in epithelial cells, are the most common type of cancer.", "cite": [1] },
-        { "type": "check", "question": { "type": "match", "q": "Match each cancer class to where it begins.", "pairs": [["Carcinoma", "Epithelial cells"], ["Sarcoma", "Bone and soft tissue"], ["Leukaemia", "Blood-forming tissue of the bone marrow"], ["Lymphoma", "T or B lymphocytes"]], "explanation": "These are NCI's tissue-of-origin classes. The tissue of origin still shapes diagnosis and many treatment choices.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "The US National Cancer Institute (NCI) defines cancer as *a disease in which some of the body's cells grow uncontrollably and spread to other parts of the body*. It is not one disease: NCI notes there are **more than 100 types** of cancer. The spread of cancer cells to other parts of the body is called **metastasis**, and it is the feature that makes cancer so dangerous.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **tumour** is a lump of abnormal cells, but not every tumour is cancer. **Benign** tumours do not spread into, or invade, nearby tissues. **Malignant** tumours (cancers) can invade surrounding tissue and can metastasise. In the clinic, that distinction between 'stays put' and 'invades and spreads' is what separates a nuisance from a life-threatening disease.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Main classes of cancer by the tissue they start in",
+            "columns": [
+              "Class",
+              "Where it begins",
+              "Note"
+            ],
+            "rows": [
+              [
+                "Carcinoma",
+                "Epithelial cells (linings and surfaces of organs)",
+                "The most common type of cancer"
+              ],
+              [
+                "Sarcoma",
+                "Bone and soft tissues",
+                "e.g. muscle, fat, blood vessels"
+              ],
+              [
+                "Leukaemia",
+                "Blood-forming tissue of the bone marrow",
+                "Does not form a solid tumour"
+              ],
+              [
+                "Lymphoma",
+                "Lymphocytes (T cells or B cells)",
+                "A cancer of immune cells"
+              ]
+            ]
+          },
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Benign** tumours do not invade nearby tissue; **malignant** tumours (cancers) can invade and **metastasise**. Carcinomas, which start in epithelial cells, are the most common type of cancer.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each cancer class to where it begins.",
+            "pairs": [
+              [
+                "Carcinoma",
+                "Epithelial cells"
+              ],
+              [
+                "Sarcoma",
+                "Bone and soft tissue"
+              ],
+              [
+                "Leukaemia",
+                "Blood-forming tissue of the bone marrow"
+              ],
+              [
+                "Lymphoma",
+                "T or B lymphocytes"
+              ]
+            ],
+            "explanation": "These are NCI's tissue-of-origin classes. The tissue of origin still shapes diagnosis and many treatment choices.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "One cell, many steps: clonal evolution",
       "blocks": [
-        { "type": "text", "md": "In 1976 Peter Nowell proposed that **most cancers arise from a single cell of origin**, and that tumours progress because the original clone acquires genetic variability, allowing **sequential selection of more aggressive sublines**. In other words, a tumour behaves like an evolving population under natural selection, with each new mutation tested by survival and growth.", "cite": [6] },
-        { "type": "text", "md": "A single mutation is rarely enough. Fearon and Vogelstein's 1990 *genetic model for colorectal tumorigenesis* described cancer as the end-point of a **stepwise accumulation** of genetic changes, in which benign growths progress towards carcinoma. Hanahan and Weinberg likewise describe the hallmark capabilities as being **acquired during the multistep development of human tumours**.", "cite": [7, 3] },
-        { "type": "text", "md": "Sequencing has since put numbers on this. A 2013 review estimated that about **140 genes** can drive tumorigenesis when altered by intragenic mutations, and that a typical tumour carries **two to eight driver gene mutations**; the rest are **passengers** that confer no growth advantage. A TCGA pan-cancer study of 12 tumour types similarly found most tumours had **two to six** mutations in significantly mutated genes.", "cite": [8, 9] },
-        { "type": "visual", "visual": { "kind": "steps", "title": "Clonal evolution of a tumour (Nowell's model)", "steps": [
-          { "label": "Single cell of origin", "detail": "Most neoplasms are proposed to arise from one cell." },
-          { "label": "Acquired genetic variability", "detail": "Tumour cells are more genetically unstable than normal cells, so variants keep arising." },
-          { "label": "Selection", "detail": "Variants that grow or survive better expand: sequential selection of more aggressive sublines." },
-          { "label": "Advanced, individual tumour", "detail": "Late-stage cancers are highly individual karyotypically and biologically." },
-          { "label": "Treatment pressure", "detail": "Therapy may be thwarted by emergence of a genetically variant, resistant subline." }
-        ] }, "cite": [6] },
-        { "type": "pharma", "md": "Why this matters for drugs: Nowell warned in 1976 that each patient's cancer may need individual therapy, and that even this may be thwarted by a **resistant subline**. That is exactly the problem of acquired drug resistance that modern targeted therapy and combination strategies try to outmanoeuvre.", "cite": [6] },
-        { "type": "keyfact", "md": "A typical tumour carries only about **2–8 driver mutations**; most other mutations are **passengers** with no selective advantage (Vogelstein et al., 2013).", "cite": [8] },
-        { "type": "check", "question": { "type": "mcq", "q": "A tumour genome contains 60 point mutations. Based on pan-cancer sequencing, which statement is most likely true?", "options": ["All 60 are needed for the cancer to grow", "A handful (roughly 2–8) are drivers; most are passengers", "None matter, because cancer is caused only by viruses", "Exactly one mutation drives the cancer"], "answer": 1, "explanation": "Vogelstein et al. (2013) estimated a typical tumour has two to eight driver gene mutations, with the remainder being passengers that confer no selective growth advantage.", "cite": [8] } }
+        {
+          "type": "text",
+          "md": "In 1976 Peter Nowell proposed that **most cancers arise from a single cell of origin**, and that tumours progress because the original clone acquires genetic variability, allowing **sequential selection of more aggressive sublines**. In other words, a tumour behaves like an evolving population under natural selection, with each new mutation tested by survival and growth.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A single mutation is rarely enough. Fearon and Vogelstein's 1990 *genetic model for colorectal tumorigenesis* described cancer as the end-point of a **stepwise accumulation** of genetic changes, in which benign growths progress towards carcinoma. Hanahan and Weinberg likewise describe the hallmark capabilities as being **acquired during the multistep development of human tumours**.",
+          "cite": [
+            7,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Sequencing has since put numbers on this. A 2013 review estimated that about **140 genes** can drive tumorigenesis when altered by intragenic mutations, and that a typical tumour carries **two to eight driver gene mutations**; the rest are **passengers** that confer no growth advantage. A TCGA pan-cancer study of 12 tumour types similarly found most tumours had **two to six** mutations in significantly mutated genes.",
+          "cite": [
+            8,
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Clonal evolution of a tumour (Nowell's model)",
+            "steps": [
+              {
+                "label": "Single cell of origin",
+                "detail": "Most neoplasms are proposed to arise from one cell."
+              },
+              {
+                "label": "Acquired genetic variability",
+                "detail": "Tumour cells are more genetically unstable than normal cells, so variants keep arising."
+              },
+              {
+                "label": "Selection",
+                "detail": "Variants that grow or survive better expand: sequential selection of more aggressive sublines."
+              },
+              {
+                "label": "Advanced, individual tumour",
+                "detail": "Late-stage cancers are highly individual karyotypically and biologically."
+              },
+              {
+                "label": "Treatment pressure",
+                "detail": "Therapy may be thwarted by emergence of a genetically variant, resistant subline."
+              }
+            ]
+          },
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: Nowell warned in 1976 that each patient's cancer may need individual therapy, and that even this may be thwarted by a **resistant subline**. That is exactly the problem of acquired drug resistance that modern targeted therapy and combination strategies try to outmanoeuvre.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "A typical tumour carries only about **2–8 driver mutations**; most other mutations are **passengers** with no selective advantage.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A tumour genome contains 60 point mutations. Based on pan-cancer sequencing, which statement is most likely true?",
+            "options": [
+              "All 60 are needed for the cancer to grow",
+              "A handful (roughly 2–8) are drivers; most are passengers",
+              "None matter, because cancer is caused only by viruses",
+              "Exactly one mutation drives the cancer"
+            ],
+            "answer": 1,
+            "explanation": "A 2013 study estimated a typical tumour has two to eight driver gene mutations, with the remainder being passengers that confer no selective growth advantage.",
+            "cite": [
+              8
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "The hallmarks of cancer",
       "blocks": [
-        { "type": "text", "md": "In 2000 Douglas Hanahan and Robert Weinberg proposed that the bewildering diversity of cancers could be organised by a small set of **acquired capabilities** – the *hallmarks of cancer*. Their 2011 update lists six core hallmarks: **sustaining proliferative signalling, evading growth suppressors, resisting cell death, enabling replicative immortality, inducing angiogenesis, and activating invasion and metastasis**.", "cite": [2, 3] },
-        { "type": "text", "md": "The 2011 paper added two **emerging hallmarks**: **reprogramming of energy metabolism** and **evading immune destruction**. It also named two **enabling characteristics** that help cells acquire hallmarks: **genome instability**, which generates genetic diversity, and **tumour-promoting inflammation**. Finally, it stressed that tumours contain recruited, ostensibly normal cells that form the **tumour microenvironment**.", "cite": [3] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "apoptosis", "caption": "Resisting cell death is one of the six core hallmarks: cancer cells disable the apoptosis machinery you met in the cell-death module." } },
-        { "type": "text", "md": "In 2022 Hanahan proposed **new dimensions**: **unlocking phenotypic plasticity** (disrupted differentiation) as a candidate hallmark, **nonmutational epigenetic reprogramming** and **polymorphic microbiomes** as enabling characteristics, and **senescent cells** as functionally important members of the tumour microenvironment. He describes the framework as a *heuristic tool* and the new dimensions as *provisional*.", "cite": [4] },
-        { "type": "visual", "visual": { "kind": "timeline", "title": "How the hallmarks framework grew", "events": [
-          { "year": "2000", "label": "The hallmarks of cancer", "detail": "Hanahan & Weinberg, Cell: the original organising framework." },
-          { "year": "2011", "label": "The next generation", "detail": "Six hallmarks + two emerging hallmarks (energy metabolism, immune evasion) + two enabling characteristics (genome instability, inflammation)." },
-          { "year": "2022", "label": "New dimensions", "detail": "Phenotypic plasticity; nonmutational epigenetic reprogramming; polymorphic microbiomes; senescent cells." }
-        ] }, "cite": [2, 3, 4] },
-        { "type": "pharma", "md": "Why this matters for drugs: Hanahan and Weinberg argued that recognising these shared capabilities would increasingly shape **new ways to treat cancer**. Each hallmark is essentially a menu of druggable processes, and the later modules (targeted therapy, anti-angiogenics, immunotherapy, metabolic drugs) map onto it.", "cite": [3] },
-        { "type": "keyfact", "md": "2011 hallmarks: 6 core + 2 emerging (metabolism, immune evasion); enabling characteristics: genome instability and inflammation. 2022 added phenotypic plasticity, epigenetic reprogramming, microbiomes and senescent cells.", "cite": [3, 4] },
-        { "type": "check", "question": { "type": "multi", "q": "Which were listed as 'emerging hallmarks' in Hanahan & Weinberg (2011)? Select all that apply.", "options": ["Reprogramming of energy metabolism", "Evading immune destruction", "Genome instability", "Inducing angiogenesis"], "answers": [0, 1], "explanation": "Genome instability is an *enabling characteristic*, and inducing angiogenesis is one of the six *core* hallmarks. The two emerging hallmarks were metabolic reprogramming and immune evasion.", "cite": [3] } }
+        {
+          "type": "text",
+          "md": "In 2000 Douglas Hanahan and Robert Weinberg proposed that the bewildering diversity of cancers could be organised by a small set of **acquired capabilities** – the *hallmarks of cancer*. Their 2011 update lists six core hallmarks: **sustaining proliferative signalling, evading growth suppressors, resisting cell death, enabling replicative immortality, inducing angiogenesis, and activating invasion and metastasis**.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The 2011 paper added two **emerging hallmarks**: **reprogramming of energy metabolism** and **evading immune destruction**. It also named two **enabling characteristics** that help cells acquire hallmarks: **genome instability**, which generates genetic diversity, and **tumour-promoting inflammation**. Finally, it stressed that tumours contain recruited, ostensibly normal cells that form the **tumour microenvironment**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "apoptosis",
+            "caption": "Resisting cell death is one of the six core hallmarks: cancer cells disable the apoptosis machinery you met in the cell-death module."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour cell over-expresses the anti-apoptotic protein BCL-2. What happens when its DNA is damaged?",
+            "options": [
+              "It dies faster",
+              "It is more likely to survive damage that would kill a normal cell",
+              "It stops dividing permanently",
+              "Nothing changes"
+            ],
+            "answer": 1,
+            "explanation": "Resisting cell death is a core hallmark: blocking the apoptosis machinery lets damaged cells survive and keep accumulating mutations.",
+            "cite": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "In 2022 Hanahan proposed **new dimensions**: **unlocking phenotypic plasticity** (disrupted differentiation) as a candidate hallmark, **nonmutational epigenetic reprogramming** and **polymorphic microbiomes** as enabling characteristics, and **senescent cells** as functionally important members of the tumour microenvironment. He describes the framework as a *heuristic tool* and the new dimensions as *provisional*.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "timeline",
+            "title": "How the hallmarks framework grew",
+            "events": [
+              {
+                "year": "2000",
+                "label": "The hallmarks of cancer",
+                "detail": "Hanahan & Weinberg, Cell: the original organising framework."
+              },
+              {
+                "year": "2011",
+                "label": "The next generation",
+                "detail": "Six hallmarks + two emerging hallmarks (energy metabolism, immune evasion) + two enabling characteristics (genome instability, inflammation)."
+              },
+              {
+                "year": "2022",
+                "label": "New dimensions",
+                "detail": "Phenotypic plasticity; nonmutational epigenetic reprogramming; polymorphic microbiomes; senescent cells."
+              }
+            ]
+          },
+          "cite": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: Hanahan and Weinberg argued that recognising these shared capabilities would increasingly shape **new ways to treat cancer**. Each hallmark is essentially a menu of druggable processes, and the later modules (targeted therapy, anti-angiogenics, immunotherapy, metabolic drugs) map onto it.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "2011 hallmarks: 6 core + 2 emerging (metabolism, immune evasion); enabling characteristics: genome instability and inflammation. 2022 added phenotypic plasticity, epigenetic reprogramming, microbiomes and senescent cells.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which were listed as 'emerging hallmarks' in Hanahan & Weinberg (2011)? Select all that apply.",
+            "options": [
+              "Reprogramming of energy metabolism",
+              "Evading immune destruction",
+              "Genome instability",
+              "Inducing angiogenesis"
+            ],
+            "answers": [
+              0,
+              1
+            ],
+            "explanation": "Genome instability is an *enabling characteristic*, and inducing angiogenesis is one of the six *core* hallmarks. The two emerging hallmarks were metabolic reprogramming and immune evasion.",
+            "cite": [
+              3
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "The global picture: GLOBOCAN 2022",
       "blocks": [
-        { "type": "text", "md": "The International Agency for Research on Cancer (IARC) produces the **GLOBOCAN** estimates. For **2022** there were close to **20 million new cancer cases** and **9.7 million cancer deaths** worldwide (both including non-melanoma skin cancers). Roughly **one in five** people develop cancer in their lifetime, and around one in nine men and one in 12 women die from it.", "cite": [5] },
-        { "type": "text", "md": "**Lung cancer** was the most frequently diagnosed cancer in 2022 – almost **2.5 million** new cases, or **12.4%** of all cancers – followed by female breast (11.6%), colorectum (9.6%), prostate (7.3%) and stomach (4.9%). Lung cancer was also the leading cause of cancer death, with about **1.8 million** deaths (18.7%), followed by colorectal (9.3%), liver (7.8%), female breast (6.9%) and stomach (6.8%) cancers.", "cite": [5] },
-        { "type": "visual", "visual": { "kind": "scale", "title": "Share of new cancer cases worldwide, 2022 (GLOBOCAN)", "unit": "% of all new cases", "log": false, "items": [
-          { "label": "Lung", "value": 12.4, "detail": "Almost 2.5 million new cases" },
-          { "label": "Female breast", "value": 11.6, "detail": "Most frequent cancer in women" },
-          { "label": "Colorectum", "value": 9.6, "detail": "Second leading cause of cancer death (9.3%)" },
-          { "label": "Prostate", "value": 7.3, "detail": "" },
-          { "label": "Stomach", "value": 4.9, "detail": "" }
-        ] }, "cite": [5] },
-        { "type": "text", "md": "Demographic projections suggest the number of new cases will reach **35 million by 2050**. The GLOBOCAN authors stress that prevention – targeting smoking, overweight and obesity, and infection – could avert millions of diagnoses. Incidence rates also vary four- to five-fold between world regions.", "cite": [5] },
-        { "type": "keyfact", "md": "GLOBOCAN 2022: ~**20 million** new cases and **9.7 million** deaths; lung cancer is #1 for both cases (12.4%) and deaths (18.7%); projected **35 million** new cases by 2050.", "cite": [5] },
-        { "type": "check", "question": { "type": "tf", "q": "According to GLOBOCAN 2022, breast cancer was the leading cause of cancer death worldwide.", "answer": false, "explanation": "Lung cancer was the leading cause of cancer death (about 1.8 million deaths, 18.7%). Female breast cancer accounted for 6.9% of cancer deaths, although it was the most frequent cancer in women.", "cite": [5] } }
+        {
+          "type": "text",
+          "md": "The International Agency for Research on Cancer (IARC) produces the **GLOBOCAN** estimates. For **2022** there were close to **20 million new cancer cases** and **9.7 million cancer deaths** worldwide (both including non-melanoma skin cancers). Roughly **one in five** people develop cancer in their lifetime, and around one in nine men and one in 12 women die from it.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Lung cancer** was the most frequently diagnosed cancer in 2022 – almost **2.5 million** new cases, or **12.4%** of all cancers – followed by female breast (11.6%), colorectum (9.6%), prostate (7.3%) and stomach (4.9%). Lung cancer was also the leading cause of cancer death, with about **1.8 million** deaths (18.7%), followed by colorectal (9.3%), liver (7.8%), female breast (6.9%) and stomach (6.8%) cancers.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Share of new cancer cases worldwide, 2022 (GLOBOCAN)",
+            "unit": "% of all new cases",
+            "log": false,
+            "items": [
+              {
+                "label": "Lung",
+                "value": 12.4,
+                "detail": "Almost 2.5 million new cases"
+              },
+              {
+                "label": "Female breast",
+                "value": 11.6,
+                "detail": "Most frequent cancer in women"
+              },
+              {
+                "label": "Colorectum",
+                "value": 9.6,
+                "detail": "Second leading cause of cancer death (9.3%)"
+              },
+              {
+                "label": "Prostate",
+                "value": 7.3,
+                "detail": ""
+              },
+              {
+                "label": "Stomach",
+                "value": 4.9,
+                "detail": ""
+              }
+            ]
+          },
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Demographic projections suggest the number of new cases will reach **35 million by 2050**. The GLOBOCAN authors stress that prevention – targeting smoking, overweight and obesity, and infection – could avert millions of diagnoses. Incidence rates also vary four- to five-fold between world regions.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "GLOBOCAN 2022: ~**20 million** new cases and **9.7 million** deaths; lung cancer is #1 for both cases (12.4%) and deaths (18.7%); projected **35 million** new cases by 2050.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "According to GLOBOCAN 2022, breast cancer was the leading cause of cancer death worldwide.",
+            "answer": false,
+            "explanation": "Lung cancer was the leading cause of cancer death (about 1.8 million deaths, 18.7%). Female breast cancer accounted for 6.9% of cancer deaths, although it was the most frequent cancer in women.",
+            "cite": [
+              5
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "What most clearly distinguishes a malignant tumour from a benign one?", "options": ["Its size", "Its ability to invade nearby tissue and spread", "Whether it is painful", "Whether it contains any mutations"], "answer": 1, "explanation": "NCI: benign tumours do not spread into or invade nearby tissues; malignant tumours can invade and metastasise.", "cite": [1] },
-    { "type": "cloze", "q": "The process by which cancer cells spread to other parts of the body is called ___.", "accept": ["metastasis", "metastasising", "metastasizing"], "explanation": "NCI defines metastasis as the spread of cancer cells to other parts of the body.", "cite": [1] },
-    { "type": "multi", "q": "Which of these are among the six core hallmarks in Hanahan & Weinberg (2011)? Select all that apply.", "options": ["Enabling replicative immortality", "Activating invasion and metastasis", "Tumour-promoting inflammation", "Sustaining proliferative signalling", "Polymorphic microbiomes"], "answers": [0, 1, 3], "explanation": "Inflammation is an enabling characteristic (2011); polymorphic microbiomes was proposed as an enabling characteristic in 2022.", "cite": [3, 4] },
-    { "type": "mcq", "q": "In Hanahan's 2022 update, which capability was proposed as a new candidate hallmark?", "options": ["Unlocking phenotypic plasticity", "Inducing angiogenesis", "Evading growth suppressors", "Resisting cell death"], "answer": 0, "explanation": "Hanahan (2022) raised phenotypic plasticity and disrupted differentiation as a discrete hallmark capability; the others were already core hallmarks.", "cite": [4] },
-    { "type": "tf", "q": "Hanahan & Weinberg describe genome instability as an enabling characteristic because it generates the genetic diversity that speeds the acquisition of hallmarks.", "answer": true, "explanation": "The 2011 abstract states that genome instability generates the genetic diversity that expedites hallmark acquisition.", "cite": [3] },
-    { "type": "order", "q": "Put Nowell's clonal evolution model in order.", "items": ["A single cell of origin becomes neoplastic", "The clone acquires genetic variability", "More aggressive sublines are selected", "An advanced, highly individual tumour emerges"], "explanation": "Nowell (1976) proposed single-cell origin, then acquired genetic instability, then sequential selection of aggressive sublines, giving individual late-stage cancers.", "cite": [6] },
-    { "type": "mcq", "q": "A drug developer finds that a mutation present in a tumour gives no growth advantage. In Vogelstein's terminology this is a…", "options": ["Driver mutation", "Passenger mutation", "Hallmark mutation", "Germline mutation by definition"], "answer": 1, "explanation": "Passenger mutations confer no selective growth advantage; drivers do. Drivers are the better drug targets.", "cite": [8] },
-    { "type": "match", "q": "Match each GLOBOCAN 2022 statistic to its value.", "pairs": [["New cancer cases worldwide", "Close to 20 million"], ["Cancer deaths worldwide", "9.7 million"], ["Lung cancer share of new cases", "12.4%"], ["Projected new cases in 2050", "35 million"]], "explanation": "All figures are from Bray et al. (2024), GLOBOCAN 2022.", "cite": [5] },
-    { "type": "mcq", "q": "Which cancer was the second leading cause of cancer death worldwide in 2022?", "options": ["Breast", "Colorectal", "Prostate", "Pancreatic"], "answer": 1, "explanation": "After lung (18.7%), colorectal cancer accounted for 9.3% of deaths, then liver (7.8%) and female breast (6.9%).", "cite": [5] },
-    { "type": "tf", "q": "In the 2011 hallmarks paper, tumours are viewed as masses of cancer cells only, with normal cells playing no role.", "answer": false, "explanation": "Hanahan & Weinberg emphasised that tumours recruit ostensibly normal cells which form the tumour microenvironment and contribute to hallmark traits.", "cite": [3] }
+    {
+      "type": "mcq",
+      "q": "What most clearly distinguishes a malignant tumour from a benign one?",
+      "options": [
+        "Its size",
+        "Its ability to invade nearby tissue and spread",
+        "Whether it is painful",
+        "Whether it contains any mutations"
+      ],
+      "answer": 1,
+      "explanation": "NCI: benign tumours do not spread into or invade nearby tissues; malignant tumours can invade and metastasise.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The process by which cancer cells spread to other parts of the body is called ___.",
+      "accept": [
+        "metastasis",
+        "metastasising",
+        "metastasizing"
+      ],
+      "explanation": "NCI defines metastasis as the spread of cancer cells to other parts of the body.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which of these are among the six core hallmarks in Hanahan & Weinberg (2011)? Select all that apply.",
+      "options": [
+        "Enabling replicative immortality",
+        "Activating invasion and metastasis",
+        "Tumour-promoting inflammation",
+        "Sustaining proliferative signalling",
+        "Polymorphic microbiomes"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Inflammation is an enabling characteristic (2011); polymorphic microbiomes was proposed as an enabling characteristic in 2022.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Some tumour cells escape terminal differentiation or switch cell identity. Which capability was proposed as a new candidate hallmark to capture this?",
+      "options": [
+        "Unlocking phenotypic plasticity",
+        "Inducing angiogenesis",
+        "Evading growth suppressors",
+        "Resisting cell death"
+      ],
+      "answer": 0,
+      "explanation": "Hanahan raised phenotypic plasticity and disrupted differentiation as a discrete hallmark capability; the others were already core hallmarks.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Hanahan & Weinberg describe genome instability as an enabling characteristic because it generates the genetic diversity that speeds the acquisition of hallmarks.",
+      "answer": true,
+      "explanation": "The 2011 abstract states that genome instability generates the genetic diversity that expedites hallmark acquisition.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put Nowell's clonal evolution model in order.",
+      "items": [
+        "A single cell of origin becomes neoplastic",
+        "The clone acquires genetic variability",
+        "More aggressive sublines are selected",
+        "An advanced, highly individual tumour emerges"
+      ],
+      "explanation": "A 1976 study proposed single-cell origin, then acquired genetic instability, then sequential selection of aggressive sublines, giving individual late-stage cancers.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug developer finds that a mutation present in a tumour gives no growth advantage. In Vogelstein's terminology this is a…",
+      "options": [
+        "Driver mutation",
+        "Passenger mutation",
+        "Hallmark mutation",
+        "Germline mutation by definition"
+      ],
+      "answer": 1,
+      "explanation": "Passenger mutations confer no selective growth advantage; drivers do. Drivers are the better drug targets.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each GLOBOCAN 2022 statistic to its value.",
+      "pairs": [
+        [
+          "New cancer cases worldwide",
+          "Close to 20 million"
+        ],
+        [
+          "Cancer deaths worldwide",
+          "9.7 million"
+        ],
+        [
+          "Lung cancer share of new cases",
+          "12.4%"
+        ],
+        [
+          "Projected new cases in 2050",
+          "35 million"
+        ]
+      ],
+      "explanation": "All figures are from GLOBOCAN 2022.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which cancer was the second leading cause of cancer death worldwide in 2022?",
+      "options": [
+        "Breast",
+        "Colorectal",
+        "Prostate",
+        "Pancreatic"
+      ],
+      "answer": 1,
+      "explanation": "After lung (18.7%), colorectal cancer accounted for 9.3% of deaths, then liver (7.8%) and female breast (6.9%).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Tumours are masses of cancer cells only; the normal cells inside a tumour play no role in its hallmark traits.",
+      "answer": false,
+      "explanation": "Tumours recruit apparently normal cells, which form the tumour microenvironment and contribute to hallmark traits.",
+      "cite": [
+        3
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Benign vs malignant tumour", "back": "Benign: does not invade nearby tissue. Malignant (cancer): can invade and metastasise.", "cite": [1] },
-    { "front": "Carcinoma", "back": "Cancer of epithelial cells; the most common type of cancer.", "cite": [1] },
-    { "front": "Clonal evolution (Nowell 1976)", "back": "Tumours arise from one cell and progress by acquiring genetic variability and selecting more aggressive sublines.", "cite": [6] },
-    { "front": "Driver vs passenger mutation", "back": "Driver: confers a selective growth advantage. Passenger: no advantage. Typical tumour: ~2–8 drivers.", "cite": [8] },
-    { "front": "Six core hallmarks (2011)", "back": "Proliferative signalling; evading growth suppressors; resisting cell death; replicative immortality; angiogenesis; invasion and metastasis.", "cite": [3] },
-    { "front": "Enabling characteristics (2011)", "back": "Genome instability and tumour-promoting inflammation.", "cite": [3] },
-    { "front": "Hallmarks 2022 'new dimensions'", "back": "Phenotypic plasticity; nonmutational epigenetic reprogramming; polymorphic microbiomes; senescent cells.", "cite": [4] },
-    { "front": "GLOBOCAN 2022 headline numbers", "back": "~20 million new cases; 9.7 million deaths; lung #1 for cases and deaths.", "cite": [5] }
+    {
+      "front": "Benign vs malignant tumour",
+      "back": "Benign: does not invade nearby tissue. Malignant (cancer): can invade and metastasise.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Carcinoma",
+      "back": "Cancer of epithelial cells; the most common type of cancer.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Clonal evolution of tumours",
+      "back": "Tumours arise from one cell and progress by acquiring genetic variability and selecting more aggressive sublines.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Driver vs passenger mutation",
+      "back": "Driver: confers a selective growth advantage. Passenger: no advantage. Typical tumour: ~2–8 drivers.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Six core hallmarks (2011)",
+      "back": "Proliferative signalling; evading growth suppressors; resisting cell death; replicative immortality; angiogenesis; invasion and metastasis.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Enabling characteristics (2011)",
+      "back": "Genome instability and tumour-promoting inflammation.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Hallmarks 2022 'new dimensions'",
+      "back": "Phenotypic plasticity; nonmutational epigenetic reprogramming; polymorphic microbiomes; senescent cells.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "GLOBOCAN 2022 headline numbers",
+      "back": "~20 million new cases; 9.7 million deaths; lung #1 for cases and deaths.",
+      "cite": [
+        5
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "National Cancer Institute. What Is Cancer? (web page, accessed 2026).", "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer", "doi": null, "pmid": null, "type": "web" },
-    { "id": 2, "citation": "Hanahan D, Weinberg RA. (2000). The hallmarks of cancer. Cell 100(1):57-70.", "url": "https://doi.org/10.1016/s0092-8674(00)81683-9", "doi": "10.1016/s0092-8674(00)81683-9", "pmid": "10647931", "type": "review" },
-    { "id": 3, "citation": "Hanahan D, Weinberg RA. (2011). Hallmarks of cancer: the next generation. Cell 144(5):646-674.", "url": "https://doi.org/10.1016/j.cell.2011.02.013", "doi": "10.1016/j.cell.2011.02.013", "pmid": "21376230", "type": "review" },
-    { "id": 4, "citation": "Hanahan D. (2022). Hallmarks of Cancer: New Dimensions. Cancer Discovery 12(1):31-46.", "url": "https://doi.org/10.1158/2159-8290.CD-21-1059", "doi": "10.1158/2159-8290.CD-21-1059", "pmid": "35022204", "type": "review" },
-    { "id": 5, "citation": "Bray F, Laversanne M, Sung H, et al. (2024). Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer J Clin 74(3):229-263.", "url": "https://doi.org/10.3322/caac.21834", "doi": "10.3322/caac.21834", "pmid": "38572751", "type": "primary" },
-    { "id": 6, "citation": "Nowell PC. (1976). The clonal evolution of tumor cell populations. Science 194(4260):23-28.", "url": "https://doi.org/10.1126/science.959840", "doi": "10.1126/science.959840", "pmid": "959840", "type": "primary" },
-    { "id": 7, "citation": "Fearon ER, Vogelstein B. (1990). A genetic model for colorectal tumorigenesis. Cell 61(5):759-767.", "url": "https://doi.org/10.1016/0092-8674(90)90186-i", "doi": "10.1016/0092-8674(90)90186-i", "pmid": "2188735", "type": "review" },
-    { "id": 8, "citation": "Vogelstein B, Papadopoulos N, Velculescu VE, et al. (2013). Cancer genome landscapes. Science 339(6127):1546-1558.", "url": "https://doi.org/10.1126/science.1235122", "doi": "10.1126/science.1235122", "pmid": "23539594", "type": "review" },
-    { "id": 9, "citation": "Kandoth C, et al. (2013). Mutational landscape and significance across 12 major cancer types. Nature 502:333-339.", "url": "https://doi.org/10.1038/nature12634", "doi": "10.1038/nature12634", "pmid": "24132290", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "National Cancer Institute. What Is Cancer? (web page, accessed 2026).",
+      "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 2,
+      "citation": "Hanahan D, Weinberg RA. (2000). The hallmarks of cancer. Cell 100(1):57-70.",
+      "url": "https://doi.org/10.1016/s0092-8674(00)81683-9",
+      "doi": "10.1016/s0092-8674(00)81683-9",
+      "pmid": "10647931",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Hanahan D, Weinberg RA. (2011). Hallmarks of cancer: the next generation. Cell 144(5):646-674.",
+      "url": "https://doi.org/10.1016/j.cell.2011.02.013",
+      "doi": "10.1016/j.cell.2011.02.013",
+      "pmid": "21376230",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Hanahan D. (2022). Hallmarks of Cancer: New Dimensions. Cancer Discovery 12(1):31-46.",
+      "url": "https://doi.org/10.1158/2159-8290.CD-21-1059",
+      "doi": "10.1158/2159-8290.CD-21-1059",
+      "pmid": "35022204",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Bray F, Laversanne M, Sung H, et al. (2024). Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer J Clin 74(3):229-263.",
+      "url": "https://doi.org/10.3322/caac.21834",
+      "doi": "10.3322/caac.21834",
+      "pmid": "38572751",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Nowell PC. (1976). The clonal evolution of tumor cell populations. Science 194(4260):23-28.",
+      "url": "https://doi.org/10.1126/science.959840",
+      "doi": "10.1126/science.959840",
+      "pmid": "959840",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Fearon ER, Vogelstein B. (1990). A genetic model for colorectal tumorigenesis. Cell 61(5):759-767.",
+      "url": "https://doi.org/10.1016/0092-8674(90)90186-i",
+      "doi": "10.1016/0092-8674(90)90186-i",
+      "pmid": "2188735",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Vogelstein B, Papadopoulos N, Velculescu VE, et al. (2013). Cancer genome landscapes. Science 339(6127):1546-1558.",
+      "url": "https://doi.org/10.1126/science.1235122",
+      "doi": "10.1126/science.1235122",
+      "pmid": "23539594",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Kandoth C, et al. (2013). Mutational landscape and significance across 12 major cancer types. Nature 502:333-339.",
+      "url": "https://doi.org/10.1038/nature12634",
+      "doi": "10.1038/nature12634",
+      "pmid": "24132290",
+      "type": "primary"
+    }
   ]
 }

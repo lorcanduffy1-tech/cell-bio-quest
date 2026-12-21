@@ -75,7 +75,7 @@
         },
         {
           "type": "keyfact",
-          "md": "Replication is **semi-conservative**: each new double helix contains one parental strand and one newly made strand (Meselson & Stahl, 1958).",
+          "md": "Replication is **semi-conservative**: each new double helix contains one parental strand and one newly made strand.",
           "cite": [
             1,
             4
@@ -288,6 +288,23 @@
             "kind": "bespoke",
             "name": "replication-fork",
             "caption": "At the fork, helicase unwinds DNA; the leading strand is made continuously, while the lagging strand is built from primed Okazaki fragments that are later joined by ligase."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: DNA ligase is inactivated during replication. Which strand is left in pieces?",
+            "options": [
+              "The leading strand",
+              "The lagging strand, as unjoined Okazaki fragments",
+              "Both equally",
+              "Neither"
+            ],
+            "answer": 1,
+            "explanation": "The leading strand is made continuously; the lagging strand is made as Okazaki fragments that ligase joins.",
+            "cite": [
+              3,
+              11,
+              13
+            ]
           }
         },
         {
@@ -413,7 +430,7 @@
         },
         {
           "type": "keyfact",
-          "md": "Telomerase = RNA template + reverse transcriptase (TERT) that adds TTAGGG repeats. It is reactivated in most cancers (90/101 tumours in Kim et al. 1994); imetelstat (FDA 2024) is the first approved telomerase inhibitor.",
+          "md": "Telomerase = RNA template + reverse transcriptase (TERT) that adds TTAGGG repeats. It is reactivated in most cancers (90/101 tumours in Kim et al. 1994); imetelstat is the first approved telomerase inhibitor.",
           "cite": [
             12,
             15
@@ -515,7 +532,7 @@
       "type": "tf",
       "q": "The best-supported model is that DNA polymerase ε carries out most leading-strand synthesis, while polymerase δ elongates and matures Okazaki fragments.",
       "answer": true,
-      "explanation": "Burgers & Kunkel (2017) conclude that the preponderance of evidence supports Pol ε on the leading strand and Pols α and δ initiating and elongating/maturing Okazaki fragments, while noting alternative proposals.",
+      "explanation": "A 2017 study conclude that the preponderance of evidence supports Pol ε on the leading strand and Pols α and δ initiating and elongating/maturing Okazaki fragments, while noting alternative proposals.",
       "cite": [
         9
       ]
@@ -583,7 +600,7 @@
     },
     {
       "type": "tf",
-      "q": "In Kim et al. (1994), telomerase activity was detected in most normal somatic tissues as well as tumours.",
+      "q": "Telomerase activity is found in most normal somatic tissues as well as in tumours.",
       "answer": false,
       "explanation": "None of 50 normal somatic tissues were positive (normal ovary and testis were), while 90 of 101 tumour biopsies were positive.",
       "cite": [
@@ -600,7 +617,7 @@
         "Inactivating geminin"
       ],
       "answer": 1,
-      "explanation": "Huang et al. (2013) found the two mutations generate de novo ETS-binding motifs and raise TERT promoter activity two- to fourfold in reporter assays.",
+      "explanation": "A 2013 study found the two mutations generate de novo ETS-binding motifs and raise TERT promoter activity two- to fourfold in reporter assays.",
       "cite": [
         13
       ]
@@ -629,7 +646,7 @@
   "flashcards": [
     {
       "front": "Semi-conservative replication",
-      "back": "Each daughter helix = one parental + one new strand (Meselson & Stahl, 1958).",
+      "back": "Each daughter helix = one parental + one new strand.",
       "cite": [
         1,
         4

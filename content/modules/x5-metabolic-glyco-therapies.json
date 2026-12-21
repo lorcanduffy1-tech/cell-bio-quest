@@ -174,7 +174,23 @@
           "cite": [
             3,
             6
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: ivosidenib is given to a patient with IDH1-mutant AML. Which link in the flow is cut?",
+            "options": [
+              "Isocitrate to α-ketoglutarate by normal IDH1",
+              "Production of 2-HG by the mutant enzyme",
+              "DNA replication",
+              "Glucose uptake"
+            ],
+            "answer": 1,
+            "explanation": "Mutant IDH inhibitors block conversion of α-KG to 2-HG, lowering 2-HG so methylation and differentiation can recover.",
+            "cite": [
+              3,
+              6
+            ]
+          }
         },
         {
           "type": "text",
@@ -445,7 +461,7 @@
         "Removal of sialic acid from glycans"
       ],
       "answer": 0,
-      "explanation": "Dang et al. (2009) showed that mutant IDH1 gains the ability to make R(−)-2-HG from α-ketoglutarate.",
+      "explanation": "A 2009 study showed that mutant IDH1 gains the ability to make R(−)-2-HG from α-ketoglutarate.",
       "cite": [
         3
       ]
@@ -598,8 +614,8 @@
   ],
   "flashcards": [
     {
-      "front": "Farber 1948",
-      "back": "Folate antagonists (e.g. aminopterin) gave temporary remissions in childhood acute leukaemia.",
+      "front": "Why are antimetabolites called the original 'metabolic' cancer drugs?",
+      "back": "Folate antagonists such as aminopterin, which block a metabolic pathway, gave temporary remissions in childhood acute leukaemia.",
       "cite": [
         1
       ]

@@ -170,7 +170,24 @@
             5,
             2,
             6
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a glycoprotein is blocked in the ER and never reaches the Golgi. What kind of N-glycan will it carry?",
+            "options": [
+              "Complex, capped with sialic acid",
+              "High-mannose",
+              "No glycan at all",
+              "O-GlcNAc only"
+            ],
+            "answer": 1,
+            "explanation": "Trimming and capping with Gal, Fuc and sialic acid happen in the Golgi; without that, glycans stay high-mannose.",
+            "cite": [
+              5,
+              2,
+              6
+            ]
+          }
         },
         {
           "type": "visual",
@@ -420,7 +437,7 @@
               1,
               2
             ],
-            "explanation": "O-GlcNAc cycles on intracellular proteins under OGT/OGA control (Yang & Qian 2017). Mucin-type O-GalNAc is started in the Golgi, after most folding, by 20 GalNAc-Ts (Bennett et al. 2012) — not in the ER.",
+            "explanation": "O-GlcNAc cycles on intracellular proteins under OGT/OGA control. Mucin-type O-GalNAc is started in the Golgi, after most folding, by 20 GalNAc-Ts — not in the ER.",
             "cite": [
               7,
               8
@@ -469,7 +486,7 @@
         },
         {
           "type": "text",
-          "md": "The **core fucose** matters most for cancer antibodies. Shields et al. (2002) made IgG1 in fucose-deficient **Lec13** CHO cells: binding to **FcγRIIIA** improved **up to 50-fold** and **antibody-dependent cellular cytotoxicity (ADCC)** by natural killer cells and monocytes increased, with no change in binding to FcγRI, C1q or the neonatal Fc receptor. This drove **glycoengineered** antibodies with little or no core fucose.",
+          "md": "The **core fucose** matters most for cancer antibodies. A 2002 study made IgG1 in fucose-deficient **Lec13** CHO cells: binding to **FcγRIIIA** improved **up to 50-fold** and **antibody-dependent cellular cytotoxicity (ADCC)** by natural killer cells and monocytes increased, with no change in binding to FcγRI, C1q or the neonatal Fc receptor. This drove **glycoengineered** antibodies with little or no core fucose.",
           "cite": [
             13,
             11
@@ -504,7 +521,7 @@
               "Express it in Lec1 cells to keep only high-mannose glycans for higher FcγRIIIA binding"
             ],
             "answer": 1,
-            "explanation": "Afucosylated IgG1 binds FcγRIIIA up to 50-fold better and gives stronger ADCC (Shields 2002); mogamulizumab is made in FUT8-deficient CHO cells (Mimura 2018). Aglycosylated IgG loses FcγR binding.",
+            "explanation": "Afucosylated IgG1 binds FcγRIIIA up to 50-fold better and gives stronger ADCC; mogamulizumab is made in FUT8-deficient CHO cells. Aglycosylated IgG loses FcγR binding.",
             "cite": [
               13,
               11,
@@ -639,7 +656,7 @@
         1,
         3
       ],
-      "explanation": "Mimura et al. 2018 describe the biantennary glycan and CQA status; aglycosylated IgG loses FcγR binding but antigen binding, stability and PK stay nearly the same (Ju & Jung 2014).",
+      "explanation": "Mimura et al. 2018 describe the biantennary glycan and CQA status; aglycosylated IgG loses FcγR binding but antigen binding, stability and PK stay nearly the same.",
       "cite": [
         11,
         12
@@ -656,7 +673,7 @@
     },
     {
       "type": "mcq",
-      "q": "Lack of core fucose on IgG1 had which effect in Shields et al. (2002)?",
+      "q": "Removing core fucose from an IgG1 antibody has which effect?",
       "options": [
         "Abolished binding to the neonatal Fc receptor",
         "Improved FcγRIIIA binding up to 50-fold and enhanced ADCC",
@@ -752,7 +769,7 @@
     },
     {
       "front": "Afucosylated IgG1",
-      "back": "Up to 50-fold better FcγRIIIA binding and stronger ADCC (Shields 2002).",
+      "back": "Up to 50-fold better FcγRIIIA binding and stronger ADCC.",
       "cite": [
         13
       ]

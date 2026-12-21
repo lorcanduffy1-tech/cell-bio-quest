@@ -286,7 +286,22 @@
           },
           "cite": [
             6
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a cell is starved of amino acids but has plenty of growth factor. What happens to mTORC1 and autophagy?",
+            "options": [
+              "mTORC1 stays fully on; autophagy off",
+              "mTORC1 activity falls, so autophagy is released",
+              "Both are unchanged",
+              "mTORC1 rises because of AKT"
+            ],
+            "answer": 1,
+            "explanation": "Amino acids activate Rag GTPases to recruit mTORC1 to the lysosome; without them mTORC1 activity falls and its suppression of autophagy is relieved.",
+            "cite": [
+              6
+            ]
+          }
         },
         {
           "type": "pharma",

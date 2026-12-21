@@ -40,31 +40,68 @@
   const reducedMotion = () => document.documentElement.classList.contains('reduce-motion') ||
     (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* ---------- glossary (tappable terms) ---------- */
+  const GLOSS = (window.CBQ_CONTENT && Array.isArray(window.CBQ_CONTENT.glossary)) ? window.CBQ_CONTENT.glossary : [];
+  let glossMatcher;
+  function glossaryMatcher() {
+    if (glossMatcher === undefined) { try { glossMatcher = CBQLogic.buildGlossaryMatcher(GLOSS); } catch (e) { console.warn('Glossary disabled', e); glossMatcher = null; } }
+    return glossMatcher;
+  }
+  function moduleLabel(id) {
+    const cur = (window.CBQ_CONTENT && window.CBQ_CONTENT.curriculum) || { modules: [] };
+    const m = cur.modules.find((x) => x.id === id);
+    return m ? `${id.split('-')[0].toUpperCase()} · ${m.title}` : null;
+  }
+  function glossaryCard(entry, opts) {
+    const mod = entry.module && moduleLabel(entry.module);
+    const srcs = entry.module && window.CBQ_CONTENT && window.CBQ_CONTENT.modules && window.CBQ_CONTENT.modules[entry.module];
+    const aliases = (entry.aliases || []).filter(Boolean);
+    return h('div', { class: 'gloss-card' },
+      h(opts && opts.heading ? opts.heading : 'h3', { class: 'gloss-term' }, entry.term),
+      aliases.length ? h('p', { class: 'gloss-aka muted small' }, 'Also: ' + aliases.join(', ')) : null,
+      h('div', { class: 'gloss-def' }, md(entry.definition || ''), entry.cite && srcs ? citeChips(entry.cite, srcs.sources) : null),
+      mod ? h('p', { class: 'gloss-mod small' }, 'Taught in: ', h('a', { href: '#/module/' + entry.module, onclick: () => closePopover() }, mod)) : null,
+      opts && opts.more ? h('p', { class: 'small' }, h('a', { href: '#/glossary?q=' + encodeURIComponent(entry.term), onclick: () => closePopover() }, 'Open in glossary →')) : null);
+  }
+  function glossTermNode(word, entry) {
+    const b = h('button', { type: 'button', class: 'gterm', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', title: 'Definition: ' + entry.term }, word);
+    b.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); showPopover(b, glossaryCard(entry, { more: true }), 'Glossary: ' + entry.term); });
+    return b;
+  }
+  function textWithGloss(text, seen) {
+    const m = seen ? glossaryMatcher() : null;
+    if (!m) return document.createTextNode(text);
+    const segs = CBQLogic.glossarySegments(text, m, seen);
+    return segs.map((x) => (x.t === 'term' ? glossTermNode(x.v, x.entry) : document.createTextNode(x.v)));
+  }
+
   /* ---------- markdown subset ---------- */
-  function inlineNodes(tokens) {
+  function inlineNodes(tokens, seen) {
     return tokens.map((t) => {
-      if (t.t === 'text') return document.createTextNode(t.v);
+      if (t.t === 'text') return textWithGloss(t.v, seen);
       if (t.t === 'code') return h('code', null, t.v);
-      if (t.t === 'b') return h('strong', null, inlineNodes(t.v));
-      if (t.t === 'i') return h('em', null, inlineNodes(t.v));
+      if (t.t === 'b') return h('strong', null, inlineNodes(t.v, seen));
+      if (t.t === 'i') return h('em', null, inlineNodes(t.v, seen));
       return null;
     });
   }
   // Renders md into a container. Single newlines inside a paragraph become <br>.
+  // opts.gloss: a Set shared across one card — glossary terms are marked on first occurrence only.
   function md(text, opts) {
     const wrap = h(opts && opts.inline ? 'span' : 'div', { class: 'md' + (opts && opts.cls ? ' ' + opts.cls : '') });
     const blocks = CBQLogic.parseMarkdown(text);
+    const seen = opts && opts.gloss;
     if (opts && opts.inline) {
-      blocks.forEach((b, bi) => b.lines.forEach((l, li) => { if (bi || li) wrap.appendChild(h('br')); append(wrap, inlineNodes(l)); }));
+      blocks.forEach((b, bi) => b.lines.forEach((l, li) => { if (bi || li) wrap.appendChild(h('br')); append(wrap, inlineNodes(l, seen)); }));
       return wrap;
     }
     for (const b of blocks) {
       if (b.type === 'p') {
         const p = h('p');
-        b.lines.forEach((l, i) => { if (i) p.appendChild(h('br')); append(p, inlineNodes(l)); });
+        b.lines.forEach((l, i) => { if (i) p.appendChild(h('br')); append(p, inlineNodes(l, seen)); });
         wrap.appendChild(p);
       } else {
-        wrap.appendChild(h(b.type, null, b.lines.map((l) => h('li', null, inlineNodes(l)))));
+        wrap.appendChild(h(b.type, null, b.lines.map((l) => h('li', null, inlineNodes(l, seen)))));
       }
     }
     return wrap;
@@ -174,7 +211,16 @@
   }
 
   /* ---------- toast ---------- */
+  // While a lesson/quiz/review card is on screen, toasts are held and shown when the session ends,
+  // so they never cover the card the learner is working on.
+  let toastHeld = false;
+  const toastQueue = [];
+  function toastHold(on) {
+    toastHeld = !!on;
+    if (!toastHeld) toastQueue.splice(0).forEach(([m, i], k) => setTimeout(() => toast(m, i), k * 350));
+  }
   function toast(msg, icon) {
+    if (toastHeld) { toastQueue.push([msg, icon]); return; }
     let host = document.getElementById('toasts');
     if (!host) { host = h('div', { id: 'toasts', 'aria-live': 'polite' }); document.body.appendChild(host); }
     const t = h('div', { class: 'toast' }, icon ? h('span', { class: 'toast-icon', 'aria-hidden': 'true' }, icon) : null, h('span', null, msg));
@@ -205,6 +251,49 @@
     })();
   }
 
+  /* ---------- sound (off by default; Progress → Settings or the 🔇 button in lessons) ---------- */
+  let actx = null;
+  const TUNES = { correct: [660, 880], wrong: [196, 165], level: [523, 659, 784, 1047], done: [523, 659, 784], tap: [520] };
+  function sfx(kind) {
+    try {
+      const st = CBQ.store && CBQ.store.get().settings;
+      if (!st || st.sound !== 'on') return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      (TUNES[kind] || TUNES.tap).forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = kind === 'wrong' ? 'triangle' : 'sine';
+        o.frequency.value = f;
+        const t = actx.currentTime + i * 0.09;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.1, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + 0.2);
+      });
+    } catch (e) { /* sound is optional */ }
+  }
+  // Small floating "+2 XP" near an element; purely decorative, never blocks clicks.
+  function xpFloat(anchor, text) {
+    if (!anchor || reducedMotion()) return;
+    const r = anchor.getBoundingClientRect();
+    const f = h('span', { class: 'xp-float', 'aria-hidden': 'true', style: { left: r.left + r.width / 2 + window.scrollX + 'px', top: r.top + window.scrollY + 'px' } }, text);
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1100);
+  }
+  // Brief full-screen "Level up" moment (pointer-events: none, auto-dismiss).
+  function levelUp(level) {
+    sfx('level');
+    const el = h('div', { class: 'levelup', role: 'status', 'aria-live': 'polite' },
+      h('div', { class: 'levelup-badge' }, h('span', { class: 'levelup-star', 'aria-hidden': 'true' }, '⭐'), h('span', { class: 'levelup-l' }, 'Level up!'), h('span', { class: 'levelup-n' }, 'Level ' + level)));
+    document.body.appendChild(el);
+    confetti();
+    setTimeout(() => el.classList.add('out'), 1900);
+    setTimeout(() => el.remove(), 2500);
+  }
+
   /* ---------- misc ---------- */
   function ring(frac, size, stroke, label) {
     const r = (size - stroke) / 2, C = 2 * Math.PI * r;
@@ -224,5 +313,5 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  Object.assign(CBQ, { h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
+  Object.assign(CBQ, { glossary: GLOSS, glossaryCard, sfx, xpFloat, levelUp, toastHold, h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
 })();

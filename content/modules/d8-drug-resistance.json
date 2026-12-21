@@ -286,7 +286,7 @@
               "Osimertinib, which targets T790M, is given",
               "C797S emerges, causing resistance to osimertinib"
             ],
-            "explanation": "Pao (2005) found T790M after first-generation inhibitors; osimertinib targets T790M (AURA3); Thress (2015) found C797S in patients whose T790M-positive tumours became resistant to osimertinib (AZD9291).",
+            "explanation": "A 2005 study found T790M after first-generation inhibitors; osimertinib targets T790M (AURA3); a 2015 study found C797S in patients whose T790M-positive tumours became resistant to osimertinib (AZD9291).",
             "cite": [
               5,
               6,
@@ -316,7 +316,22 @@
           },
           "cite": [
             9
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a lung cancer resistant to gefitinib has MET amplification. Which strategy restores control?",
+            "options": [
+              "A higher dose of gefitinib alone",
+              "Adding a MET inhibitor to the EGFR inhibitor",
+              "Stopping all therapy",
+              "An aromatase inhibitor"
+            ],
+            "answer": 1,
+            "explanation": "Amplified MET switches on ERBB3 and PI3K despite the EGFR block; inhibiting MET as well cuts the bypass.",
+            "cite": [
+              9
+            ]
+          }
         },
         {
           "type": "pharma",
@@ -361,9 +376,9 @@
           "type": "check",
           "question": {
             "type": "tf",
-            "q": "In Sequist et al. (2011), lung tumours that transformed to small cell lung cancer had lost their original EGFR mutation.",
+            "q": "EGFR-mutant lung tumours that transform to small-cell lung cancer under EGFR inhibitors lose their original EGFR mutation.",
             "answer": false,
-            "explanation": "False. All drug-resistant tumours in the study retained their original activating EGFR mutation; the transformed tumours changed cell type without losing it.",
+            "explanation": "False. All drug-resistant tumours studied retained their original activating EGFR mutation; the transformed tumours changed cell type without losing it.",
             "cite": [
               11
             ]
@@ -500,7 +515,7 @@
           "KDM5A-dependent drug-tolerant persisters"
         ]
       ],
-      "explanation": "T315I (Gorre 2001), MET amplification (Engelman 2007), small-cell transformation (Sequist 2011), P-glycoprotein (Juliano & Ling 1976; Robey 2018) and persisters (Sharma 2010).",
+      "explanation": "T315I, MET amplification, small-cell transformation, P-glycoprotein and persisters.",
       "cite": [
         3,
         4,
@@ -513,7 +528,7 @@
     },
     {
       "type": "mcq",
-      "q": "Gorre et al. found that relapsed CML patients on imatinib had reactivated BCR-ABL signalling in every case examined. What does this imply for treatment?",
+      "q": "In relapsed CML patients on imatinib, BCR-ABL signalling was found to be reactivated in every case examined. What does this imply for treatment?",
       "options": [
         "BCR-ABL is no longer relevant, so switch to unrelated chemotherapy",
         "The leukaemia still depends on BCR-ABL, so a drug that inhibits the mutant kinase could work",
@@ -562,17 +577,23 @@
       ]
     },
     {
-      "type": "tf",
-      "q": "In Engelman et al. (2007), blocking MET restored gefitinib sensitivity in MET-amplified resistant cells.",
-      "answer": true,
-      "explanation": "True. Inhibiting MET signalling restored sensitivity, showing MET amplification acted as a bypass through ERBB3-dependent PI3K activation.",
+      "type": "mcq",
+      "q": "Blocking MET restored gefitinib sensitivity in MET-amplified, gefitinib-resistant lung cancer cells. What kind of resistance mechanism is this?",
+      "answer": 0,
+      "explanation": "MET amplification drives ERBB3-dependent PI3K activation, bypassing the inhibited EGFR. Blocking MET restored sensitivity, which is the rationale for EGFR + MET combinations.",
       "cite": [
         9
+      ],
+      "options": [
+        "A bypass track: amplified MET re-activates downstream signalling (via ERBB3–PI3K) despite EGFR inhibition",
+        "An on-target gatekeeper mutation in EGFR",
+        "Drug efflux by P-glycoprotein",
+        "Small-cell transformation"
       ]
     },
     {
       "type": "cloze",
-      "q": "The ABC transporter discovered by Juliano and Ling in 1976 and also called MDR1 is ___.",
+      "q": "A tumour becomes resistant to several structurally unrelated drugs at once because an ABC transporter, also called MDR1, pumps them out. The transporter is ___.",
       "accept": [
         "P-glycoprotein",
         "P glycoprotein",
@@ -588,7 +609,7 @@
     },
     {
       "type": "mcq",
-      "q": "Which statement about drug-tolerant persister cells (Sharma 2010) is correct?",
+      "q": "Which statement about drug-tolerant persister cells is correct?",
       "options": [
         "They carry a fixed resistance mutation passed to all daughter cells",
         "They are a small, reversible subpopulation with >100-fold reduced drug sensitivity",
@@ -603,7 +624,7 @@
     },
     {
       "type": "mcq",
-      "q": "Under the Bozic (2013) model, which plan best delays resistance for a patient with large tumour burden?",
+      "q": "According to mathematical models of how resistance evolves, which plan best delays resistance in a patient with a large tumour burden?",
       "options": [
         "Drug A until progression, then drug B",
         "Two drugs simultaneously, even if one mutation confers resistance to both",
@@ -653,7 +674,7 @@
     },
     {
       "front": "BCR-ABL T315I",
-      "back": "Threonine-to-isoleucine at position 315 of ABL, a residue that hydrogen-bonds imatinib; found in 6 of 9 relapsed patients (Gorre 2001).",
+      "back": "Threonine-to-isoleucine at position 315 of ABL, a residue that hydrogen-bonds imatinib; found in 6 of 9 relapsed patients.",
       "cite": [
         3,
         4
@@ -668,7 +689,7 @@
     },
     {
       "front": "EGFR T790M",
-      "back": "Second-site mutation causing resistance to gefitinib/erlotinib (Pao 2005); targeted by osimertinib.",
+      "back": "Second-site mutation causing resistance to gefitinib/erlotinib; targeted by osimertinib.",
       "cite": [
         5,
         6
@@ -684,13 +705,13 @@
     },
     {
       "front": "MET amplification",
-      "back": "Bypass: drives ERBB3-PI3K signalling; 22% (4/18) of gefitinib/erlotinib-resistant samples (Engelman 2007).",
+      "back": "Bypass: drives ERBB3-PI3K signalling; 22% (4/18) of gefitinib/erlotinib-resistant samples.",
       "cite": [
         9
       ]
     },
     {
-      "front": "Small-cell transformation rate (Sequist 2011)",
+      "front": "Small-cell transformation rate",
       "back": "5 of 37 (14%) EGFR-inhibitor-resistant lung cancers.",
       "cite": [
         11
@@ -721,7 +742,7 @@
     },
     {
       "front": "Simultaneous vs sequential combination",
-      "back": "Simultaneous is much more effective (Bozic 2013).",
+      "back": "Simultaneous is much more effective.",
       "cite": [
         16
       ]

@@ -1,834 +1,856 @@
 {
- "id": "d7-immunotherapy",
- "title": "Immunotherapy: checkpoint inhibitors and cell therapy",
- "summary": "Turn the patient's immune system into the drug. Learn how blocking CTLA-4 and PD-1 releases T cells, which biomarkers predict response, and how CAR-T, TIL therapy and bispecific engagers redirect T cells to cancer.",
- "objectives": [
-  "Explain how CTLA-4 and PD-1/PD-L1 act as immune brakes and how checkpoint inhibitors release them",
-  "Interpret PD-L1, MSI-H/dMMR and TMB as biomarkers, and explain tissue-agnostic approval",
-  "Describe immune-related adverse events",
-  "Describe CAR design (scFv, CD3ζ, costimulatory domains) and generations",
-  "Recall key approvals (tisagenlecleucel, axi-cel, lifileucel, blinatumomab) and the toxicities CRS and ICANS"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "Releasing the brakes: CTLA-4 and PD-1",
-   "blocks": [
+  "id": "d7-immunotherapy",
+  "title": "Immunotherapy: checkpoint inhibitors and cell therapy",
+  "summary": "Turn the patient's immune system into the drug. Learn how blocking CTLA-4 and PD-1 releases T cells, which biomarkers predict response, and how CAR-T, TIL therapy and bispecific engagers redirect T cells to cancer.",
+  "objectives": [
+    "Explain how CTLA-4 and PD-1/PD-L1 act as immune brakes and how checkpoint inhibitors release them",
+    "Interpret PD-L1, MSI-H/dMMR and TMB as biomarkers, and explain tissue-agnostic approval",
+    "Describe immune-related adverse events",
+    "Describe CAR design (scFv, CD3ζ, costimulatory domains) and generations",
+    "Recall key approvals (tisagenlecleucel, axi-cel, lifileucel, blinatumomab) and the toxicities CRS and ICANS"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "T cells need an 'on' signal to attack, but they also carry **checkpoints**: brake molecules that stop the immune system overreacting. **CTLA-4** (cytotoxic T-lymphocyte-associated antigen 4) is a negative regulator of T-cell activation that binds the same B7 molecules as the activating co-receptor CD28. In 1996 Leach, Krummel and **James Allison** showed that antibodies blocking CTLA-4 made mice reject tumours, including established ones, and left them immune to re-challenge.",
-     "cite": [
-      1
-     ]
+      "id": "l1",
+      "title": "Releasing the brakes: CTLA-4 and PD-1",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "T cells need an 'on' signal to attack, but they also carry **checkpoints**: brake molecules that stop the immune system overreacting. **CTLA-4** (cytotoxic T-lymphocyte-associated antigen 4) is a negative regulator of T-cell activation that binds the same B7 molecules as the activating co-receptor CD28. In 1996 Leach, Krummel and **James Allison** showed that antibodies blocking CTLA-4 made mice reject tumours, including established ones, and left them immune to re-challenge.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**PD-1** (programmed cell death 1) was discovered by **Tasuku Honjo's** group in 1992 as a gene switched on in dying T cells. It turned out to be another brake: PD-1 dampens T-cell receptor signalling when it meets its ligands. In 2002 Honjo's team showed that tumour cells expressing the ligand **PD-L1** escaped killing by cytotoxic T cells, and that blocking PD-L1 restored the attack.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Allison and Honjo shared the **2018 Nobel Prize** in Physiology or Medicine 'for their discovery of cancer therapy by inhibition of negative immune regulation'. Both proteins act as brakes on the immune response, but by different mechanisms, and drugs that block them are called **checkpoint inhibitors**.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The first clinical proof came with **ipilimumab** (anti-CTLA-4). In a phase 3 trial in previously treated metastatic melanoma, median overall survival was 10.1 months with ipilimumab alone vs 6.4 months with a gp100 vaccine alone (hazard ratio 0.66). The FDA approved it in March 2011. The anti-PD-1 antibody **pembrolizumab** followed on 4 September 2014 (accelerated approval) for melanoma progressing after ipilimumab.",
+          "cite": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "checkpoint",
+            "caption": "A T cell recognises a tumour cell, but PD-L1 on the tumour engages PD-1 on the T cell and applies the brake. An anti-PD-1 or anti-PD-L1 antibody blocks that handshake so the T cell can kill."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour has no T cells inside it ('cold'). Will anti-PD-1 alone likely work?",
+            "options": [
+              "Yes, it kills tumour cells directly",
+              "Less likely, because it releases brakes on T cells that must already be present and recognising the tumour",
+              "Yes, it creates T cells",
+              "Only if the tumour lacks PD-L1"
+            ],
+            "answer": 1,
+            "explanation": "Checkpoint antibodies block the PD-1/PD-L1 handshake so existing T cells can kill; with few T cells there is little to unleash.",
+            "cite": [
+              20,
+              23
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "Releasing the brakes has a cost: **immune-related adverse events (irAEs)**, inflammation of normal organs. With ipilimumab, grade 3-4 irAEs occurred in 10-15% of patients and 7 deaths were linked to them, though most irAEs were reversible with appropriate treatment. Immune-mediated reactions with pembrolizumab included pneumonitis, colitis, hepatitis, hypophysitis (pituitary inflammation) and thyroid disorders.",
+          "cite": [
+            6,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Checkpoint inhibitors do not attack the tumour directly: they block brakes (CTLA-4, PD-1/PD-L1) on the patient's own T cells, which then attack the tumour.",
+          "cite": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "What did Iwai and colleagues show about PD-L1 on tumour cells in 2002?",
+            "options": [
+              "It directly kills T cells by apoptosis in all tumours",
+              "It helps tumour cells escape cytotoxic T-cell killing, and blocking PD-L1 reverses this",
+              "It is required for tumour cells to divide",
+              "It activates CTLA-4"
+            ],
+            "answer": 1,
+            "explanation": "Tumour cells engineered to express PD-L1 were less susceptible to T-cell lysis and grew more aggressively in mice; anti-PD-L1 antibody reversed both effects.",
+            "cite": [
+              3
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "text",
-     "md": "**PD-1** (programmed cell death 1) was discovered by **Tasuku Honjo's** group in 1992 as a gene switched on in dying T cells. It turned out to be another brake: PD-1 dampens T-cell receptor signalling when it meets its ligands. In 2002 Honjo's team showed that tumour cells expressing the ligand **PD-L1** escaped killing by cytotoxic T cells, and that blocking PD-L1 restored the attack.",
-     "cite": [
-      2,
-      3
-     ]
+      "id": "l2",
+      "title": "Who responds? PD-L1, MSI-H, TMB and tissue-agnostic approvals",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Only some patients respond, so biomarkers matter. **PD-L1 expression** on tumour cells is one. In KEYNOTE-024, untreated advanced non-small-cell lung cancer with PD-L1 on at least 50% of tumour cells was treated with pembrolizumab or platinum chemotherapy. Pembrolizumab gave longer progression-free survival (10.3 vs 6.0 months, hazard ratio 0.50), better overall survival and fewer severe treatment-related side effects (26.6% vs 53.3%).",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A second biomarker comes from DNA repair. Tumours with **mismatch-repair deficiency (dMMR)**, also called **microsatellite instability-high (MSI-H)**, accumulate huge numbers of mutations: a mean of 1,782 somatic mutations per tumour vs 73 in repair-proficient tumours in Le and colleagues' study. Le and colleagues reasoned that more mutations mean more 'non-self' proteins the immune system can recognise. Pembrolizumab gave a 40% response rate in dMMR colorectal cancer vs 0% in repair-proficient colorectal cancer.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "On **23 May 2017** the FDA granted pembrolizumab accelerated approval for any unresectable or metastatic MSI-H or dMMR solid tumour that had progressed after prior treatment, based on 149 patients across 15 cancer types (response rate 39.6%). This was the FDA's **first tissue/site-agnostic approval**: the biomarker, not the organ, defined the indication. On 16 June 2020 pembrolizumab was approved for **tumour mutational burden-high (TMB-H; ≥10 mutations/megabase)** solid tumours (response rate 29%).",
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Biomarkers for PD-1 blockade",
+            "columns": [
+              "Biomarker",
+              "What it measures",
+              "Landmark evidence",
+              "Regulatory milestone"
+            ],
+            "rows": [
+              [
+                "PD-L1 ≥50%",
+                "PD-L1 protein on tumour cells",
+                "KEYNOTE-024: PFS HR 0.50 vs chemo",
+                "First-line NSCLC (trial 2016)"
+              ],
+              [
+                "MSI-H / dMMR",
+                "Defective mismatch repair; many mutations",
+                "Le 2015: 40% vs 0% response in CRC",
+                "First tissue-agnostic approval, 23 May 2017"
+              ],
+              [
+                "TMB-H (≥10 mut/Mb)",
+                "Number of mutations per megabase",
+                "KEYNOTE-158: 29% response",
+                "First TMB-based approval, 16 June 2020"
+              ]
+            ]
+          },
+          "cite": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: a single approval can now be built from patients with many tumour types who share a biomarker (149 patients from five single-arm trials for MSI-H/dMMR), and the biomarker test becomes part of the label (TMB-H must be determined by an FDA-approved test).",
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "The 2017 approval of pembrolizumab for MSI-H/dMMR tumours was restricted to colorectal cancer.",
+            "answer": false,
+            "explanation": "False. It covered MSI-H or dMMR solid tumours regardless of site (149 patients, 15 cancer types) and was the FDA's first tissue/site-agnostic approval.",
+            "cite": [
+              11
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "text",
-     "md": "Allison and Honjo shared the **2018 Nobel Prize** in Physiology or Medicine 'for their discovery of cancer therapy by inhibition of negative immune regulation'. Both proteins act as brakes on the immune response, but by different mechanisms, and drugs that block them are called **checkpoint inhibitors**.",
-     "cite": [
-      4,
-      5
-     ]
+      "id": "l3",
+      "title": "CAR-T cells: engineering a living drug",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **chimeric antigen receptor (CAR)** is a synthetic receptor that gives a T cell both antigen binding and T-cell activation in one molecule. Outside the cell, an antibody fragment called a **single-chain variable fragment (scFv)** recognises a surface antigen; a spacer and transmembrane region connect it to signalling domains inside the cell, built around **CD3ζ** (CD3 zeta) from the T-cell receptor. Unlike normal T-cell receptors, CARs do not need antigen to be presented by HLA molecules.",
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "CAR designs are described in **generations**. First-generation CARs had CD3ζ alone and gave weak cytokine production and poor expansion. **Second-generation** CARs add one **costimulatory domain**, such as CD28 or 4-1BB, which gives stronger signalling and better T-cell persistence; these produced the clinical benefit in CD19-targeted therapy. **Third-generation** CARs contain two costimulatory domains.",
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "car-t",
+            "caption": "A CAR: an scFv outside the cell binds the tumour antigen (e.g. CD19); inside, a costimulatory domain (CD28 or 4-1BB) and CD3ζ switch the T cell on, with no need for HLA presentation."
+          }
+        },
+        {
+          "type": "text",
+          "md": "**Tisagenlecleucel**, a CD19-directed CAR-T product, was approved on **30 August 2017** for patients up to age 25 with B-cell precursor acute lymphoblastic leukaemia (ALL) that is refractory or in second or later relapse; 82.5% of 63 evaluable patients achieved remission. It was the first genetically engineered adoptive cell therapy approved by the FDA. **Axicabtagene ciloleucel** (axi-cel) followed in October 2017 for large B-cell lymphoma after two or more therapies (response rate 72%, complete remission 51%).",
+          "cite": [
+            14,
+            21,
+            24,
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "CAR-T cells bring distinctive toxicities. **Cytokine release syndrome (CRS)** occurred in 94% and neurological toxicity in 87% of axi-cel patients, and the products carry a risk-management programme (REMS). Neurotoxicity is now called **immune effector cell-associated neurotoxicity syndrome (ICANS)**; aphasia (difficulty with language) is its most common symptom. The antibody **tocilizumab** was approved for CAR-T-induced CRS, and ASTCT consensus grading harmonised how CRS and neurotoxicity are scored.",
+          "cite": [
+            15,
+            17,
+            14,
+            16
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "CAR generations",
+            "columns": [
+              "Generation",
+              "Intracellular signalling",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "First",
+                "CD3ζ only",
+                "Weak cytokine (IL-2) release; poor expansion on repeated antigen exposure"
+              ],
+              [
+                "Second",
+                "CD3ζ + one costimulatory domain (CD28 or 4-1BB)",
+                "Stronger signalling and persistence; basis of approved CD19 CAR-Ts"
+              ],
+              [
+                "Third",
+                "CD3ζ + two costimulatory domains",
+                "Further combined costimulation"
+              ]
+            ]
+          },
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "In practice CRS is treated with tocilizumab and ICANS with corticosteroids; the IL-1 blocker anakinra has been studied retrospectively for cases that do not respond.",
+          "cite": [
+            14,
+            22
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "What does a second-generation CAR add compared with a first-generation CAR?",
+            "options": [
+              "A second scFv",
+              "A costimulatory domain such as CD28 or 4-1BB",
+              "HLA restriction",
+              "A cytotoxic drug payload"
+            ],
+            "answer": 1,
+            "explanation": "Second-generation CARs combine CD3ζ with one costimulatory domain (CD28 or 4-1BB), giving greater signalling strength and T-cell persistence; these underpin the approved CD19 products.",
+            "cite": [
+              13
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "text",
-     "md": "The first clinical proof came with **ipilimumab** (anti-CTLA-4). In a phase 3 trial in previously treated metastatic melanoma, median overall survival was 10.1 months with ipilimumab alone vs 6.4 months with a gp100 vaccine alone (hazard ratio 0.66). The FDA approved it in March 2011. The anti-PD-1 antibody **pembrolizumab** followed on 4 September 2014 (accelerated approval) for melanoma progressing after ipilimumab.",
-     "cite": [
-      6,
-      7,
-      8
-     ]
+      "id": "l4",
+      "title": "Beyond CAR-T: TIL therapy and bispecific T-cell engagers",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Another cell therapy uses T cells already inside the tumour, called **tumour-infiltrating lymphocytes (TILs)**. For **lifileucel** (Amtagvi), part of the patient's tumour is removed surgically, its T cells are separated and expanded in manufacturing, and they are returned as a single infusion. The FDA granted accelerated approval on **16 February 2024**, the first cellular therapy approved for melanoma, for disease previously treated with a PD-1 antibody (and a BRAF inhibitor if BRAF V600-mutant). The response rate was 31.5% in 73 patients.",
+          "cite": [
+            18
+          ]
+        },
+        {
+          "type": "text",
+          "md": "You do not always need to engineer cells. **Bispecific T-cell engagers** are antibody-like proteins with two arms: one binds CD3 on any T cell, the other a tumour antigen, bridging the two. **Blinatumomab** is a CD19-directed CD3 T-cell engager given accelerated approval on **3 December 2014** for relapsed or refractory Philadelphia chromosome-negative B-cell ALL (complete remission 32%). Like CAR-T, it can cause CRS and neurological events.",
+          "cite": [
+            19
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In the phase 3 TOWER trial in heavily pretreated adult B-cell ALL, blinatumomab improved median overall survival over chemotherapy (7.7 vs 4.0 months, hazard ratio 0.71). By 2024 it had moved earlier: on 14 June 2024 the FDA approved it in the consolidation phase of treatment, after the E1910 trial in newly diagnosed adults showed that alternating blinatumomab with chemotherapy improved overall survival over chemotherapy alone (hazard ratio 0.42).",
+          "cite": [
+            20,
+            23
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three ways to point T cells at cancer",
+            "columns": [
+              "",
+              "Checkpoint inhibitor",
+              "CAR-T",
+              "Bispecific T-cell engager"
+            ],
+            "rows": [
+              [
+                "What it is",
+                "Antibody against PD-1, PD-L1 or CTLA-4",
+                "Patient's T cells engineered with a CAR",
+                "Protein binding CD3 and a tumour antigen"
+              ],
+              [
+                "Needs HLA presentation?",
+                "Yes (relies on natural T-cell recognition)",
+                "No",
+                "No"
+              ],
+              [
+                "Example",
+                "Pembrolizumab, ipilimumab",
+                "Tisagenlecleucel, axi-cel",
+                "Blinatumomab (CD19 × CD3)"
+              ],
+              [
+                "Key toxicity",
+                "Immune-related adverse events",
+                "CRS, ICANS",
+                "CRS, neurological events"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            3,
+            6,
+            8,
+            13,
+            14,
+            15,
+            19
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: CAR-T and TIL products are manufactured individually from each patient's own (autologous) T cells, so surgery or cell collection and a manufacturing step are part of the treatment. Blinatumomab and checkpoint inhibitors are recombinant proteins that act on the T cells the patient already has.",
+          "cite": [
+            18,
+            21,
+            19
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which statement correctly contrasts blinatumomab and tisagenlecleucel?",
+            "options": [
+              "Both are genetically modified T cells",
+              "Blinatumomab is an off-the-shelf protein bridging CD3 and CD19; tisagenlecleucel is the patient's own T cells engineered with a CD19 CAR",
+              "Blinatumomab targets PD-1",
+              "Tisagenlecleucel is a small molecule"
+            ],
+            "answer": 1,
+            "explanation": "Blinatumomab is a recombinant bispecific CD19-directed CD3 T-cell engager; tisagenlecleucel is a CD19 CAR-T cell product. Both can cause CRS.",
+            "cite": [
+              19,
+              21,
+              14
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "match",
+      "q": "Match each finding to the therapy strategy it led to.",
+      "pairs": [
+        [
+          "CTLA-4 blockade makes mice reject tumours",
+          "Ipilimumab (anti-CTLA-4)"
+        ],
+        [
+          "Discovery of PD-1, an inhibitory receptor on T cells",
+          "Nivolumab / pembrolizumab (anti-PD-1)"
+        ],
+        [
+          "Mismatch-repair deficiency predicts response to PD-1 blockade",
+          "Tissue-agnostic approval for MSI-H/dMMR solid tumours"
+        ],
+        [
+          "Pembrolizumab beats chemotherapy in PD-L1 ≥50% lung cancer",
+          "PD-L1 testing to select first-line lung cancer patients"
+        ]
+      ],
+      "explanation": "Preclinical CTLA-4 blockade led to ipilimumab; PD-1's discovery led to anti-PD-1 antibodies; the dMMR finding led to the first tissue-agnostic approval; KEYNOTE-024 made PD-L1 testing a gate for first-line pembrolizumab in lung cancer.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        10,
+        11
+      ]
     },
     {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "checkpoint",
-      "caption": "A T cell recognises a tumour cell, but PD-L1 on the tumour engages PD-1 on the T cell and applies the brake. An anti-PD-1 or anti-PD-L1 antibody blocks that handshake so the T cell can kill."
-     }
-    },
-    {
-     "type": "text",
-     "md": "Releasing the brakes has a cost: **immune-related adverse events (irAEs)**, inflammation of normal organs. With ipilimumab, grade 3-4 irAEs occurred in 10-15% of patients and 7 deaths were linked to them, though most irAEs were reversible with appropriate treatment. Immune-mediated reactions with pembrolizumab included pneumonitis, colitis, hepatitis, hypophysitis (pituitary inflammation) and thyroid disorders.",
-     "cite": [
-      6,
-      8
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Checkpoint inhibitors do not attack the tumour directly: they block brakes (CTLA-4, PD-1/PD-L1) on the patient's own T cells, which then attack the tumour.",
-     "cite": [
-      1,
-      3,
-      5
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "What did Iwai and colleagues show about PD-L1 on tumour cells in 2002?",
+      "q": "Why do MSI-H/dMMR tumours tend to respond to PD-1 blockade?",
       "options": [
-       "It directly kills T cells by apoptosis in all tumours",
-       "It helps tumour cells escape cytotoxic T-cell killing, and blocking PD-L1 reverses this",
-       "It is required for tumour cells to divide",
-       "It activates CTLA-4"
+        "They lack PD-1",
+        "They carry many more mutations, producing more potential 'non-self' antigens",
+        "They grow slowly",
+        "They express no HLA"
       ],
       "answer": 1,
-      "explanation": "Tumour cells engineered to express PD-L1 were less susceptible to T-cell lysis and grew more aggressively in mice; anti-PD-L1 antibody reversed both effects.",
+      "explanation": "Le and colleagues found a mean of 1,782 somatic mutations in dMMR tumours vs 73 in MMR-proficient tumours, and higher mutation loads were associated with longer progression-free survival.",
       "cite": [
-       3
+        10
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "Who responds? PD-L1, MSI-H, TMB and tissue-agnostic approvals",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Only some patients respond, so biomarkers matter. **PD-L1 expression** on tumour cells is one. In KEYNOTE-024, untreated advanced non-small-cell lung cancer with PD-L1 on at least 50% of tumour cells was treated with pembrolizumab or platinum chemotherapy. Pembrolizumab gave longer progression-free survival (10.3 vs 6.0 months, hazard ratio 0.50), better overall survival and fewer severe treatment-related side effects (26.6% vs 53.3%).",
-     "cite": [
-      9
-     ]
     },
     {
-     "type": "text",
-     "md": "A second biomarker comes from DNA repair. Tumours with **mismatch-repair deficiency (dMMR)**, also called **microsatellite instability-high (MSI-H)**, accumulate huge numbers of mutations: a mean of 1,782 somatic mutations per tumour vs 73 in repair-proficient tumours in Le and colleagues' study. Le and colleagues reasoned that more mutations mean more 'non-self' proteins the immune system can recognise. Pembrolizumab gave a 40% response rate in dMMR colorectal cancer vs 0% in repair-proficient colorectal cancer.",
-     "cite": [
-      10
-     ]
-    },
-    {
-     "type": "text",
-     "md": "On **23 May 2017** the FDA granted pembrolizumab accelerated approval for any unresectable or metastatic MSI-H or dMMR solid tumour that had progressed after prior treatment, based on 149 patients across 15 cancer types (response rate 39.6%). This was the FDA's **first tissue/site-agnostic approval**: the biomarker, not the organ, defined the indication. On 16 June 2020 pembrolizumab was approved for **tumour mutational burden-high (TMB-H; ≥10 mutations/megabase)** solid tumours (response rate 29%).",
-     "cite": [
-      11,
-      12
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Biomarkers for PD-1 blockade",
-      "columns": [
-       "Biomarker",
-       "What it measures",
-       "Landmark evidence",
-       "Regulatory milestone"
+      "type": "order",
+      "q": "Put these immunotherapy milestones in order.",
+      "items": [
+        "PD-1 gene discovered",
+        "CTLA-4 blockade rejects tumours in mice",
+        "Ipilimumab approved for melanoma",
+        "Pembrolizumab first approved (melanoma)",
+        "First tissue-agnostic approval (MSI-H/dMMR)",
+        "Tisagenlecleucel approved",
+        "Allison and Honjo win the Nobel Prize",
+        "Lifileucel approved"
       ],
-      "rows": [
-       [
-        "PD-L1 ≥50%",
-        "PD-L1 protein on tumour cells",
-        "KEYNOTE-024: PFS HR 0.50 vs chemo",
-        "First-line NSCLC (trial 2016)"
-       ],
-       [
-        "MSI-H / dMMR",
-        "Defective mismatch repair; many mutations",
-        "Le 2015: 40% vs 0% response in CRC",
-        "First tissue-agnostic approval, 23 May 2017"
-       ],
-       [
-        "TMB-H (≥10 mut/Mb)",
-        "Number of mutations per megabase",
-        "KEYNOTE-158: 29% response",
-        "First TMB-based approval, 16 June 2020"
-       ]
+      "explanation": "1992, 1996, March 2011, 4 Sept 2014, 23 May 2017, 30 Aug 2017, 2018, 16 Feb 2024.",
+      "cite": [
+        2,
+        1,
+        7,
+        8,
+        11,
+        14,
+        4,
+        18
       ]
-     },
-     "cite": [
-      9,
-      10,
-      11,
-      12
-     ]
     },
     {
-     "type": "pharma",
-     "md": "Why this matters for drugs: a single approval can now be built from patients with many tumour types who share a biomarker (149 patients from five single-arm trials for MSI-H/dMMR), and the biomarker test becomes part of the label (TMB-H must be determined by an FDA-approved test).",
-     "cite": [
-      11,
-      12
-     ]
+      "type": "multi",
+      "q": "Which are components of a typical second-generation CAR? Select all that apply.",
+      "options": [
+        "scFv antigen-binding domain",
+        "CD3ζ signalling domain",
+        "A costimulatory domain such as 4-1BB or CD28",
+        "An HLA molecule that presents antigen"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A second-generation CAR has an extracellular scFv, a spacer and transmembrane region, CD3ζ and one costimulatory domain. CARs recognise antigen independently of HLA.",
+      "cite": [
+        13
+      ]
     },
     {
-     "type": "check",
-     "question": {
+      "type": "mcq",
+      "q": "A patient develops cytokine release syndrome after CAR-T infusion. Which drug was FDA-approved for this complication?",
+      "options": [
+        "Pembrolizumab",
+        "Tocilizumab",
+        "Ipilimumab",
+        "Blinatumomab"
+      ],
+      "answer": 1,
+      "explanation": "Tocilizumab was approved alongside tisagenlecleucel for CAR T-cell-induced CRS in patients 2 years and older.",
+      "cite": [
+        14
+      ]
+    },
+    {
       "type": "tf",
-      "q": "The 2017 approval of pembrolizumab for MSI-H/dMMR tumours was restricted to colorectal cancer.",
+      "q": "Lifileucel uses T cells taken from the patient's own tumour rather than genetically engineered CAR-T cells.",
+      "answer": true,
+      "explanation": "True. Lifileucel is a tumour-derived autologous T-cell therapy: T cells are separated from a resected tumour, expanded and reinfused.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why can a high tumour mutational burden (TMB-H) predict response to pembrolizumab across many tumour types?",
+      "explanation": "Mismatch-repair-deficient tumours, which carry many mutations, respond well to PD-1 blockade. The same rationale underlies the tissue-agnostic approval for TMB-H (≥10 mutations/megabase) tumours.",
+      "cite": [
+        10,
+        12
+      ],
+      "options": [
+        "More somatic mutations can mean more neoantigens that T cells recognise once PD-1 is blocked",
+        "TMB-H tumours lack PD-L1",
+        "Pembrolizumab binds mutated DNA",
+        "A high TMB slows tumour growth"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "q": "In the ipilimumab phase 3 trial, which comparison was made?",
+      "options": [
+        "Ipilimumab vs placebo in untreated melanoma",
+        "Ipilimumab ± gp100 vaccine vs gp100 alone in previously treated melanoma",
+        "Ipilimumab vs pembrolizumab",
+        "Ipilimumab vs chemotherapy in lung cancer"
+      ],
+      "answer": 1,
+      "explanation": "Hodi and colleagues randomised previously treated metastatic melanoma patients to ipilimumab + gp100, ipilimumab alone or gp100 alone; ipilimumab improved overall survival (10.1 vs 6.4 months for ipilimumab alone vs gp100).",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the most commonly reported symptom of ICANS?",
+      "options": [
+        "Rash",
+        "Aphasia (language difficulty)",
+        "Hearing loss",
+        "Diarrhoea"
+      ],
+      "answer": 1,
+      "explanation": "A systematic review of 23 studies found aphasia was the most common ICANS symptom; onset was typically around day 6.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Blinatumomab requires the patient's T cells to be collected and genetically modified.",
       "answer": false,
-      "explanation": "False. It covered MSI-H or dMMR solid tumours regardless of site (149 patients, 15 cancer types) and was the FDA's first tissue/site-agnostic approval.",
+      "explanation": "False. Blinatumomab is a recombinant bispecific protein that bridges CD3 on the patient's existing T cells to CD19 on leukaemia cells.",
       "cite": [
-       11
+        19
       ]
-     }
     }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "CAR-T cells: engineering a living drug",
-   "blocks": [
+  ],
+  "flashcards": [
     {
-     "type": "text",
-     "md": "A **chimeric antigen receptor (CAR)** is a synthetic receptor that gives a T cell both antigen binding and T-cell activation in one molecule. Outside the cell, an antibody fragment called a **single-chain variable fragment (scFv)** recognises a surface antigen; a spacer and transmembrane region connect it to signalling domains inside the cell, built around **CD3ζ** (CD3 zeta) from the T-cell receptor. Unlike normal T-cell receptors, CARs do not need antigen to be presented by HLA molecules.",
-     "cite": [
-      13
-     ]
-    },
-    {
-     "type": "text",
-     "md": "CAR designs are described in **generations**. First-generation CARs had CD3ζ alone and gave weak cytokine production and poor expansion. **Second-generation** CARs add one **costimulatory domain**, such as CD28 or 4-1BB, which gives stronger signalling and better T-cell persistence; these produced the clinical benefit in CD19-targeted therapy. **Third-generation** CARs contain two costimulatory domains.",
-     "cite": [
-      13
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "car-t",
-      "caption": "A CAR: an scFv outside the cell binds the tumour antigen (e.g. CD19); inside, a costimulatory domain (CD28 or 4-1BB) and CD3ζ switch the T cell on, with no need for HLA presentation."
-     }
-    },
-    {
-     "type": "text",
-     "md": "**Tisagenlecleucel**, a CD19-directed CAR-T product, was approved on **30 August 2017** for patients up to age 25 with B-cell precursor acute lymphoblastic leukaemia (ALL) that is refractory or in second or later relapse; 82.5% of 63 evaluable patients achieved remission. It was the first genetically engineered adoptive cell therapy approved by the FDA. **Axicabtagene ciloleucel** (axi-cel) followed in October 2017 for large B-cell lymphoma after two or more therapies (response rate 72%, complete remission 51%).",
-     "cite": [
-      14,
-      21,
-      24,
-      15
-     ]
-    },
-    {
-     "type": "text",
-     "md": "CAR-T cells bring distinctive toxicities. **Cytokine release syndrome (CRS)** occurred in 94% and neurological toxicity in 87% of axi-cel patients, and the products carry a risk-management programme (REMS). Neurotoxicity is now called **immune effector cell-associated neurotoxicity syndrome (ICANS)**; aphasia (difficulty with language) is its most common symptom. The antibody **tocilizumab** was approved for CAR-T-induced CRS, and ASTCT consensus grading harmonised how CRS and neurotoxicity are scored.",
-     "cite": [
-      15,
-      17,
-      14,
-      16
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "CAR generations",
-      "columns": [
-       "Generation",
-       "Intracellular signalling",
-       "Effect"
-      ],
-      "rows": [
-       [
-        "First",
-        "CD3ζ only",
-        "Weak cytokine (IL-2) release; poor expansion on repeated antigen exposure"
-       ],
-       [
-        "Second",
-        "CD3ζ + one costimulatory domain (CD28 or 4-1BB)",
-        "Stronger signalling and persistence; basis of approved CD19 CAR-Ts"
-       ],
-       [
-        "Third",
-        "CD3ζ + two costimulatory domains",
-        "Further combined costimulation"
-       ]
-      ]
-     },
-     "cite": [
-      13
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "In practice CRS is treated with tocilizumab and ICANS with corticosteroids; the IL-1 blocker anakinra has been studied retrospectively for cases that do not respond.",
-     "cite": [
-      14,
-      22
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "mcq",
-      "q": "What does a second-generation CAR add compared with a first-generation CAR?",
-      "options": [
-       "A second scFv",
-       "A costimulatory domain such as CD28 or 4-1BB",
-       "HLA restriction",
-       "A cytotoxic drug payload"
-      ],
-      "answer": 1,
-      "explanation": "Second-generation CARs combine CD3ζ with one costimulatory domain (CD28 or 4-1BB), giving greater signalling strength and T-cell persistence; these underpin the approved CD19 products.",
+      "front": "CTLA-4",
+      "back": "Inhibitory T-cell receptor for B7 that competes with CD28 costimulation; blocked by ipilimumab.",
       "cite": [
-       13
+        1,
+        6
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "Beyond CAR-T: TIL therapy and bispecific T-cell engagers",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Another cell therapy uses T cells already inside the tumour, called **tumour-infiltrating lymphocytes (TILs)**. For **lifileucel** (Amtagvi), part of the patient's tumour is removed surgically, its T cells are separated and expanded in manufacturing, and they are returned as a single infusion. The FDA granted accelerated approval on **16 February 2024**, the first cellular therapy approved for melanoma, for disease previously treated with a PD-1 antibody (and a BRAF inhibitor if BRAF V600-mutant). The response rate was 31.5% in 73 patients.",
-     "cite": [
-      18
-     ]
     },
     {
-     "type": "text",
-     "md": "You do not always need to engineer cells. **Bispecific T-cell engagers** are antibody-like proteins with two arms: one binds CD3 on any T cell, the other a tumour antigen, bridging the two. **Blinatumomab** is a CD19-directed CD3 T-cell engager given accelerated approval on **3 December 2014** for relapsed or refractory Philadelphia chromosome-negative B-cell ALL (complete remission 32%). Like CAR-T, it can cause CRS and neurological events.",
-     "cite": [
-      19
-     ]
-    },
-    {
-     "type": "text",
-     "md": "In the phase 3 TOWER trial in heavily pretreated adult B-cell ALL, blinatumomab improved median overall survival over chemotherapy (7.7 vs 4.0 months, hazard ratio 0.71). By 2024 it had moved earlier: on 14 June 2024 the FDA approved it in the consolidation phase of treatment, after the E1910 trial in newly diagnosed adults showed that alternating blinatumomab with chemotherapy improved overall survival over chemotherapy alone (hazard ratio 0.42).",
-     "cite": [
-      20,
-      23
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Three ways to point T cells at cancer",
-      "columns": [
-       "",
-       "Checkpoint inhibitor",
-       "CAR-T",
-       "Bispecific T-cell engager"
-      ],
-      "rows": [
-       [
-        "What it is",
-        "Antibody against PD-1, PD-L1 or CTLA-4",
-        "Patient's T cells engineered with a CAR",
-        "Protein binding CD3 and a tumour antigen"
-       ],
-       [
-        "Needs HLA presentation?",
-        "Yes (relies on natural T-cell recognition)",
-        "No",
-        "No"
-       ],
-       [
-        "Example",
-        "Pembrolizumab, ipilimumab",
-        "Tisagenlecleucel, axi-cel",
-        "Blinatumomab (CD19 × CD3)"
-       ],
-       [
-        "Key toxicity",
-        "Immune-related adverse events",
-        "CRS, ICANS",
-        "CRS, neurological events"
-       ]
-      ]
-     },
-     "cite": [
-      1,
-      3,
-      6,
-      8,
-      13,
-      14,
-      15,
-      19
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "Why this matters for drugs: CAR-T and TIL products are manufactured individually from each patient's own (autologous) T cells, so surgery or cell collection and a manufacturing step are part of the treatment. Blinatumomab and checkpoint inhibitors are recombinant proteins that act on the T cells the patient already has.",
-     "cite": [
-      18,
-      21,
-      19
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "mcq",
-      "q": "Which statement correctly contrasts blinatumomab and tisagenlecleucel?",
-      "options": [
-       "Both are genetically modified T cells",
-       "Blinatumomab is an off-the-shelf protein bridging CD3 and CD19; tisagenlecleucel is the patient's own T cells engineered with a CD19 CAR",
-       "Blinatumomab targets PD-1",
-       "Tisagenlecleucel is a small molecule"
-      ],
-      "answer": 1,
-      "explanation": "Blinatumomab is a recombinant bispecific CD19-directed CD3 T-cell engager; tisagenlecleucel is a CD19 CAR-T cell product. Both can cause CRS.",
+      "front": "PD-1 / PD-L1",
+      "back": "PD-1 on T cells dampens TCR signalling when bound by PD-L1, which tumours use to escape.",
       "cite": [
-       19,
-       21,
-       14
+        3
       ]
-     }
+    },
+    {
+      "front": "2018 Nobel Prize",
+      "back": "Allison and Honjo: cancer therapy by inhibition of negative immune regulation.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "First tissue-agnostic approval",
+      "back": "Pembrolizumab for MSI-H/dMMR solid tumours, 23 May 2017.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "TMB-H cut-off",
+      "back": "≥10 mutations/megabase (pembrolizumab, 16 June 2020).",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "front": "CAR parts",
+      "back": "scFv (binding) + spacer + transmembrane + costimulatory domain + CD3ζ.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "front": "First FDA CAR-T",
+      "back": "Tisagenlecleucel, 30 August 2017, B-cell ALL up to age 25.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "front": "Drug approved for CAR-T-induced CRS",
+      "back": "Tocilizumab (approved for patients aged 2 and over).",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "front": "ICANS",
+      "back": "Immune effector cell-associated neurotoxicity syndrome; aphasia most common.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "front": "Lifileucel: what is it and for whom?",
+      "back": "An autologous therapy made from T cells taken from the patient's own tumour (TILs); approved for unresectable or metastatic melanoma.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "front": "Blinatumomab",
+      "back": "CD19 × CD3 bispecific T-cell engager; FDA 3 Dec 2014.",
+      "cite": [
+        19
+      ]
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "match",
-   "q": "Match the scientist or trial to the discovery.",
-   "pairs": [
-    [
-     "Allison (1996)",
-     "CTLA-4 blockade makes mice reject tumours"
-    ],
-    [
-     "Honjo group (1992)",
-     "Discovery of PD-1"
-    ],
-    [
-     "Le et al. (2015)",
-     "Mismatch-repair deficiency predicts response to pembrolizumab"
-    ],
-    [
-     "KEYNOTE-024",
-     "Pembrolizumab beats chemo in PD-L1 ≥50% lung cancer"
-    ]
-   ],
-   "explanation": "Leach/Krummel/Allison 1996; Ishida/Honjo 1992; Le 2015; Reck 2016.",
-   "cite": [
-    1,
-    2,
-    10,
-    9
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Why do MSI-H/dMMR tumours tend to respond to PD-1 blockade?",
-   "options": [
-    "They lack PD-1",
-    "They carry many more mutations, producing more potential 'non-self' antigens",
-    "They grow slowly",
-    "They express no HLA"
-   ],
-   "answer": 1,
-   "explanation": "Le and colleagues found a mean of 1,782 somatic mutations in dMMR tumours vs 73 in MMR-proficient tumours, and higher mutation loads were associated with longer progression-free survival.",
-   "cite": [
-    10
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Put these immunotherapy milestones in order.",
-   "items": [
-    "PD-1 gene discovered",
-    "CTLA-4 blockade rejects tumours in mice",
-    "Ipilimumab approved for melanoma",
-    "Pembrolizumab first approved (melanoma)",
-    "First tissue-agnostic approval (MSI-H/dMMR)",
-    "Tisagenlecleucel approved",
-    "Allison and Honjo win the Nobel Prize",
-    "Lifileucel approved"
-   ],
-   "explanation": "1992, 1996, March 2011, 4 Sept 2014, 23 May 2017, 30 Aug 2017, 2018, 16 Feb 2024.",
-   "cite": [
-    2,
-    1,
-    7,
-    8,
-    11,
-    14,
-    4,
-    18
-   ]
-  },
-  {
-   "type": "multi",
-   "q": "Which are components of a typical second-generation CAR? Select all that apply.",
-   "options": [
-    "scFv antigen-binding domain",
-    "CD3ζ signalling domain",
-    "A costimulatory domain such as 4-1BB or CD28",
-    "An HLA molecule that presents antigen"
-   ],
-   "answers": [
-    0,
-    1,
-    2
-   ],
-   "explanation": "A second-generation CAR has an extracellular scFv, a spacer and transmembrane region, CD3ζ and one costimulatory domain. CARs recognise antigen independently of HLA.",
-   "cite": [
-    13
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "A patient develops cytokine release syndrome after CAR-T infusion. Which drug was FDA-approved for this complication?",
-   "options": [
-    "Pembrolizumab",
-    "Tocilizumab",
-    "Ipilimumab",
-    "Blinatumomab"
-   ],
-   "answer": 1,
-   "explanation": "Tocilizumab was approved alongside tisagenlecleucel for CAR T-cell-induced CRS in patients 2 years and older.",
-   "cite": [
-    14
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Lifileucel uses T cells taken from the patient's own tumour rather than genetically engineered CAR-T cells.",
-   "answer": true,
-   "explanation": "True. Lifileucel is a tumour-derived autologous T-cell therapy: T cells are separated from a resected tumour, expanded and reinfused.",
-   "cite": [
-    18
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "The 2020 tissue-agnostic approval of pembrolizumab used a tumour mutational burden cut-off of ___ mutations per megabase.",
-   "accept": [
-    "10",
-    "≥10",
-    "ten"
-   ],
-   "explanation": "TMB-H was defined as ≥10 mut/Mb by an FDA-approved test; response rate was 29% in KEYNOTE-158.",
-   "cite": [
-    12
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "In the ipilimumab phase 3 trial, which comparison was made?",
-   "options": [
-    "Ipilimumab vs placebo in untreated melanoma",
-    "Ipilimumab ± gp100 vaccine vs gp100 alone in previously treated melanoma",
-    "Ipilimumab vs pembrolizumab",
-    "Ipilimumab vs chemotherapy in lung cancer"
-   ],
-   "answer": 1,
-   "explanation": "Hodi and colleagues randomised previously treated metastatic melanoma patients to ipilimumab + gp100, ipilimumab alone or gp100 alone; ipilimumab improved overall survival (10.1 vs 6.4 months for ipilimumab alone vs gp100).",
-   "cite": [
-    6
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "What is the most commonly reported symptom of ICANS?",
-   "options": [
-    "Rash",
-    "Aphasia (language difficulty)",
-    "Hearing loss",
-    "Diarrhoea"
-   ],
-   "answer": 1,
-   "explanation": "A systematic review of 23 studies found aphasia was the most common ICANS symptom; onset was typically around day 6.",
-   "cite": [
-    17
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Blinatumomab requires the patient's T cells to be collected and genetically modified.",
-   "answer": false,
-   "explanation": "False. Blinatumomab is a recombinant bispecific protein that bridges CD3 on the patient's existing T cells to CD19 on leukaemia cells.",
-   "cite": [
-    19
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "CTLA-4",
-   "back": "Inhibitory T-cell receptor for B7 that competes with CD28 costimulation; blocked by ipilimumab.",
-   "cite": [
-    1,
-    6
-   ]
-  },
-  {
-   "front": "PD-1 / PD-L1",
-   "back": "PD-1 on T cells dampens TCR signalling when bound by PD-L1, which tumours use to escape.",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "front": "2018 Nobel Prize",
-   "back": "Allison and Honjo: cancer therapy by inhibition of negative immune regulation.",
-   "cite": [
-    4
-   ]
-  },
-  {
-   "front": "First tissue-agnostic approval",
-   "back": "Pembrolizumab for MSI-H/dMMR solid tumours, 23 May 2017.",
-   "cite": [
-    11
-   ]
-  },
-  {
-   "front": "TMB-H cut-off",
-   "back": "≥10 mutations/megabase (pembrolizumab, 16 June 2020).",
-   "cite": [
-    12
-   ]
-  },
-  {
-   "front": "CAR parts",
-   "back": "scFv (binding) + spacer + transmembrane + costimulatory domain + CD3ζ.",
-   "cite": [
-    13
-   ]
-  },
-  {
-   "front": "First FDA CAR-T",
-   "back": "Tisagenlecleucel, 30 August 2017, B-cell ALL up to age 25.",
-   "cite": [
-    14
-   ]
-  },
-  {
-   "front": "Drug approved for CAR-T-induced CRS",
-   "back": "Tocilizumab (approved for patients aged 2 and over).",
-   "cite": [
-    14
-   ]
-  },
-  {
-   "front": "ICANS",
-   "back": "Immune effector cell-associated neurotoxicity syndrome; aphasia most common.",
-   "cite": [
-    17
-   ]
-  },
-  {
-   "front": "Lifileucel",
-   "back": "Tumour-derived autologous T-cell (TIL) therapy for melanoma; FDA 16 Feb 2024.",
-   "cite": [
-    18
-   ]
-  },
-  {
-   "front": "Blinatumomab",
-   "back": "CD19 × CD3 bispecific T-cell engager; FDA 3 Dec 2014.",
-   "cite": [
-    19
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Leach DR, Krummel MF, Allison JP. (1996). Enhancement of antitumor immunity by CTLA-4 blockade. Science 271(5256):1734-1736.",
-   "url": "https://doi.org/10.1126/science.271.5256.1734",
-   "doi": "10.1126/science.271.5256.1734",
-   "pmid": "8596936",
-   "type": "primary"
-  },
-  {
-   "id": 2,
-   "citation": "Ishida Y, Agata Y, Shibahara K, Honjo T. (1992). Induced expression of PD-1, a novel member of the immunoglobulin gene superfamily, upon programmed cell death. EMBO Journal 11(11):3887-3895.",
-   "url": "https://doi.org/10.1002/j.1460-2075.1992.tb05481.x",
-   "doi": "10.1002/j.1460-2075.1992.tb05481.x",
-   "pmid": "1396582",
-   "type": "primary"
-  },
-  {
-   "id": 3,
-   "citation": "Iwai Y, et al. (2002). Involvement of PD-L1 on tumor cells in the escape from host immune system and tumor immunotherapy by PD-L1 blockade. PNAS 99(19):12293-12297.",
-   "url": "https://doi.org/10.1073/pnas.192461099",
-   "doi": "10.1073/pnas.192461099",
-   "pmid": "12218188",
-   "type": "primary"
-  },
-  {
-   "id": 4,
-   "citation": "NobelPrize.org. The Nobel Prize in Physiology or Medicine 2018 (James P. Allison and Tasuku Honjo).",
-   "url": "https://www.nobelprize.org/prizes/medicine/2018/summary/",
-   "doi": null,
-   "pmid": null,
-   "type": "web"
-  },
-  {
-   "id": 5,
-   "citation": "National Institutes of Health. (2018). NIH grantees win 2018 Nobel Prize in Physiology or Medicine (news release).",
-   "url": "https://www.nih.gov/news-events/news-releases/nih-grantees-win-2018-nobel-prize-physiology-or-medicine",
-   "doi": null,
-   "pmid": null,
-   "type": "web"
-  },
-  {
-   "id": 6,
-   "citation": "Hodi FS, et al. (2010). Improved survival with ipilimumab in patients with metastatic melanoma. New England Journal of Medicine 363(8):711-723.",
-   "url": "https://doi.org/10.1056/NEJMoa1003466",
-   "doi": "10.1056/NEJMoa1003466",
-   "pmid": "20525992",
-   "type": "primary"
-  },
-  {
-   "id": 7,
-   "citation": "Harshman LC, et al. (2014). Cancer immunotherapy highlights from the 2014 ASCO Meeting. Cancer Immunology Research 2(8):714-719.",
-   "url": "https://doi.org/10.1158/2326-6066.CIR-14-0119",
-   "doi": "10.1158/2326-6066.CIR-14-0119",
-   "pmid": "25092813",
-   "type": "review"
-  },
-  {
-   "id": 8,
-   "citation": "Chuk MK, et al. (2017). FDA approval summary: accelerated approval of pembrolizumab for second-line treatment of metastatic melanoma. Clinical Cancer Research 23(19):5666-5670.",
-   "url": "https://doi.org/10.1158/1078-0432.CCR-16-0663",
-   "doi": "10.1158/1078-0432.CCR-16-0663",
-   "pmid": "28235882",
-   "type": "regulatory"
-  },
-  {
-   "id": 9,
-   "citation": "Reck M, et al. (2016). Pembrolizumab versus chemotherapy for PD-L1-positive non-small-cell lung cancer (KEYNOTE-024). New England Journal of Medicine 375(19):1823-1833.",
-   "url": "https://doi.org/10.1056/NEJMoa1606774",
-   "doi": "10.1056/NEJMoa1606774",
-   "pmid": "27718847",
-   "type": "primary"
-  },
-  {
-   "id": 10,
-   "citation": "Le DT, et al. (2015). PD-1 blockade in tumors with mismatch-repair deficiency. New England Journal of Medicine 372(26):2509-2520.",
-   "url": "https://doi.org/10.1056/NEJMoa1500596",
-   "doi": "10.1056/NEJMoa1500596",
-   "pmid": "26028255",
-   "type": "primary"
-  },
-  {
-   "id": 11,
-   "citation": "US Food and Drug Administration. (2017). FDA grants accelerated approval to pembrolizumab for first tissue/site agnostic indication (23 May 2017).",
-   "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-pembrolizumab-first-tissuesite-agnostic-indication",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 12,
-   "citation": "Marcus L, et al. (2021). FDA approval summary: pembrolizumab for the treatment of tumor mutational burden-high solid tumors. Clinical Cancer Research 27(17):4685-4689.",
-   "url": "https://doi.org/10.1158/1078-0432.CCR-21-0327",
-   "doi": "10.1158/1078-0432.CCR-21-0327",
-   "pmid": "34083238",
-   "type": "regulatory"
-  },
-  {
-   "id": 13,
-   "citation": "Sadelain M, Brentjens R, Rivière I. (2013). The basic principles of chimeric antigen receptor design. Cancer Discovery 3(4):388-398.",
-   "url": "https://doi.org/10.1158/2159-8290.CD-12-0548",
-   "doi": "10.1158/2159-8290.CD-12-0548",
-   "pmid": "23550147",
-   "type": "review"
-  },
-  {
-   "id": 14,
-   "citation": "US Food and Drug Administration. (2017). Tisagenlecleucel (KYMRIAH) approval notice (30 August 2017), including tocilizumab for CAR T-cell-induced cytokine release syndrome.",
-   "url": "https://www.fda.gov/Drugs/InformationOnDrugs/ApprovedDrugs/ucm574154.htm",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 15,
-   "citation": "Bouchkouj N, et al. (2019). FDA approval summary: axicabtagene ciloleucel for relapsed or refractory large B-cell lymphoma. Clinical Cancer Research 25(6):1702-1708.",
-   "url": "https://doi.org/10.1158/1078-0432.CCR-18-2743",
-   "doi": "10.1158/1078-0432.CCR-18-2743",
-   "pmid": "30413526",
-   "type": "regulatory"
-  },
-  {
-   "id": 16,
-   "citation": "Lee DW, et al. (2019). ASTCT consensus grading for cytokine release syndrome and neurologic toxicity associated with immune effector cells. Biology of Blood and Marrow Transplantation 25(4):625-638.",
-   "url": "https://doi.org/10.1016/j.bbmt.2018.12.758",
-   "doi": "10.1016/j.bbmt.2018.12.758",
-   "pmid": "30592986",
-   "type": "guideline"
-  },
-  {
-   "id": 17,
-   "citation": "Grant SJ, et al. (2022). Clinical presentation, risk factors, and outcomes of immune effector cell-associated neurotoxicity syndrome following CAR T cell therapy: a systematic review. Transplantation and Cellular Therapy 28(6):294-302.",
-   "url": "https://doi.org/10.1016/j.jtct.2022.03.006",
-   "doi": "10.1016/j.jtct.2022.03.006",
-   "pmid": "35288347",
-   "type": "review"
-  },
-  {
-   "id": 18,
-   "citation": "US Food and Drug Administration. (2024). FDA approves first cellular therapy to treat patients with unresectable or metastatic melanoma (Amtagvi/lifileucel; 16 February 2024).",
-   "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-cellular-therapy-treat-patients-unresectable-or-metastatic-melanoma",
-   "doi": null,
-   "pmid": null,
-   "type": "regulatory"
-  },
-  {
-   "id": 19,
-   "citation": "Przepiorka D, et al. (2015). FDA approval: blinatumomab. Clinical Cancer Research 21(18):4035-4039.",
-   "url": "https://doi.org/10.1158/1078-0432.CCR-15-0612",
-   "doi": "10.1158/1078-0432.CCR-15-0612",
-   "pmid": "26374073",
-   "type": "regulatory"
-  },
-  {
-   "id": 20,
-   "citation": "Kantarjian H, et al. (2017). Blinatumomab versus chemotherapy for advanced acute lymphoblastic leukemia (TOWER). New England Journal of Medicine 376(9):836-847.",
-   "url": "https://doi.org/10.1056/NEJMoa1609783",
-   "doi": "10.1056/NEJMoa1609783",
-   "pmid": "28249141",
-   "type": "primary"
-  },
-  {
-   "id": 21,
-   "citation": "Thomas X, Paubelle E. (2018). Tisagenlecleucel-T for the treatment of acute lymphocytic leukemia. Expert Opinion on Biological Therapy 18(11):1095-1106.",
-   "url": "https://doi.org/10.1080/14712598.2018.1533951",
-   "doi": "10.1080/14712598.2018.1533951",
-   "pmid": "30296188",
-   "type": "review"
-  },
-  {
-   "id": 23,
-   "citation": "Rabik CA, et al. (2025). FDA approval summary: blinatumomab for the treatment of B-cell precursor acute lymphoblastic leukemia in the consolidation phase of multiphase chemotherapy. Clinical Cancer Research 31(20):4230-4238.",
-   "url": "https://doi.org/10.1158/1078-0432.CCR-25-1034",
-   "doi": "10.1158/1078-0432.CCR-25-1034",
-   "pmid": "40828516",
-   "type": "regulatory"
-  },
-  {
-   "id": 24,
-   "citation": "Si Lim SJ, Grupp SA, DiNofia AM. (2021). Tisagenlecleucel for treatment of children and young adults with relapsed/refractory B-cell acute lymphoblastic leukemia. Pediatric Blood & Cancer 68(9):e29123.",
-   "url": "https://doi.org/10.1002/pbc.29123",
-   "doi": "10.1002/pbc.29123",
-   "pmid": "34061452",
-   "type": "review"
-  },
-  {
-   "id": 22,
-   "citation": "Gazeau N, et al. (2023). Anakinra for refractory cytokine release syndrome or immune effector cell-associated neurotoxicity syndrome after CAR T cell therapy. Transplantation and Cellular Therapy 29(7):430-437.",
-   "url": "https://doi.org/10.1016/j.jtct.2023.04.001",
-   "doi": "10.1016/j.jtct.2023.04.001",
-   "pmid": "37031746",
-   "type": "primary"
-  }
- ]
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Leach DR, Krummel MF, Allison JP. (1996). Enhancement of antitumor immunity by CTLA-4 blockade. Science 271(5256):1734-1736.",
+      "url": "https://doi.org/10.1126/science.271.5256.1734",
+      "doi": "10.1126/science.271.5256.1734",
+      "pmid": "8596936",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Ishida Y, Agata Y, Shibahara K, Honjo T. (1992). Induced expression of PD-1, a novel member of the immunoglobulin gene superfamily, upon programmed cell death. EMBO Journal 11(11):3887-3895.",
+      "url": "https://doi.org/10.1002/j.1460-2075.1992.tb05481.x",
+      "doi": "10.1002/j.1460-2075.1992.tb05481.x",
+      "pmid": "1396582",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Iwai Y, et al. (2002). Involvement of PD-L1 on tumor cells in the escape from host immune system and tumor immunotherapy by PD-L1 blockade. PNAS 99(19):12293-12297.",
+      "url": "https://doi.org/10.1073/pnas.192461099",
+      "doi": "10.1073/pnas.192461099",
+      "pmid": "12218188",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "NobelPrize.org. The Nobel Prize in Physiology or Medicine 2018 (James P. Allison and Tasuku Honjo).",
+      "url": "https://www.nobelprize.org/prizes/medicine/2018/summary/",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 5,
+      "citation": "National Institutes of Health. (2018). NIH grantees win 2018 Nobel Prize in Physiology or Medicine (news release).",
+      "url": "https://www.nih.gov/news-events/news-releases/nih-grantees-win-2018-nobel-prize-physiology-or-medicine",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 6,
+      "citation": "Hodi FS, et al. (2010). Improved survival with ipilimumab in patients with metastatic melanoma. New England Journal of Medicine 363(8):711-723.",
+      "url": "https://doi.org/10.1056/NEJMoa1003466",
+      "doi": "10.1056/NEJMoa1003466",
+      "pmid": "20525992",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Harshman LC, et al. (2014). Cancer immunotherapy highlights from the 2014 ASCO Meeting. Cancer Immunology Research 2(8):714-719.",
+      "url": "https://doi.org/10.1158/2326-6066.CIR-14-0119",
+      "doi": "10.1158/2326-6066.CIR-14-0119",
+      "pmid": "25092813",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Chuk MK, et al. (2017). FDA approval summary: accelerated approval of pembrolizumab for second-line treatment of metastatic melanoma. Clinical Cancer Research 23(19):5666-5670.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-16-0663",
+      "doi": "10.1158/1078-0432.CCR-16-0663",
+      "pmid": "28235882",
+      "type": "regulatory"
+    },
+    {
+      "id": 9,
+      "citation": "Reck M, et al. (2016). Pembrolizumab versus chemotherapy for PD-L1-positive non-small-cell lung cancer (KEYNOTE-024). New England Journal of Medicine 375(19):1823-1833.",
+      "url": "https://doi.org/10.1056/NEJMoa1606774",
+      "doi": "10.1056/NEJMoa1606774",
+      "pmid": "27718847",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Le DT, et al. (2015). PD-1 blockade in tumors with mismatch-repair deficiency. New England Journal of Medicine 372(26):2509-2520.",
+      "url": "https://doi.org/10.1056/NEJMoa1500596",
+      "doi": "10.1056/NEJMoa1500596",
+      "pmid": "26028255",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "US Food and Drug Administration. (2017). FDA grants accelerated approval to pembrolizumab for first tissue/site agnostic indication (23 May 2017).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-pembrolizumab-first-tissuesite-agnostic-indication",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 12,
+      "citation": "Marcus L, et al. (2021). FDA approval summary: pembrolizumab for the treatment of tumor mutational burden-high solid tumors. Clinical Cancer Research 27(17):4685-4689.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-21-0327",
+      "doi": "10.1158/1078-0432.CCR-21-0327",
+      "pmid": "34083238",
+      "type": "regulatory"
+    },
+    {
+      "id": 13,
+      "citation": "Sadelain M, Brentjens R, Rivière I. (2013). The basic principles of chimeric antigen receptor design. Cancer Discovery 3(4):388-398.",
+      "url": "https://doi.org/10.1158/2159-8290.CD-12-0548",
+      "doi": "10.1158/2159-8290.CD-12-0548",
+      "pmid": "23550147",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "US Food and Drug Administration. (2017). Tisagenlecleucel (KYMRIAH) approval notice (30 August 2017), including tocilizumab for CAR T-cell-induced cytokine release syndrome.",
+      "url": "https://www.fda.gov/Drugs/InformationOnDrugs/ApprovedDrugs/ucm574154.htm",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 15,
+      "citation": "Bouchkouj N, et al. (2019). FDA approval summary: axicabtagene ciloleucel for relapsed or refractory large B-cell lymphoma. Clinical Cancer Research 25(6):1702-1708.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-18-2743",
+      "doi": "10.1158/1078-0432.CCR-18-2743",
+      "pmid": "30413526",
+      "type": "regulatory"
+    },
+    {
+      "id": 16,
+      "citation": "Lee DW, et al. (2019). ASTCT consensus grading for cytokine release syndrome and neurologic toxicity associated with immune effector cells. Biology of Blood and Marrow Transplantation 25(4):625-638.",
+      "url": "https://doi.org/10.1016/j.bbmt.2018.12.758",
+      "doi": "10.1016/j.bbmt.2018.12.758",
+      "pmid": "30592986",
+      "type": "guideline"
+    },
+    {
+      "id": 17,
+      "citation": "Grant SJ, et al. (2022). Clinical presentation, risk factors, and outcomes of immune effector cell-associated neurotoxicity syndrome following CAR T cell therapy: a systematic review. Transplantation and Cellular Therapy 28(6):294-302.",
+      "url": "https://doi.org/10.1016/j.jtct.2022.03.006",
+      "doi": "10.1016/j.jtct.2022.03.006",
+      "pmid": "35288347",
+      "type": "review"
+    },
+    {
+      "id": 18,
+      "citation": "US Food and Drug Administration. (2024). FDA approves first cellular therapy to treat patients with unresectable or metastatic melanoma (Amtagvi/lifileucel; 16 February 2024).",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-cellular-therapy-treat-patients-unresectable-or-metastatic-melanoma",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 19,
+      "citation": "Przepiorka D, et al. (2015). FDA approval: blinatumomab. Clinical Cancer Research 21(18):4035-4039.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-15-0612",
+      "doi": "10.1158/1078-0432.CCR-15-0612",
+      "pmid": "26374073",
+      "type": "regulatory"
+    },
+    {
+      "id": 20,
+      "citation": "Kantarjian H, et al. (2017). Blinatumomab versus chemotherapy for advanced acute lymphoblastic leukemia (TOWER). New England Journal of Medicine 376(9):836-847.",
+      "url": "https://doi.org/10.1056/NEJMoa1609783",
+      "doi": "10.1056/NEJMoa1609783",
+      "pmid": "28249141",
+      "type": "primary"
+    },
+    {
+      "id": 21,
+      "citation": "Thomas X, Paubelle E. (2018). Tisagenlecleucel-T for the treatment of acute lymphocytic leukemia. Expert Opinion on Biological Therapy 18(11):1095-1106.",
+      "url": "https://doi.org/10.1080/14712598.2018.1533951",
+      "doi": "10.1080/14712598.2018.1533951",
+      "pmid": "30296188",
+      "type": "review"
+    },
+    {
+      "id": 23,
+      "citation": "Rabik CA, et al. (2025). FDA approval summary: blinatumomab for the treatment of B-cell precursor acute lymphoblastic leukemia in the consolidation phase of multiphase chemotherapy. Clinical Cancer Research 31(20):4230-4238.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-25-1034",
+      "doi": "10.1158/1078-0432.CCR-25-1034",
+      "pmid": "40828516",
+      "type": "regulatory"
+    },
+    {
+      "id": 24,
+      "citation": "Si Lim SJ, Grupp SA, DiNofia AM. (2021). Tisagenlecleucel for treatment of children and young adults with relapsed/refractory B-cell acute lymphoblastic leukemia. Pediatric Blood & Cancer 68(9):e29123.",
+      "url": "https://doi.org/10.1002/pbc.29123",
+      "doi": "10.1002/pbc.29123",
+      "pmid": "34061452",
+      "type": "review"
+    },
+    {
+      "id": 22,
+      "citation": "Gazeau N, et al. (2023). Anakinra for refractory cytokine release syndrome or immune effector cell-associated neurotoxicity syndrome after CAR T cell therapy. Transplantation and Cellular Therapy 29(7):430-437.",
+      "url": "https://doi.org/10.1016/j.jtct.2023.04.001",
+      "doi": "10.1016/j.jtct.2023.04.001",
+      "pmid": "37031746",
+      "type": "primary"
+    }
+  ]
 }

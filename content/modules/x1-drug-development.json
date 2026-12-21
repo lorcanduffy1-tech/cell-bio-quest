@@ -17,17 +17,23 @@
         {
           "type": "text",
           "md": "Making a new drug, from first idea to a finished product, can take **12–15 years** and cost **more than $1 billion**. It starts with **target identification**: choosing a biological molecule (usually a protein, but it can be a gene or RNA) that is *druggable* and whose modulation is likely to be both effective and safe. **Target validation** then builds confidence that the target really drives disease, using in vitro tools, animal models and evidence from patients. Using several independent validation approaches raises confidence.",
-          "cite": [1]
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
           "md": "Next comes **high-throughput screening (HTS)**: robots test large compound libraries, often in 384- or 1536-well plates with assay volumes of a few microlitres, and a campaign can screen several million molecules over a few weeks. Assay quality is judged by the **Z′ factor**; a Z′ above 0.4 is considered robust. A **hit** is a compound with the desired activity in a screen *whose activity is confirmed on retesting*; typical hits have potency around 100 nM to 5 µM.",
-          "cite": [1]
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
           "md": "In **hit-to-lead**, chemists make related compounds to map the structure–activity relationship (SAR), improving potency, selectivity and pharmacokinetics (PK). **Lead optimisation** keeps the good properties while fixing liabilities, for example reducing hERG (a cardiac ion channel) activity or improving oral absorption. **Structure-based design** uses crystal structures, NMR or computational docking to guide chemistry, and **fragment screening** tests very small molecules at high concentration (hits are often in the low millimolar range) as building blocks for bigger, more potent compounds.",
-          "cite": [1]
+          "cite": [
+            1
+          ]
         },
         {
           "type": "visual",
@@ -35,31 +41,78 @@
             "kind": "steps",
             "title": "The discovery pipeline",
             "steps": [
-              { "label": "Target identification", "detail": "Pick a druggable protein, gene or RNA linked to the disease." },
-              { "label": "Target validation", "detail": "Confirm its role with in vitro tools, animal models and patient data." },
-              { "label": "Assay development", "detail": "Build a robust, miniaturised assay (Z′ > 0.4 is considered robust)." },
-              { "label": "High-throughput screen", "detail": "Screen up to millions of compounds; confirm actives on retest to call them hits." },
-              { "label": "Hit-to-lead", "detail": "SAR chemistry to improve potency, selectivity and PK." },
-              { "label": "Lead optimisation", "detail": "Fix liabilities (e.g. hERG, poor absorption) while keeping potency." },
-              { "label": "Candidate selection", "detail": "One molecule chosen for safety studies and clinical development." }
+              {
+                "label": "Target identification",
+                "detail": "Pick a druggable protein, gene or RNA linked to the disease."
+              },
+              {
+                "label": "Target validation",
+                "detail": "Confirm its role with in vitro tools, animal models and patient data."
+              },
+              {
+                "label": "Assay development",
+                "detail": "Build a robust, miniaturised assay (Z′ > 0.4 is considered robust)."
+              },
+              {
+                "label": "High-throughput screen",
+                "detail": "Screen up to millions of compounds; confirm actives on retest to call them hits."
+              },
+              {
+                "label": "Hit-to-lead",
+                "detail": "SAR chemistry to improve potency, selectivity and PK."
+              },
+              {
+                "label": "Lead optimisation",
+                "detail": "Fix liabilities (e.g. hERG, poor absorption) while keeping potency."
+              },
+              {
+                "label": "Candidate selection",
+                "detail": "One molecule chosen for safety studies and clinical development."
+              }
             ]
           },
-          "cite": [1]
+          "cite": [
+            1
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a high-throughput assay has a Z′ of 0.1. What should the team do before screening?",
+            "options": [
+              "Screen immediately",
+              "Improve the assay, because Z′ above 0.4 is needed for a robust screen",
+              "Skip to lead optimisation",
+              "Choose a clinical candidate"
+            ],
+            "answer": 1,
+            "explanation": "Assay quality is judged by Z′; values above 0.4 are considered robust. A poor assay produces unreliable hits.",
+            "cite": [
+              1
+            ]
+          }
         },
         {
           "type": "keyfact",
           "md": "Only about **10%** of industry small-molecule projects reach candidate selection, and roughly **1 in 10** candidates reaches the market.",
-          "cite": [1]
+          "cite": [
+            1
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
             "q": "A compound shows inhibition in the primary screen but is inactive when the same assay is repeated. What is it?",
-            "options": ["A hit", "A lead", "Not a hit: activity must be confirmed on retest", "A clinical candidate"],
+            "options": [
+              "A hit",
+              "A lead",
+              "Not a hit: activity must be confirmed on retest",
+              "A clinical candidate"
+            ],
             "answer": 2,
             "explanation": "By definition a hit has the desired activity in a screen **and** that activity is confirmed when retested. An unconfirmed active is a false positive.",
-            "cite": [1]
+            "cite": [
+              1
+            ]
           }
         }
       ]
@@ -71,47 +124,84 @@
         {
           "type": "text",
           "md": "Before people receive a drug, it is tested in **preclinical models**. **2D cancer cell lines** are cheap and suit large screens, but they lack the heterogeneity of real tumours, grow faster than tumours in the body, and drift genetically with long-term passaging. **Organoids** are self-organising 3D cultures from patient tissue; they suit 384-well drug testing, but because they start from a small number of cells they may not capture all of a tumour's diversity.",
-          "cite": [8]
+          "cite": [
+            8
+          ]
         },
         {
           "type": "text",
           "md": "**Patient-derived xenografts (PDX)** are pieces of a patient's tumour grafted straight into immunodeficient mice. They better preserve tumour heterogeneity, but the mice lack a normal immune system, which makes them poor for studying immunotherapy, and they are costly at scale. **Genetically engineered mouse models (GEMMs)** develop tumours spontaneously in an immunocompetent host, but may not reproduce the high mutational burden of human tumours.",
-          "cite": [8]
+          "cite": [
+            8
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Preclinical cancer models",
-            "columns": ["", "Main strength", "Main limitation"],
+            "columns": [
+              "",
+              "Main strength",
+              "Main limitation"
+            ],
             "rows": [
-              ["2D cell lines", "Cheap, high-throughput screening", "Lose heterogeneity; genetic drift with passaging"],
-              ["Organoids (3D)", "Patient-derived; 384-well testing possible", "Start from few cells, so may miss clonal diversity"],
-              ["PDX", "Preserve tumour heterogeneity; never grown on plastic", "Immunodeficient host; expensive"],
-              ["GEMMs", "Spontaneous tumours with an intact immune system", "May not match human mutational burden"]
+              [
+                "2D cell lines",
+                "Cheap, high-throughput screening",
+                "Lose heterogeneity; genetic drift with passaging"
+              ],
+              [
+                "Organoids (3D)",
+                "Patient-derived; 384-well testing possible",
+                "Start from few cells, so may miss clonal diversity"
+              ],
+              [
+                "PDX",
+                "Preserve tumour heterogeneity; never grown on plastic",
+                "Immunodeficient host; expensive"
+              ],
+              [
+                "GEMMs",
+                "Spontaneous tumours with an intact immune system",
+                "May not match human mutational burden"
+              ]
             ]
           },
-          "cite": [8]
+          "cite": [
+            8
+          ]
         },
         {
           "type": "text",
           "md": "In the USA, a sponsor must file an **Investigational New Drug (IND)** application with the Food and Drug Administration (FDA) before clinical research starts. It contains animal and toxicity data, manufacturing information, clinical protocols, any prior human data and investigator information. The FDA has **30 days** to review it; it can let the trial proceed or impose a *clinical hold*, though holds are rare.",
-          "cite": [2]
+          "cite": [
+            2
+          ]
         },
         {
           "type": "pharma",
           "md": "No single model predicts patient response. Teams pick the model that answers the question: cell lines for throughput, PDX for heterogeneity, and immunocompetent models (GEMMs) when the immune system matters, such as for immunotherapy.",
-          "cite": [8]
+          "cite": [
+            8
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
             "q": "You want to test whether a new drug makes a PD-1 checkpoint inhibitor work better in vivo. Which model is the weakest choice?",
-            "options": ["A GEMM in immunocompetent mice", "A PDX in immunodeficient mice", "Patient organoids that retain tumour immune cells", "A syngeneic immunocompetent model"],
+            "options": [
+              "A GEMM in immunocompetent mice",
+              "A PDX in immunodeficient mice",
+              "Patient organoids that retain tumour immune cells",
+              "A syngeneic immunocompetent model"
+            ],
             "answer": 1,
             "explanation": "PDX require immunocompromised or immunodeficient mice, which makes studying checkpoint-inhibitor responses and the immune system's role difficult.",
-            "cite": [8]
+            "cite": [
+              8
+            ]
           }
         }
       ]
@@ -123,31 +213,56 @@
         {
           "type": "text",
           "md": "The FDA describes four phases. **Phase 1**: about 20–100 healthy volunteers or patients, several months, to establish **safety and dosage**; about 70% of drugs move on. **Phase 2**: up to several hundred patients, months to 2 years, for **efficacy and side effects**; about 33% move on. **Phase 3**: 300–3,000 patients, 1–4 years, for **efficacy and adverse reactions**; about 25–30% move on. **Phase 4** happens after approval, in several thousand people, to monitor safety.",
-          "cite": [2]
+          "cite": [
+            2
+          ]
         },
         {
           "type": "text",
           "md": "Cancer trials use specific **endpoints**. **Overall survival (OS)** is the time from randomisation to death from any cause; the FDA calls survival *the most reliable cancer endpoint*. **Progression-free survival (PFS)** is the time from randomisation to objective tumour progression or death, whichever comes first. **Objective response rate (ORR)** is the proportion of patients with a partial or complete response (tumour shrinkage of a predefined size); it directly measures antitumour activity and can be assessed in a **single-arm** trial.",
-          "cite": [3]
+          "cite": [
+            3
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Key oncology endpoints",
-            "columns": ["", "What is measured", "Typical use"],
+            "columns": [
+              "",
+              "What is measured",
+              "Typical use"
+            ],
             "rows": [
-              ["OS", "Time from randomisation to death from any cause", "Most reliable endpoint; preferred when it can be assessed"],
-              ["PFS", "Time from randomisation to progression or death", "Time-to-event endpoint measured in randomised trials"],
-              ["ORR", "Proportion with partial or complete response", "Can be assessed in single-arm trials; basis of 87% of oncology accelerated approvals to 2017"]
+              [
+                "OS",
+                "Time from randomisation to death from any cause",
+                "Most reliable endpoint; preferred when it can be assessed"
+              ],
+              [
+                "PFS",
+                "Time from randomisation to progression or death",
+                "Time-to-event endpoint measured in randomised trials"
+              ],
+              [
+                "ORR",
+                "Proportion with partial or complete response",
+                "Can be assessed in single-arm trials; basis of 87% of oncology accelerated approvals to 2017"
+              ]
             ]
           },
-          "cite": [3, 5]
+          "cite": [
+            3,
+            5
+          ]
         },
         {
           "type": "keyfact",
           "md": "In an analysis of 2000–2015 trial data, only **3.4%** of oncology drug programmes went from phase 1 to approval, versus **13.8%** across all diseases.",
-          "cite": [6]
+          "cite": [
+            6
+          ]
         },
         {
           "type": "check",
@@ -155,12 +270,23 @@
             "type": "match",
             "q": "Match each endpoint to its definition.",
             "pairs": [
-              ["Overall survival", "Randomisation to death from any cause"],
-              ["Progression-free survival", "Randomisation to tumour progression or death"],
-              ["Objective response rate", "Proportion with partial plus complete responses"]
+              [
+                "Overall survival",
+                "Randomisation to death from any cause"
+              ],
+              [
+                "Progression-free survival",
+                "Randomisation to tumour progression or death"
+              ],
+              [
+                "Objective response rate",
+                "Proportion with partial plus complete responses"
+              ]
             ],
             "explanation": "These are the FDA's definitions. Only ORR can be judged without a control arm, because it measures tumour shrinkage directly.",
-            "cite": [3]
+            "cite": [
+              3
+            ]
           }
         }
       ]
@@ -172,51 +298,91 @@
         {
           "type": "text",
           "md": "**Accelerated approval** is an FDA programme that allows earlier approval of drugs for serious conditions with unmet need, based on a **surrogate endpoint**: a marker (a lab value, an image, a physical sign) expected to predict clinical benefit without directly measuring it. Companies must still run **confirmatory trials**; if these fail to show benefit, the FDA has procedures that can remove the drug from the market.",
-          "cite": [4]
+          "cite": [
+            4
+          ]
         },
         {
           "type": "text",
           "md": "An FDA review of oncology accelerated approvals from the programme's start on **11 December 1992** to May 2017 counted 93 new indications. Response rate was the basis for 87% of them, and 72% relied on single-arm trials. By then 55% had verified benefit (median 3.4 years after approval), 40% were still awaiting confirmation and 5% had been withdrawn. The FDA's Project Confirm states that the pathway gave patients access a median of 3.1 years earlier.",
-          "cite": [5, 11]
+          "cite": [
+            5,
+            11
+          ]
         },
         {
           "type": "text",
           "md": "In the European Union (EU), cancer medicines with new active substances go through the **centralised procedure**: the European Medicines Agency (EMA) committee CHMP evaluates the application (time limit 210 days, extendable) and the **European Commission** grants a single EU-wide authorisation, normally within 67 days of the EMA opinion.",
-          "cite": [9]
+          "cite": [
+            9
+          ]
         },
         {
           "type": "text",
           "md": "**Master protocols** test several hypotheses under one protocol. A **basket trial** tests one targeted drug across *several diseases* that share a biomarker. An **umbrella trial** takes *one disease*, splits it into biomarker-defined subgroups and assigns each a matched drug. A **platform trial** lets arms be dropped and new drugs added as the trial runs. A 2019 review found 83 master protocols, 76 of them in oncology.",
-          "cite": [7]
+          "cite": [
+            7
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Master protocol designs",
-            "columns": ["", "Diseases", "Drugs", "Key feature"],
+            "columns": [
+              "",
+              "Diseases",
+              "Drugs",
+              "Key feature"
+            ],
             "rows": [
-              ["Basket", "Many", "Usually one", "Shared biomarker across tumour types"],
-              ["Umbrella", "One", "Several", "Biomarker subgroups get matched drugs"],
-              ["Platform", "One or more", "Several, changing over time", "Arms added or dropped during the trial"]
+              [
+                "Basket",
+                "Many",
+                "Usually one",
+                "Shared biomarker across tumour types"
+              ],
+              [
+                "Umbrella",
+                "One",
+                "Several",
+                "Biomarker subgroups get matched drugs"
+              ],
+              [
+                "Platform",
+                "One or more",
+                "Several, changing over time",
+                "Arms added or dropped during the trial"
+              ]
             ]
           },
-          "cite": [7]
+          "cite": [
+            7
+          ]
         },
         {
           "type": "pharma",
           "md": "Biomarker selection pays off: trials that used biomarkers to select patients had almost **twice** the overall probability of success (10.3% vs 5.5%) in the 2000–2015 analysis.",
-          "cite": [6]
+          "cite": [
+            6
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
             "q": "A trial enrols patients with lung, colon and thyroid cancers that all carry the same gene fusion, and gives them all one drug. What design is this?",
-            "options": ["Umbrella trial", "Basket trial", "Platform trial", "Phase 4 study"],
+            "options": [
+              "Umbrella trial",
+              "Basket trial",
+              "Platform trial",
+              "Phase 4 study"
+            ],
             "answer": 1,
             "explanation": "A basket trial tests one intervention across multiple diseases united by a shared predictive biomarker.",
-            "cite": [7]
+            "cite": [
+              7
+            ]
           }
         }
       ]
@@ -226,106 +392,309 @@
     {
       "type": "order",
       "q": "Put the drug discovery stages in order.",
-      "items": ["Target identification", "Target validation", "High-throughput screening", "Hit-to-lead", "Lead optimisation", "Candidate selection"],
+      "items": [
+        "Target identification",
+        "Target validation",
+        "High-throughput screening",
+        "Hit-to-lead",
+        "Lead optimisation",
+        "Candidate selection"
+      ],
       "explanation": "Discovery moves from choosing and validating a target, through screening and medicinal chemistry, to selecting one candidate for development.",
-      "cite": [1]
+      "cite": [
+        1
+      ]
     },
     {
       "type": "mcq",
       "q": "An oncology drug shrinks tumours in 40% of patients in a single-arm phase 2 trial. Which endpoint does this measure?",
-      "options": ["Overall survival", "Progression-free survival", "Objective response rate", "Disease-free survival"],
+      "options": [
+        "Overall survival",
+        "Progression-free survival",
+        "Objective response rate",
+        "Disease-free survival"
+      ],
       "answer": 2,
       "explanation": "ORR is the proportion of patients with partial or complete responses and can be assessed in a single-arm study. OS and PFS are time-to-event endpoints measured from randomisation.",
-      "cite": [3]
+      "cite": [
+        3
+      ]
     },
     {
       "type": "tf",
       "q": "Under accelerated approval, a drug does not need any further trials once it is on the market.",
       "answer": false,
       "explanation": "Sponsors must run confirmatory trials. If benefit is not confirmed, the FDA can remove the drug (indication) from the market; 5% of oncology accelerated approvals to 2017 had been withdrawn.",
-      "cite": [4, 5]
+      "cite": [
+        4,
+        5
+      ]
     },
     {
       "type": "match",
       "q": "Match each trial phase to its main purpose (FDA description).",
       "pairs": [
-        ["Phase 1", "Safety and dosage"],
-        ["Phase 2", "Efficacy and side effects"],
-        ["Phase 3", "Efficacy and monitoring of adverse reactions in up to 3,000 people"],
-        ["Phase 4", "Post-approval safety monitoring"]
+        [
+          "Phase 1",
+          "Safety and dosage"
+        ],
+        [
+          "Phase 2",
+          "Efficacy and side effects"
+        ],
+        [
+          "Phase 3",
+          "Efficacy and monitoring of adverse reactions in up to 3,000 people"
+        ],
+        [
+          "Phase 4",
+          "Post-approval safety monitoring"
+        ]
       ],
       "explanation": "Each phase answers a different question, with increasing numbers of participants.",
-      "cite": [2]
+      "cite": [
+        2
+      ]
     },
     {
       "type": "multi",
       "q": "Which are genuine limitations of patient-derived xenografts (PDX)? Select all that apply.",
-      "options": ["They need immunodeficient mice", "They are costly at large scale", "They lose tumour heterogeneity faster than 2D cell lines", "They are poorly suited to studying checkpoint inhibitors"],
-      "answers": [0, 1, 3],
+      "options": [
+        "They need immunodeficient mice",
+        "They are costly at large scale",
+        "They lose tumour heterogeneity faster than 2D cell lines",
+        "They are poorly suited to studying checkpoint inhibitors"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
       "explanation": "PDX keep heterogeneity well (that is their strength), but the immunodeficient host limits immunotherapy studies and large-scale use is costly.",
-      "cite": [8]
+      "cite": [
+        8
+      ]
     },
     {
       "type": "mcq",
       "q": "A trial in non-small-cell lung cancer sequences each patient's tumour and assigns EGFR-, ALK- or KRAS-altered patients to different matched drugs. What design is this?",
-      "options": ["Basket trial", "Umbrella trial", "Single-arm phase 1", "Crossover trial"],
+      "options": [
+        "Basket trial",
+        "Umbrella trial",
+        "Single-arm phase 1",
+        "Crossover trial"
+      ],
       "answer": 1,
       "explanation": "An umbrella trial studies one disease divided into biomarker subgroups, each receiving a targeted intervention.",
-      "cite": [7]
+      "cite": [
+        7
+      ]
     },
     {
       "type": "cloze",
       "q": "Before a first-in-human trial in the USA, the sponsor must submit an ___ application to the FDA.",
-      "accept": ["IND", "Investigational New Drug", "investigational new drug (IND)"],
+      "accept": [
+        "IND",
+        "Investigational New Drug",
+        "investigational new drug (IND)"
+      ],
       "explanation": "The IND contains animal/toxicity data, manufacturing information and protocols; the FDA has 30 days to review it.",
-      "cite": [2]
+      "cite": [
+        2
+      ]
     },
     {
       "type": "mcq",
-      "q": "According to the 2000–2015 analysis by Wong, Siah and Lo, roughly what fraction of oncology programmes went from phase 1 to approval?",
-      "options": ["About 3%", "About 14%", "About 33%", "About 70%"],
+      "q": "Roughly what fraction of oncology drug programmes went from phase 1 to approval in 2000–2015?",
+      "options": [
+        "About 3%",
+        "About 14%",
+        "About 33%",
+        "About 70%"
+      ],
       "answer": 0,
       "explanation": "Oncology had a 3.4% success rate, the lowest of the areas studied, versus 13.8% overall. 70% and 33% are FDA figures for single phase transitions, not the full path.",
-      "cite": [6]
+      "cite": [
+        6
+      ]
     },
     {
       "type": "tf",
       "q": "In the EU, the European Medicines Agency itself grants the marketing authorisation for a new cancer drug.",
       "answer": false,
       "explanation": "The EMA's CHMP evaluates and gives an opinion; the European Commission grants the legally binding authorisation.",
-      "cite": [9]
+      "cite": [
+        9
+      ]
     },
     {
       "type": "mcq",
       "q": "Why is overall survival considered the most reliable cancer endpoint?",
-      "options": ["It can be measured in a single-arm study", "Death is unambiguous, so measurement is precise and not subject to assessment bias", "It is always the fastest endpoint to read out", "It only counts deaths caused by the cancer"],
+      "options": [
+        "It can be measured in a single-arm study",
+        "Death is unambiguous, so measurement is precise and not subject to assessment bias",
+        "It is always the fastest endpoint to read out",
+        "It only counts deaths caused by the cancer"
+      ],
       "answer": 1,
       "explanation": "The FDA guidance describes survival as precise and easy to measure, with no bias in its measurement. OS counts death from any cause, not only cancer deaths.",
-      "cite": [3]
+      "cite": [
+        3
+      ]
     }
   ],
   "flashcards": [
-    { "front": "Definition of a screening 'hit'", "back": "A compound with the desired activity in a screen whose activity is confirmed on retesting.", "cite": [1] },
-    { "front": "Z′ factor threshold for a robust HTS assay", "back": "Above 0.4 (above 0.6 preferred).", "cite": [1] },
-    { "front": "PFS", "back": "Progression-free survival: time from randomisation to tumour progression or death, whichever comes first.", "cite": [3] },
-    { "front": "ORR", "back": "Objective response rate: partial + complete responses; can be measured in a single-arm trial.", "cite": [3] },
-    { "front": "Surrogate endpoint", "back": "A marker (lab value, image, sign) expected to predict clinical benefit without measuring it directly; basis of accelerated approval.", "cite": [4] },
-    { "front": "Basket vs umbrella trial", "back": "Basket: one drug, many diseases sharing a biomarker. Umbrella: one disease, many biomarker-matched drugs.", "cite": [7] },
-    { "front": "Platform trial", "back": "A master protocol where arms can be dropped and new drugs added during the trial.", "cite": [7] },
-    { "front": "Oncology phase 1 to approval success rate (2000–2015)", "back": "3.4% (vs 13.8% for all diseases).", "cite": [6] },
-    { "front": "Main limitation of PDX models", "back": "Immunodeficient host mice, so poor for studying immunotherapy.", "cite": [8] },
-    { "front": "FDA IND review clock", "back": "30 days to review the original IND before a trial can start (or be placed on hold).", "cite": [2] }
+    {
+      "front": "Definition of a screening 'hit'",
+      "back": "A compound with the desired activity in a screen whose activity is confirmed on retesting.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Z′ factor threshold for a robust HTS assay",
+      "back": "Above 0.4 (above 0.6 preferred).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "PFS",
+      "back": "Progression-free survival: time from randomisation to tumour progression or death, whichever comes first.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "ORR",
+      "back": "Objective response rate: partial + complete responses; can be measured in a single-arm trial.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Surrogate endpoint",
+      "back": "A marker (lab value, image, sign) expected to predict clinical benefit without measuring it directly; basis of accelerated approval.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "Basket vs umbrella trial",
+      "back": "Basket: one drug, many diseases sharing a biomarker. Umbrella: one disease, many biomarker-matched drugs.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Platform trial",
+      "back": "A master protocol where arms can be dropped and new drugs added during the trial.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Oncology phase 1 to approval success rate (2000–2015)",
+      "back": "3.4% (vs 13.8% for all diseases).",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Main limitation of PDX models",
+      "back": "Immunodeficient host mice, so poor for studying immunotherapy.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "FDA IND review clock",
+      "back": "30 days to review the original IND before a trial can start (or be placed on hold).",
+      "cite": [
+        2
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Hughes JP, Rees S, Kalindjian SB, Philpott KL. (2011). Principles of early drug discovery. British Journal of Pharmacology 162(6):1239-1249.", "url": "https://doi.org/10.1111/j.1476-5381.2010.01127.x", "doi": "10.1111/j.1476-5381.2010.01127.x", "pmid": "21091654", "type": "review" },
-    { "id": 2, "citation": "U.S. Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (accessed Dec 2026).", "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 3, "citation": "U.S. Food and Drug Administration. (2018). Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics: Guidance for Industry (December 2018).", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics", "doi": null, "pmid": null, "type": "guideline" },
-    { "id": 4, "citation": "U.S. Food and Drug Administration. Accelerated Approval Program (accessed Dec 2026).", "url": "https://www.fda.gov/drugs/information-health-care-professionals-drugs/accelerated-approval-program", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 5, "citation": "Beaver JA, Howie LJ, Pelosof L, et al. (2018). A 25-Year Experience of US Food and Drug Administration Accelerated Approval of Malignant Hematology and Oncology Drugs and Biologics: A Review. JAMA Oncology 4(6):849-856.", "url": "https://doi.org/10.1001/jamaoncol.2017.5618", "doi": "10.1001/jamaoncol.2017.5618", "pmid": "29494733", "type": "review" },
-    { "id": 6, "citation": "Wong CH, Siah KW, Lo AW. (2019). Estimation of clinical trial success rates and related parameters. Biostatistics 20(2):273-286.", "url": "https://doi.org/10.1093/biostatistics/kxx069", "doi": "10.1093/biostatistics/kxx069", "pmid": "29394327", "type": "primary" },
-    { "id": 7, "citation": "Park JJH, Siden E, Zoratti MJ, et al. (2019). Systematic review of basket trials, umbrella trials, and platform trials: a landscape analysis of master protocols. Trials 20:572.", "url": "https://doi.org/10.1186/s13063-019-3664-1", "doi": "10.1186/s13063-019-3664-1", "pmid": "31533793", "type": "review" },
-    { "id": 8, "citation": "Rebecca VW, Somasundaram R, Herlyn M. (2020). Pre-clinical modeling of cutaneous melanoma. Nature Communications 11:2858.", "url": "https://doi.org/10.1038/s41467-020-15546-9", "doi": "10.1038/s41467-020-15546-9", "pmid": "32504051", "type": "review" },
-    { "id": 9, "citation": "European Commission, Public Health. Authorisation procedures: the centralised procedure (accessed Dec 2026).", "url": "https://health.ec.europa.eu/medicinal-products/legal-framework-governing-medicinal-products-human-use-eu/authorisation-procedures-centralised-procedure_en", "doi": null, "pmid": null, "type": "regulatory" },
-    { "id": 11, "citation": "U.S. Food and Drug Administration, Oncology Center of Excellence. Project Confirm (accessed Dec 2026).", "url": "https://www.fda.gov/about-fda/oncology-center-excellence/project-confirm", "doi": null, "pmid": null, "type": "regulatory" }
+    {
+      "id": 1,
+      "citation": "Hughes JP, Rees S, Kalindjian SB, Philpott KL. (2011). Principles of early drug discovery. British Journal of Pharmacology 162(6):1239-1249.",
+      "url": "https://doi.org/10.1111/j.1476-5381.2010.01127.x",
+      "doi": "10.1111/j.1476-5381.2010.01127.x",
+      "pmid": "21091654",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "U.S. Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (accessed Dec 2026).",
+      "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 3,
+      "citation": "U.S. Food and Drug Administration. (2018). Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics: Guidance for Industry (December 2018).",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics",
+      "doi": null,
+      "pmid": null,
+      "type": "guideline"
+    },
+    {
+      "id": 4,
+      "citation": "U.S. Food and Drug Administration. Accelerated Approval Program (accessed Dec 2026).",
+      "url": "https://www.fda.gov/drugs/information-health-care-professionals-drugs/accelerated-approval-program",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 5,
+      "citation": "Beaver JA, Howie LJ, Pelosof L, et al. (2018). A 25-Year Experience of US Food and Drug Administration Accelerated Approval of Malignant Hematology and Oncology Drugs and Biologics: A Review. JAMA Oncology 4(6):849-856.",
+      "url": "https://doi.org/10.1001/jamaoncol.2017.5618",
+      "doi": "10.1001/jamaoncol.2017.5618",
+      "pmid": "29494733",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Wong CH, Siah KW, Lo AW. (2019). Estimation of clinical trial success rates and related parameters. Biostatistics 20(2):273-286.",
+      "url": "https://doi.org/10.1093/biostatistics/kxx069",
+      "doi": "10.1093/biostatistics/kxx069",
+      "pmid": "29394327",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Park JJH, Siden E, Zoratti MJ, et al. (2019). Systematic review of basket trials, umbrella trials, and platform trials: a landscape analysis of master protocols. Trials 20:572.",
+      "url": "https://doi.org/10.1186/s13063-019-3664-1",
+      "doi": "10.1186/s13063-019-3664-1",
+      "pmid": "31533793",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Rebecca VW, Somasundaram R, Herlyn M. (2020). Pre-clinical modeling of cutaneous melanoma. Nature Communications 11:2858.",
+      "url": "https://doi.org/10.1038/s41467-020-15546-9",
+      "doi": "10.1038/s41467-020-15546-9",
+      "pmid": "32504051",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "European Commission, Public Health. Authorisation procedures: the centralised procedure (accessed Dec 2026).",
+      "url": "https://health.ec.europa.eu/medicinal-products/legal-framework-governing-medicinal-products-human-use-eu/authorisation-procedures-centralised-procedure_en",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 11,
+      "citation": "U.S. Food and Drug Administration, Oncology Center of Excellence. Project Confirm (accessed Dec 2026).",
+      "url": "https://www.fda.gov/about-fda/oncology-center-excellence/project-confirm",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    }
   ]
 }

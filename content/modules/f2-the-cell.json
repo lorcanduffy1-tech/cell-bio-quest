@@ -14,110 +14,746 @@
       "id": "l1",
       "title": "Two kinds of cell",
       "blocks": [
-        { "type": "text", "md": "Every cell, from a bacterium to a neuron, has four things in common: a **plasma membrane**, **cytoplasm**, **DNA** and **ribosomes**. **Prokaryotes** (bacteria and archaea) are mostly single-celled, lack a nucleus and other membrane-bound organelles, keep their DNA in a region called the **nucleoid**, and most have a peptidoglycan cell wall.", "cite": [1] },
-        { "type": "text", "md": "**Eukaryotic** cells (animals, plants, fungi, protists) have a membrane-bound nucleus and many organelles. They are also much larger: prokaryotic cells are about 0.1–5.0 μm across, eukaryotic cells about 10–100 μm.", "cite": [1, 2] },
-        { "type": "text", "md": "Why don't cells just grow huge? As a cell grows, its volume rises faster than its surface area, so the **surface-area-to-volume ratio** falls and the membrane can no longer exchange nutrients and wastes fast enough. Cells counter this by dividing, folding their membranes, or compartmentalising work into organelles.", "cite": [1] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "cell", "caption": "An animal cell: tap each organelle to see what it does." } },
-        { "type": "visual", "visual": { "kind": "scale", "title": "Sizes in the cell (log scale)", "unit": "nm", "log": true, "items": [
-          { "label": "Actin microfilament", "value": 7, "detail": "≈7 nm diameter" },
-          { "label": "Plasma membrane thickness", "value": 7.5, "detail": "≈5–10 nm" },
-          { "label": "Microtubule", "value": 25, "detail": "≈25 nm diameter" },
-          { "label": "Typical bacterium", "value": 2000, "detail": "Prokaryotes ≈0.1–5.0 μm" },
-          { "label": "Typical animal cell", "value": 20000, "detail": "Eukaryotes ≈10–100 μm" }
-        ] }, "cite": [1, 4, 5] },
-        { "type": "keyfact", "md": "All cells share **membrane, cytoplasm, DNA and ribosomes**; only eukaryotes have a nucleus and membrane-bound organelles.", "cite": [1] },
-        { "type": "check", "question": { "type": "tf", "q": "A bacterium lacks ribosomes because it has no endoplasmic reticulum.", "answer": false, "explanation": "Ribosomes are one of the four components shared by all cells. Prokaryotes lack membrane-bound organelles such as the ER, but they still have ribosomes.", "cite": [1] } }
+        {
+          "type": "text",
+          "md": "Every cell, from a bacterium to a neuron, has four things in common: a **plasma membrane**, **cytoplasm**, **DNA** and **ribosomes**. **Prokaryotes** (bacteria and archaea) are mostly single-celled, lack a nucleus and other membrane-bound organelles, keep their DNA in a region called the **nucleoid**, and most have a peptidoglycan cell wall.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Eukaryotic** cells (animals, plants, fungi, protists) have a membrane-bound nucleus and many organelles. They are also much larger: prokaryotic cells are about 0.1–5.0 μm across, eukaryotic cells about 10–100 μm.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Why don't cells just grow huge? As a cell grows, its volume rises faster than its surface area, so the **surface-area-to-volume ratio** falls and the membrane can no longer exchange nutrients and wastes fast enough. Cells counter this by dividing, folding their membranes, or compartmentalising work into organelles.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "cell",
+            "caption": "An animal cell: tap each organelle to see what it does."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a cell's lysosomes stop working. Which job fails first?",
+            "options": [
+              "Making ATP",
+              "Breaking down worn-out organelles and engulfed material",
+              "Copying DNA",
+              "Making ribosomes"
+            ],
+            "answer": 1,
+            "explanation": "Lysosomes contain digestive enzymes that break down macromolecules, engulfed material and worn-out organelles.",
+            "cite": [
+              3
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Sizes in the cell (log scale)",
+            "unit": "nm",
+            "log": true,
+            "items": [
+              {
+                "label": "Actin microfilament",
+                "value": 7,
+                "detail": "≈7 nm diameter"
+              },
+              {
+                "label": "Plasma membrane thickness",
+                "value": 7.5,
+                "detail": "≈5–10 nm"
+              },
+              {
+                "label": "Microtubule",
+                "value": 25,
+                "detail": "≈25 nm diameter"
+              },
+              {
+                "label": "Typical bacterium",
+                "value": 2000,
+                "detail": "Prokaryotes ≈0.1–5.0 μm"
+              },
+              {
+                "label": "Typical animal cell",
+                "value": 20000,
+                "detail": "Eukaryotes ≈10–100 μm"
+              }
+            ]
+          },
+          "cite": [
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "All cells share **membrane, cytoplasm, DNA and ribosomes**; only eukaryotes have a nucleus and membrane-bound organelles.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "A bacterium lacks ribosomes because it has no endoplasmic reticulum.",
+            "answer": false,
+            "explanation": "Ribosomes are one of the four components shared by all cells. Prokaryotes lack membrane-bound organelles such as the ER, but they still have ribosomes.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "The fluid mosaic membrane",
       "blocks": [
-        { "type": "text", "md": "In 1972 Singer and Nicolson proposed the **fluid mosaic model**: the membrane is a fluid **phospholipid bilayer** in which globular proteins float, like a two-dimensional solution. Integral proteins are amphipathic, with polar parts sticking into water and nonpolar parts buried in the oily interior of the bilayer.", "cite": [6, 5] },
-        { "type": "text", "md": "Plasma membranes are about 5–10 nm thick. They contain phospholipids (the main fabric), cholesterol, proteins and carbohydrates. **Integral proteins** are embedded in the bilayer and may span it; **peripheral proteins** sit on its inner or outer surface. Sugars attached to outer-surface proteins and lipids form the **glycocalyx**, which helps cells recognise each other.", "cite": [5] },
-        { "type": "text", "md": "Membrane **fluidity** must be just right. Kinks in unsaturated fatty-acid tails keep phospholipids apart and the membrane fluid in the cold, while **cholesterol** buffers temperature changes to keep fluidity in a working range.", "cite": [5] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "membrane", "caption": "The phospholipid bilayer with integral and peripheral proteins, cholesterol and the glycocalyx." } },
-        { "type": "keyfact", "md": "Fluid mosaic model (Singer & Nicolson, 1972): proteins float in a fluid phospholipid bilayer.", "cite": [6] },
-        { "type": "check", "question": { "type": "mcq", "q": "In the fluid mosaic model, how is an integral membrane protein oriented?", "options": ["Entirely in the cytoplasm, tethered by a sugar", "Polar/charged parts face water; nonpolar parts are buried in the bilayer interior", "Nonpolar parts face water; polar parts face the lipid tails", "It is covalently bonded to every neighbouring phospholipid"], "answer": 1, "explanation": "Singer and Nicolson described integral proteins as amphipathic: ionic and polar groups protrude into the aqueous phase, nonpolar groups are buried in the hydrophobic interior.", "cite": [6] } }
+        {
+          "type": "text",
+          "md": "In 1972 Singer and Nicolson proposed the **fluid mosaic model**: the membrane is a fluid **phospholipid bilayer** in which globular proteins float, like a two-dimensional solution. Integral proteins are amphipathic, with polar parts sticking into water and nonpolar parts buried in the oily interior of the bilayer.",
+          "cite": [
+            6,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Plasma membranes are about 5–10 nm thick. They contain phospholipids (the main fabric), cholesterol, proteins and carbohydrates. **Integral proteins** are embedded in the bilayer and may span it; **peripheral proteins** sit on its inner or outer surface. Sugars attached to outer-surface proteins and lipids form the **glycocalyx**, which helps cells recognise each other.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Membrane **fluidity** must be just right. Kinks in unsaturated fatty-acid tails keep phospholipids apart and the membrane fluid in the cold, while **cholesterol** buffers temperature changes to keep fluidity in a working range.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "membrane",
+            "caption": "The phospholipid bilayer with integral and peripheral proteins, cholesterol and the glycocalyx."
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "Fluid mosaic model: proteins float in a fluid phospholipid bilayer.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "In the fluid mosaic model, how is an integral membrane protein oriented?",
+            "options": [
+              "Entirely in the cytoplasm, tethered by a sugar",
+              "Polar/charged parts face water; nonpolar parts are buried in the bilayer interior",
+              "Nonpolar parts face water; polar parts face the lipid tails",
+              "It is covalently bonded to every neighbouring phospholipid"
+            ],
+            "answer": 1,
+            "explanation": "Singer and Nicolson described integral proteins as amphipathic: ionic and polar groups protrude into the aqueous phase, nonpolar groups are buried in the hydrophobic interior.",
+            "cite": [
+              6
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "Getting across: membrane transport",
       "blocks": [
-        { "type": "text", "md": "The membrane is **selectively permeable**. Small nonpolar molecules such as O₂ and CO₂ slip straight through by **simple diffusion**, down their concentration gradient and with no energy cost. Ions and polar molecules such as sugars and amino acids need help from transport proteins.", "cite": [7] },
-        { "type": "text", "md": "In **facilitated diffusion**, proteins help substances move *down* their gradient, still without energy. **Channel proteins** form hydrophilic pores, can be gated, and are fast (aquaporins move water). **Carrier proteins** bind their cargo and change shape, are slower, and can saturate (GLUT proteins carry glucose). **Osmosis** is water diffusing across a membrane towards the side with more solute.", "cite": [7] },
-        { "type": "text", "md": "Moving something *against* its gradient costs energy. In **primary active transport**, a pump uses ATP directly: the Na⁺/K⁺-ATPase moves 3 Na⁺ out for every 2 K⁺ in, making the cell interior more negative. In **secondary active transport** (co-transport), the Na⁺ gradient built by the pump drives other molecules, such as glucose and many amino acids, into the cell. Carriers can be uniporters (one substance), symporters (two in the same direction) or antiporters (opposite directions).", "cite": [8] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Ways across the membrane", "columns": ["Mechanism", "Protein needed?", "Energy?", "Direction", "Example"], "rows": [
-          ["Simple diffusion", "No", "No", "Down gradient", "O₂, CO₂"],
-          ["Facilitated: channel", "Yes (pore)", "No", "Down gradient", "Aquaporin (water)"],
-          ["Facilitated: carrier", "Yes (shape change)", "No", "Down gradient", "GLUT (glucose)"],
-          ["Primary active", "Yes (pump)", "ATP directly", "Against gradient", "Na⁺/K⁺-ATPase"],
-          ["Secondary active", "Yes (co-transporter)", "Uses an ion gradient", "Cargo against its gradient", "Na⁺–glucose symport"]
-        ] }, "cite": [7, 8] },
-        { "type": "keyfact", "md": "Na⁺/K⁺-ATPase: **3 Na⁺ out, 2 K⁺ in** per cycle, powered by ATP.", "cite": [8] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** drugs work by binding specific molecular targets, and the membrane is where many of them live. A 2017 survey curated 893 biomolecules through which 1,578 FDA-approved drugs act; two membrane protein families, rhodopsin-like G protein-coupled receptors (GPCRs) and ion channels, account for the therapeutic effect of 33% and 18% of small-molecule drugs respectively. Membrane transporters can also work *against* therapy: the ability of cancer cells to become resistant to many drugs at once (multidrug resistance) has been linked to ATP-dependent transporters in the membrane.", "cite": [9, 10] },
-        { "type": "check", "question": { "type": "mcq", "q": "Glucose enters an intestinal cell against its concentration gradient alongside Na⁺, with no ATP used by the transporter itself. This is…", "options": ["Simple diffusion", "Facilitated diffusion through a channel", "Primary active transport", "Secondary active transport (symport)"], "answer": 3, "explanation": "Secondary active transport uses the Na⁺ gradient (built by the ATP-driven Na⁺/K⁺ pump) to drive glucose in. Both move in the same direction, so it is a symporter.", "cite": [8] } }
+        {
+          "type": "text",
+          "md": "The membrane is **selectively permeable**. Small nonpolar molecules such as O₂ and CO₂ slip straight through by **simple diffusion**, down their concentration gradient and with no energy cost. Ions and polar molecules such as sugars and amino acids need help from transport proteins.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In **facilitated diffusion**, proteins help substances move *down* their gradient, still without energy. **Channel proteins** form hydrophilic pores, can be gated, and are fast (aquaporins move water). **Carrier proteins** bind their cargo and change shape, are slower, and can saturate (GLUT proteins carry glucose). **Osmosis** is water diffusing across a membrane towards the side with more solute.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Moving something *against* its gradient costs energy. In **primary active transport**, a pump uses ATP directly: the Na⁺/K⁺-ATPase moves 3 Na⁺ out for every 2 K⁺ in, making the cell interior more negative. In **secondary active transport** (co-transport), the Na⁺ gradient built by the pump drives other molecules, such as glucose and many amino acids, into the cell. Carriers can be uniporters (one substance), symporters (two in the same direction) or antiporters (opposite directions).",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Ways across the membrane",
+            "columns": [
+              "Mechanism",
+              "Protein needed?",
+              "Energy?",
+              "Direction",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Simple diffusion",
+                "No",
+                "No",
+                "Down gradient",
+                "O₂, CO₂"
+              ],
+              [
+                "Facilitated: channel",
+                "Yes (pore)",
+                "No",
+                "Down gradient",
+                "Aquaporin (water)"
+              ],
+              [
+                "Facilitated: carrier",
+                "Yes (shape change)",
+                "No",
+                "Down gradient",
+                "GLUT (glucose)"
+              ],
+              [
+                "Primary active",
+                "Yes (pump)",
+                "ATP directly",
+                "Against gradient",
+                "Na⁺/K⁺-ATPase"
+              ],
+              [
+                "Secondary active",
+                "Yes (co-transporter)",
+                "Uses an ion gradient",
+                "Cargo against its gradient",
+                "Na⁺–glucose symport"
+              ]
+            ]
+          },
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Na⁺/K⁺-ATPase: **3 Na⁺ out, 2 K⁺ in** per cycle, powered by ATP.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** drugs work by binding specific molecular targets, and the membrane is where many of them live. A 2017 survey curated 893 biomolecules through which 1,578 FDA-approved drugs act; two membrane protein families, rhodopsin-like G protein-coupled receptors (GPCRs) and ion channels, account for the therapeutic effect of 33% and 18% of small-molecule drugs respectively. Membrane transporters can also work *against* therapy: the ability of cancer cells to become resistant to many drugs at once (multidrug resistance) has been linked to ATP-dependent transporters in the membrane.",
+          "cite": [
+            9,
+            10
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Glucose enters an intestinal cell against its concentration gradient alongside Na⁺, with no ATP used by the transporter itself. This is…",
+            "options": [
+              "Simple diffusion",
+              "Facilitated diffusion through a channel",
+              "Primary active transport",
+              "Secondary active transport (symport)"
+            ],
+            "answer": 3,
+            "explanation": "Secondary active transport uses the Na⁺ gradient (built by the ATP-driven Na⁺/K⁺ pump) to drive glucose in. Both move in the same direction, so it is a symporter.",
+            "cite": [
+              8
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Organelles, the endomembrane system and the cytoskeleton",
       "blocks": [
-        { "type": "text", "md": "The **nucleus** holds the DNA inside a double-membrane nuclear envelope whose pores control traffic; the **nucleolus** inside assembles ribosomal subunits. **Mitochondria** are double-membrane organelles with their own DNA and ribosomes; the folded inner membrane (cristae) makes ATP by cellular respiration. **Peroxisomes** carry out oxidation reactions, break down fatty acids and amino acids, detoxify substances and neutralise the hydrogen peroxide they make. **Lysosomes** digest macromolecules and worn-out organelles with enzymes that work best at low pH.", "cite": [2] },
-        { "type": "text", "md": "The **endomembrane system** (nuclear envelope, ER, Golgi, lysosomes, vesicles and, by interaction, the plasma membrane; *not* mitochondria) makes, modifies and ships proteins and lipids. The **rough ER** is studded with ribosomes and folds and modifies new proteins. The **smooth ER** makes lipids and steroid hormones, detoxifies drugs and stores Ca²⁺. The **Golgi apparatus** receives vesicles at its *cis* face, adds sugar chains and tags, and ships them from its *trans* face.", "cite": [3] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "Path of a secreted protein", "nodes": [
-          { "id": "rib", "label": "Ribosome on rough ER", "detail": "The protein is made and threaded into the ER", "group": "process" },
-          { "id": "er", "label": "ER lumen", "detail": "Folding and first modifications", "group": "process" },
-          { "id": "ves1", "label": "Transport vesicle", "detail": "Buds from the ER", "group": "process" },
-          { "id": "cis", "label": "Golgi cis face", "detail": "Receives the vesicle", "group": "process" },
-          { "id": "trans", "label": "Golgi trans face", "detail": "Modified (e.g. sugars added) and sorted", "group": "process" },
-          { "id": "sec", "label": "Secretory vesicle", "detail": "Fuses with the plasma membrane", "group": "process" },
-          { "id": "out", "label": "Outside the cell", "detail": "Protein released (e.g. an antibody or hormone)", "group": "outcome" }
-        ], "edges": [
-          { "from": "rib", "to": "er", "type": "leads" }, { "from": "er", "to": "ves1", "type": "leads" }, { "from": "ves1", "to": "cis", "type": "leads" },
-          { "from": "cis", "to": "trans", "type": "leads" }, { "from": "trans", "to": "sec", "type": "leads" }, { "from": "sec", "to": "out", "type": "leads" }
-        ] }, "cite": [3] },
-        { "type": "text", "md": "The **cytoskeleton** gives the cell shape and movement. **Microfilaments** (actin, ≈7 nm) drive movement and division; **intermediate filaments** (≈8–10 nm, e.g. keratin) bear tension; **microtubules** (hollow tubes of α- and β-tubulin, ≈25 nm) act as tracks for vesicles and pull replicated chromosomes apart during division, organised by the centrosome.", "cite": [4] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** because microtubules pull chromosomes apart, they are classic anticancer targets. Taxanes, vinca alkaloids and epothilones stabilise or destabilise microtubules, suppressing the dynamics needed for mitosis, blocking the cell cycle and causing apoptosis. Resistance, for example to taxanes, is common.", "cite": [11] },
-        { "type": "keyfact", "md": "Secretory route: **rough ER → vesicle → Golgi (cis → trans) → secretory vesicle → plasma membrane**.", "cite": [3] },
-        { "type": "check", "question": { "type": "match", "q": "Match the organelle to its job.", "pairs": [["Smooth ER", "Lipid and steroid synthesis, drug detoxification"], ["Golgi apparatus", "Modifies, tags and sorts proteins"], ["Lysosome", "Digests macromolecules and old organelles"], ["Peroxisome", "Oxidation reactions; neutralises H₂O₂"], ["Mitochondrion", "ATP by cellular respiration"]], "explanation": "Each organelle specialises; this compartmentalisation is one way eukaryotic cells overcome size limits.", "cite": [2, 3] } }
+        {
+          "type": "text",
+          "md": "The **nucleus** holds the DNA inside a double-membrane nuclear envelope whose pores control traffic; the **nucleolus** inside assembles ribosomal subunits. **Mitochondria** are double-membrane organelles with their own DNA and ribosomes; the folded inner membrane (cristae) makes ATP by cellular respiration. **Peroxisomes** carry out oxidation reactions, break down fatty acids and amino acids, detoxify substances and neutralise the hydrogen peroxide they make. **Lysosomes** digest macromolecules and worn-out organelles with enzymes that work best at low pH.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **endomembrane system** (nuclear envelope, ER, Golgi, lysosomes, vesicles and, by interaction, the plasma membrane; *not* mitochondria) makes, modifies and ships proteins and lipids. The **rough ER** is studded with ribosomes and folds and modifies new proteins. The **smooth ER** makes lipids and steroid hormones, detoxifies drugs and stores Ca²⁺. The **Golgi apparatus** receives vesicles at its *cis* face, adds sugar chains and tags, and ships them from its *trans* face.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Path of a secreted protein",
+            "nodes": [
+              {
+                "id": "rib",
+                "label": "Ribosome on rough ER",
+                "detail": "The protein is made and threaded into the ER",
+                "group": "process"
+              },
+              {
+                "id": "er",
+                "label": "ER lumen",
+                "detail": "Folding and first modifications",
+                "group": "process"
+              },
+              {
+                "id": "ves1",
+                "label": "Transport vesicle",
+                "detail": "Buds from the ER",
+                "group": "process"
+              },
+              {
+                "id": "cis",
+                "label": "Golgi cis face",
+                "detail": "Receives the vesicle",
+                "group": "process"
+              },
+              {
+                "id": "trans",
+                "label": "Golgi trans face",
+                "detail": "Modified (e.g. sugars added) and sorted",
+                "group": "process"
+              },
+              {
+                "id": "sec",
+                "label": "Secretory vesicle",
+                "detail": "Fuses with the plasma membrane",
+                "group": "process"
+              },
+              {
+                "id": "out",
+                "label": "Outside the cell",
+                "detail": "Protein released (e.g. an antibody or hormone)",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "rib",
+                "to": "er",
+                "type": "leads"
+              },
+              {
+                "from": "er",
+                "to": "ves1",
+                "type": "leads"
+              },
+              {
+                "from": "ves1",
+                "to": "cis",
+                "type": "leads"
+              },
+              {
+                "from": "cis",
+                "to": "trans",
+                "type": "leads"
+              },
+              {
+                "from": "trans",
+                "to": "sec",
+                "type": "leads"
+              },
+              {
+                "from": "sec",
+                "to": "out",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **cytoskeleton** gives the cell shape and movement. **Microfilaments** (actin, ≈7 nm) drive movement and division; **intermediate filaments** (≈8–10 nm, e.g. keratin) bear tension; **microtubules** (hollow tubes of α- and β-tubulin, ≈25 nm) act as tracks for vesicles and pull replicated chromosomes apart during division, organised by the centrosome.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** because microtubules pull chromosomes apart, they are classic anticancer targets. Taxanes, vinca alkaloids and epothilones stabilise or destabilise microtubules, suppressing the dynamics needed for mitosis, blocking the cell cycle and causing apoptosis. Resistance, for example to taxanes, is common.",
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Secretory route: **rough ER → vesicle → Golgi (cis → trans) → secretory vesicle → plasma membrane**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match the organelle to its job.",
+            "pairs": [
+              [
+                "Smooth ER",
+                "Lipid and steroid synthesis, drug detoxification"
+              ],
+              [
+                "Golgi apparatus",
+                "Modifies, tags and sorts proteins"
+              ],
+              [
+                "Lysosome",
+                "Digests macromolecules and old organelles"
+              ],
+              [
+                "Peroxisome",
+                "Oxidation reactions; neutralises H₂O₂"
+              ],
+              [
+                "Mitochondrion",
+                "ATP by cellular respiration"
+              ]
+            ],
+            "explanation": "Each organelle specialises; this compartmentalisation is one way eukaryotic cells overcome size limits.",
+            "cite": [
+              2,
+              3
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "multi", "q": "Which features are found in ALL cells, prokaryotic and eukaryotic? (Select all that apply.)", "options": ["Plasma membrane", "Ribosomes", "Nucleus", "DNA", "Mitochondria"], "answers": [0, 1, 3], "explanation": "All cells have a plasma membrane, cytoplasm, DNA and ribosomes. A nucleus and mitochondria are eukaryotic features.", "cite": [1] },
-    { "type": "mcq", "q": "A cell doubles in diameter. What happens to its surface-area-to-volume ratio and why does it matter?", "options": ["It rises, so the cell takes up nutrients faster", "It falls, so the membrane supplies the larger volume less efficiently", "It is unchanged because both scale equally", "It falls, which speeds up diffusion"], "answer": 1, "explanation": "Volume grows faster than surface area, so the ratio falls and exchange becomes less efficient; cells respond by dividing, folding membranes or compartmentalising.", "cite": [1] },
-    { "type": "tf", "q": "Oxygen and carbon dioxide need channel proteins to cross the plasma membrane.", "answer": false, "explanation": "Small nonpolar molecules like O₂ and CO₂ cross by simple diffusion; ions and polar molecules need transport proteins.", "cite": [7] },
-    { "type": "mcq", "q": "A drug blocks the Na⁺/K⁺-ATPase. Which process would fail next, even though it does not use ATP itself?", "options": ["Simple diffusion of CO₂", "Na⁺-coupled uptake of glucose (secondary active transport)", "Water flow through aquaporins", "Diffusion of O₂"], "answer": 1, "explanation": "Secondary active transport depends on the Na⁺ gradient the pump creates. Without the pump, the gradient runs down and co-transport stops.", "cite": [8] },
-    { "type": "cloze", "q": "The Na⁺/K⁺-ATPase moves 3 Na⁺ out of the cell for every ___ K⁺ it brings in.", "accept": ["2", "two"], "explanation": "3 Na⁺ out, 2 K⁺ in, which also makes the cell interior more negative.", "cite": [8] },
-    { "type": "order", "q": "Put the steps of protein secretion in order.", "items": ["Synthesis on a ribosome at the rough ER", "Folding and modification in the ER lumen", "Transport vesicle fuses with the Golgi cis face", "Modification and sorting, leaving from the trans face", "Secretory vesicle fuses with the plasma membrane"], "explanation": "This is the secretory pathway through the endomembrane system.", "cite": [3] },
-    { "type": "mcq", "q": "Which organelle is NOT part of the endomembrane system?", "options": ["Golgi apparatus", "Lysosome", "Mitochondrion", "Nuclear envelope"], "answer": 2, "explanation": "Mitochondrial membranes are excluded from the endomembrane system; the others are included.", "cite": [3] },
-    { "type": "match", "q": "Match the cytoskeletal fibre to its feature.", "pairs": [["Microfilament", "Actin, ≈7 nm, cell movement"], ["Intermediate filament", "≈8–10 nm, bears tension (e.g. keratin)"], ["Microtubule", "Tubulin, ≈25 nm, pulls chromosomes apart"]], "explanation": "The three fibres differ in size, protein and job.", "cite": [4] },
-    { "type": "mcq", "q": "Paclitaxel (a taxane) kills dividing cancer cells mainly by…", "options": ["Dissolving the plasma membrane", "Disrupting microtubule dynamics needed for mitosis", "Blocking the Na⁺/K⁺-ATPase", "Inhibiting peroxisomes"], "answer": 1, "explanation": "Microtubule inhibitors such as taxanes stabilise microtubules, suppressing the dynamics needed for mitosis, blocking cell-cycle progression and leading to apoptosis.", "cite": [11] },
-    { "type": "tf", "q": "Cholesterol helps keep membrane fluidity within a working range as temperature changes.", "answer": true, "explanation": "Cholesterol buffers temperature effects on membrane fluidity.", "cite": [5] }
+    {
+      "type": "multi",
+      "q": "Which features are found in ALL cells, prokaryotic and eukaryotic? (Select all that apply.)",
+      "options": [
+        "Plasma membrane",
+        "Ribosomes",
+        "Nucleus",
+        "DNA",
+        "Mitochondria"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "All cells have a plasma membrane, cytoplasm, DNA and ribosomes. A nucleus and mitochondria are eukaryotic features.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell doubles in diameter. What happens to its surface-area-to-volume ratio and why does it matter?",
+      "options": [
+        "It rises, so the cell takes up nutrients faster",
+        "It falls, so the membrane supplies the larger volume less efficiently",
+        "It is unchanged because both scale equally",
+        "It falls, which speeds up diffusion"
+      ],
+      "answer": 1,
+      "explanation": "Volume grows faster than surface area, so the ratio falls and exchange becomes less efficient; cells respond by dividing, folding membranes or compartmentalising.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Oxygen and carbon dioxide need channel proteins to cross the plasma membrane.",
+      "answer": false,
+      "explanation": "Small nonpolar molecules like O₂ and CO₂ cross by simple diffusion; ions and polar molecules need transport proteins.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug blocks the Na⁺/K⁺-ATPase. Which process would fail next, even though it does not use ATP itself?",
+      "options": [
+        "Simple diffusion of CO₂",
+        "Na⁺-coupled uptake of glucose (secondary active transport)",
+        "Water flow through aquaporins",
+        "Diffusion of O₂"
+      ],
+      "answer": 1,
+      "explanation": "Secondary active transport depends on the Na⁺ gradient the pump creates. Without the pump, the gradient runs down and co-transport stops.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The Na⁺/K⁺-ATPase moves 3 Na⁺ out of the cell for every ___ K⁺ it brings in.",
+      "accept": [
+        "2",
+        "two"
+      ],
+      "explanation": "3 Na⁺ out, 2 K⁺ in, which also makes the cell interior more negative.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put the steps of protein secretion in order.",
+      "items": [
+        "Synthesis on a ribosome at the rough ER",
+        "Folding and modification in the ER lumen",
+        "Transport vesicle fuses with the Golgi cis face",
+        "Modification and sorting, leaving from the trans face",
+        "Secretory vesicle fuses with the plasma membrane"
+      ],
+      "explanation": "This is the secretory pathway through the endomembrane system.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which organelle is NOT part of the endomembrane system?",
+      "options": [
+        "Golgi apparatus",
+        "Lysosome",
+        "Mitochondrion",
+        "Nuclear envelope"
+      ],
+      "answer": 2,
+      "explanation": "Mitochondrial membranes are excluded from the endomembrane system; the others are included.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the cytoskeletal fibre to its feature.",
+      "pairs": [
+        [
+          "Microfilament",
+          "Actin, ≈7 nm, cell movement"
+        ],
+        [
+          "Intermediate filament",
+          "≈8–10 nm, bears tension (e.g. keratin)"
+        ],
+        [
+          "Microtubule",
+          "Tubulin, ≈25 nm, pulls chromosomes apart"
+        ]
+      ],
+      "explanation": "The three fibres differ in size, protein and job.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Paclitaxel (a taxane) kills dividing cancer cells mainly by…",
+      "options": [
+        "Dissolving the plasma membrane",
+        "Disrupting microtubule dynamics needed for mitosis",
+        "Blocking the Na⁺/K⁺-ATPase",
+        "Inhibiting peroxisomes"
+      ],
+      "answer": 1,
+      "explanation": "Microtubule inhibitors such as taxanes stabilise microtubules, suppressing the dynamics needed for mitosis, blocking cell-cycle progression and leading to apoptosis.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Cholesterol helps keep membrane fluidity within a working range as temperature changes.",
+      "answer": true,
+      "explanation": "Cholesterol buffers temperature effects on membrane fluidity.",
+      "cite": [
+        5
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Four components common to all cells", "back": "Plasma membrane, cytoplasm, DNA, ribosomes", "cite": [1] },
-    { "front": "Prokaryote vs eukaryote size", "back": "Prokaryote ≈0.1–5 μm; eukaryote ≈10–100 μm", "cite": [1] },
-    { "front": "Fluid mosaic model", "back": "Singer & Nicolson 1972: proteins float in a fluid phospholipid bilayer", "cite": [6] },
-    { "front": "Channel vs carrier protein", "back": "Channel: hydrophilic pore, fast, can be gated. Carrier: binds and changes shape, slower, saturable.", "cite": [7] },
-    { "front": "Primary vs secondary active transport", "back": "Primary uses ATP directly (Na⁺/K⁺ pump); secondary uses an ion gradient (Na⁺–glucose symport).", "cite": [8] },
-    { "front": "Rough vs smooth ER", "back": "Rough: ribosomes, protein folding/modification. Smooth: lipids, steroids, detox, Ca²⁺ storage.", "cite": [3] },
-    { "front": "Golgi cis vs trans face", "back": "Cis receives vesicles from the ER; trans ships modified, sorted cargo out.", "cite": [3] },
-    { "front": "Microtubule-targeting cancer drugs", "back": "Taxanes, vinca alkaloids, epothilones: disrupt microtubule dynamics → mitotic block → apoptosis", "cite": [11] }
+    {
+      "front": "Four components common to all cells",
+      "back": "Plasma membrane, cytoplasm, DNA, ribosomes",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Prokaryote vs eukaryote size",
+      "back": "Prokaryote ≈0.1–5 μm; eukaryote ≈10–100 μm",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Fluid mosaic model",
+      "back": "Singer & Nicolson 1972: proteins float in a fluid phospholipid bilayer",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Channel vs carrier protein",
+      "back": "Channel: hydrophilic pore, fast, can be gated. Carrier: binds and changes shape, slower, saturable.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Primary vs secondary active transport",
+      "back": "Primary uses ATP directly (Na⁺/K⁺ pump); secondary uses an ion gradient (Na⁺–glucose symport).",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Rough vs smooth ER",
+      "back": "Rough: ribosomes, protein folding/modification. Smooth: lipids, steroids, detox, Ca²⁺ storage.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Golgi cis vs trans face",
+      "back": "Cis receives vesicles from the ER; trans ships modified, sorted cargo out.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Microtubule-targeting cancer drugs",
+      "back": "Taxanes, vinca alkaloids, epothilones: disrupt microtubule dynamics → mitotic block → apoptosis",
+      "cite": [
+        11
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.2: Prokaryotic Cells.", "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.3: Eukaryotic Cells.", "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 3, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.4: The Endomembrane System and Proteins.", "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 4, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.5: The Cytoskeleton.", "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 5, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.1: Components and Structure.", "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 6, "citation": "Singer SJ, Nicolson GL. (1972). The fluid mosaic model of the structure of cell membranes. Science 175(4023):720–731.", "url": "https://doi.org/10.1126/science.175.4023.720", "doi": "10.1126/science.175.4023.720", "pmid": "4333397", "type": "primary" },
-    { "id": 7, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.2: Passive Transport.", "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 8, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.3: Active Transport.", "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 9, "citation": "Santos R, Ursu O, Gaulton A, et al. (2017). A comprehensive map of molecular drug targets. Nat Rev Drug Discov 16(1):19–34.", "url": "https://doi.org/10.1038/nrd.2016.230", "doi": "10.1038/nrd.2016.230", "pmid": "27910877", "type": "review" },
-    { "id": 10, "citation": "Gottesman MM, Fojo T, Bates SE. (2002). Multidrug resistance in cancer: role of ATP-dependent transporters. Nat Rev Cancer 2(1):48–58.", "url": "https://doi.org/10.1038/nrc706", "doi": "10.1038/nrc706", "pmid": "11902585", "type": "review" },
-    { "id": 11, "citation": "Perez EA. (2009). Microtubule inhibitors: differentiating tubulin-inhibiting agents based on mechanisms of action, clinical activity, and resistance. Mol Cancer Ther 8(8):2086–2095. (Correction published 2012.)", "url": "https://doi.org/10.1158/1535-7163.MCT-09-0366", "doi": "10.1158/1535-7163.MCT-09-0366", "pmid": "19671735", "type": "review" }
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.2: Prokaryotic Cells.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.3: Eukaryotic Cells.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.4: The Endomembrane System and Proteins.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.5: The Cytoskeleton.",
+      "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 5,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.1: Components and Structure.",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 6,
+      "citation": "Singer SJ, Nicolson GL. (1972). The fluid mosaic model of the structure of cell membranes. Science 175(4023):720–731.",
+      "url": "https://doi.org/10.1126/science.175.4023.720",
+      "doi": "10.1126/science.175.4023.720",
+      "pmid": "4333397",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.2: Passive Transport.",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 8,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 5.3: Active Transport.",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 9,
+      "citation": "Santos R, Ursu O, Gaulton A, et al. (2017). A comprehensive map of molecular drug targets. Nat Rev Drug Discov 16(1):19–34.",
+      "url": "https://doi.org/10.1038/nrd.2016.230",
+      "doi": "10.1038/nrd.2016.230",
+      "pmid": "27910877",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Gottesman MM, Fojo T, Bates SE. (2002). Multidrug resistance in cancer: role of ATP-dependent transporters. Nat Rev Cancer 2(1):48–58.",
+      "url": "https://doi.org/10.1038/nrc706",
+      "doi": "10.1038/nrc706",
+      "pmid": "11902585",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Perez EA. (2009). Microtubule inhibitors: differentiating tubulin-inhibiting agents based on mechanisms of action, clinical activity, and resistance. Mol Cancer Ther 8(8):2086–2095. (Correction published 2012.)",
+      "url": "https://doi.org/10.1158/1535-7163.MCT-09-0366",
+      "doi": "10.1158/1535-7163.MCT-09-0366",
+      "pmid": "19671735",
+      "type": "review"
+    }
   ]
 }

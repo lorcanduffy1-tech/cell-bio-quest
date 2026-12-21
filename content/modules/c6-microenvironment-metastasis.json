@@ -15,23 +15,32 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Hanahan and Weinberg (2011) pointed out that tumours are more than cancer cells: they contain a repertoire of recruited, ostensibly normal cells that help the tumour acquire hallmark traits. Together these form the **tumour microenvironment (TME)**. Two of the hallmark capabilities depend heavily on this environment: **inducing angiogenesis** (new blood vessels) and **activating invasion and metastasis**.",
-          "cite": [1]
+          "md": "Hanahan and Weinberg pointed out that tumours are more than cancer cells: they contain a repertoire of recruited, ostensibly normal cells that help the tumour acquire hallmark traits. Together these form the **tumour microenvironment (TME)**. Two of the hallmark capabilities depend heavily on this environment: **inducing angiogenesis** (new blood vessels) and **activating invasion and metastasis**.",
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
-          "md": "The **stroma** is the supporting tissue around the cancer cells. A major stromal cell is the **cancer-associated fibroblast (CAF)**. Kalluri (2016) describes CAFs as 'synthetic machines' that produce many tumour components: they build the **extracellular matrix (ECM)** – the protein meshwork between cells – and reprogramme the metabolism and immune state of the TME, which can contribute to **adaptive resistance to chemotherapy**. CAFs are **heterogeneous and plastic**, so their effects depend on context.",
-          "cite": [2]
+          "md": "The **stroma** is the supporting tissue around the cancer cells. A major stromal cell is the **cancer-associated fibroblast (CAF)**. A 2016 study describes CAFs as 'synthetic machines' that produce many tumour components: they build the **extracellular matrix (ECM)** – the protein meshwork between cells – and reprogramme the metabolism and immune state of the TME, which can contribute to **adaptive resistance to chemotherapy**. CAFs are **heterogeneous and plastic**, so their effects depend on context.",
+          "cite": [
+            2
+          ]
         },
         {
           "type": "keyfact",
           "md": "The **tumour microenvironment** = cancer cells plus recruited normal cells (fibroblasts, blood-vessel cells, immune cells) and the **extracellular matrix** they build.",
-          "cite": [1, 2]
+          "cite": [
+            1,
+            2
+          ]
         },
         {
           "type": "pharma",
           "md": "Because CAFs shape the ECM and immune landscape and can contribute to **chemoresistance**, a drug that kills cancer cells in a dish may underperform in a patient. This is one reason drug developers test candidates in models that include stroma, not just cancer cell lines.",
-          "cite": [2]
+          "cite": [
+            2
+          ]
         },
         {
           "type": "check",
@@ -45,8 +54,10 @@
               "They are only found in metastases, never primary tumours"
             ],
             "answer": 1,
-            "explanation": "Kalluri (2016): CAFs create ECM structure, reprogramme metabolism and immunity in the TME and affect adaptive resistance to chemotherapy; they are heterogeneous and plastic and are present at all stages, including metastasis.",
-            "cite": [2]
+            "explanation": "A 2016 study: CAFs create ECM structure, reprogramme metabolism and immunity in the TME and affect adaptive resistance to chemotherapy; they are heterogeneous and plastic and are present at all stages, including metastasis.",
+            "cite": [
+              2
+            ]
           }
         }
       ]
@@ -57,13 +68,20 @@
       "blocks": [
         {
           "type": "text",
-          "md": "As a tumour grows, cells far from a blood vessel run short of oxygen (**hypoxia**). Cells sense this through **hypoxia-inducible factor 1 (HIF-1)**, a transcription factor made of HIF-1α and HIF-1β (ARNT) subunits. Wang et al. (1995) showed that HIF-1 levels rose in cells exposed to 1% O2 and **decayed rapidly** on return to 20% O2. HIF-1 activates genes for **angiogenesis, cell survival, glucose metabolism and invasion**, and HIF-1α overexpression is associated with increased mortality in several cancers (Semenza, 2003).",
-          "cite": [3, 4]
+          "md": "As a tumour grows, cells far from a blood vessel run short of oxygen (**hypoxia**). Cells sense this through **hypoxia-inducible factor 1 (HIF-1)**, a transcription factor made of HIF-1α and HIF-1β (ARNT) subunits. A 1995 study showed that HIF-1 levels rose in cells exposed to 1% O2 and **decayed rapidly** on return to 20% O2. HIF-1 activates genes for **angiogenesis, cell survival, glucose metabolism and invasion**, and HIF-1α overexpression is associated with increased mortality in several cancers.",
+          "cite": [
+            3,
+            4
+          ]
         },
         {
           "type": "text",
-          "md": "In 1971 Judah Folkman proposed that tumour growth depends on **angiogenesis** and that blocking it could be a therapy. Hanahan and Folkman (1996) later described the **angiogenic switch** – the point at which a tumour starts recruiting new vessels. The key signal is **vascular endothelial growth factor (VEGF, or VEGF-A)**, which HIF up-regulates under hypoxia. One endothelial cell becomes the **tip cell** that leads a new sprout (Carmeliet & Jain, 2011).",
-          "cite": [5, 6, 7]
+          "md": "In 1971 Judah Folkman proposed that tumour growth depends on **angiogenesis** and that blocking it could be a therapy. Hanahan and Folkman later described the **angiogenic switch** – the point at which a tumour starts recruiting new vessels. The key signal is **vascular endothelial growth factor (VEGF, or VEGF-A)**, which HIF up-regulates under hypoxia. One endothelial cell becomes the **tip cell** that leads a new sprout.",
+          "cite": [
+            5,
+            6,
+            7
+          ]
         },
         {
           "type": "visual",
@@ -71,46 +89,135 @@
             "kind": "flow",
             "title": "From low oxygen to new vessels",
             "nodes": [
-              { "id": "hyp", "label": "Hypoxia", "detail": "Tumour cells too far from vessels lack oxygen.", "group": "process" },
-              { "id": "hif", "label": "HIF-1α stabilised", "detail": "HIF-1 levels rise in low O2 and decay rapidly when O2 returns.", "group": "tf" },
-              { "id": "vegf", "label": "VEGF-A", "detail": "Main angiogenic factor; up-regulated by HIF.", "group": "ligand" },
-              { "id": "ec", "label": "Endothelial tip cell sprouting", "detail": "A tip cell leads the new vessel sprout.", "group": "process" },
-              { "id": "ves", "label": "Abnormal, leaky tumour vessels", "detail": "Tortuous, chaotic vessels that cause more hypoxia, low pH and high fluid pressure.", "group": "outcome" },
-              { "id": "bev", "label": "Bevacizumab", "detail": "Antibody against VEGF.", "group": "drug" }
+              {
+                "id": "hyp",
+                "label": "Hypoxia",
+                "detail": "Tumour cells too far from vessels lack oxygen.",
+                "group": "process"
+              },
+              {
+                "id": "hif",
+                "label": "HIF-1α stabilised",
+                "detail": "HIF-1 levels rise in low O2 and decay rapidly when O2 returns.",
+                "group": "tf"
+              },
+              {
+                "id": "vegf",
+                "label": "VEGF-A",
+                "detail": "Main angiogenic factor; up-regulated by HIF.",
+                "group": "ligand"
+              },
+              {
+                "id": "ec",
+                "label": "Endothelial tip cell sprouting",
+                "detail": "A tip cell leads the new vessel sprout.",
+                "group": "process"
+              },
+              {
+                "id": "ves",
+                "label": "Abnormal, leaky tumour vessels",
+                "detail": "Tortuous, chaotic vessels that cause more hypoxia, low pH and high fluid pressure.",
+                "group": "outcome"
+              },
+              {
+                "id": "bev",
+                "label": "Bevacizumab",
+                "detail": "Antibody against VEGF.",
+                "group": "drug"
+              }
             ],
             "edges": [
-              { "from": "hyp", "to": "hif", "label": "stabilises", "type": "activates" },
-              { "from": "hif", "to": "vegf", "label": "up-regulates", "type": "activates" },
-              { "from": "vegf", "to": "ec", "label": "stimulates", "type": "activates" },
-              { "from": "ec", "to": "ves", "label": "builds", "type": "leads" },
-              { "from": "bev", "to": "vegf", "label": "neutralises", "type": "inhibits" }
+              {
+                "from": "hyp",
+                "to": "hif",
+                "label": "stabilises",
+                "type": "activates"
+              },
+              {
+                "from": "hif",
+                "to": "vegf",
+                "label": "up-regulates",
+                "type": "activates"
+              },
+              {
+                "from": "vegf",
+                "to": "ec",
+                "label": "stimulates",
+                "type": "activates"
+              },
+              {
+                "from": "ec",
+                "to": "ves",
+                "label": "builds",
+                "type": "leads"
+              },
+              {
+                "from": "bev",
+                "to": "vegf",
+                "label": "neutralises",
+                "type": "inhibits"
+              }
             ]
           },
-          "cite": [3, 7, 8]
+          "cite": [
+            3,
+            7,
+            8
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: bevacizumab neutralises VEGF in a hypoxic tumour. Which step is blocked?",
+            "options": [
+              "HIF-1 activation by low oxygen",
+              "VEGF stimulating endothelial cells to form new vessels",
+              "Tumour cell DNA replication",
+              "Hypoxia itself"
+            ],
+            "answer": 1,
+            "explanation": "Bevacizumab binds VEGF, cutting the link between the hypoxia–HIF–VEGF signal and endothelial cells that sprout new vessels.",
+            "cite": [
+              3,
+              7,
+              8
+            ]
+          }
         },
         {
           "type": "text",
           "md": "Tumour vessels are **abnormal in almost every respect**: heterogeneous, tortuous and chaotically branched. This creates a hostile milieu of **hypoxia, low pH and high fluid pressure** that also hampers drug delivery. Carmeliet and Jain proposed **vessel normalisation** as a therapeutic idea, though in mice and patients it is transient.",
-          "cite": [7]
+          "cite": [
+            7
+          ]
         },
         {
           "type": "pharma",
-          "md": "**Bevacizumab**, an anti-VEGF antibody, was the first big test of Folkman's idea. In the phase 3 trial by Hurwitz et al. (2004) in metastatic colorectal cancer, adding bevacizumab to chemotherapy raised median survival from **15.6 to 20.3 months** (hazard ratio 0.66). But across cancers VEGF inhibitors typically extend survival 'of the order of months', and many patients are refractory or acquire resistance (Carmeliet & Jain, 2011).",
-          "cite": [8, 7]
+          "md": "**Bevacizumab**, an anti-VEGF antibody, was the first big test of Folkman's idea. In a 2004 phase 3 trial in metastatic colorectal cancer, adding bevacizumab to chemotherapy raised median survival from **15.6 to 20.3 months** (hazard ratio 0.66). But across cancers VEGF inhibitors typically extend survival 'of the order of months', and many patients are refractory or acquire resistance.",
+          "cite": [
+            8,
+            7
+          ]
         },
         {
           "type": "keyfact",
           "md": "**Hypoxia → HIF-1 → VEGF → angiogenesis.** Anti-VEGF drugs work, but gains are usually months, and resistance is common.",
-          "cite": [4, 7]
+          "cite": [
+            4,
+            7
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "cloze",
             "q": "In the Hurwitz 2004 trial, adding bevacizumab to IFL chemotherapy increased median overall survival from 15.6 to ___ months.",
-            "accept": ["20.3", "20.3 months"],
+            "accept": [
+              "20.3",
+              "20.3 months"
+            ],
             "explanation": "Median survival 20.3 vs 15.6 months; HR for death 0.66 (P<0.001).",
-            "cite": [8]
+            "cite": [
+              8
+            ]
           }
         }
       ]
@@ -121,13 +228,18 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Metastases cause **more than 90% of cancer deaths** – not the primary tumour (Valastyan & Weinberg, 2011). They are the end product of the **invasion–metastasis cascade**: cancer cells invade locally, **intravasate** (enter blood vessels), survive in the circulation, arrest in a distant organ, **extravasate** (leave the vessel into the tissue), survive there as micrometastases and finally re-start proliferation – **metastatic colonisation**.",
-          "cite": [9]
+          "md": "Metastases cause **more than 90% of cancer deaths** – not the primary tumour. They are the end product of the **invasion–metastasis cascade**: cancer cells invade locally, **intravasate** (enter blood vessels), survive in the circulation, arrest in a distant organ, **extravasate** (leave the vessel into the tissue), survive there as micrometastases and finally re-start proliferation – **metastatic colonisation**.",
+          "cite": [
+            9
+          ]
         },
         {
           "type": "text",
-          "md": "To invade, carcinoma cells must first breach the **basement membrane**, mainly using proteases called **matrix metalloproteinases (MMPs)**. Many activate an **epithelial–mesenchymal transition (EMT)**: they dissolve cell junctions and lose polarity, driven by transcription factors such as **Snail, Slug, Twist, ZEB1 and ZEB2**, several of which directly repress **E-cadherin**, the keystone of the epithelial state. Thiery et al. (2009) note EMT also confers stem cell properties, resistance to apoptosis and senescence, and immunosuppression.",
-          "cite": [9, 10]
+          "md": "To invade, carcinoma cells must first breach the **basement membrane**, mainly using proteases called **matrix metalloproteinases (MMPs)**. Many activate an **epithelial–mesenchymal transition (EMT)**: they dissolve cell junctions and lose polarity, driven by transcription factors such as **Snail, Slug, Twist, ZEB1 and ZEB2**, several of which directly repress **E-cadherin**, the keystone of the epithelial state. A 2009 study note EMT also confers stem cell properties, resistance to apoptosis and senescence, and immunosuppression.",
+          "cite": [
+            9,
+            10
+          ]
         },
         {
           "type": "visual",
@@ -135,26 +247,55 @@
             "kind": "steps",
             "title": "The invasion–metastasis cascade",
             "steps": [
-              { "label": "Local invasion", "detail": "Breach the basement membrane (MMPs); often via EMT." },
-              { "label": "Intravasation", "detail": "Enter the lumen of blood or lymphatic vessels." },
-              { "label": "Survival in circulation", "detail": "Circulating tumour cells face shear stress and immune attack; platelet emboli can shield them." },
-              { "label": "Arrest at a distant site", "detail": "Most circulating cells become trapped in capillary beds on first pass." },
-              { "label": "Extravasation", "detail": "Exit the vessel into the parenchyma of the new tissue." },
-              { "label": "Micrometastasis", "detail": "Survive in a foreign microenvironment; many stay dormant." },
-              { "label": "Colonisation", "detail": "Re-start proliferation into a macroscopic metastasis – often the rate-limiting step." }
+              {
+                "label": "Local invasion",
+                "detail": "Breach the basement membrane (MMPs); often via EMT."
+              },
+              {
+                "label": "Intravasation",
+                "detail": "Enter the lumen of blood or lymphatic vessels."
+              },
+              {
+                "label": "Survival in circulation",
+                "detail": "Circulating tumour cells face shear stress and immune attack; platelet emboli can shield them."
+              },
+              {
+                "label": "Arrest at a distant site",
+                "detail": "Most circulating cells become trapped in capillary beds on first pass."
+              },
+              {
+                "label": "Extravasation",
+                "detail": "Exit the vessel into the parenchyma of the new tissue."
+              },
+              {
+                "label": "Micrometastasis",
+                "detail": "Survive in a foreign microenvironment; many stay dormant."
+              },
+              {
+                "label": "Colonisation",
+                "detail": "Re-start proliferation into a macroscopic metastasis – often the rate-limiting step."
+              }
             ]
           },
-          "cite": [9]
+          "cite": [
+            9
+          ]
         },
         {
           "type": "text",
-          "md": "The process is remarkably **inefficient**: fewer than 0.01% of tumour cells entering the circulation go on to form macroscopic metastases (Valastyan & Weinberg). Luzzi et al. (1998) tracked melanoma cells in mouse liver: **80%** survived and extravasated, but only **1 in 40** formed micrometastases, only **1 in 100** micrometastases became macroscopic tumours, and **36%** of cells lingered as solitary, mostly **dormant**, cells.",
-          "cite": [9, 11]
+          "md": "The process is remarkably **inefficient**: fewer than 0.01% of tumour cells entering the circulation go on to form macroscopic metastases (Valastyan & Weinberg). A 1998 study tracked melanoma cells in mouse liver: **80%** survived and extravasated, but only **1 in 40** formed micrometastases, only **1 in 100** micrometastases became macroscopic tumours, and **36%** of cells lingered as solitary, mostly **dormant**, cells.",
+          "cite": [
+            9,
+            11
+          ]
         },
         {
           "type": "keyfact",
           "md": "Metastasis is the main killer (>90% of cancer deaths), yet highly inefficient: **colonisation**, not escape, is usually the rate-limiting step.",
-          "cite": [9, 11]
+          "cite": [
+            9,
+            11
+          ]
         },
         {
           "type": "check",
@@ -169,8 +310,10 @@
               "Extravasation",
               "Metastatic colonisation"
             ],
-            "explanation": "Valastyan & Weinberg (2011) describe this sequence; colonisation is often the rate-limiting step.",
-            "cite": [9]
+            "explanation": "Valastyan & Weinberg describe this sequence; colonisation is often the rate-limiting step.",
+            "cite": [
+              9
+            ]
           }
         }
       ]
@@ -181,18 +324,25 @@
       "blocks": [
         {
           "type": "text",
-          "md": "In 1889 **Stephen Paget**, writing on the distribution of secondary growths in breast cancer, proposed the **'seed and soil'** hypothesis: metastasis depends on cross-talk between selected cancer cells (the seeds) and particular organ microenvironments (the soil). Fidler (2003) argued that this idea 'still holds forth today'.",
-          "cite": [12, 13]
+          "md": "In 1889 **Stephen Paget**, writing on the distribution of secondary growths in breast cancer, proposed the **'seed and soil'** hypothesis: metastasis depends on cross-talk between selected cancer cells (the seeds) and particular organ microenvironments (the soil). A 2003 study argued that this idea 'still holds forth today'.",
+          "cite": [
+            12,
+            13
+          ]
         },
         {
           "type": "text",
-          "md": "The soil can be prepared in advance. Kaplan et al. (2005) found that bone-marrow-derived cells expressing **VEGFR1** home to future metastatic sites and form clusters **before tumour cells arrive** – a **pre-metastatic niche**. Tumour-derived factors up-regulated **fibronectin** in resident fibroblasts, giving incoming cells a place to land. Blocking VEGFR1 or removing these cells prevented metastasis in mice, and conditioned medium from different tumour types redirected where clusters formed.",
-          "cite": [14]
+          "md": "The soil can be prepared in advance. A 2005 study found that bone-marrow-derived cells expressing **VEGFR1** home to future metastatic sites and form clusters **before tumour cells arrive** – a **pre-metastatic niche**. Tumour-derived factors up-regulated **fibronectin** in resident fibroblasts, giving incoming cells a place to land. Blocking VEGFR1 or removing these cells prevented metastasis in mice, and conditioned medium from different tumour types redirected where clusters formed.",
+          "cite": [
+            14
+          ]
         },
         {
           "type": "text",
-          "md": "Metastases can appear **years after** the primary tumour was treated, because residual **disseminated tumour cells (DTCs)** can enter **dormancy** and evade therapy. Sosa, Bragado and Aguirre-Ghiso (2014) review the mechanisms being studied: stem-cell-like quiescence, signals from the ECM and stroma, autophagy and epigenetics.",
-          "cite": [15]
+          "md": "Metastases can appear **years after** the primary tumour was treated, because residual **disseminated tumour cells (DTCs)** can enter **dormancy** and evade therapy. A 2014 review covers the mechanisms being studied: stem-cell-like quiescence, signals from the ECM and stroma, autophagy and epigenetics.",
+          "cite": [
+            15
+          ]
         },
         {
           "type": "visual",
@@ -200,34 +350,74 @@
             "kind": "timeline",
             "title": "Key ideas in metastasis and angiogenesis",
             "events": [
-              { "year": "1889", "label": "Seed and soil", "detail": "Paget proposes that metastasis depends on cancer cells and a compatible organ." },
-              { "year": "1971", "label": "Tumour angiogenesis", "detail": "Folkman sets out the therapeutic implications of tumour angiogenesis." },
-              { "year": "1996", "label": "Angiogenic switch", "detail": "Hanahan & Folkman describe patterns and mechanisms of the switch." },
-              { "year": "1998", "label": "Metastatic inefficiency", "detail": "Luzzi et al. quantify losses after extravasation; many cells stay dormant." },
-              { "year": "2004", "label": "Anti-VEGF survival benefit", "detail": "Bevacizumab plus chemotherapy prolongs survival in metastatic colorectal cancer." },
-              { "year": "2005", "label": "Pre-metastatic niche", "detail": "Kaplan et al.: VEGFR1+ bone-marrow cells prepare future metastatic sites." }
+              {
+                "year": "1889",
+                "label": "Seed and soil",
+                "detail": "Paget proposes that metastasis depends on cancer cells and a compatible organ."
+              },
+              {
+                "year": "1971",
+                "label": "Tumour angiogenesis",
+                "detail": "Folkman sets out the therapeutic implications of tumour angiogenesis."
+              },
+              {
+                "year": "1996",
+                "label": "Angiogenic switch",
+                "detail": "Hanahan & Folkman describe patterns and mechanisms of the switch."
+              },
+              {
+                "year": "1998",
+                "label": "Metastatic inefficiency",
+                "detail": "Luzzi et al. quantify losses after extravasation; many cells stay dormant."
+              },
+              {
+                "year": "2004",
+                "label": "Anti-VEGF survival benefit",
+                "detail": "Bevacizumab plus chemotherapy prolongs survival in metastatic colorectal cancer."
+              },
+              {
+                "year": "2005",
+                "label": "Pre-metastatic niche",
+                "detail": "Kaplan et al.: VEGFR1+ bone-marrow cells prepare future metastatic sites."
+              }
             ]
           },
-          "cite": [12, 5, 6, 11, 8, 14]
+          "cite": [
+            12,
+            5,
+            6,
+            11,
+            8,
+            14
+          ]
         },
         {
           "type": "pharma",
-          "md": "Dormant DTCs are a major drug-development problem: most chemotherapy targets dividing cells, and dormant cells can evade therapy for years (Sosa et al., 2014). The pre-metastatic niche suggests another strategy – stopping the soil being prepared, as VEGFR1 blockade did in mice (Kaplan et al., 2005).",
-          "cite": [15, 14]
+          "md": "Dormant DTCs are a major drug-development problem: most chemotherapy targets dividing cells, and dormant cells can evade therapy for years. The pre-metastatic niche suggests another strategy – stopping the soil being prepared, as VEGFR1 blockade did in mice.",
+          "cite": [
+            15,
+            14
+          ]
         },
         {
           "type": "keyfact",
           "md": "**Seed and soil** (Paget, 1889): metastasis needs the right cell in the right organ. Tumours can prepare the soil (**pre-metastatic niche**), and seeds can sleep (**dormancy**).",
-          "cite": [13, 14, 15]
+          "cite": [
+            13,
+            14,
+            15
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "tf",
-            "q": "In Kaplan et al. (2005), VEGFR1-positive bone-marrow cells arrived at pre-metastatic sites only after tumour cells had already settled there.",
+            "q": "VEGFR1-positive bone-marrow cells arrive at pre-metastatic sites only after tumour cells have settled there.",
             "answer": false,
             "explanation": "They formed clusters at tumour-specific pre-metastatic sites **before** the arrival of tumour cells.",
-            "cite": [14]
+            "cite": [
+              14
+            ]
           }
         }
       ]
@@ -236,39 +426,79 @@
   "quiz": [
     {
       "type": "mcq",
-      "q": "According to Valastyan & Weinberg (2011), which step is often the rate-limiting step of metastasis?",
-      "options": ["Local invasion", "Intravasation", "Metastatic colonisation", "Basement membrane breach"],
+      "q": "Most cancer cells that reach a distant organ never form a tumour. Which step is therefore often the rate-limiting step of metastasis?",
+      "options": [
+        "Local invasion",
+        "Intravasation",
+        "Metastatic colonisation",
+        "Basement membrane breach"
+      ],
       "answer": 2,
       "explanation": "Metastatic colonisation often represents the dominant rate-limiting step; most disseminated cells fail to grow.",
-      "cite": [9]
+      "cite": [
+        9
+      ]
     },
     {
       "type": "match",
       "q": "Match the term to its definition.",
       "pairs": [
-        ["Intravasation", "Cancer cells enter the lumen of blood vessels"],
-        ["Extravasation", "Cancer cells leave vessels into a distant tissue"],
-        ["EMT", "Loss of junctions and polarity; E-cadherin repressed"],
-        ["Pre-metastatic niche", "A distant site prepared before tumour cells arrive"],
-        ["Dormancy", "Disseminated cells survive without growing, sometimes for years"]
+        [
+          "Intravasation",
+          "Cancer cells enter the lumen of blood vessels"
+        ],
+        [
+          "Extravasation",
+          "Cancer cells leave vessels into a distant tissue"
+        ],
+        [
+          "EMT",
+          "Loss of junctions and polarity; E-cadherin repressed"
+        ],
+        [
+          "Pre-metastatic niche",
+          "A distant site prepared before tumour cells arrive"
+        ],
+        [
+          "Dormancy",
+          "Disseminated cells survive without growing, sometimes for years"
+        ]
       ],
       "explanation": "Valastyan & Weinberg 2011; Kaplan 2005; Sosa 2014.",
-      "cite": [9, 14, 15]
+      "cite": [
+        9,
+        14,
+        15
+      ]
     },
     {
       "type": "multi",
       "q": "Which transcription factors are named as EMT drivers that can repress E-cadherin? (Select all that apply.)",
-      "options": ["Snail", "Twist", "ZEB1", "HIF-1β (ARNT)"],
-      "answers": [0, 1, 2],
+      "options": [
+        "Snail",
+        "Twist",
+        "ZEB1",
+        "HIF-1β (ARNT)"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Valastyan & Weinberg list Slug, Snail, Twist, ZEB1 and ZEB2; several directly repress E-cadherin. ARNT is a HIF-1 subunit.",
-      "cite": [9, 3]
+      "cite": [
+        9,
+        3
+      ]
     },
     {
       "type": "tf",
       "q": "HIF-1 protein levels rise in cells exposed to 1% O2 and decay rapidly when cells return to 20% O2.",
       "answer": true,
-      "explanation": "Wang et al. (1995) – consistent with HIF-1 mediating transcriptional responses to hypoxia.",
-      "cite": [3]
+      "explanation": "A 1995 study – consistent with HIF-1 mediating transcriptional responses to hypoxia.",
+      "cite": [
+        3
+      ]
     },
     {
       "type": "mcq",
@@ -280,23 +510,37 @@
         "VEGF directly destroys drug molecules"
       ],
       "answer": 1,
-      "explanation": "Carmeliet & Jain (2011): tumour vessels are tortuous and chaotic, creating hypoxia, low pH and high fluid pressure.",
-      "cite": [7]
+      "explanation": "A 2011 study: tumour vessels are tortuous and chaotic, creating hypoxia, low pH and high fluid pressure.",
+      "cite": [
+        7
+      ]
     },
     {
       "type": "cloze",
       "q": "Paget's 1889 idea that metastasis needs both a suitable cancer cell and a suitable organ is called the 'seed and ___' hypothesis.",
-      "accept": ["soil"],
-      "explanation": "Fidler (2003) revisited Paget's seed-and-soil hypothesis.",
-      "cite": [12, 13]
+      "accept": [
+        "soil"
+      ],
+      "explanation": "A 2003 study revisited Paget's seed-and-soil hypothesis.",
+      "cite": [
+        12,
+        13
+      ]
     },
     {
       "type": "mcq",
-      "q": "In Luzzi et al. (1998), what fraction of melanoma cells injected into the liver survived and extravasated by day 3?",
-      "options": ["About 1%", "About 20%", "About 80%", "100%"],
+      "q": "In mouse liver, about 80% of injected melanoma cells had extravasated by day 3, yet only 1 in 40 formed micrometastases. Where does most of the inefficiency of metastasis lie?",
+      "options": [
+        "Escaping the primary tumour",
+        "Surviving in the blood and extravasating",
+        "Growing after arrival in the new organ (colonisation)",
+        "Intravasation"
+      ],
       "answer": 2,
-      "explanation": "80% extravasated, but only 1 in 40 formed micrometastases and 1 in 100 micrometastases became macroscopic tumours – inefficiency arises after extravasation.",
-      "cite": [11]
+      "explanation": "Most cells survived the circulation and extravasated, but only 1 in 40 formed micrometastases and about 1 in 100 micrometastases became macroscopic tumours. The inefficiency arises after extravasation, during colonisation.",
+      "cite": [
+        11
+      ]
     },
     {
       "type": "order",
@@ -307,15 +551,20 @@
         "VEGF is up-regulated",
         "Endothelial tip cells sprout new vessels"
       ],
-      "explanation": "Hypoxia stabilises HIF, which up-regulates VEGF; VEGF triggers sprouting led by tip cells (Carmeliet & Jain 2011; Wang 1995).",
-      "cite": [3, 7]
+      "explanation": "Hypoxia stabilises HIF, which up-regulates VEGF; VEGF triggers sprouting led by tip cells.",
+      "cite": [
+        3,
+        7
+      ]
     },
     {
       "type": "tf",
       "q": "VEGF inhibitors typically extend survival of responsive cancer patients by years rather than months.",
       "answer": false,
       "explanation": "Carmeliet & Jain: survival benefit is generally of the order of months, and resistance is common.",
-      "cite": [7]
+      "cite": [
+        7
+      ]
     },
     {
       "type": "mcq",
@@ -327,36 +576,203 @@
         "Loss of the basement membrane in the primary"
       ],
       "answer": 1,
-      "explanation": "Sosa et al. (2014): residual DTCs can enter dormancy and give rise to metastases years after treatment.",
-      "cite": [15]
+      "explanation": "A 2014 study: residual DTCs can enter dormancy and give rise to metastases years after treatment.",
+      "cite": [
+        15
+      ]
     }
   ],
   "flashcards": [
-    { "front": "Tumour microenvironment", "back": "Cancer cells plus recruited normal cells (fibroblasts, vessels, immune cells) and ECM that help acquire hallmarks.", "cite": [1] },
-    { "front": "CAF", "back": "Cancer-associated fibroblast: builds ECM, reprogrammes TME metabolism/immunity, can drive chemoresistance.", "cite": [2] },
-    { "front": "HIF-1", "back": "Hypoxia-inducible factor 1 (HIF-1α + ARNT); rises in low O2 and activates angiogenesis, survival, glycolysis and invasion genes.", "cite": [3, 4] },
-    { "front": "VEGF-A", "back": "Main angiogenic factor; up-regulated by HIF; target of bevacizumab.", "cite": [7, 8] },
-    { "front": "Angiogenic switch", "back": "The point when a tumour begins recruiting new blood vessels (Hanahan & Folkman 1996).", "cite": [6, 1] },
-    { "front": "EMT", "back": "Epithelial–mesenchymal transition: junctions dissolve, polarity lost; Snail/Slug/Twist/ZEB repress E-cadherin.", "cite": [9, 10] },
-    { "front": "Metastatic inefficiency", "back": "<0.01% of circulating tumour cells form macroscopic metastases; colonisation is usually rate-limiting.", "cite": [9, 11] },
-    { "front": "Seed and soil", "back": "Paget 1889: metastasis requires compatible cancer cells (seeds) and organ microenvironments (soil).", "cite": [12, 13] },
-    { "front": "Pre-metastatic niche", "back": "Distant site prepared before tumour arrival, e.g. VEGFR1+ bone-marrow cells and fibronectin (Kaplan 2005).", "cite": [14] }
+    {
+      "front": "Tumour microenvironment",
+      "back": "Cancer cells plus recruited normal cells (fibroblasts, vessels, immune cells) and ECM that help acquire hallmarks.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "CAF",
+      "back": "Cancer-associated fibroblast: builds ECM, reprogrammes TME metabolism/immunity, can drive chemoresistance.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "HIF-1",
+      "back": "Hypoxia-inducible factor 1 (HIF-1α + ARNT); rises in low O2 and activates angiogenesis, survival, glycolysis and invasion genes.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "front": "VEGF-A",
+      "back": "Main angiogenic factor; up-regulated by HIF; target of bevacizumab.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "front": "Angiogenic switch",
+      "back": "The point when a tumour begins recruiting new blood vessels.",
+      "cite": [
+        6,
+        1
+      ]
+    },
+    {
+      "front": "EMT",
+      "back": "Epithelial–mesenchymal transition: junctions dissolve, polarity lost; Snail/Slug/Twist/ZEB repress E-cadherin.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "front": "Metastatic inefficiency",
+      "back": "<0.01% of circulating tumour cells form macroscopic metastases; colonisation is usually rate-limiting.",
+      "cite": [
+        9,
+        11
+      ]
+    },
+    {
+      "front": "Seed and soil",
+      "back": "Paget 1889: metastasis requires compatible cancer cells (seeds) and organ microenvironments (soil).",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "front": "Pre-metastatic niche",
+      "back": "Distant site prepared before tumour arrival, e.g. VEGFR1+ bone-marrow cells and fibronectin.",
+      "cite": [
+        14
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Hanahan D, Weinberg RA. (2011). Hallmarks of cancer: the next generation. Cell 144(5):646-674.", "url": "https://doi.org/10.1016/j.cell.2011.02.013", "doi": "10.1016/j.cell.2011.02.013", "pmid": "21376230", "type": "review" },
-    { "id": 2, "citation": "Kalluri R. (2016). The biology and function of fibroblasts in cancer. Nat Rev Cancer 16(9):582-598.", "url": "https://doi.org/10.1038/nrc.2016.73", "doi": "10.1038/nrc.2016.73", "pmid": "27550820", "type": "review" },
-    { "id": 3, "citation": "Wang GL, Jiang BH, Rue EA, Semenza GL. (1995). Hypoxia-inducible factor 1 is a basic-helix-loop-helix-PAS heterodimer regulated by cellular O2 tension. PNAS 92(12):5510-5514.", "url": "https://doi.org/10.1073/pnas.92.12.5510", "doi": "10.1073/pnas.92.12.5510", "pmid": "7539918", "type": "primary" },
-    { "id": 4, "citation": "Semenza GL. (2003). Targeting HIF-1 for cancer therapy. Nat Rev Cancer 3(10):721-732.", "url": "https://doi.org/10.1038/nrc1187", "doi": "10.1038/nrc1187", "pmid": "13130303", "type": "review" },
-    { "id": 5, "citation": "Folkman J. (1971). Tumor angiogenesis: therapeutic implications. N Engl J Med 285(21):1182-1186.", "url": "https://doi.org/10.1056/NEJM197111182852108", "doi": "10.1056/NEJM197111182852108", "pmid": "4938153", "type": "review" },
-    { "id": 6, "citation": "Hanahan D, Folkman J. (1996). Patterns and emerging mechanisms of the angiogenic switch during tumorigenesis. Cell 86(3):353-364.", "url": "https://doi.org/10.1016/s0092-8674(00)80108-7", "doi": "10.1016/s0092-8674(00)80108-7", "pmid": "8756718", "type": "review" },
-    { "id": 7, "citation": "Carmeliet P, Jain RK. (2011). Molecular mechanisms and clinical applications of angiogenesis. Nature 473(7347):298-307.", "url": "https://doi.org/10.1038/nature10144", "doi": "10.1038/nature10144", "pmid": "21593862", "type": "review" },
-    { "id": 8, "citation": "Hurwitz H, et al. (2004). Bevacizumab plus irinotecan, fluorouracil, and leucovorin for metastatic colorectal cancer. N Engl J Med 350(23):2335-2342.", "url": "https://doi.org/10.1056/NEJMoa032691", "doi": "10.1056/NEJMoa032691", "pmid": "15175435", "type": "primary" },
-    { "id": 9, "citation": "Valastyan S, Weinberg RA. (2011). Tumor metastasis: molecular insights and evolving paradigms. Cell 147(2):275-292.", "url": "https://doi.org/10.1016/j.cell.2011.09.024", "doi": "10.1016/j.cell.2011.09.024", "pmid": "22000009", "type": "review" },
-    { "id": 10, "citation": "Thiery JP, Acloque H, Huang RY, Nieto MA. (2009). Epithelial-mesenchymal transitions in development and disease. Cell 139(5):871-890.", "url": "https://doi.org/10.1016/j.cell.2009.11.007", "doi": "10.1016/j.cell.2009.11.007", "pmid": "19945376", "type": "review" },
-    { "id": 11, "citation": "Luzzi KJ, et al. (1998). Multistep nature of metastatic inefficiency: dormancy of solitary cells after successful extravasation and limited survival of early micrometastases. Am J Pathol 153(3):865-873.", "url": "https://doi.org/10.1016/S0002-9440(10)65628-3", "doi": "10.1016/S0002-9440(10)65628-3", "pmid": "9736035", "type": "primary" },
-    { "id": 12, "citation": "Paget S. (1889). The distribution of secondary growths in cancer of the breast. Lancet; reprinted in Cancer Metastasis Rev (1989) 8(2):98-101.", "url": "https://pubmed.ncbi.nlm.nih.gov/2673568/", "doi": null, "pmid": "2673568", "type": "primary" },
-    { "id": 13, "citation": "Fidler IJ. (2003). The pathogenesis of cancer metastasis: the 'seed and soil' hypothesis revisited. Nat Rev Cancer 3(6):453-458.", "url": "https://doi.org/10.1038/nrc1098", "doi": "10.1038/nrc1098", "pmid": "12778135", "type": "review" },
-    { "id": 14, "citation": "Kaplan RN, et al. (2005). VEGFR1-positive haematopoietic bone marrow progenitors initiate the pre-metastatic niche. Nature 438(7069):820-827.", "url": "https://doi.org/10.1038/nature04186", "doi": "10.1038/nature04186", "pmid": "16341007", "type": "primary" },
-    { "id": 15, "citation": "Sosa MS, Bragado P, Aguirre-Ghiso JA. (2014). Mechanisms of disseminated cancer cell dormancy: an awakening field. Nat Rev Cancer 14(9):611-622.", "url": "https://doi.org/10.1038/nrc3793", "doi": "10.1038/nrc3793", "pmid": "25118602", "type": "review" }
+    {
+      "id": 1,
+      "citation": "Hanahan D, Weinberg RA. (2011). Hallmarks of cancer: the next generation. Cell 144(5):646-674.",
+      "url": "https://doi.org/10.1016/j.cell.2011.02.013",
+      "doi": "10.1016/j.cell.2011.02.013",
+      "pmid": "21376230",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Kalluri R. (2016). The biology and function of fibroblasts in cancer. Nat Rev Cancer 16(9):582-598.",
+      "url": "https://doi.org/10.1038/nrc.2016.73",
+      "doi": "10.1038/nrc.2016.73",
+      "pmid": "27550820",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Wang GL, Jiang BH, Rue EA, Semenza GL. (1995). Hypoxia-inducible factor 1 is a basic-helix-loop-helix-PAS heterodimer regulated by cellular O2 tension. PNAS 92(12):5510-5514.",
+      "url": "https://doi.org/10.1073/pnas.92.12.5510",
+      "doi": "10.1073/pnas.92.12.5510",
+      "pmid": "7539918",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Semenza GL. (2003). Targeting HIF-1 for cancer therapy. Nat Rev Cancer 3(10):721-732.",
+      "url": "https://doi.org/10.1038/nrc1187",
+      "doi": "10.1038/nrc1187",
+      "pmid": "13130303",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Folkman J. (1971). Tumor angiogenesis: therapeutic implications. N Engl J Med 285(21):1182-1186.",
+      "url": "https://doi.org/10.1056/NEJM197111182852108",
+      "doi": "10.1056/NEJM197111182852108",
+      "pmid": "4938153",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Hanahan D, Folkman J. (1996). Patterns and emerging mechanisms of the angiogenic switch during tumorigenesis. Cell 86(3):353-364.",
+      "url": "https://doi.org/10.1016/s0092-8674(00)80108-7",
+      "doi": "10.1016/s0092-8674(00)80108-7",
+      "pmid": "8756718",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Carmeliet P, Jain RK. (2011). Molecular mechanisms and clinical applications of angiogenesis. Nature 473(7347):298-307.",
+      "url": "https://doi.org/10.1038/nature10144",
+      "doi": "10.1038/nature10144",
+      "pmid": "21593862",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Hurwitz H, et al. (2004). Bevacizumab plus irinotecan, fluorouracil, and leucovorin for metastatic colorectal cancer. N Engl J Med 350(23):2335-2342.",
+      "url": "https://doi.org/10.1056/NEJMoa032691",
+      "doi": "10.1056/NEJMoa032691",
+      "pmid": "15175435",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Valastyan S, Weinberg RA. (2011). Tumor metastasis: molecular insights and evolving paradigms. Cell 147(2):275-292.",
+      "url": "https://doi.org/10.1016/j.cell.2011.09.024",
+      "doi": "10.1016/j.cell.2011.09.024",
+      "pmid": "22000009",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Thiery JP, Acloque H, Huang RY, Nieto MA. (2009). Epithelial-mesenchymal transitions in development and disease. Cell 139(5):871-890.",
+      "url": "https://doi.org/10.1016/j.cell.2009.11.007",
+      "doi": "10.1016/j.cell.2009.11.007",
+      "pmid": "19945376",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Luzzi KJ, et al. (1998). Multistep nature of metastatic inefficiency: dormancy of solitary cells after successful extravasation and limited survival of early micrometastases. Am J Pathol 153(3):865-873.",
+      "url": "https://doi.org/10.1016/S0002-9440(10)65628-3",
+      "doi": "10.1016/S0002-9440(10)65628-3",
+      "pmid": "9736035",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Paget S. (1889). The distribution of secondary growths in cancer of the breast. Lancet; reprinted in Cancer Metastasis Rev (1989) 8(2):98-101.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2673568/",
+      "doi": null,
+      "pmid": "2673568",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Fidler IJ. (2003). The pathogenesis of cancer metastasis: the 'seed and soil' hypothesis revisited. Nat Rev Cancer 3(6):453-458.",
+      "url": "https://doi.org/10.1038/nrc1098",
+      "doi": "10.1038/nrc1098",
+      "pmid": "12778135",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Kaplan RN, et al. (2005). VEGFR1-positive haematopoietic bone marrow progenitors initiate the pre-metastatic niche. Nature 438(7069):820-827.",
+      "url": "https://doi.org/10.1038/nature04186",
+      "doi": "10.1038/nature04186",
+      "pmid": "16341007",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Sosa MS, Bragado P, Aguirre-Ghiso JA. (2014). Mechanisms of disseminated cancer cell dormancy: an awakening field. Nat Rev Cancer 14(9):611-622.",
+      "url": "https://doi.org/10.1038/nrc3793",
+      "doi": "10.1038/nrc3793",
+      "pmid": "25118602",
+      "type": "review"
+    }
   ]
 }

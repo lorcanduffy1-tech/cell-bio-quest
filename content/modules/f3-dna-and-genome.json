@@ -13,107 +13,714 @@
       "id": "l1",
       "title": "The double helix",
       "blocks": [
-        { "type": "text", "md": "DNA (deoxyribonucleic acid) is a chain of **nucleotides**. Each nucleotide has three parts: a nitrogenous **base**, a five-carbon sugar (**deoxyribose** in DNA, ribose in RNA) and a **phosphate**. Adenine (A) and guanine (G) are two-ring **purines**; cytosine (C), thymine (T) and uracil (U, RNA only) are one-ring **pyrimidines**. Phosphodiester linkages join the 5′ carbon of one sugar to the 3′ carbon of the next, so every strand has a 5′ end and a 3′ end.", "cite": [1] },
-        { "type": "text", "md": "In 1953 Watson and Crick proposed the double-helix structure in *Nature*, using X-ray diffraction data from Rosalind Franklin, whose own paper with Gosling appeared in the same issue. Two strands wind into a right-handed helix with the sugar-phosphate backbones outside and the bases stacked inside. The strands run in opposite directions (**antiparallel**).", "cite": [2, 3, 4] },
-        { "type": "text", "md": "Bases pair by hydrogen bonding: **A with T** (two hydrogen bonds) and **G with C** (three). Because pairing is complementary, each strand carries the information to rebuild the other. The helix is about 2 nm wide with roughly 10 base pairs per turn (3.4 nm per turn), and its twist creates **major and minor grooves** where proteins can read the bases.", "cite": [1, 2] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "dna-helix", "caption": "The antiparallel double helix: sugar-phosphate backbones outside, A–T and G–C pairs inside, with major and minor grooves." } },
-        { "type": "keyfact", "md": "DNA is **antiparallel** and **complementary**: A pairs with T (2 H-bonds), G with C (3 H-bonds).", "cite": [1] },
-        { "type": "check", "question": { "type": "cloze", "q": "If one DNA strand reads 5′-ATGC-3′, the complementary strand read 5′→3′ is 5′-___-3′.", "accept": ["GCAT"], "explanation": "The complement of ATGC is TACG running 3′→5′. Read in the 5′→3′ direction, that strand is GCAT, because the strands are antiparallel.", "cite": [1, 2] } }
+        {
+          "type": "text",
+          "md": "DNA (deoxyribonucleic acid) is a chain of **nucleotides**. Each nucleotide has three parts: a nitrogenous **base**, a five-carbon sugar (**deoxyribose** in DNA, ribose in RNA) and a **phosphate**. Adenine (A) and guanine (G) are two-ring **purines**; cytosine (C), thymine (T) and uracil (U, RNA only) are one-ring **pyrimidines**. Phosphodiester linkages join the 5′ carbon of one sugar to the 3′ carbon of the next, so every strand has a 5′ end and a 3′ end.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In 1953 Watson and Crick proposed the double-helix structure in *Nature*, using X-ray diffraction data from Rosalind Franklin, whose own paper with Gosling appeared in the same issue. Two strands wind into a right-handed helix with the sugar-phosphate backbones outside and the bases stacked inside. The strands run in opposite directions (**antiparallel**).",
+          "cite": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Bases pair by hydrogen bonding: **A with T** (two hydrogen bonds) and **G with C** (three). Because pairing is complementary, each strand carries the information to rebuild the other. The helix is about 2 nm wide with roughly 10 base pairs per turn (3.4 nm per turn), and its twist creates **major and minor grooves** where proteins can read the bases.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "dna-helix",
+            "caption": "The antiparallel double helix: sugar-phosphate backbones outside, A–T and G–C pairs inside, with major and minor grooves."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: one strand of a DNA helix reads 5′-ATGC-3′. What is the partner strand?",
+            "options": [
+              "5′-TACG-3′",
+              "5′-GCAT-3′",
+              "5′-ATGC-3′",
+              "5′-CGTA-3′"
+            ],
+            "answer": 1,
+            "explanation": "Strands are antiparallel and pair A–T and G–C, so the partner is 3′-TACG-5′, written 5′→3′ as GCAT.",
+            "cite": [
+              12,
+              13
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "DNA is **antiparallel** and **complementary**: A pairs with T (2 H-bonds), G with C (3 H-bonds).",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "If one DNA strand reads 5′-ATGC-3′, the complementary strand read 5′→3′ is 5′-___-3′.",
+            "accept": [
+              "GCAT"
+            ],
+            "explanation": "The complement of ATGC is TACG running 3′→5′. Read in the 5′→3′ direction, that strand is GCAT, because the strands are antiparallel.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "Packing DNA: chromatin and chromosomes",
       "blocks": [
-        { "type": "text", "md": "Prokaryotes usually have a single circular chromosome compacted by supercoiling in the nucleoid. Eukaryotic DNA is wrapped around **histone** proteins to form **nucleosomes**, joined by **linker DNA** like beads on a string. Each nucleosome core contains two copies each of four histones (a histone octamer); a fifth histone helps fold the string into a thicker 30 nm fibre.", "cite": [2] },
-        { "type": "text", "md": "The 1997 X-ray crystal structure of the nucleosome core particle showed in atomic detail how 146 base pairs of DNA wrap as a superhelix around the histone octamer. Histone amino-terminal **tails** reach out between the DNA coils to contact neighbouring nucleosomes, which is important later because these tails carry many chemical marks that regulate genes.", "cite": [5] },
-        { "type": "text", "md": "Between divisions, chromatin exists as tightly packed **heterochromatin** (mostly silent genes, found near centromeres and telomeres) and looser **euchromatin** (actively transcribed genes). A **chromosome** is protein plus a single molecule of DNA. Humans have 22 pairs of numbered chromosomes (autosomes) and one pair of sex chromosomes: 46 in total, one of each pair from each parent.", "cite": [2, 6] },
-        { "type": "visual", "visual": { "kind": "steps", "title": "Levels of DNA packaging", "steps": [
-          { "label": "Double helix", "detail": "≈2 nm wide" },
-          { "label": "Nucleosome", "detail": "146 bp of DNA wrapped around a histone octamer (core particle)" },
-          { "label": "Beads on a string", "detail": "Nucleosomes linked by linker DNA" },
-          { "label": "30 nm fibre", "detail": "Further compaction helped by a fifth histone" },
-          { "label": "Heterochromatin / euchromatin", "detail": "Tight, mostly silent vs. open, transcribed" },
-          { "label": "Chromosome", "detail": "One DNA molecule plus proteins; 46 in a human cell" }
-        ] }, "cite": [2, 5, 6] },
-        { "type": "keyfact", "md": "Nucleosome core: **146 bp** of DNA around a histone **octamer** (2 × each of four histones).", "cite": [2, 5] },
-        { "type": "check", "question": { "type": "tf", "q": "Euchromatin is the tightly packed form of chromatin that contains mostly silent genes.", "answer": false, "explanation": "That describes heterochromatin. Euchromatin is the looser form containing actively transcribed genes.", "cite": [2] } }
+        {
+          "type": "text",
+          "md": "Prokaryotes usually have a single circular chromosome compacted by supercoiling in the nucleoid. Eukaryotic DNA is wrapped around **histone** proteins to form **nucleosomes**, joined by **linker DNA** like beads on a string. Each nucleosome core contains two copies each of four histones (a histone octamer); a fifth histone helps fold the string into a thicker 30 nm fibre.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The 1997 X-ray crystal structure of the nucleosome core particle showed in atomic detail how 146 base pairs of DNA wrap as a superhelix around the histone octamer. Histone amino-terminal **tails** reach out between the DNA coils to contact neighbouring nucleosomes, which is important later because these tails carry many chemical marks that regulate genes.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Between divisions, chromatin exists as tightly packed **heterochromatin** (mostly silent genes, found near centromeres and telomeres) and looser **euchromatin** (actively transcribed genes). A **chromosome** is protein plus a single molecule of DNA. Humans have 22 pairs of numbered chromosomes (autosomes) and one pair of sex chromosomes: 46 in total, one of each pair from each parent.",
+          "cite": [
+            2,
+            6
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Levels of DNA packaging",
+            "steps": [
+              {
+                "label": "Double helix",
+                "detail": "≈2 nm wide"
+              },
+              {
+                "label": "Nucleosome",
+                "detail": "146 bp of DNA wrapped around a histone octamer (core particle)"
+              },
+              {
+                "label": "Beads on a string",
+                "detail": "Nucleosomes linked by linker DNA"
+              },
+              {
+                "label": "30 nm fibre",
+                "detail": "Further compaction helped by a fifth histone"
+              },
+              {
+                "label": "Heterochromatin / euchromatin",
+                "detail": "Tight, mostly silent vs. open, transcribed"
+              },
+              {
+                "label": "Chromosome",
+                "detail": "One DNA molecule plus proteins; 46 in a human cell"
+              }
+            ]
+          },
+          "cite": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Nucleosome core: **146 bp** of DNA around a histone **octamer** (2 × each of four histones).",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Euchromatin is the tightly packed form of chromatin that contains mostly silent genes.",
+            "answer": false,
+            "explanation": "That describes heterochromatin. Euchromatin is the looser form containing actively transcribed genes.",
+            "cite": [
+              2
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "The human genome: genes and alleles",
       "blocks": [
-        { "type": "text", "md": "The first complete, gap-free human genome sequence (T2T-CHM13, published 2022) contains **3,054,815,472 bp** of nuclear DNA across the 22 autosomes and chromosome X, plus a 16,569 bp mitochondrial genome. Earlier references had left about 8% of the genome unfinished, mostly repetitive regions such as centromeres.", "cite": [7] },
-        { "type": "text", "md": "A **gene** is the basic unit of inheritance; most genes code for proteins. Humans have approximately **20,000 protein-coding genes**: the T2T annotation counts 19,969 protein-coding genes among 63,494 genes in total, the rest being non-coding genes. Repeats make up about 54% of the sequence, so most of the genome does not code for protein.", "cite": [7, 8] },
-        { "type": "text", "md": "An **allele** is one of two or more versions of a DNA sequence at a given location. You inherit two alleles for each location, one from each parent: identical alleles make you **homozygous** there, different alleles **heterozygous**.", "cite": [9] },
-        { "type": "visual", "visual": { "kind": "scale", "title": "Genome numbers (log scale)", "unit": "count", "log": true, "items": [
-          { "label": "Chromosomes per cell", "value": 46, "detail": "22 pairs of autosomes + 1 pair of sex chromosomes" },
-          { "label": "Protein-coding genes", "value": 19969, "detail": "T2T-CHM13 annotation (≈20,000)" },
-          { "label": "Mitochondrial genome (bp)", "value": 16569, "detail": "Small circular genome in mitochondria" },
-          { "label": "Nuclear genome (bp)", "value": 3054815472, "detail": "T2T-CHM13, chromosomes 1–22 + X" }
-        ] }, "cite": [6, 7] },
-        { "type": "keyfact", "md": "Human genome ≈ **3.05 billion bp**, ≈ **20,000 protein-coding genes**; repeats are about half the sequence.", "cite": [7, 8] },
-        { "type": "check", "question": { "type": "mcq", "q": "Which statement about the human genome is correct?", "options": ["Most of the sequence codes for protein", "It contains roughly 20,000 protein-coding genes in about 3 billion base pairs", "It has 23 chromosomes in each body cell", "The 2001 draft was already completely gap-free"], "answer": 1, "explanation": "About 20,000 protein-coding genes sit in ≈3.05 Gbp. Body cells have 46 chromosomes (23 pairs), and a gap-free sequence came only in 2022.", "cite": [6, 7, 8] } }
+        {
+          "type": "text",
+          "md": "The first complete, gap-free human genome sequence (T2T-CHM13, published 2022) contains **3,054,815,472 bp** of nuclear DNA across the 22 autosomes and chromosome X, plus a 16,569 bp mitochondrial genome. Earlier references had left about 8% of the genome unfinished, mostly repetitive regions such as centromeres.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **gene** is the basic unit of inheritance; most genes code for proteins. Humans have approximately **20,000 protein-coding genes**: the T2T annotation counts 19,969 protein-coding genes among 63,494 genes in total, the rest being non-coding genes. Repeats make up about 54% of the sequence, so most of the genome does not code for protein.",
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "An **allele** is one of two or more versions of a DNA sequence at a given location. You inherit two alleles for each location, one from each parent: identical alleles make you **homozygous** there, different alleles **heterozygous**.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Genome numbers (log scale)",
+            "unit": "count",
+            "log": true,
+            "items": [
+              {
+                "label": "Chromosomes per cell",
+                "value": 46,
+                "detail": "22 pairs of autosomes + 1 pair of sex chromosomes"
+              },
+              {
+                "label": "Protein-coding genes",
+                "value": 19969,
+                "detail": "T2T-CHM13 annotation (≈20,000)"
+              },
+              {
+                "label": "Mitochondrial genome (bp)",
+                "value": 16569,
+                "detail": "Small circular genome in mitochondria"
+              },
+              {
+                "label": "Nuclear genome (bp)",
+                "value": 3054815472,
+                "detail": "T2T-CHM13, chromosomes 1–22 + X"
+              }
+            ]
+          },
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Human genome ≈ **3.05 billion bp**, ≈ **20,000 protein-coding genes**; repeats are about half the sequence.",
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which statement about the human genome is correct?",
+            "options": [
+              "Most of the sequence codes for protein",
+              "It contains roughly 20,000 protein-coding genes in about 3 billion base pairs",
+              "It has 23 chromosomes in each body cell",
+              "The 2001 draft was already completely gap-free"
+            ],
+            "answer": 1,
+            "explanation": "About 20,000 protein-coding genes sit in ≈3.05 Gbp. Body cells have 46 chromosomes (23 pairs), and a gap-free sequence came only in 2022.",
+            "cite": [
+              6,
+              7,
+              8
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "When the code changes: mutations",
       "blocks": [
-        { "type": "text", "md": "A **point mutation** adds, deletes or changes a single base pair. Most are harmless, but some alter gene expression or the encoded protein. Insertions or deletions (**indels**) whose length is not a multiple of three cause a **frameshift**: because cells read genes in three-base codons, everything downstream is misread, often adding wrong amino acids or creating an early stop codon.", "cite": [10, 11] },
-        { "type": "text", "md": "Larger changes matter too. **Copy number variation (CNV)** means the number of copies of a DNA segment differs, through duplications or deletions; the segment may be short or span many thousands of bases and may or may not contain a gene. A **translocation** occurs when a chromosome breaks and the pieces re-attach to different chromosomes; detecting translocations can be important for diagnosis.", "cite": [12, 13] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Mutation types", "columns": ["Type", "What changes", "Typical consequence", "Cancer example"], "rows": [
-          ["Point mutation", "One base pair added, deleted or changed", "Often none; can alter a protein", "Covered in the oncogenes module"],
-          ["Indel / frameshift", "Bases inserted or deleted (not multiple of 3)", "Reading frame shifts; early stop", "Covered in the tumour suppressor module"],
-          ["Copy number variation", "Segment duplicated or deleted", "More or less gene product", "HER2 (ERBB2) amplification in breast cancer"],
-          ["Translocation", "Chromosome pieces re-attach elsewhere", "Can create fusion genes", "BCR-ABL in chronic myeloid leukaemia"]
-        ] }, "cite": [10, 11, 12, 13, 14, 15] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** In 1987, *HER-2/neu* was found amplified 2- to more than 20-fold in 30% of 189 primary breast cancers, predicting worse survival, which made it a drug target. In chronic myeloid leukaemia (CML), the Philadelphia chromosome produces the BCR-ABL fusion tyrosine kinase, which causes the disease; in a 2001 phase 1 trial the BCR-ABL inhibitor STI571 (imatinib) gave complete haematological responses in 53 of 54 patients at doses of 300 mg or more. Knowing the *type* of mutation tells you which test and which drug to use.", "cite": [14, 15, 16] },
-        { "type": "keyfact", "md": "Mutation scale: **point → indel → CNV → translocation** (single base to whole chromosome segments).", "cite": [10, 12, 13] },
-        { "type": "check", "question": { "type": "mcq", "q": "A deletion of 2 bases in the middle of a gene is most likely to…", "options": ["Have no effect because only 2 bases are lost", "Shift the reading frame and garble the protein downstream", "Duplicate the whole gene", "Move the gene to another chromosome"], "answer": 1, "explanation": "Two is not a multiple of three, so the codon reading frame shifts and the downstream sequence is misread, often hitting an early stop codon.", "cite": [11] } }
+        {
+          "type": "text",
+          "md": "A **point mutation** adds, deletes or changes a single base pair. Most are harmless, but some alter gene expression or the encoded protein. Insertions or deletions (**indels**) whose length is not a multiple of three cause a **frameshift**: because cells read genes in three-base codons, everything downstream is misread, often adding wrong amino acids or creating an early stop codon.",
+          "cite": [
+            10,
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Larger changes matter too. **Copy number variation (CNV)** means the number of copies of a DNA segment differs, through duplications or deletions; the segment may be short or span many thousands of bases and may or may not contain a gene. A **translocation** occurs when a chromosome breaks and the pieces re-attach to different chromosomes; detecting translocations can be important for diagnosis.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Mutation types",
+            "columns": [
+              "Type",
+              "What changes",
+              "Typical consequence",
+              "Cancer example"
+            ],
+            "rows": [
+              [
+                "Point mutation",
+                "One base pair added, deleted or changed",
+                "Often none; can alter a protein",
+                "Covered in the oncogenes module"
+              ],
+              [
+                "Indel / frameshift",
+                "Bases inserted or deleted (not multiple of 3)",
+                "Reading frame shifts; early stop",
+                "Covered in the tumour suppressor module"
+              ],
+              [
+                "Copy number variation",
+                "Segment duplicated or deleted",
+                "More or less gene product",
+                "HER2 (ERBB2) amplification in breast cancer"
+              ],
+              [
+                "Translocation",
+                "Chromosome pieces re-attach elsewhere",
+                "Can create fusion genes",
+                "BCR-ABL in chronic myeloid leukaemia"
+              ]
+            ]
+          },
+          "cite": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** In 1987, *HER-2/neu* was found amplified 2- to more than 20-fold in 30% of 189 primary breast cancers, predicting worse survival, which made it a drug target. In chronic myeloid leukaemia (CML), the Philadelphia chromosome produces the BCR-ABL fusion tyrosine kinase, which causes the disease; in a 2001 phase 1 trial the BCR-ABL inhibitor STI571 (imatinib) gave complete haematological responses in 53 of 54 patients at doses of 300 mg or more. Knowing the *type* of mutation tells you which test and which drug to use.",
+          "cite": [
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Mutation scale: **point → indel → CNV → translocation** (single base to whole chromosome segments).",
+          "cite": [
+            10,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A deletion of 2 bases in the middle of a gene is most likely to…",
+            "options": [
+              "Have no effect because only 2 bases are lost",
+              "Shift the reading frame and garble the protein downstream",
+              "Duplicate the whole gene",
+              "Move the gene to another chromosome"
+            ],
+            "answer": 1,
+            "explanation": "Two is not a multiple of three, so the codon reading frame shifts and the downstream sequence is misread, often hitting an early stop codon.",
+            "cite": [
+              11
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "Which pair is correctly classified?", "options": ["Adenine: pyrimidine", "Cytosine: purine", "Guanine: purine", "Thymine: purine"], "answer": 2, "explanation": "A and G are two-ring purines; C, T and U are one-ring pyrimidines.", "cite": [1] },
-    { "type": "tf", "q": "The two strands of DNA run in the same 5′→3′ direction.", "answer": false, "explanation": "DNA strands are antiparallel: one runs 5′→3′ and the other 3′→5′.", "cite": [1, 2] },
-    { "type": "mcq", "q": "A DNA region rich in G–C pairs needs a higher temperature to separate than an A–T-rich region. Why?", "options": ["G–C pairs are joined by covalent bonds", "G–C pairs have three hydrogen bonds versus two for A–T", "A–T regions lack a sugar-phosphate backbone", "G and C are pyrimidines"], "answer": 1, "explanation": "Guanine forms three hydrogen bonds with cytosine; thymine forms two with adenine.", "cite": [1] },
-    { "type": "order", "q": "Order these from least to most compacted.", "items": ["Naked double helix", "Nucleosome (beads on a string)", "30 nm fibre", "Mitotic chromosome"], "explanation": "DNA wraps around histones into nucleosomes, which fold into a 30 nm fibre and further into chromosomes.", "cite": [2, 5] },
-    { "type": "cloze", "q": "Each nucleosome core particle wraps ___ base pairs of DNA around a histone octamer (1997 crystal structure).", "accept": ["146"], "explanation": "Luger and colleagues (1997) showed 146 bp of DNA organised as a superhelix around the histone octamer.", "cite": [5] },
-    { "type": "multi", "q": "Which statements about the complete human genome (T2T-CHM13) are true? (Select all that apply.)", "options": ["About 3.05 billion base pairs of nuclear DNA", "About 19,969 protein-coding genes", "Over 90% of the sequence is protein-coding", "Earlier references left about 8% of the genome unfinished"], "answers": [0, 1, 3], "explanation": "T2T-CHM13 is 3,054,815,472 bp with 19,969 predicted protein-coding genes and filled the remaining 8%. Repeats alone make up about 54%, so most of the genome is not protein-coding.", "cite": [7] },
-    { "type": "match", "q": "Match each mutation type to its description.", "pairs": [["Point mutation", "Single base pair added, deleted or changed"], ["Frameshift", "Insertion/deletion not a multiple of 3"], ["Copy number variation", "Number of copies of a DNA segment differs"], ["Translocation", "Broken chromosome pieces re-attach to other chromosomes"]], "explanation": "These are the NHGRI glossary definitions.", "cite": [10, 11, 12, 13] },
-    { "type": "mcq", "q": "A breast tumour has 15 copies of the HER2 gene. This is best described as…", "options": ["A frameshift mutation", "A copy number change (gene amplification)", "A balanced translocation", "Heterozygosity"], "answer": 1, "explanation": "Extra copies of a segment are copy number variation; Slamon et al. found HER-2/neu amplified 2- to >20-fold in 30% of breast tumours.", "cite": [12, 14] },
-    { "type": "tf", "q": "Imatinib (STI571) was designed to inhibit the tyrosine kinase activity of the BCR-ABL protein found in Philadelphia-chromosome-positive CML.", "answer": true, "explanation": "BCR-ABL is a constitutively active tyrosine kinase that causes CML; STI571 is a specific inhibitor of it.", "cite": [16] },
-    { "type": "mcq", "q": "A person has two different alleles of a gene, one from each parent. They are…", "options": ["Homozygous", "Heterozygous", "Haploid", "Hemizygous for both"], "answer": 1, "explanation": "Two different alleles at a location means heterozygous; two identical alleles means homozygous.", "cite": [9] }
+    {
+      "type": "mcq",
+      "q": "Which pair is correctly classified?",
+      "options": [
+        "Adenine: pyrimidine",
+        "Cytosine: purine",
+        "Guanine: purine",
+        "Thymine: purine"
+      ],
+      "answer": 2,
+      "explanation": "A and G are two-ring purines; C, T and U are one-ring pyrimidines.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "The two strands of DNA run in the same 5′→3′ direction.",
+      "answer": false,
+      "explanation": "DNA strands are antiparallel: one runs 5′→3′ and the other 3′→5′.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A DNA region rich in G–C pairs needs a higher temperature to separate than an A–T-rich region. Why?",
+      "options": [
+        "G–C pairs are joined by covalent bonds",
+        "G–C pairs have three hydrogen bonds versus two for A–T",
+        "A–T regions lack a sugar-phosphate backbone",
+        "G and C are pyrimidines"
+      ],
+      "answer": 1,
+      "explanation": "Guanine forms three hydrogen bonds with cytosine; thymine forms two with adenine.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order these from least to most compacted.",
+      "items": [
+        "Naked double helix",
+        "Nucleosome (beads on a string)",
+        "30 nm fibre",
+        "Mitotic chromosome"
+      ],
+      "explanation": "DNA wraps around histones into nucleosomes, which fold into a 30 nm fibre and further into chromosomes.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Each nucleosome core particle wraps ___ base pairs of DNA around a histone octamer (1997 crystal structure).",
+      "accept": [
+        "146"
+      ],
+      "explanation": "Luger and colleagues (1997) showed 146 bp of DNA organised as a superhelix around the histone octamer.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about the complete human genome (T2T-CHM13) are true? (Select all that apply.)",
+      "options": [
+        "About 3.05 billion base pairs of nuclear DNA",
+        "About 19,969 protein-coding genes",
+        "Over 90% of the sequence is protein-coding",
+        "Earlier references left about 8% of the genome unfinished"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "T2T-CHM13 is 3,054,815,472 bp with 19,969 predicted protein-coding genes and filled the remaining 8%. Repeats alone make up about 54%, so most of the genome is not protein-coding.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each mutation type to its description.",
+      "pairs": [
+        [
+          "Point mutation",
+          "Single base pair added, deleted or changed"
+        ],
+        [
+          "Frameshift",
+          "Insertion/deletion not a multiple of 3"
+        ],
+        [
+          "Copy number variation",
+          "Number of copies of a DNA segment differs"
+        ],
+        [
+          "Translocation",
+          "Broken chromosome pieces re-attach to other chromosomes"
+        ]
+      ],
+      "explanation": "These are the NHGRI glossary definitions.",
+      "cite": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A breast tumour has 15 copies of the HER2 gene. This is best described as…",
+      "options": [
+        "A frameshift mutation",
+        "A copy number change (gene amplification)",
+        "A balanced translocation",
+        "Heterozygosity"
+      ],
+      "answer": 1,
+      "explanation": "Extra copies of a segment are copy number variation; Slamon et al. found HER-2/neu amplified 2- to >20-fold in 30% of breast tumours.",
+      "cite": [
+        12,
+        14
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Imatinib (STI571) was designed to inhibit the tyrosine kinase activity of the BCR-ABL protein found in Philadelphia-chromosome-positive CML.",
+      "answer": true,
+      "explanation": "BCR-ABL is a constitutively active tyrosine kinase that causes CML; STI571 is a specific inhibitor of it.",
+      "cite": [
+        16
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A person has two different alleles of a gene, one from each parent. They are…",
+      "options": [
+        "Homozygous",
+        "Heterozygous",
+        "Haploid",
+        "Hemizygous for both"
+      ],
+      "answer": 1,
+      "explanation": "Two different alleles at a location means heterozygous; two identical alleles means homozygous.",
+      "cite": [
+        9
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Three parts of a nucleotide", "back": "Nitrogenous base, pentose sugar (deoxyribose/ribose), phosphate", "cite": [1] },
-    { "front": "Who solved the double helix (1953)?", "back": "Watson & Crick, using Rosalind Franklin's X-ray diffraction data (Franklin & Gosling published alongside)", "cite": [2, 3, 4] },
-    { "front": "DNA helix dimensions", "back": "≈2 nm wide; ≈10 bp per turn; 3.4 nm per turn", "cite": [2] },
-    { "front": "Nucleosome core", "back": "146 bp DNA around a histone octamer (2 × four histones)", "cite": [2, 5] },
-    { "front": "Heterochromatin vs euchromatin", "back": "Hetero: tight, mostly silent. Eu: open, actively transcribed.", "cite": [2] },
-    { "front": "Human genome size and gene count", "back": "≈3.05 billion bp (T2T 2022); ≈20,000 protein-coding genes", "cite": [7, 8] },
-    { "front": "Frameshift", "back": "Indel not a multiple of 3 → reading frame shifts → misread protein / early stop", "cite": [11] },
-    { "front": "HER2 amplification (Slamon 1987)", "back": "2- to >20-fold in 30% of breast cancers; predicts shorter survival and relapse", "cite": [14] },
-    { "front": "BCR-ABL", "back": "Constitutively active tyrosine kinase from the Philadelphia chromosome; causes CML; inhibited by imatinib", "cite": [16] }
+    {
+      "front": "Three parts of a nucleotide",
+      "back": "Nitrogenous base, pentose sugar (deoxyribose/ribose), phosphate",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Who solved the double helix (1953)?",
+      "back": "Watson & Crick, using Rosalind Franklin's X-ray diffraction data (Franklin & Gosling published alongside)",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "front": "DNA helix dimensions",
+      "back": "≈2 nm wide; ≈10 bp per turn; 3.4 nm per turn",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Nucleosome core",
+      "back": "146 bp DNA around a histone octamer (2 × four histones)",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "front": "Heterochromatin vs euchromatin",
+      "back": "Hetero: tight, mostly silent. Eu: open, actively transcribed.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Human genome size and gene count",
+      "back": "≈3.05 billion bp (T2T 2022); ≈20,000 protein-coding genes",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "front": "Frameshift",
+      "back": "Indel not a multiple of 3 → reading frame shifts → misread protein / early stop",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "HER2 amplification",
+      "back": "2- to >20-fold in 30% of breast cancers; predicts shorter survival and relapse",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "front": "BCR-ABL",
+      "back": "Constitutively active tyrosine kinase from the Philadelphia chromosome; causes CML; inhibited by imatinib",
+      "cite": [
+        16
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.5: Nucleic Acids.", "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 14.2: DNA Structure and Sequencing.", "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 3, "citation": "Watson JD, Crick FH. (1953). Molecular structure of nucleic acids; a structure for deoxyribose nucleic acid. Nature 171(4356):737–738.", "url": "https://doi.org/10.1038/171737a0", "doi": "10.1038/171737a0", "pmid": "13054692", "type": "primary" },
-    { "id": 4, "citation": "Franklin RE, Gosling RG. (1953). Molecular configuration in sodium thymonucleate. Nature 171(4356):740–741.", "url": "https://doi.org/10.1038/171740a0", "doi": "10.1038/171740a0", "pmid": "13054694", "type": "primary" },
-    { "id": 5, "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389(6648):251–260.", "url": "https://doi.org/10.1038/38444", "doi": "10.1038/38444", "pmid": "9305837", "type": "primary" },
-    { "id": 6, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Chromosome.", "url": "https://www.genome.gov/genetics-glossary/Chromosome", "doi": null, "pmid": null, "type": "web" },
-    { "id": 7, "citation": "Nurk S, Koren S, Rhie A, et al. (2022). The complete sequence of a human genome. Science 376(6588):44–53.", "url": "https://doi.org/10.1126/science.abj6987", "doi": "10.1126/science.abj6987", "pmid": "35357919", "type": "primary" },
-    { "id": 8, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Gene.", "url": "https://www.genome.gov/genetics-glossary/Gene", "doi": null, "pmid": null, "type": "web" },
-    { "id": 9, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Allele.", "url": "https://www.genome.gov/genetics-glossary/Allele", "doi": null, "pmid": null, "type": "web" },
-    { "id": 10, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Point Mutation.", "url": "https://www.genome.gov/genetics-glossary/Point-Mutation", "doi": null, "pmid": null, "type": "web" },
-    { "id": 11, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Frameshift Mutation.", "url": "https://www.genome.gov/genetics-glossary/Frameshift-Mutation", "doi": null, "pmid": null, "type": "web" },
-    { "id": 12, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Copy Number Variation (CNV).", "url": "https://www.genome.gov/genetics-glossary/Copy-Number-Variation", "doi": null, "pmid": null, "type": "web" },
-    { "id": 13, "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Translocation.", "url": "https://www.genome.gov/genetics-glossary/Translocation", "doi": null, "pmid": null, "type": "web" },
-    { "id": 14, "citation": "Slamon DJ, Clark GM, Wong SG, Levin WJ, Ullrich A, McGuire WL. (1987). Human breast cancer: correlation of relapse and survival with amplification of the HER-2/neu oncogene. Science 235(4785):177–182.", "url": "https://doi.org/10.1126/science.3798106", "doi": "10.1126/science.3798106", "pmid": "3798106", "type": "primary" },
-    { "id": 15, "citation": "Rowley JD. (1973). A new consistent chromosomal abnormality in chronic myelogenous leukaemia identified by quinacrine fluorescence and Giemsa staining. Nature 243(5405):290–293.", "url": "https://doi.org/10.1038/243290a0", "doi": "10.1038/243290a0", "pmid": "4126434", "type": "primary" },
-    { "id": 16, "citation": "Druker BJ, Talpaz M, Resta DJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. N Engl J Med 344(14):1031–1037.", "url": "https://doi.org/10.1056/NEJM200104053441401", "doi": "10.1056/NEJM200104053441401", "pmid": "11287972", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.5: Nucleic Acids.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 14.2: DNA Structure and Sequencing.",
+      "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Watson JD, Crick FH. (1953). Molecular structure of nucleic acids; a structure for deoxyribose nucleic acid. Nature 171(4356):737–738.",
+      "url": "https://doi.org/10.1038/171737a0",
+      "doi": "10.1038/171737a0",
+      "pmid": "13054692",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Franklin RE, Gosling RG. (1953). Molecular configuration in sodium thymonucleate. Nature 171(4356):740–741.",
+      "url": "https://doi.org/10.1038/171740a0",
+      "doi": "10.1038/171740a0",
+      "pmid": "13054694",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "Luger K, Mäder AW, Richmond RK, Sargent DF, Richmond TJ. (1997). Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 389(6648):251–260.",
+      "url": "https://doi.org/10.1038/38444",
+      "doi": "10.1038/38444",
+      "pmid": "9305837",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Chromosome.",
+      "url": "https://www.genome.gov/genetics-glossary/Chromosome",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 7,
+      "citation": "Nurk S, Koren S, Rhie A, et al. (2022). The complete sequence of a human genome. Science 376(6588):44–53.",
+      "url": "https://doi.org/10.1126/science.abj6987",
+      "doi": "10.1126/science.abj6987",
+      "pmid": "35357919",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Gene.",
+      "url": "https://www.genome.gov/genetics-glossary/Gene",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 9,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Allele.",
+      "url": "https://www.genome.gov/genetics-glossary/Allele",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 10,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Point Mutation.",
+      "url": "https://www.genome.gov/genetics-glossary/Point-Mutation",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 11,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Frameshift Mutation.",
+      "url": "https://www.genome.gov/genetics-glossary/Frameshift-Mutation",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 12,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Copy Number Variation (CNV).",
+      "url": "https://www.genome.gov/genetics-glossary/Copy-Number-Variation",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 13,
+      "citation": "National Human Genome Research Institute. Talking Glossary of Genomic and Genetic Terms: Translocation.",
+      "url": "https://www.genome.gov/genetics-glossary/Translocation",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 14,
+      "citation": "Slamon DJ, Clark GM, Wong SG, Levin WJ, Ullrich A, McGuire WL. (1987). Human breast cancer: correlation of relapse and survival with amplification of the HER-2/neu oncogene. Science 235(4785):177–182.",
+      "url": "https://doi.org/10.1126/science.3798106",
+      "doi": "10.1126/science.3798106",
+      "pmid": "3798106",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Rowley JD. (1973). A new consistent chromosomal abnormality in chronic myelogenous leukaemia identified by quinacrine fluorescence and Giemsa staining. Nature 243(5405):290–293.",
+      "url": "https://doi.org/10.1038/243290a0",
+      "doi": "10.1038/243290a0",
+      "pmid": "4126434",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Druker BJ, Talpaz M, Resta DJ, et al. (2001). Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia. N Engl J Med 344(14):1031–1037.",
+      "url": "https://doi.org/10.1056/NEJM200104053441401",
+      "doi": "10.1056/NEJM200104053441401",
+      "pmid": "11287972",
+      "type": "primary"
+    }
   ]
 }

@@ -315,7 +315,24 @@
             1,
             3,
             7
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a drug makes the inner mitochondrial membrane leaky to protons. What happens to ATP synthesis?",
+            "options": [
+              "It increases",
+              "It falls, because the proton gradient that drives ATP synthase dissipates",
+              "It is unchanged",
+              "It switches to the cytosol"
+            ],
+            "answer": 1,
+            "explanation": "Complexes I, III and IV pump protons to build a gradient; ATP synthase uses it. A leak dissipates the gradient.",
+            "cite": [
+              1,
+              3,
+              7
+            ]
+          }
         },
         {
           "type": "text",
@@ -549,7 +566,7 @@
         "Direct inhibition of complex I"
       ],
       "answer": 0,
-      "explanation": "Dang et al. (2009) showed a neomorphic activity: α-KG → R(−)-2HG using NADPH.",
+      "explanation": "A 2009 study showed a neomorphic activity: α-KG → R(−)-2HG using NADPH.",
       "cite": [
         5
       ]

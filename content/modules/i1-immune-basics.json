@@ -1,0 +1,912 @@
+{
+  "id": "i1-immune-basics",
+  "title": "Immune system basics",
+  "summary": "Innate versus adaptive immunity, B cells and antibodies, T cells and MHC, cytokines and tolerance: the immunology you need before cancer immunology, antibodies and immunotherapy.",
+  "objectives": [
+    "Contrast innate and adaptive immunity by speed, specificity and memory",
+    "Explain how B cells become plasma cells and what antibodies do",
+    "Match MHC class I and II to the peptides they show and the T cells (CD8, CD4) that read them",
+    "Describe how cytokines, co-stimulation, tolerance and regulatory T cells control a response",
+    "Predict how a tumour that loses MHC class I is seen by T cells versus NK cells"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Two lines of defence",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** Think of the body as a building with two security teams. The **innate** team are guards who react within minutes to anything that looks like a generic intruder. The **adaptive** team are detectives who take days to build a case against one specific culprit, but then keep a file on it for years. Cancer drugs such as checkpoint inhibitors, CAR-T cells and therapeutic antibodies all work by recruiting one or both teams.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Innate immunity** is the first line of defence. It does not depend on a specific antigen, acts immediately or within hours, and has **no immunological memory**: it responds the same way each time. **Adaptive immunity** is antigen-specific, takes time to reach its peak, and its hallmark is **memory**, so a second exposure triggers a faster, stronger response. The two systems work together rather than separately.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Before any immune cell acts, **barriers** keep most microbes out: skin, mucus and cilia, stomach acid, and antimicrobial chemicals such as lysozyme. Microbes that get past them are detected by **pattern recognition receptors (PRRs)**, such as Toll-like receptors, on macrophages and dendritic cells. PRRs recognise **pathogen-associated molecular patterns (PAMPs)**, which are molecular signatures shared by many microbes but absent from host cells. Examples are bacterial lipopolysaccharide and viral double-stranded RNA.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The main innate cells are **neutrophils** (short-lived phagocytes and the most abundant white blood cells), **macrophages** (long-lived phagocytes that also present antigen), **dendritic cells** (which capture antigen and carry the alarm to the adaptive system), mast cells, eosinophils and basophils. **Natural killer (NK) cells** kill virus-infected and tumour cells using perforin and granzymes. Separately, the **complement** system is a cascade of about 20 blood proteins that coats microbes for engulfment (**opsonisation**) and can punch holes in their membranes.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Innate vs adaptive immunity",
+            "columns": [
+              "",
+              "Innate",
+              "Adaptive"
+            ],
+            "rows": [
+              [
+                "Speed",
+                "Immediate to hours",
+                "Delayed by hours to days (first exposure)"
+              ],
+              [
+                "Specificity",
+                "Broad patterns (PAMPs via PRRs)",
+                "One antigen per B- or T-cell clone"
+              ],
+              [
+                "Memory",
+                "None: same response every time",
+                "Yes: faster, stronger response on re-exposure"
+              ],
+              [
+                "Key cells",
+                "Neutrophils, macrophages, dendritic cells, NK cells, mast cells",
+                "B cells and T cells"
+              ],
+              [
+                "Key molecules",
+                "Complement, cytokines",
+                "Antibodies, cytokines"
+              ]
+            ]
+          },
+          "cite": [
+            1
+          ],
+          "predict": {
+            "type": "tf",
+            "q": "Prediction: a person meets the same bacterium for the second time. The innate response will be much faster than it was the first time.",
+            "answer": false,
+            "explanation": "Innate immunity has no memory, so it responds the same way each time. The faster second response comes from adaptive memory B and T cells.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "Innate = fast, broad, **no memory**. Adaptive = slower at first, highly specific, **with memory**.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A virus-infected cell has stopped displaying MHC class I on its surface. Which innate cell is best placed to notice this and kill it?",
+            "options": [
+              "Neutrophil",
+              "Natural killer (NK) cell",
+              "Mast cell",
+              "Eosinophil"
+            ],
+            "answer": 1,
+            "explanation": "All nucleated cells normally display MHC class I, which switches NK cells off. Some viruses and tumours reduce MHC I; NK cells read the missing signal as abnormal and kill the cell with perforin and granzymes.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "B cells and antibodies",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Analogy.** Each B cell carries one 'key-cutting template' on its surface, its B-cell receptor, and each B cell's template is different. When an antigen fits a template, only that B cell is selected and copied many times. This is **clonal selection**.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**B cells** develop from haematopoietic stem cells and mature in the **bone marrow**. Unlike T cells, a B cell can recognise antigen **directly in its native form** through the antibody on its surface, without help from an antigen-presenting cell. Once activated, usually with cytokine help from CD4 helper T cells, it multiplies. Its progeny become antibody-secreting **plasma cells** or long-lived **memory B cells**.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "An **antibody (immunoglobulin, Ig)** is a Y-shaped protein made of **two identical heavy chains and two identical light chains** linked by disulfide bonds. The tips of the arms are **variable** regions that form the antigen-binding sites, so a typical IgG has two of them. The rest is **constant** region. The small part of an antigen that an antibody actually binds is its **epitope**.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "There are five antibody classes. **IgM** is made first and is a pentamer. **IgG** is the main antibody of the secondary response, about 80% of serum antibody, and the only class that crosses the placenta. **IgA** protects mucosal surfaces. **IgE** drives allergy and anti-parasite responses. The role of **IgD** is less clear. Antibodies protect in three main ways: they **neutralise** toxins and viruses by blocking the sites they need, they **opsonise** microbes so phagocytes engulf them, and they **activate complement**.",
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "antibody",
+            "caption": "An IgG antibody: two heavy and two light chains; the variable tips bind antigen, the constant Fc stem recruits immune effector cells."
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "From naive B cell to antibody",
+            "steps": [
+              {
+                "label": "Recognition",
+                "detail": "The B-cell receptor binds its matching antigen in native form."
+              },
+              {
+                "label": "Help",
+                "detail": "CD4 helper T cells release cytokines that help the B cell multiply and influence the antibody type it makes."
+              },
+              {
+                "label": "Clonal expansion",
+                "detail": "The selected B cell proliferates into a clone."
+              },
+              {
+                "label": "Plasma cells",
+                "detail": "Short-lived effector cells secrete large amounts of antibody."
+              },
+              {
+                "label": "Memory B cells",
+                "detail": "Long-lived cells persist and respond quickly if the antigen returns."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: helper T cells are destroyed (as in untreated HIV infection). What happens to antibody responses?",
+            "options": [
+              "They are unaffected, because B cells see antigen directly",
+              "They weaken, because B cells lose cytokine help to multiply and mature",
+              "They become stronger, because there is less competition"
+            ],
+            "answer": 1,
+            "explanation": "B cells recognise antigen directly, but CD4 helper T cells supply cytokines that help them multiply and mature into plasma cells. HIV infects helper T cells through CD4 and gradually depletes them, which weakens immune responses.",
+            "cite": [
+              1,
+              8
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "B cell → (antigen + T-cell help) → **plasma cells** (secrete antibody) + **memory B cells**. An antibody = 2 heavy + 2 light chains; variable tips bind the **epitope**.",
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** giving a patient ready-made antibodies is called **passive immunisation**. Manufactured antibodies targeted to one antigen are the basis of the monoclonal antibody drugs in the Antibodies module, from trastuzumab to checkpoint inhibitors.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which property lets IgM bind strongly to a microbe even though each binding site has only modest affinity?",
+            "options": [
+              "It crosses the placenta",
+              "It is a pentamer with ten binding sites, giving high avidity",
+              "It binds mast cells",
+              "It is made only by memory B cells"
+            ],
+            "answer": 1,
+            "explanation": "IgM is a pentamer with ten antigen-binding sites. Its combined binding strength (avidity) is high even though each site has lower affinity.",
+            "cite": [
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "T cells, MHC and antigen presentation",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Analogy.** Every cell keeps chopping up samples of its own proteins and displaying the fragments in a 'shop window' made of **MHC** molecules. T cells patrol and inspect these windows. A T cell cannot see a whole protein. It sees only a **peptide fragment held in an MHC molecule**.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**T cells** come from bone-marrow stem cells but mature in the **thymus**. Each carries a single kind of **T-cell receptor (TCR)**. The human MHC proteins are also called **HLA**. **MHC class I** (HLA-A, -B, -C) is on **all nucleated cells** and displays peptides from proteins made **inside** the cell. **MHC class II** (HLA-DP, -DQ, -DR) is found mainly on antigen-presenting cells (dendritic cells, macrophages, B cells) and displays peptides from material taken up from **outside**.",
+          "cite": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two T-cell types read these windows. **CD8+ cytotoxic T cells** recognise peptide on **MHC class I** and kill infected or tumour cells by inducing apoptosis. **CD4+ helper T cells** recognise peptide on **MHC class II**. They kill nothing directly; instead they release **cytokines** that direct other cells, including B cells and macrophages. Common helper programmes are **Th1** (IFN-γ, which activates macrophages), **Th2** (IL-4, IL-5, IL-13; IgE and anti-parasite responses) and **Th17** (IL-17; ongoing inflammation).",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Seeing the right peptide is **signal 1**. Whether the T cell then becomes fully activated also depends on **co-stimulatory** receptors (such as CD28 binding B7 molecules on the antigen-presenting cell) and **co-inhibitory** receptors. Together these determine the functional outcome of TCR signalling. Dendritic cells, which carry antigen to lymph nodes, are the main cells that start T-cell responses. After an infection clears, most effector T cells die, and a few remain as **memory T cells**.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Two antigen-presentation routes",
+            "nodes": [
+              {
+                "id": "inside",
+                "label": "Protein made inside cell (virus, mutant tumour protein)",
+                "group": "process",
+                "detail": "Peptides from proteins made inside the cell are displayed on MHC class I."
+              },
+              {
+                "id": "mhc1",
+                "label": "Peptide on MHC I",
+                "group": "receptor",
+                "detail": "MHC class I (HLA-A, -B, -C) is on all nucleated cells."
+              },
+              {
+                "id": "cd8",
+                "label": "CD8+ cytotoxic T cell",
+                "group": "process",
+                "detail": "Recognises peptide on MHC class I."
+              },
+              {
+                "id": "kill",
+                "label": "Target cell killed (apoptosis)",
+                "group": "outcome",
+                "detail": "Cytotoxic T cells release substances that induce apoptosis of the target."
+              },
+              {
+                "id": "outside",
+                "label": "Material taken up from outside",
+                "group": "process",
+                "detail": "Antigen-presenting cells engulf extracellular proteins and microbes."
+              },
+              {
+                "id": "mhc2",
+                "label": "Peptide on MHC II (on APC)",
+                "group": "receptor",
+                "detail": "MHC class II (HLA-DP, -DQ, -DR) is mainly on dendritic cells, macrophages and B cells."
+              },
+              {
+                "id": "cd4",
+                "label": "CD4+ helper T cell",
+                "group": "process",
+                "detail": "Recognises peptide on MHC class II and releases cytokines."
+              },
+              {
+                "id": "help",
+                "label": "Cytokine help for B cells, macrophages, CD8 T cells",
+                "group": "outcome",
+                "detail": "Helper T cells direct the type and strength of the response."
+              }
+            ],
+            "edges": [
+              {
+                "from": "inside",
+                "to": "mhc1",
+                "type": "leads"
+              },
+              {
+                "from": "mhc1",
+                "to": "cd8",
+                "label": "signal 1",
+                "type": "activates"
+              },
+              {
+                "from": "cd8",
+                "to": "kill",
+                "type": "leads"
+              },
+              {
+                "from": "outside",
+                "to": "mhc2",
+                "type": "leads"
+              },
+              {
+                "from": "mhc2",
+                "to": "cd4",
+                "label": "signal 1",
+                "type": "activates"
+              },
+              {
+                "from": "cd4",
+                "to": "help",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour cell acquires a mutation that destroys its MHC class I. Which immune cell can no longer recognise its mutant proteins?",
+            "options": [
+              "CD4+ helper T cell",
+              "CD8+ cytotoxic T cell",
+              "NK cell",
+              "Neutrophil"
+            ],
+            "answer": 1,
+            "explanation": "CD8 T cells see intracellular peptides only on MHC class I, so losing MHC I hides the tumour from them. NK cells, in contrast, are switched on by missing MHC I.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "**MHC I → CD8** (killer; inside-the-cell peptides; all nucleated cells). **MHC II → CD4** (helper; outside-derived peptides; antigen-presenting cells). Rule of thumb: 1 × 8 = 8 and 2 × 4 = 8.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** tumour cells display mutant peptides (neoantigens) on MHC class I, which is how CD8 T cells can recognise cancer. Co-inhibitory receptors are the 'brakes' that checkpoint inhibitors release, covered in Cancer immunology and Immunotherapy.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A dendritic cell engulfs a bacterium and displays its peptides. Which combination will be recognised?",
+            "options": [
+              "Peptide on MHC I by CD4 T cells",
+              "Peptide on MHC II by CD4 T cells",
+              "Peptide on MHC II by CD8 T cells",
+              "Whole bacterial protein by the TCR"
+            ],
+            "answer": 1,
+            "explanation": "Material taken up from outside is displayed on MHC class II, which CD4 helper T cells recognise. TCRs see peptide fragments held in MHC, never whole proteins.",
+            "cite": [
+              1,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Cytokines, tolerance and keeping the system in check",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Cytokines** are small proteins that cells use to signal to each other; **chemokines** are cytokines that recruit cells to a site. Humans have at least 40 types. Early in a bacterial infection **TNF, IL-1 and IL-6** drive inflammation (heat, redness, swelling, pain) and fever. **Interferons** are released by infected cells and induce antiviral defences in neighbouring cells. **Interleukins** carry messages between white blood cells.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A system this powerful must not attack the body itself. This is **tolerance**. During development in the thymus, T cells that would react to self-antigens are largely **eliminated**. In the body, **regulatory T cells (Tregs)**, a FOXP3-expressing subset of CD4 T cells, **suppress** immune responses. This helps prevent autoimmunity and winds down responses once a pathogen is cleared.",
+          "cite": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Tregs also **suppress anti-tumour immunity**, and a large Treg infiltrate in a tumour is often linked to a poor prognosis. When regulation fails, disease results. **Autoimmunity** (an attack on self) affects about 5% of people. **Hypersensitivity** is an over-reaction; allergy, for example, is IgE-mediated. **Immunodeficiency** is too weak a response, as when HIV depletes CD4 helper T cells.",
+          "cite": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Anatomy of an immune response",
+            "steps": [
+              {
+                "label": "Breach",
+                "detail": "Microbes get past skin or mucosal barriers."
+              },
+              {
+                "label": "Innate alarm",
+                "detail": "PRRs detect PAMPs; macrophages release TNF, IL-1, IL-6; neutrophils and complement act within hours."
+              },
+              {
+                "label": "Antigen transport",
+                "detail": "Dendritic cells carry antigen to lymph nodes and present it on MHC."
+              },
+              {
+                "label": "T-cell activation",
+                "detail": "Matching T cells receive signal 1 (peptide–MHC) plus co-stimulation and expand clonally."
+              },
+              {
+                "label": "Effector phase",
+                "detail": "CD8 T cells kill infected cells; helper T cells drive B cells to make antibody."
+              },
+              {
+                "label": "Contraction and memory",
+                "detail": "Most effector cells die once the infection clears; memory B and T cells remain."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3,
+            5
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a drug blocks a co-inhibitory receptor ('brake') on T cells. Which side effect would you expect most?",
+            "options": [
+              "Loss of antibody production",
+              "Autoimmune-type inflammation, because self-tolerance is partly released",
+              "Complete loss of innate immunity",
+              "No effect, because brakes act only on B cells"
+            ],
+            "answer": 1,
+            "explanation": "Co-inhibitory receptors help determine whether TCR signalling leads to activation. Releasing them boosts T-cell responses, including against self, so inflammatory side effects are expected. This is the logic of immune-related adverse events with checkpoint inhibitors.",
+            "cite": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Cytokines you will meet again",
+            "columns": [
+              "Cytokine",
+              "Made by (examples)",
+              "Main job"
+            ],
+            "rows": [
+              [
+                "TNF, IL-1, IL-6",
+                "Innate cells early in infection",
+                "Inflammation and fever; therapeutic targets in inflammatory disease"
+              ],
+              [
+                "IFN-γ",
+                "Th1 cells, NK cells",
+                "Activates macrophages; antiviral and anti-intracellular immunity"
+              ],
+              [
+                "IL-4, IL-5, IL-13",
+                "Th2 cells",
+                "IgE production, mast cells and eosinophils"
+              ],
+              [
+                "IL-17",
+                "Th17 cells",
+                "Ongoing inflammation"
+              ]
+            ]
+          },
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Tolerance = **thymic deletion** of self-reactive T cells + **Tregs** (FOXP3+ CD4 cells) that suppress. Tumours exploit the same brakes.",
+          "cite": [
+            1,
+            7
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** because overproduced TNF, IL-1 and IL-6 drive inflammatory disease, these cytokines are important drug targets. In oncology, the same logic runs the other way: drugs that deplete Tregs or block co-inhibitory receptors aim to release anti-tumour immunity.",
+          "cite": [
+            1,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Regulatory T cells mainly help the immune system attack tumours.",
+            "answer": false,
+            "explanation": "Tregs suppress immune responses, including anti-tumour responses, and heavy Treg infiltration of tumours often predicts a poor prognosis.",
+            "cite": [
+              7
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "A child gets chickenpox only once, even though they meet the virus again later. Which feature of immunity explains this?",
+      "options": [
+        "Innate barriers",
+        "Adaptive immunological memory",
+        "Complement",
+        "Fever"
+      ],
+      "answer": 1,
+      "explanation": "Adaptive immunity has memory: memory B and T cells mount a faster, stronger response on re-exposure. Innate immunity responds the same way each time.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each cell to its main job.",
+      "pairs": [
+        [
+          "Neutrophil",
+          "Short-lived phagocyte, first responder"
+        ],
+        [
+          "Dendritic cell",
+          "Carries antigen to T cells and starts adaptive responses"
+        ],
+        [
+          "Plasma cell",
+          "Secretes antibody"
+        ],
+        [
+          "CD8+ T cell",
+          "Kills cells displaying foreign peptide on MHC I"
+        ],
+        [
+          "NK cell",
+          "Kills cells with missing or reduced MHC I"
+        ]
+      ],
+      "explanation": "Neutrophils and macrophages are phagocytes; dendritic cells link innate and adaptive immunity; plasma cells come from activated B cells; CD8 T cells read MHC I; NK cells kill cells that lack normal MHC I.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why can a B cell respond to a protein on a bacterial surface without an antigen-presenting cell, while a T cell cannot?",
+      "options": [
+        "B cells have MHC class II",
+        "The B-cell receptor binds native antigen directly, whereas TCRs see only peptides held in MHC",
+        "T cells lack receptors",
+        "B cells mature in the thymus"
+      ],
+      "answer": 1,
+      "explanation": "B cells recognise antigen in its native form through surface antibody. T cells need the antigen processed and presented as peptide on MHC.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are effector functions of antibodies? (Select all that apply.)",
+      "options": [
+        "Neutralising toxins and viruses",
+        "Opsonising microbes for phagocytosis",
+        "Activating complement",
+        "Presenting peptides on MHC class I"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Antibodies neutralise, opsonise and activate complement. MHC presentation is done by cells, not by antibodies.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour has lost MHC class I. Which statement best predicts its immune visibility?",
+      "options": [
+        "Hidden from CD8 T cells but more likely to be attacked by NK cells",
+        "Hidden from NK cells but visible to CD8 T cells",
+        "Visible to both",
+        "Invisible only to B cells"
+      ],
+      "answer": 0,
+      "explanation": "CD8 T cells need peptide on MHC I. NK cells are inhibited by normal MHC I and attack cells where it is reduced.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "CD4+ helper T cells kill infected cells directly.",
+      "answer": false,
+      "explanation": "Helper T cells have no cytotoxic or phagocytic activity; they direct other cells through cytokines.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put the steps of a first adaptive response in order.",
+      "items": [
+        "Dendritic cell captures antigen",
+        "Peptide is presented on MHC in a lymph node",
+        "Matching T cell receives signal 1 plus co-stimulation",
+        "Clonal expansion of effector cells",
+        "Most effectors die; memory cells remain"
+      ],
+      "explanation": "Antigen capture and presentation come first; T-cell activation needs peptide–MHC plus co-stimulation; clones expand; then the response contracts, leaving memory.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which pairing of MHC class and source of peptide is correct?",
+      "options": [
+        "MHC I: peptides from material engulfed from outside",
+        "MHC II: peptides from proteins made inside the cell",
+        "MHC I: peptides from proteins made inside the cell",
+        "MHC II: present on all nucleated cells"
+      ],
+      "answer": 2,
+      "explanation": "MHC class I shows endogenous (intracellular) peptides and is on all nucleated cells; MHC class II, mainly on antigen-presenting cells, shows exogenous peptides.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Self-reactive T cells are largely eliminated during development in the ___.",
+      "accept": [
+        "thymus"
+      ],
+      "explanation": "T cells mature in the thymus, where those whose receptors match self-antigens are removed (central tolerance).",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour biopsy shows heavy infiltration by FOXP3+ CD4 T cells. What does this most likely indicate?",
+      "options": [
+        "Strong anti-tumour immunity",
+        "Regulatory T cells suppressing anti-tumour immunity, often linked to poorer prognosis",
+        "An allergic reaction",
+        "B-cell lymphoma"
+      ],
+      "answer": 1,
+      "explanation": "FOXP3+ Tregs suppress immune responses, including against tumours; heavy Treg infiltration is often associated with poor prognosis.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which cytokines are the key early inflammatory signals in bacterial infection and also targets of anti-inflammatory drugs?",
+      "options": [
+        "IL-4, IL-5, IL-13",
+        "TNF, IL-1, IL-6",
+        "IL-17 only",
+        "Interferons only"
+      ],
+      "answer": 1,
+      "explanation": "TNF, IL-1 and IL-6 initiate inflammation and fever; their dysregulation drives inflammatory disease, making them therapeutic targets.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A T-cell receptor binding peptide–MHC is, on its own, always enough for full T-cell activation.",
+      "answer": false,
+      "explanation": "Co-stimulatory and co-inhibitory receptors determine the outcome of TCR signalling; signal 1 alone is not the whole story.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Innate vs adaptive: which has memory?",
+      "back": "Adaptive. Innate responds the same way every time.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "MHC I shows peptides to which T cell, and from where?",
+      "back": "CD8+ cytotoxic T cells; peptides from proteins made inside the cell (all nucleated cells have MHC I).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "MHC II shows peptides to which T cell, and from where?",
+      "back": "CD4+ helper T cells; peptides from material taken up from outside (mainly on dendritic cells, macrophages, B cells).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why do NK cells attack cells that lose MHC I?",
+      "back": "Normal MHC I switches NK killing off; its absence reads as 'abnormal', so NK cells kill with perforin and granzymes.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "What does a plasma cell do?",
+      "back": "Secretes large amounts of antibody; it is the effector form of an activated B cell.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "front": "Antibody structure in one line",
+      "back": "Y-shape: 2 heavy + 2 light chains; variable tips bind the epitope; constant region (Fc) recruits effectors.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "Why does a T cell need more than signal 1?",
+      "back": "Co-stimulatory (e.g. CD28–B7) and co-inhibitory receptors decide whether TCR signalling leads to activation.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "How do Tregs affect cancer?",
+      "back": "FOXP3+ Tregs suppress anti-tumour immunity; heavy Treg infiltration often predicts poor prognosis.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Name three ways antibodies protect",
+      "back": "Neutralisation, opsonisation, complement activation.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Marshall JS, Warrington R, Watson W, Kim HL. (2018). An introduction to immunology and immunopathology. Allergy Asthma Clin Immunol 14(Suppl 2):49.",
+      "url": "https://doi.org/10.1186/s13223-018-0278-1",
+      "doi": "10.1186/s13223-018-0278-1",
+      "pmid": "30263032",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 42.1: Innate Immune Response.",
+      "url": "https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 42.2: Adaptive Immune Response.",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 42.3: Antibodies.",
+      "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 5,
+      "citation": "Chen L, Flies DB. (2013). Molecular mechanisms of T cell co-stimulation and co-inhibition. Nat Rev Immunol 13(4):227-242.",
+      "url": "https://doi.org/10.1038/nri3405",
+      "doi": "10.1038/nri3405",
+      "pmid": "23470321",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Neefjes J, Jongsma ML, Paul P, Bakke O. (2011). Towards a systems understanding of MHC class I and MHC class II antigen presentation. Nat Rev Immunol 11(12):823-836.",
+      "url": "https://doi.org/10.1038/nri3084",
+      "doi": "10.1038/nri3084",
+      "pmid": "22076556",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Tanaka A, Sakaguchi S. (2017). Regulatory T cells in cancer immunotherapy. Cell Res 27(1):109-118.",
+      "url": "https://doi.org/10.1038/cr.2016.151",
+      "doi": "10.1038/cr.2016.151",
+      "pmid": "27995907",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 42.4: Disruptions in the Immune System.",
+      "url": "https://openstax.org/books/biology-2e/pages/42-4-disruptions-in-the-immune-system",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    }
+  ]
+}

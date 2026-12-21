@@ -148,6 +148,23 @@
             "kind": "bespoke",
             "name": "rtk-cascade",
             "caption": "A receptor tyrosine kinase dimerises, trans-phosphorylates and recruits adaptor proteins that switch on RAS and the kinase cascade beneath it."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a mutation stops an RTK from dimerising. What happens when growth factor arrives?",
+            "options": [
+              "Normal signalling",
+              "No trans-phosphorylation, so adaptors are not recruited and RAS is not switched on",
+              "RAS is switched on anyway",
+              "The receptor is degraded instantly"
+            ],
+            "answer": 1,
+            "explanation": "Ligand-induced dimerisation lets the kinase domains trans-phosphorylate each other, creating docking sites for adaptors that activate RAS.",
+            "cite": [
+              3,
+              1,
+              8
+            ]
           }
         },
         {
@@ -564,7 +581,7 @@
     },
     {
       "type": "mcq",
-      "q": "Roughly what share of FDA-approved drugs act on GPCRs (Hauser et al., 2017)?",
+      "q": "Roughly what share of FDA-approved drugs act on GPCRs?",
       "options": [
         "About a third",
         "About 5%",

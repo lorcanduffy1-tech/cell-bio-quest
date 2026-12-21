@@ -1,882 +1,905 @@
 {
- "id": "s2-signalling-pathways",
- "title": "Growth signalling pathways",
- "summary": "The major growth and developmental pathways (MAPK, PI3K–AKT–mTOR, JAK–STAT, Wnt, Notch, Hedgehog, TGF-β, NF-κB), how feedback and crosstalk wire them together, and why they are mutated in almost every cancer.",
- "objectives": [
-  "Trace the RTK–RAS–RAF–MEK–ERK and PI3K–AKT–mTOR pathways and name their key oncogenes and tumour suppressors",
-  "Explain the on/off logic of Wnt, Notch, Hedgehog, TGF-β, JAK–STAT and NF-κB signalling",
-  "Explain how negative feedback and crosstalk cause resistance to single-agent targeted drugs",
-  "Summarise how often these pathways are altered across cancers and give examples of drugs that target them"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "The RAS–RAF–MEK–ERK (MAPK) pathway",
-   "blocks": [
+  "id": "s2-signalling-pathways",
+  "title": "Growth signalling pathways",
+  "summary": "The major growth and developmental pathways (MAPK, PI3K–AKT–mTOR, JAK–STAT, Wnt, Notch, Hedgehog, TGF-β, NF-κB), how feedback and crosstalk wire them together, and why they are mutated in almost every cancer.",
+  "objectives": [
+    "Trace the RTK–RAS–RAF–MEK–ERK and PI3K–AKT–mTOR pathways and name their key oncogenes and tumour suppressors",
+    "Explain the on/off logic of Wnt, Notch, Hedgehog, TGF-β, JAK–STAT and NF-κB signalling",
+    "Explain how negative feedback and crosstalk cause resistance to single-agent targeted drugs",
+    "Summarise how often these pathways are altered across cancers and give examples of drugs that target them"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "The best-known growth pathway starts at a **receptor tyrosine kinase** such as the epidermal growth factor receptor (EGFR). Growth factor binding makes EGFR dimerise and become phosphorylated; this activates the small GTPase **RAS**, which recruits the kinase **RAF**. RAF phosphorylates **MEK**, which phosphorylates **ERK**. This three-kinase relay is the **MAP kinase (mitogen-activated protein kinase) cascade**.",
-     "cite": [
-      1,
-      2
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Active ERK drives protein synthesis and transcription, and promotes cell proliferation, migration and blood-vessel growth (angiogenesis), while inhibiting apoptosis. RAS is a binary switch, ON when GTP-bound and OFF when GDP-bound. RAS also signals to other effectors besides RAF, most notably **phosphoinositide 3-kinase (PI3K)**, which links it to the next lesson's pathway.",
-     "cite": [
-      1,
-      3
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "rtk-cascade",
-      "caption": "Growth factor → RTK → RAS-GTP → RAF → MEK → ERK → proliferation genes. Click through to see where cancer mutations and drugs act."
-     }
-    },
-    {
-     "type": "text",
-     "md": "This pathway is heavily mutated in cancer. **RAS** is mutated to an oncogenic form in about 15% of human cancers; among RAS missense mutations about 85% are in **KRAS**, 12% in NRAS and 3% in HRAS. In 2002, **BRAF** mutations were found in 66% of malignant melanomas; all were in the kinase domain, a single substitution accounted for 80%, and mutant BRAF no longer needed RAS to drive growth.",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "MAPK cascade order: **RTK → RAS → RAF → MEK → ERK**. KRAS and BRAF are among the most frequently mutated genes in this pathway.",
-     "cite": [
-      1,
-      2,
-      12
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** in a phase 3 trial of 675 patients with BRAF V600E-mutant melanoma, the BRAF inhibitor **vemurafenib** gave a 48% response rate versus 5% with dacarbazine chemotherapy, and a 63% relative reduction in risk of death. KRAS was long called 'undruggable', but the KRAS G12C inhibitor **sotorasib** produced objective responses in 37.1% of 124 evaluable patients with previously treated KRAS G12C lung cancer (phase 2, 2021).",
-     "cite": [
-      14,
-      15
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "order",
-      "q": "Put the MAPK cascade in order, from the cell surface inward.",
-      "items": [
-       "EGFR (receptor tyrosine kinase)",
-       "RAS",
-       "RAF",
-       "MEK",
-       "ERK"
-      ],
-      "explanation": "Receptor → GTPase switch (RAS) → MAPKKK (RAF) → MAPKK (MEK) → MAPK (ERK).",
-      "cite": [
-       1
+      "id": "l1",
+      "title": "The RAS–RAF–MEK–ERK (MAPK) pathway",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** Think of each growth pathway as a relay race from the cell surface to the nucleus. A receptor passes the baton (a phosphate, or GTP on RAS) down a chain of proteins until a transcription factor switches on growth genes. A cancer mutation is like a runner stuck permanently on 'go'; a targeted drug tries to take that runner out. In every pathway below, ask two questions: where is the mutation, and does the drug act at or below it?",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The best-known growth pathway starts at a **receptor tyrosine kinase** such as the epidermal growth factor receptor (EGFR). Growth factor binding makes EGFR dimerise and become phosphorylated; this activates the small GTPase **RAS**, which recruits the kinase **RAF**. RAF phosphorylates **MEK**, which phosphorylates **ERK**. This three-kinase relay is the **MAP kinase (mitogen-activated protein kinase) cascade**.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Active ERK drives protein synthesis and transcription, and promotes cell proliferation, migration and blood-vessel growth (angiogenesis), while inhibiting apoptosis. RAS is a binary switch, ON when GTP-bound and OFF when GDP-bound. RAS also signals to other effectors besides RAF, most notably **phosphoinositide 3-kinase (PI3K)**, which links it to the next lesson's pathway.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "rtk-cascade",
+            "caption": "Growth factor → RTK → RAS-GTP → RAF → MEK → ERK → proliferation genes. Click through to see where cancer mutations and drugs act."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour has a MEK-activating mutation. Which drug acts at or below the problem?",
+            "options": [
+              "An EGFR antibody",
+              "A MEK or ERK inhibitor",
+              "A RAF inhibitor only",
+              "A growth-factor-blocking antibody"
+            ],
+            "answer": 1,
+            "explanation": "A drug must act at or below the activated node; blocking upstream steps cannot stop a signal that starts at MEK.",
+            "cite": [
+              6
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "This pathway is heavily mutated in cancer. **RAS** is mutated to an oncogenic form in about 15% of human cancers; among RAS missense mutations about 85% are in **KRAS**, 12% in NRAS and 3% in HRAS. In 2002, **BRAF** mutations were found in 66% of malignant melanomas; all were in the kinase domain, a single substitution accounted for 80%, and mutant BRAF no longer needed RAS to drive growth.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "MAPK cascade order: **RTK → RAS → RAF → MEK → ERK**. KRAS and BRAF are among the most frequently mutated genes in this pathway.",
+          "cite": [
+            1,
+            2,
+            12
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** in a phase 3 trial of 675 patients with BRAF V600E-mutant melanoma, the BRAF inhibitor **vemurafenib** gave a 48% response rate versus 5% with dacarbazine chemotherapy, and a 63% relative reduction in risk of death. KRAS was long called 'undruggable', but the KRAS G12C inhibitor **sotorasib** produced objective responses in 37.1% of 124 evaluable patients with previously treated KRAS G12C lung cancer (phase 2, 2021).",
+          "cite": [
+            14,
+            15
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "order",
+            "q": "Put the MAPK cascade in order, from the cell surface inward.",
+            "items": [
+              "EGFR (receptor tyrosine kinase)",
+              "RAS",
+              "RAF",
+              "MEK",
+              "ERK"
+            ],
+            "explanation": "Receptor → GTPase switch (RAS) → MAPKKK (RAF) → MAPKK (MEK) → MAPK (ERK).",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
-     }
+    },
+    {
+      "id": "l2",
+      "title": "PI3K–AKT–mTOR and its brake, PTEN",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Class I PI3Ks** are lipid kinases activated by growth factor receptors and oncogenes. Their catalytic subunits (p110α, β, γ and δ, encoded by *PIK3CA*, *PIK3CB*, *PIK3CG* and *PIK3CD*) phosphorylate the membrane lipid PIP₂ to make **PIP₃**, a second messenger. PIP₃ recruits and activates the kinase **AKT** (AKT1–3); AKT phosphorylation is so tightly coupled to PI3K that it is often used as a readout of PI3K activity.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Normally PIP₃ is made only briefly, because lipid phosphatases remove it. The most important is the tumour suppressor **PTEN**, which removes the 3′-phosphate from PIP₃ and so terminates PI3K signalling. Loss of PTEN raises PIP₃ levels. In a meta-analysis of cancer genome sequencing studies, *PIK3CA* and *PTEN* were the second and third most frequently mutated genes in human cancers.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "AKT promotes survival, proliferation and growth by inhibiting several targets, including FOXO transcription factors, GSK3β and **TSC2**, an inhibitor of **mTORC1**. **mTOR** is a serine/threonine kinase that forms two complexes: **mTORC1**, which controls cell growth and metabolism in response to nutrients and growth factors, and **mTORC2**, which phosphorylates and activates AKT.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "PI3K–AKT–mTOR with its brakes",
+            "nodes": [
+              {
+                "id": "rtk",
+                "label": "Growth factor receptor",
+                "group": "receptor",
+                "detail": "Activated RTK recruits PI3K."
+              },
+              {
+                "id": "pi3k",
+                "label": "PI3K (p110α…)",
+                "group": "kinase",
+                "detail": "Phosphorylates PIP2 to PIP3. PIK3CA (p110α) is often mutated."
+              },
+              {
+                "id": "pip3",
+                "label": "PIP3",
+                "group": "metabolite",
+                "detail": "Lipid second messenger that recruits AKT."
+              },
+              {
+                "id": "pten",
+                "label": "PTEN",
+                "group": "inhibitor",
+                "detail": "Phosphatase that removes the 3'-phosphate from PIP3. Tumour suppressor."
+              },
+              {
+                "id": "akt",
+                "label": "AKT",
+                "group": "kinase",
+                "detail": "Promotes survival, growth and proliferation; inhibits FOXO, GSK3β and TSC2."
+              },
+              {
+                "id": "tsc2",
+                "label": "TSC2",
+                "group": "inhibitor",
+                "detail": "Inhibitor of mTORC1; inactivated by AKT."
+              },
+              {
+                "id": "mtorc1",
+                "label": "mTORC1",
+                "group": "kinase",
+                "detail": "Drives growth and metabolism; inhibited by rapamycin-FKBP12."
+              },
+              {
+                "id": "s6k",
+                "label": "S6K1",
+                "group": "kinase",
+                "detail": "mTORC1 substrate; triggers degradation of IRS1 (negative feedback)."
+              },
+              {
+                "id": "growth",
+                "label": "Cell growth",
+                "group": "outcome",
+                "detail": "Protein synthesis, metabolism, proliferation."
+              }
+            ],
+            "edges": [
+              {
+                "from": "rtk",
+                "to": "pi3k",
+                "type": "activates"
+              },
+              {
+                "from": "pi3k",
+                "to": "pip3",
+                "type": "converts"
+              },
+              {
+                "from": "pten",
+                "to": "pip3",
+                "type": "inhibits",
+                "label": "dephosphorylates"
+              },
+              {
+                "from": "pip3",
+                "to": "akt",
+                "type": "activates"
+              },
+              {
+                "from": "akt",
+                "to": "tsc2",
+                "type": "inhibits"
+              },
+              {
+                "from": "tsc2",
+                "to": "mtorc1",
+                "type": "inhibits"
+              },
+              {
+                "from": "mtorc1",
+                "to": "s6k",
+                "type": "activates"
+              },
+              {
+                "from": "mtorc1",
+                "to": "growth",
+                "type": "leads"
+              },
+              {
+                "from": "s6k",
+                "to": "rtk",
+                "type": "inhibits",
+                "label": "IRS1 degradation (feedback)"
+              }
+            ]
+          },
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Pathways contain **negative feedback loops**. mTORC1's substrate S6K1 triggers degradation of insulin receptor substrate 1 (IRS1), damping signalling upstream. So inhibiting mTORC1 or S6K1 can paradoxically *increase* activation of PI3K, AKT and ERK. Increased AKT signalling has been seen in patient biopsies after treatment with the mTORC1 inhibitor everolimus, which may help explain why these drugs mostly slow tumours rather than kill them.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "PI3K makes PIP₃; **PTEN destroys it**. Losing PTEN is like jamming the accelerator: PIP₃ → AKT → mTORC1 stay on.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** rapamycin binds FKBP12, and this complex inhibits mTORC1. The rapalogs **temsirolimus** (approved for advanced renal cell carcinoma in 2007) and **everolimus** (2009) followed. **Idelalisib**, an isoform-selective PI3K inhibitor, was approved for certain blood cancers.",
+          "cite": [
+            5,
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A tumour has lost both copies of PTEN. What happens to PIP3 and AKT?",
+            "options": [
+              "PIP3 accumulates and AKT activity rises",
+              "PIP3 disappears and AKT is inactive",
+              "PIP3 is unchanged but ERK is lost",
+              "AKT is degraded"
+            ],
+            "answer": 0,
+            "explanation": "PTEN removes the 3′-phosphate from PIP3. Without it, PIP3 builds up and keeps recruiting and activating AKT.",
+            "cite": [
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Developmental pathways: Wnt, Notch, Hedgehog and TGF-β",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Wnt/β-catenin.** Without Wnt, a cytoplasmic **destruction complex** of APC, AXIN, CK1 and GSK3 phosphorylates **β-catenin**, which is then ubiquitinated (via β-TrCP) and degraded. When Wnt binds its receptors **Frizzled** and **LRP5/6**, the destruction complex is recruited to the membrane and can no longer degrade β-catenin. β-catenin builds up, enters the nucleus and activates genes such as *MYC* with TCF/LEF transcription factors.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Notch** is a juxtacrine pathway: the receptor is activated by a Delta or Jagged family ligand on a neighbouring cell. Binding triggers cleavage of Notch, then the intramembrane protease **γ-secretase** releases the **Notch intracellular domain (NICD)**, which travels to the nucleus and binds the DNA-binding protein CSL. Each Notch molecule is irreversibly activated by proteolysis and signals only once, without second-messenger amplification. Activating Notch mutations can cause T-cell acute lymphoblastic leukaemia (T-ALL).",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Hedgehog (HH).** The receptor **Patched (PTCH1)** normally inhibits the membrane protein **Smoothened (SMO)**. When HH binds Patched, this inhibition is lifted and SMO activates the **GLI** transcription factors, which switch on targets including *PTCH1*, *GLI1*, *MYC* and cyclin D. In vertebrates the pathway works through the primary cilium.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**TGF-β.** Ligand binds a pair of serine/threonine kinase receptors: the type II receptor phosphorylates the type I receptor, which then phosphorylates **SMAD2 and SMAD3**. These partner with **SMAD4**, enter the nucleus and regulate genes; SMAD7 provides negative feedback. TGF-β is famously context-dependent: it is a powerful **tumour suppressor** in pre-malignant cells but an **enhancer of invasion and metastasis** in more advanced carcinomas.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Four developmental pathways at a glance",
+            "columns": [
+              "Pathway",
+              "Receptor",
+              "Key transducer",
+              "Cancer link / drug"
+            ],
+            "rows": [
+              [
+                "Wnt",
+                "Frizzled + LRP5/6",
+                "β-catenin (freed from APC/AXIN/GSK3/CK1)",
+                "Mutated pathway components cause cancer"
+              ],
+              [
+                "Notch",
+                "Notch (ligand on neighbour cell)",
+                "NICD released by γ-secretase",
+                "Activating mutations in T-ALL"
+              ],
+              [
+                "Hedgehog",
+                "Patched (inhibits Smoothened)",
+                "GLI transcription factors",
+                "SMO inhibitors vismodegib, sonidegib, glasdegib"
+              ],
+              [
+                "TGF-β",
+                "Type II + type I Ser/Thr kinase receptors",
+                "SMAD2/3 + SMAD4",
+                "Suppressor early, pro-metastatic late"
+              ]
+            ]
+          },
+          "cite": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "A common logic: in the 'off' state a transcriptional activator is destroyed or held back (β-catenin degraded; SMO inhibited by Patched; NICD tethered to the membrane), and the ligand releases it.",
+          "cite": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** **vismodegib**, a first-in-class SMO inhibitor, was the first FDA-approved drug designed against the HH pathway (basal-cell carcinoma, 2012); **sonidegib** and **glasdegib** followed. In its pivotal trial, independently assessed response rates were 30% in metastatic and 43% in locally advanced basal-cell carcinoma.",
+          "cite": [
+            9,
+            16
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Loss-of-function mutations in APC would most likely cause…",
+            "options": [
+              "β-catenin to accumulate and activate TCF/LEF target genes",
+              "β-catenin to be degraded faster",
+              "Notch to stop signalling",
+              "SMAD4 to be destroyed"
+            ],
+            "answer": 0,
+            "explanation": "APC is part of the destruction complex that targets β-catenin for degradation. Without it, β-catenin is stabilised even without Wnt.",
+            "cite": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "JAK–STAT, NF-κB, crosstalk and cancer",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**JAK–STAT** carries signals from cytokine receptors: receptor-associated JAKs phosphorylate STATs, which dimerise and enter the nucleus. Persistent STAT3 and/or STAT5 activity is a defining feature of most solid and blood cancers, and gain-of-function **JAK2** mutations underlie myeloproliferative neoplasms. The JAK1/JAK2 inhibitor **ruxolitinib** was the first FDA-approved JAK inhibitor, for polycythaemia vera and myelofibrosis.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**NF-κB** is a family of five inducible transcription factors: p50, p52, RelA (p65), RelB and c-Rel. In resting cells NF-κB is held in the cytoplasm by inhibitor proteins (IκBs). Inflammatory signals activate the kinase **IKK**, which phosphorylates IκBα; phosphorylation marks the inhibitor for ubiquitination and proteasomal degradation, freeing NF-κB to enter the nucleus and turn on genes for cytokines, chemokines and cell survival. There are canonical and non-canonical routes.",
+          "cite": [
+            11,
+            17
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Pathways do not act alone. RAS activates both RAF and PI3K; AKT inhibits TSC2 to switch on mTORC1; and feedback loops re-route signals when one branch is blocked. In BRAF V600E colon cancer, BRAF inhibition causes rapid **feedback activation of EGFR**, which keeps the cells growing. Melanoma cells express little EGFR, which helps explain why the same drug works much better in melanoma, and why BRAF-mutant colon cancer was proposed for BRAF + EGFR combination therapy.",
+          "cite": [
+            3,
+            5,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A 2018 analysis of 9,125 tumours from The Cancer Genome Atlas examined ten canonical pathways: cell cycle, Hippo, Myc, Notch, Nrf2, PI3K/Akt, RTK–RAS, TGF-β, p53 and β-catenin/Wnt. **89% of tumours had at least one driver alteration** in these pathways, and 57% had at least one alteration potentially targetable by available drugs. RTK–RAS was the most frequently altered (median 46% of samples); KRAS (9%), BRAF (7%) and EGFR (4%) were its most altered genes.",
+          "cite": [
+            12
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Most frequently altered genes in the RTK–RAS pathway (TCGA, 9,125 tumours)",
+            "unit": "% of all samples",
+            "log": false,
+            "items": [
+              {
+                "label": "KRAS",
+                "value": 9,
+                "detail": "Most frequently altered gene in the pathway."
+              },
+              {
+                "label": "BRAF",
+                "value": 7,
+                "detail": "Includes V600E hotspot mutations."
+              },
+              {
+                "label": "EGFR",
+                "value": 4,
+                "detail": "Receptor tyrosine kinase; mutations and amplifications."
+              }
+            ]
+          },
+          "cite": [
+            12
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Growth pathways are mutated in almost all cancers (89% in TCGA). Drugs that block one node can be bypassed by **feedback** and **crosstalk**, which is why combinations are often needed.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** 30% of TCGA tumours had multiple targetable alterations, pointing to opportunities for combination therapy. The colon-cancer example shows that the same mutation (BRAF V600E) can respond very differently to the same drug depending on tissue wiring.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which pathways were among the ten canonical pathways analysed by the TCGA PanCancer pathway study?",
+            "options": [
+              "RTK–RAS",
+              "PI3K/Akt",
+              "Hippo",
+              "Glycolysis",
+              "β-catenin/Wnt"
+            ],
+            "answers": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "explanation": "The ten were cell cycle, Hippo, Myc, Notch, Nrf2, PI3K/Akt, RTK–RAS, TGF-β, p53 and β-catenin/Wnt. Glycolysis was not one of them.",
+            "cite": [
+              12
+            ]
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "PI3K–AKT–mTOR and its brake, PTEN",
-   "blocks": [
+  ],
+  "quiz": [
     {
-     "type": "text",
-     "md": "**Class I PI3Ks** are lipid kinases activated by growth factor receptors and oncogenes. Their catalytic subunits (p110α, β, γ and δ, encoded by *PIK3CA*, *PIK3CB*, *PIK3CG* and *PIK3CD*) phosphorylate the membrane lipid PIP₂ to make **PIP₃**, a second messenger. PIP₃ recruits and activates the kinase **AKT** (AKT1–3); AKT phosphorylation is so tightly coupled to PI3K that it is often used as a readout of PI3K activity.",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Normally PIP₃ is made only briefly, because lipid phosphatases remove it. The most important is the tumour suppressor **PTEN**, which removes the 3′-phosphate from PIP₃ and so terminates PI3K signalling. Loss of PTEN raises PIP₃ levels. In a meta-analysis of cancer genome sequencing studies, *PIK3CA* and *PTEN* were the second and third most frequently mutated genes in human cancers.",
-     "cite": [
-      4
-     ]
-    },
-    {
-     "type": "text",
-     "md": "AKT promotes survival, proliferation and growth by inhibiting several targets, including FOXO transcription factors, GSK3β and **TSC2**, an inhibitor of **mTORC1**. **mTOR** is a serine/threonine kinase that forms two complexes: **mTORC1**, which controls cell growth and metabolism in response to nutrients and growth factors, and **mTORC2**, which phosphorylates and activates AKT.",
-     "cite": [
-      5
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "flow",
-      "title": "PI3K–AKT–mTOR with its brakes",
-      "nodes": [
-       {
-        "id": "rtk",
-        "label": "Growth factor receptor",
-        "group": "receptor",
-        "detail": "Activated RTK recruits PI3K."
-       },
-       {
-        "id": "pi3k",
-        "label": "PI3K (p110α…)",
-        "group": "kinase",
-        "detail": "Phosphorylates PIP2 to PIP3. PIK3CA (p110α) is often mutated."
-       },
-       {
-        "id": "pip3",
-        "label": "PIP3",
-        "group": "metabolite",
-        "detail": "Lipid second messenger that recruits AKT."
-       },
-       {
-        "id": "pten",
-        "label": "PTEN",
-        "group": "inhibitor",
-        "detail": "Phosphatase that removes the 3'-phosphate from PIP3. Tumour suppressor."
-       },
-       {
-        "id": "akt",
-        "label": "AKT",
-        "group": "kinase",
-        "detail": "Promotes survival, growth and proliferation; inhibits FOXO, GSK3β and TSC2."
-       },
-       {
-        "id": "tsc2",
-        "label": "TSC2",
-        "group": "inhibitor",
-        "detail": "Inhibitor of mTORC1; inactivated by AKT."
-       },
-       {
-        "id": "mtorc1",
-        "label": "mTORC1",
-        "group": "kinase",
-        "detail": "Drives growth and metabolism; inhibited by rapamycin-FKBP12."
-       },
-       {
-        "id": "s6k",
-        "label": "S6K1",
-        "group": "kinase",
-        "detail": "mTORC1 substrate; triggers degradation of IRS1 (negative feedback)."
-       },
-       {
-        "id": "growth",
-        "label": "Cell growth",
-        "group": "outcome",
-        "detail": "Protein synthesis, metabolism, proliferation."
-       }
-      ],
-      "edges": [
-       {
-        "from": "rtk",
-        "to": "pi3k",
-        "type": "activates"
-       },
-       {
-        "from": "pi3k",
-        "to": "pip3",
-        "type": "converts"
-       },
-       {
-        "from": "pten",
-        "to": "pip3",
-        "type": "inhibits",
-        "label": "dephosphorylates"
-       },
-       {
-        "from": "pip3",
-        "to": "akt",
-        "type": "activates"
-       },
-       {
-        "from": "akt",
-        "to": "tsc2",
-        "type": "inhibits"
-       },
-       {
-        "from": "tsc2",
-        "to": "mtorc1",
-        "type": "inhibits"
-       },
-       {
-        "from": "mtorc1",
-        "to": "s6k",
-        "type": "activates"
-       },
-       {
-        "from": "mtorc1",
-        "to": "growth",
-        "type": "leads"
-       },
-       {
-        "from": "s6k",
-        "to": "rtk",
-        "type": "inhibits",
-        "label": "IRS1 degradation (feedback)"
-       }
-      ]
-     },
-     "cite": [
-      4,
-      5
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Pathways contain **negative feedback loops**. mTORC1's substrate S6K1 triggers degradation of insulin receptor substrate 1 (IRS1), damping signalling upstream. So inhibiting mTORC1 or S6K1 can paradoxically *increase* activation of PI3K, AKT and ERK. Increased AKT signalling has been seen in patient biopsies after treatment with the mTORC1 inhibitor everolimus, which may help explain why these drugs mostly slow tumours rather than kill them.",
-     "cite": [
-      4,
-      5
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "PI3K makes PIP₃; **PTEN destroys it**. Losing PTEN is like jamming the accelerator: PIP₃ → AKT → mTORC1 stay on.",
-     "cite": [
-      4,
-      5
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** rapamycin binds FKBP12, and this complex inhibits mTORC1. The rapalogs **temsirolimus** (approved for advanced renal cell carcinoma in 2007) and **everolimus** (2009) followed. **Idelalisib**, an isoform-selective PI3K inhibitor, was approved for certain blood cancers.",
-     "cite": [
-      5,
-      4
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "A tumour has lost both copies of PTEN. What happens to PIP3 and AKT?",
+      "q": "A melanoma carries a BRAF mutation that makes BRAF constitutively active. Which drug class would act directly on the mutant protein?",
       "options": [
-       "PIP3 accumulates and AKT activity rises",
-       "PIP3 disappears and AKT is inactive",
-       "PIP3 is unchanged but ERK is lost",
-       "AKT is degraded"
+        "A BRAF kinase inhibitor such as vemurafenib",
+        "A SMO inhibitor",
+        "A γ-secretase inhibitor",
+        "A JAK inhibitor"
       ],
       "answer": 0,
-      "explanation": "PTEN removes the 3′-phosphate from PIP3. Without it, PIP3 builds up and keeps recruiting and activating AKT.",
+      "explanation": "Vemurafenib inhibits BRAF V600E and improved survival over dacarbazine in BRAF V600E melanoma.",
       "cite": [
-       4
+        14
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "Developmental pathways: Wnt, Notch, Hedgehog and TGF-β",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**Wnt/β-catenin.** Without Wnt, a cytoplasmic **destruction complex** of APC, AXIN, CK1 and GSK3 phosphorylates **β-catenin**, which is then ubiquitinated (via β-TrCP) and degraded. When Wnt binds its receptors **Frizzled** and **LRP5/6**, the destruction complex is recruited to the membrane and can no longer degrade β-catenin. β-catenin builds up, enters the nucleus and activates genes such as *MYC* with TCF/LEF transcription factors.",
-     "cite": [
-      7
-     ]
     },
     {
-     "type": "text",
-     "md": "**Notch** is a juxtacrine pathway: the receptor is activated by a Delta or Jagged family ligand on a neighbouring cell. Binding triggers cleavage of Notch, then the intramembrane protease **γ-secretase** releases the **Notch intracellular domain (NICD)**, which travels to the nucleus and binds the DNA-binding protein CSL. Each Notch molecule is irreversibly activated by proteolysis and signals only once, without second-messenger amplification. Activating Notch mutations can cause T-cell acute lymphoblastic leukaemia (T-ALL).",
-     "cite": [
-      8
-     ]
-    },
-    {
-     "type": "text",
-     "md": "**Hedgehog (HH).** The receptor **Patched (PTCH1)** normally inhibits the membrane protein **Smoothened (SMO)**. When HH binds Patched, this inhibition is lifted and SMO activates the **GLI** transcription factors, which switch on targets including *PTCH1*, *GLI1*, *MYC* and cyclin D. In vertebrates the pathway works through the primary cilium.",
-     "cite": [
-      9
-     ]
-    },
-    {
-     "type": "text",
-     "md": "**TGF-β.** Ligand binds a pair of serine/threonine kinase receptors: the type II receptor phosphorylates the type I receptor, which then phosphorylates **SMAD2 and SMAD3**. These partner with **SMAD4**, enter the nucleus and regulate genes; SMAD7 provides negative feedback. TGF-β is famously context-dependent: it is a powerful **tumour suppressor** in pre-malignant cells but an **enhancer of invasion and metastasis** in more advanced carcinomas.",
-     "cite": [
-      10
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Four developmental pathways at a glance",
-      "columns": [
-       "Pathway",
-       "Receptor",
-       "Key transducer",
-       "Cancer link / drug"
-      ],
-      "rows": [
-       [
-        "Wnt",
-        "Frizzled + LRP5/6",
-        "β-catenin (freed from APC/AXIN/GSK3/CK1)",
-        "Mutated pathway components cause cancer"
-       ],
-       [
-        "Notch",
-        "Notch (ligand on neighbour cell)",
-        "NICD released by γ-secretase",
-        "Activating mutations in T-ALL"
-       ],
-       [
-        "Hedgehog",
-        "Patched (inhibits Smoothened)",
-        "GLI transcription factors",
-        "SMO inhibitors vismodegib, sonidegib, glasdegib"
-       ],
-       [
-        "TGF-β",
-        "Type II + type I Ser/Thr kinase receptors",
-        "SMAD2/3 + SMAD4",
-        "Suppressor early, pro-metastatic late"
-       ]
+      "type": "tf",
+      "q": "PTEN is an oncogene because it produces PIP3.",
+      "answer": false,
+      "explanation": "PTEN is a tumour suppressor: it removes the 3′-phosphate from PIP3, terminating PI3K signalling. PI3K makes PIP3.",
+      "cite": [
+        4
       ]
-     },
-     "cite": [
-      7,
-      8,
-      9,
-      10
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "A common logic: in the 'off' state a transcriptional activator is destroyed or held back (β-catenin degraded; SMO inhibited by Patched; NICD tethered to the membrane), and the ligand releases it.",
-     "cite": [
-      7,
-      8,
-      9
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** **vismodegib**, a first-in-class SMO inhibitor, was the first FDA-approved drug designed against the HH pathway (basal-cell carcinoma, 2012); **sonidegib** and **glasdegib** followed. In its pivotal trial, independently assessed response rates were 30% in metastatic and 43% in locally advanced basal-cell carcinoma.",
-     "cite": [
-      9,
-      16
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "Loss-of-function mutations in APC would most likely cause…",
+      "q": "Why can mTORC1 inhibitors such as everolimus increase AKT activity?",
       "options": [
-       "β-catenin to accumulate and activate TCF/LEF target genes",
-       "β-catenin to be degraded faster",
-       "Notch to stop signalling",
-       "SMAD4 to be destroyed"
+        "They remove S6K1-mediated negative feedback on upstream signalling",
+        "They directly activate PI3K",
+        "They inhibit PTEN",
+        "They block RAS GTP hydrolysis"
       ],
       "answer": 0,
-      "explanation": "APC is part of the destruction complex that targets β-catenin for degradation. Without it, β-catenin is stabilised even without Wnt.",
+      "explanation": "S6K1 normally drives IRS1 degradation, damping upstream signalling. Blocking mTORC1/S6K1 lifts this brake, increasing PI3K/AKT (and ERK) activation.",
       "cite": [
-       7
+        4,
+        5
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "JAK–STAT, NF-κB, crosstalk and cancer",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**JAK–STAT** carries signals from cytokine receptors: receptor-associated JAKs phosphorylate STATs, which dimerise and enter the nucleus. Persistent STAT3 and/or STAT5 activity is a defining feature of most solid and blood cancers, and gain-of-function **JAK2** mutations underlie myeloproliferative neoplasms. The JAK1/JAK2 inhibitor **ruxolitinib** was the first FDA-approved JAK inhibitor, for polycythaemia vera and myelofibrosis.",
-     "cite": [
-      6
-     ]
     },
     {
-     "type": "text",
-     "md": "**NF-κB** is a family of five inducible transcription factors: p50, p52, RelA (p65), RelB and c-Rel. In resting cells NF-κB is held in the cytoplasm by inhibitor proteins (IκBs). Inflammatory signals activate the kinase **IKK**, which phosphorylates IκBα; phosphorylation marks the inhibitor for ubiquitination and proteasomal degradation, freeing NF-κB to enter the nucleus and turn on genes for cytokines, chemokines and cell survival. There are canonical and non-canonical routes.",
-     "cite": [
-      11,
-      17
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Pathways do not act alone. RAS activates both RAF and PI3K; AKT inhibits TSC2 to switch on mTORC1; and feedback loops re-route signals when one branch is blocked. In BRAF V600E colon cancer, BRAF inhibition causes rapid **feedback activation of EGFR**, which keeps the cells growing. Melanoma cells express little EGFR, which helps explain why the same drug works much better in melanoma, and why BRAF-mutant colon cancer was proposed for BRAF + EGFR combination therapy.",
-     "cite": [
-      3,
-      5,
-      13
-     ]
-    },
-    {
-     "type": "text",
-     "md": "A 2018 analysis of 9,125 tumours from The Cancer Genome Atlas examined ten canonical pathways: cell cycle, Hippo, Myc, Notch, Nrf2, PI3K/Akt, RTK–RAS, TGF-β, p53 and β-catenin/Wnt. **89% of tumours had at least one driver alteration** in these pathways, and 57% had at least one alteration potentially targetable by available drugs. RTK–RAS was the most frequently altered (median 46% of samples); KRAS (9%), BRAF (7%) and EGFR (4%) were its most altered genes.",
-     "cite": [
-      12
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "scale",
-      "title": "Most frequently altered genes in the RTK–RAS pathway (TCGA, 9,125 tumours)",
-      "unit": "% of all samples",
-      "log": false,
-      "items": [
-       {
-        "label": "KRAS",
-        "value": 9,
-        "detail": "Most frequently altered gene in the pathway."
-       },
-       {
-        "label": "BRAF",
-        "value": 7,
-        "detail": "Includes V600E hotspot mutations."
-       },
-       {
-        "label": "EGFR",
-        "value": 4,
-        "detail": "Receptor tyrosine kinase; mutations and amplifications."
-       }
+      "type": "match",
+      "q": "Match each pathway to its nuclear effector.",
+      "pairs": [
+        [
+          "Wnt",
+          "β-catenin with TCF/LEF"
+        ],
+        [
+          "Notch",
+          "NICD with CSL"
+        ],
+        [
+          "Hedgehog",
+          "GLI"
+        ],
+        [
+          "TGF-β",
+          "SMAD2/3 with SMAD4"
+        ],
+        [
+          "Cytokine receptors",
+          "STATs"
+        ]
+      ],
+      "explanation": "Each pathway ends by moving a specific transcription factor complex into the nucleus.",
+      "cite": [
+        7,
+        8,
+        9,
+        10,
+        6
       ]
-     },
-     "cite": [
-      12
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "Growth pathways are mutated in almost all cancers (89% in TCGA). Drugs that block one node can be bypassed by **feedback** and **crosstalk**, which is why combinations are often needed.",
-     "cite": [
-      12,
-      13
-     ]
+      "type": "mcq",
+      "q": "BRAF V600E colon cancers respond poorly to vemurafenib alone mainly because…",
+      "options": [
+        "BRAF inhibition triggers feedback activation of EGFR",
+        "They lack BRAF protein",
+        "Vemurafenib cannot enter colon cells",
+        "They have no MAPK pathway"
+      ],
+      "answer": 0,
+      "explanation": "Prahallad et al. found rapid feedback activation of EGFR after BRAF inhibition in colon cancer cells; melanoma cells express little EGFR.",
+      "cite": [
+        13
+      ]
     },
     {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** 30% of TCGA tumours had multiple targetable alterations, pointing to opportunities for combination therapy. The colon-cancer example shows that the same mutation (BRAF V600E) can respond very differently to the same drug depending on tissue wiring.",
-     "cite": [
-      12,
-      13
-     ]
+      "type": "cloze",
+      "q": "The intramembrane protease ___ releases the Notch intracellular domain.",
+      "accept": [
+        "γ-secretase",
+        "gamma-secretase",
+        "gamma secretase",
+        "γ secretase"
+      ],
+      "explanation": "After ligand-induced shedding, γ-secretase cleaves Notch within the membrane, freeing NICD to enter the nucleus.",
+      "cite": [
+        8
+      ]
     },
     {
-     "type": "check",
-     "question": {
       "type": "multi",
-      "q": "Which pathways were among the ten canonical pathways analysed by the TCGA PanCancer pathway study?",
+      "q": "Which statements about Hedgehog signalling are correct?",
       "options": [
-       "RTK–RAS",
-       "PI3K/Akt",
-       "Hippo",
-       "Glycolysis",
-       "β-catenin/Wnt"
+        "Patched inhibits Smoothened when no ligand is bound",
+        "HH binding to Patched relieves inhibition of Smoothened",
+        "GLI proteins are the transcription factors",
+        "Vismodegib inhibits Smoothened",
+        "Hedgehog is a receptor tyrosine kinase"
       ],
       "answers": [
-       0,
-       1,
-       2,
-       4
+        0,
+        1,
+        2,
+        3
       ],
-      "explanation": "The ten were cell cycle, Hippo, Myc, Notch, Nrf2, PI3K/Akt, RTK–RAS, TGF-β, p53 and β-catenin/Wnt. Glycolysis was not one of them.",
+      "explanation": "Patched restrains SMO; HH releases it; GLI proteins carry the transcriptional output; vismodegib and sonidegib are SMO inhibitors. HH is a secreted ligand, not an RTK.",
       "cite": [
-       12
+        9
       ]
-     }
+    },
+    {
+      "type": "tf",
+      "q": "TGF-β always suppresses tumours.",
+      "answer": false,
+      "explanation": "TGF-β is a tumour suppressor in pre-malignant cells but can enhance invasion and metastasis in advanced carcinomas.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Among RAS missense mutations in cancer, which isoform carries most of them?",
+      "options": [
+        "KRAS (~85%)",
+        "HRAS (~85%)",
+        "NRAS (~85%)",
+        "They are evenly split"
+      ],
+      "answer": 0,
+      "explanation": "cBioPortal analysis summarised by Simanshu et al.: KRAS 85%, NRAS 12%, HRAS 3%.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the PI3K pathway from receptor to growth output.",
+      "items": [
+        "Growth factor receptor",
+        "PI3K makes PIP3",
+        "AKT activated",
+        "TSC2 inhibited",
+        "mTORC1 active → cell growth"
+      ],
+      "explanation": "RTK → PI3K → PIP3 → AKT → inhibition of TSC2 → mTORC1 → growth.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the TCGA pathway analysis, what fraction of tumours had at least one driver alteration in the ten canonical pathways?",
+      "options": [
+        "89%",
+        "25%",
+        "50%",
+        "10%"
+      ],
+      "answer": 0,
+      "explanation": "89% of 9,125 tumours; 57% had at least one potentially targetable alteration.",
+      "cite": [
+        12
+      ]
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "mcq",
-   "q": "A melanoma carries a BRAF mutation that makes BRAF constitutively active. Which drug class would act directly on the mutant protein?",
-   "options": [
-    "A BRAF kinase inhibitor such as vemurafenib",
-    "A SMO inhibitor",
-    "A γ-secretase inhibitor",
-    "A JAK inhibitor"
-   ],
-   "answer": 0,
-   "explanation": "Vemurafenib inhibits BRAF V600E and improved survival over dacarbazine in BRAF V600E melanoma.",
-   "cite": [
-    14
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "PTEN is an oncogene because it produces PIP3.",
-   "answer": false,
-   "explanation": "PTEN is a tumour suppressor: it removes the 3′-phosphate from PIP3, terminating PI3K signalling. PI3K makes PIP3.",
-   "cite": [
-    4
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Why can mTORC1 inhibitors such as everolimus increase AKT activity?",
-   "options": [
-    "They remove S6K1-mediated negative feedback on upstream signalling",
-    "They directly activate PI3K",
-    "They inhibit PTEN",
-    "They block RAS GTP hydrolysis"
-   ],
-   "answer": 0,
-   "explanation": "S6K1 normally drives IRS1 degradation, damping upstream signalling. Blocking mTORC1/S6K1 lifts this brake, increasing PI3K/AKT (and ERK) activation.",
-   "cite": [
-    4,
-    5
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match each pathway to its nuclear effector.",
-   "pairs": [
-    [
-     "Wnt",
-     "β-catenin with TCF/LEF"
-    ],
-    [
-     "Notch",
-     "NICD with CSL"
-    ],
-    [
-     "Hedgehog",
-     "GLI"
-    ],
-    [
-     "TGF-β",
-     "SMAD2/3 with SMAD4"
-    ],
-    [
-     "Cytokine receptors",
-     "STATs"
-    ]
-   ],
-   "explanation": "Each pathway ends by moving a specific transcription factor complex into the nucleus.",
-   "cite": [
-    7,
-    8,
-    9,
-    10,
-    6
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "BRAF V600E colon cancers respond poorly to vemurafenib alone mainly because…",
-   "options": [
-    "BRAF inhibition triggers feedback activation of EGFR",
-    "They lack BRAF protein",
-    "Vemurafenib cannot enter colon cells",
-    "They have no MAPK pathway"
-   ],
-   "answer": 0,
-   "explanation": "Prahallad et al. found rapid feedback activation of EGFR after BRAF inhibition in colon cancer cells; melanoma cells express little EGFR.",
-   "cite": [
-    13
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "The intramembrane protease ___ releases the Notch intracellular domain.",
-   "accept": [
-    "γ-secretase",
-    "gamma-secretase",
-    "gamma secretase",
-    "γ secretase"
-   ],
-   "explanation": "After ligand-induced shedding, γ-secretase cleaves Notch within the membrane, freeing NICD to enter the nucleus.",
-   "cite": [
-    8
-   ]
-  },
-  {
-   "type": "multi",
-   "q": "Which statements about Hedgehog signalling are correct?",
-   "options": [
-    "Patched inhibits Smoothened when no ligand is bound",
-    "HH binding to Patched relieves inhibition of Smoothened",
-    "GLI proteins are the transcription factors",
-    "Vismodegib inhibits Smoothened",
-    "Hedgehog is a receptor tyrosine kinase"
-   ],
-   "answers": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "explanation": "Patched restrains SMO; HH releases it; GLI proteins carry the transcriptional output; vismodegib and sonidegib are SMO inhibitors. HH is a secreted ligand, not an RTK.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "TGF-β always suppresses tumours.",
-   "answer": false,
-   "explanation": "TGF-β is a tumour suppressor in pre-malignant cells but can enhance invasion and metastasis in advanced carcinomas.",
-   "cite": [
-    10
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Among RAS missense mutations in cancer, which isoform carries most of them?",
-   "options": [
-    "KRAS (~85%)",
-    "HRAS (~85%)",
-    "NRAS (~85%)",
-    "They are evenly split"
-   ],
-   "answer": 0,
-   "explanation": "cBioPortal analysis summarised by Simanshu et al.: KRAS 85%, NRAS 12%, HRAS 3%.",
-   "cite": [
-    3
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Order the PI3K pathway from receptor to growth output.",
-   "items": [
-    "Growth factor receptor",
-    "PI3K makes PIP3",
-    "AKT activated",
-    "TSC2 inhibited",
-    "mTORC1 active → cell growth"
-   ],
-   "explanation": "RTK → PI3K → PIP3 → AKT → inhibition of TSC2 → mTORC1 → growth.",
-   "cite": [
-    4,
-    5
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "In the TCGA pathway analysis, what fraction of tumours had at least one driver alteration in the ten canonical pathways?",
-   "options": [
-    "89%",
-    "25%",
-    "50%",
-    "10%"
-   ],
-   "answer": 0,
-   "explanation": "89% of 9,125 tumours; 57% had at least one potentially targetable alteration.",
-   "cite": [
-    12
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "MAPK cascade",
-   "back": "RTK → RAS → RAF → MEK → ERK.",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "What PTEN does",
-   "back": "Removes the 3′-phosphate from PIP3, shutting off PI3K–AKT signalling.",
-   "cite": [
-    4
-   ]
-  },
-  {
-   "front": "Two mTOR complexes",
-   "back": "mTORC1 (growth, metabolism; rapamycin-sensitive) and mTORC2 (activates AKT).",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "front": "Wnt destruction complex",
-   "back": "APC, AXIN, CK1, GSK3: phosphorylates β-catenin for degradation.",
-   "cite": [
-    7
-   ]
-  },
-  {
-   "front": "Notch activation",
-   "back": "Ligand on neighbour cell → cleavage → γ-secretase releases NICD → CSL in nucleus.",
-   "cite": [
-    8
-   ]
-  },
-  {
-   "front": "Hedgehog logic",
-   "back": "Patched inhibits Smoothened; HH relieves this; GLI drives transcription.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "front": "TGF-β transducers",
-   "back": "Type II receptor phosphorylates type I → SMAD2/3 + SMAD4.",
-   "cite": [
-    10
-   ]
-  },
-  {
-   "front": "NF-κB members",
-   "back": "p50, p52, RelA (p65), RelB, c-Rel.",
-   "cite": [
-    11
-   ]
-  },
-  {
-   "front": "Feedback example",
-   "back": "BRAF inhibition in colon cancer → EGFR feedback activation → resistance.",
-   "cite": [
-    13
-   ]
-  },
-  {
-   "front": "TCGA pathway stat",
-   "back": "89% of tumours have ≥1 driver alteration in 10 canonical pathways.",
-   "cite": [
-    12
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.2: Propagation of the Signal.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 2,
-   "citation": "Davies H, Bignell GR, Cox C, et al. (2002). Mutations of the BRAF gene in human cancer. Nature 417(6892):949-954.",
-   "url": "https://doi.org/10.1038/nature00766",
-   "doi": "10.1038/nature00766",
-   "pmid": "12068308",
-   "type": "primary"
-  },
-  {
-   "id": 3,
-   "citation": "Simanshu DK, Nissley DV, McCormick F (2017). RAS proteins and their regulators in human disease. Cell 170(1):17-33.",
-   "url": "https://doi.org/10.1016/j.cell.2017.06.009",
-   "doi": "10.1016/j.cell.2017.06.009",
-   "pmid": "28666118",
-   "type": "review"
-  },
-  {
-   "id": 4,
-   "citation": "Fruman DA, Chiu H, Hopkins BD, Bagrodia S, Cantley LC, Abraham RT (2017). The PI3K pathway in human disease. Cell 170(4):605-635.",
-   "url": "https://doi.org/10.1016/j.cell.2017.07.029",
-   "doi": "10.1016/j.cell.2017.07.029",
-   "pmid": "28802037",
-   "type": "review"
-  },
-  {
-   "id": 5,
-   "citation": "Saxton RA, Sabatini DM (2017). mTOR signaling in growth, metabolism, and disease. Cell 168(6):960-976.",
-   "url": "https://doi.org/10.1016/j.cell.2017.02.004",
-   "doi": "10.1016/j.cell.2017.02.004",
-   "pmid": "28283069",
-   "type": "review"
-  },
-  {
-   "id": 6,
-   "citation": "Villarino AV, Kanno Y, Ferdinand JR, O'Shea JJ (2015). Mechanisms of Jak/STAT signaling in immunity and disease. Journal of Immunology 194(1):21-27.",
-   "url": "https://doi.org/10.4049/jimmunol.1401867",
-   "doi": "10.4049/jimmunol.1401867",
-   "pmid": "25527793",
-   "type": "review"
-  },
-  {
-   "id": 7,
-   "citation": "Liu J, Xiao Q, Xiao J, et al. (2022). Wnt/β-catenin signalling: function, biological mechanisms, and therapeutic opportunities. Signal Transduction and Targeted Therapy 7(1):3.",
-   "url": "https://doi.org/10.1038/s41392-021-00762-6",
-   "doi": "10.1038/s41392-021-00762-6",
-   "pmid": "34980884",
-   "type": "review"
-  },
-  {
-   "id": 8,
-   "citation": "Kopan R, Ilagan MX (2009). The canonical Notch signaling pathway: unfolding the activation mechanism. Cell 137(2):216-233.",
-   "url": "https://doi.org/10.1016/j.cell.2009.03.045",
-   "doi": "10.1016/j.cell.2009.03.045",
-   "pmid": "19379690",
-   "type": "review"
-  },
-  {
-   "id": 9,
-   "citation": "Jing J, Wu Z, Wang J, et al. (2023). Hedgehog signaling in tissue homeostasis, cancers, and targeted therapies. Signal Transduction and Targeted Therapy 8(1):315.",
-   "url": "https://doi.org/10.1038/s41392-023-01559-5",
-   "doi": "10.1038/s41392-023-01559-5",
-   "pmid": "37596267",
-   "type": "review"
-  },
-  {
-   "id": 10,
-   "citation": "Massagué J (2012). TGFβ signalling in context. Nature Reviews Molecular Cell Biology 13(10):616-630.",
-   "url": "https://doi.org/10.1038/nrm3434",
-   "doi": "10.1038/nrm3434",
-   "pmid": "22992590",
-   "type": "review"
-  },
-  {
-   "id": 11,
-   "citation": "Liu T, Zhang L, Joo D, Sun SC (2017). NF-κB signaling in inflammation. Signal Transduction and Targeted Therapy 2:17023.",
-   "url": "https://doi.org/10.1038/sigtrans.2017.23",
-   "doi": "10.1038/sigtrans.2017.23",
-   "pmid": "29158945",
-   "type": "review"
-  },
-  {
-   "id": 12,
-   "citation": "Sanchez-Vega F, Mina M, Armenia J, et al. (2018). Oncogenic signaling pathways in The Cancer Genome Atlas. Cell 173(2):321-337.e10.",
-   "url": "https://doi.org/10.1016/j.cell.2018.03.035",
-   "doi": "10.1016/j.cell.2018.03.035",
-   "pmid": "29625050",
-   "type": "primary"
-  },
-  {
-   "id": 13,
-   "citation": "Prahallad A, Sun C, Huang S, et al. (2012). Unresponsiveness of colon cancer to BRAF(V600E) inhibition through feedback activation of EGFR. Nature 483(7387):100-103.",
-   "url": "https://doi.org/10.1038/nature10868",
-   "doi": "10.1038/nature10868",
-   "pmid": "22281684",
-   "type": "primary"
-  },
-  {
-   "id": 14,
-   "citation": "Chapman PB, Hauschild A, Robert C, et al. (2011). Improved survival with vemurafenib in melanoma with BRAF V600E mutation. New England Journal of Medicine 364(26):2507-2516.",
-   "url": "https://doi.org/10.1056/NEJMoa1103782",
-   "doi": "10.1056/NEJMoa1103782",
-   "pmid": "21639808",
-   "type": "primary"
-  },
-  {
-   "id": 15,
-   "citation": "Skoulidis F, Li BT, Dy GK, et al. (2021). Sotorasib for lung cancers with KRAS p.G12C mutation. New England Journal of Medicine 384(25):2371-2381.",
-   "url": "https://doi.org/10.1056/NEJMoa2103695",
-   "doi": "10.1056/NEJMoa2103695",
-   "pmid": "34096690",
-   "type": "primary"
-  },
-  {
-   "id": 16,
-   "citation": "Sekulic A, Migden MR, Oro AE, et al. (2012). Efficacy and safety of vismodegib in advanced basal-cell carcinoma. New England Journal of Medicine 366(23):2171-2179.",
-   "url": "https://doi.org/10.1056/NEJMoa1113713",
-   "doi": "10.1056/NEJMoa1113713",
-   "pmid": "22670903",
-   "type": "primary"
-  },
-  {
-   "id": 17,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  }
- ]
+  ],
+  "flashcards": [
+    {
+      "front": "MAPK cascade",
+      "back": "RTK → RAS → RAF → MEK → ERK.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "What PTEN does",
+      "back": "Removes the 3′-phosphate from PIP3, shutting off PI3K–AKT signalling.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "Two mTOR complexes",
+      "back": "mTORC1 (growth, metabolism; rapamycin-sensitive) and mTORC2 (activates AKT).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Wnt destruction complex",
+      "back": "APC, AXIN, CK1, GSK3: phosphorylates β-catenin for degradation.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "Notch activation",
+      "back": "Ligand on neighbour cell → cleavage → γ-secretase releases NICD → CSL in nucleus.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Hedgehog logic",
+      "back": "Patched inhibits Smoothened; HH relieves this; GLI drives transcription.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "TGF-β transducers",
+      "back": "Type II receptor phosphorylates type I → SMAD2/3 + SMAD4.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "NF-κB members",
+      "back": "p50, p52, RelA (p65), RelB, c-Rel.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "Feedback example",
+      "back": "BRAF inhibition in colon cancer → EGFR feedback activation → resistance.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "front": "TCGA pathway stat",
+      "back": "89% of tumours have ≥1 driver alteration in 10 canonical pathways.",
+      "cite": [
+        12
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.2: Propagation of the Signal.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Davies H, Bignell GR, Cox C, et al. (2002). Mutations of the BRAF gene in human cancer. Nature 417(6892):949-954.",
+      "url": "https://doi.org/10.1038/nature00766",
+      "doi": "10.1038/nature00766",
+      "pmid": "12068308",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Simanshu DK, Nissley DV, McCormick F (2017). RAS proteins and their regulators in human disease. Cell 170(1):17-33.",
+      "url": "https://doi.org/10.1016/j.cell.2017.06.009",
+      "doi": "10.1016/j.cell.2017.06.009",
+      "pmid": "28666118",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Fruman DA, Chiu H, Hopkins BD, Bagrodia S, Cantley LC, Abraham RT (2017). The PI3K pathway in human disease. Cell 170(4):605-635.",
+      "url": "https://doi.org/10.1016/j.cell.2017.07.029",
+      "doi": "10.1016/j.cell.2017.07.029",
+      "pmid": "28802037",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Saxton RA, Sabatini DM (2017). mTOR signaling in growth, metabolism, and disease. Cell 168(6):960-976.",
+      "url": "https://doi.org/10.1016/j.cell.2017.02.004",
+      "doi": "10.1016/j.cell.2017.02.004",
+      "pmid": "28283069",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Villarino AV, Kanno Y, Ferdinand JR, O'Shea JJ (2015). Mechanisms of Jak/STAT signaling in immunity and disease. Journal of Immunology 194(1):21-27.",
+      "url": "https://doi.org/10.4049/jimmunol.1401867",
+      "doi": "10.4049/jimmunol.1401867",
+      "pmid": "25527793",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Liu J, Xiao Q, Xiao J, et al. (2022). Wnt/β-catenin signalling: function, biological mechanisms, and therapeutic opportunities. Signal Transduction and Targeted Therapy 7(1):3.",
+      "url": "https://doi.org/10.1038/s41392-021-00762-6",
+      "doi": "10.1038/s41392-021-00762-6",
+      "pmid": "34980884",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Kopan R, Ilagan MX (2009). The canonical Notch signaling pathway: unfolding the activation mechanism. Cell 137(2):216-233.",
+      "url": "https://doi.org/10.1016/j.cell.2009.03.045",
+      "doi": "10.1016/j.cell.2009.03.045",
+      "pmid": "19379690",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Jing J, Wu Z, Wang J, et al. (2023). Hedgehog signaling in tissue homeostasis, cancers, and targeted therapies. Signal Transduction and Targeted Therapy 8(1):315.",
+      "url": "https://doi.org/10.1038/s41392-023-01559-5",
+      "doi": "10.1038/s41392-023-01559-5",
+      "pmid": "37596267",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Massagué J (2012). TGFβ signalling in context. Nature Reviews Molecular Cell Biology 13(10):616-630.",
+      "url": "https://doi.org/10.1038/nrm3434",
+      "doi": "10.1038/nrm3434",
+      "pmid": "22992590",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Liu T, Zhang L, Joo D, Sun SC (2017). NF-κB signaling in inflammation. Signal Transduction and Targeted Therapy 2:17023.",
+      "url": "https://doi.org/10.1038/sigtrans.2017.23",
+      "doi": "10.1038/sigtrans.2017.23",
+      "pmid": "29158945",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Sanchez-Vega F, Mina M, Armenia J, et al. (2018). Oncogenic signaling pathways in The Cancer Genome Atlas. Cell 173(2):321-337.e10.",
+      "url": "https://doi.org/10.1016/j.cell.2018.03.035",
+      "doi": "10.1016/j.cell.2018.03.035",
+      "pmid": "29625050",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Prahallad A, Sun C, Huang S, et al. (2012). Unresponsiveness of colon cancer to BRAF(V600E) inhibition through feedback activation of EGFR. Nature 483(7387):100-103.",
+      "url": "https://doi.org/10.1038/nature10868",
+      "doi": "10.1038/nature10868",
+      "pmid": "22281684",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Chapman PB, Hauschild A, Robert C, et al. (2011). Improved survival with vemurafenib in melanoma with BRAF V600E mutation. New England Journal of Medicine 364(26):2507-2516.",
+      "url": "https://doi.org/10.1056/NEJMoa1103782",
+      "doi": "10.1056/NEJMoa1103782",
+      "pmid": "21639808",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Skoulidis F, Li BT, Dy GK, et al. (2021). Sotorasib for lung cancers with KRAS p.G12C mutation. New England Journal of Medicine 384(25):2371-2381.",
+      "url": "https://doi.org/10.1056/NEJMoa2103695",
+      "doi": "10.1056/NEJMoa2103695",
+      "pmid": "34096690",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Sekulic A, Migden MR, Oro AE, et al. (2012). Efficacy and safety of vismodegib in advanced basal-cell carcinoma. New England Journal of Medicine 366(23):2171-2179.",
+      "url": "https://doi.org/10.1056/NEJMoa1113713",
+      "doi": "10.1056/NEJMoa1113713",
+      "pmid": "22670903",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    }
+  ]
 }

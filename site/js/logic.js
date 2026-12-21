@@ -295,8 +295,41 @@
       return l;
     };
     ids.forEach(getLayer);
+    // Pull pure source nodes (e.g. a drug or a tumour suppressor feeding into the middle of a pathway)
+    // down to sit just above their highest successor, so their edges do not run behind other nodes.
+    ids.forEach((id) => {
+      const ins = preds.get(id).filter((p) => !back.has(p + '>' + id));
+      const outs = succs.get(id).filter((v) => !back.has(id + '>' + v));
+      if (ins.length || !outs.length) return;
+      const target = Math.min(...outs.map((v) => layer.get(v))) - 1;
+      if (target > layer.get(id)) layer.set(id, target);
+    });
     const layers = [];
     ids.forEach((id) => { const l = layer.get(id); (layers[l] = layers[l] || []).push(id); });
+    // Edges that still span more than one layer get a narrow "dummy" slot in each layer they cross,
+    // so the renderer can route them through a gap instead of behind a node (Sugiyama-style).
+    const dummies = {};
+    const pred2 = new Map(), succ2 = new Map();
+    ids.forEach((id) => { pred2.set(id, preds.get(id).slice()); succ2.set(id, succs.get(id).slice()); });
+    (edges || []).forEach((e) => {
+      if (!layer.has(e.from) || !layer.has(e.to) || back.has(e.from + '>' + e.to)) return;
+      const a = layer.get(e.from), b = layer.get(e.to);
+      if (b - a < 2) return;
+      const key = e.from + '>' + e.to;
+      if (dummies[key]) return;
+      const chain = [];
+      let prev = e.from;
+      for (let l = a + 1; l < b; l++) {
+        const d = '~d' + l + ':' + key;
+        chain.push(d); layer.set(d, l);
+        (layers[l] = layers[l] || []).push(d);
+        pred2.set(d, [prev]); succ2.set(d, []);
+        succ2.get(prev).push(d);
+        prev = d;
+      }
+      succ2.get(prev).push(e.to); pred2.get(e.to).push(prev);
+      dummies[key] = chain;
+    });
     for (let i = 0; i < layers.length; i++) if (!layers[i]) layers[i] = [];
     // barycentre ordering: forward then backward sweep
     const order = new Map();
@@ -305,16 +338,17 @@
       for (const li of range) {
         const L = layers[li];
         const bc = new Map(L.map((id) => {
-          const ns = neigh.get(id).filter((n) => layer.get(n) !== li);
+          const ns = (neigh.get(id) || []).filter((n) => layer.get(n) !== li);
           return [id, ns.length ? ns.reduce((s, n) => s + order.get(n), 0) / ns.length : order.get(id)];
         }));
         L.sort((a, b) => bc.get(a) - bc.get(b));
         L.forEach((id, i) => order.set(id, i));
       }
     };
-    sweep([...layers.keys()].slice(1), preds);
-    sweep([...layers.keys()].reverse().slice(1), succs);
-    return { layers, layerOf: layer, back };
+    sweep([...layers.keys()].slice(1), pred2);
+    sweep([...layers.keys()].reverse().slice(1), succ2);
+    sweep([...layers.keys()].slice(1), pred2);
+    return { layers, layerOf: layer, back, dummies, isDummy: (id) => String(id).startsWith('~d') };
   }
 
   /* ---------- search ---------- */
@@ -447,6 +481,118 @@
     return out;
   }
 
+
+  /* ---------- flow diagram helpers: walk-through order and "what if" effects ---------- */
+  // Reading order for a pathway walk-through: by layer, then left-to-right (dummies excluded).
+  function flowWalkOrder(layout) {
+    return layout.layers.flat().filter((id) => !layout.isDummy(id));
+  }
+  const POSITIVE = new Set(['activates', 'converts', 'leads', undefined, '']);
+  // Drug/inhibitor nodes that can be switched in "what if" mode: those with an `inhibits` edge.
+  function flowToggleable(nodes, edges) {
+    return nodes.filter((n) => (n.group === 'drug' || n.group === 'inhibitor') && (edges || []).some((e) => e.from === n.id && e.type === 'inhibits'));
+  }
+  // toggles: { nodeId: true }. A toggled `drug` node is ADDED: its `inhibits` edges lower their
+  // targets. A toggled `inhibitor` node (e.g. a tumour suppressor such as PTEN) is LOST: its
+  // `inhibits` edges no longer act, so their targets rise. Changes then propagate along the arrows
+  // actually drawn: activates/converts/leads keep the direction, inhibits flips it. This is a
+  // signed-graph teaching simplification (no feedback, dose or bypass routes).
+  // Returns Map nodeId -> 'down' | 'up' | 'mixed', plus toggled nodes as 'on' (drug) / 'lost'.
+  function flowEffects(nodes, edges, toggles) {
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const out = new Map();
+    const marks = new Map();
+    const add = (id, dir) => { if (!marks.has(id)) marks.set(id, new Set()); const st = marks.get(id); if (st.has(dir)) return false; st.add(dir); return true; };
+    const flip = (d) => (d === 'up' ? 'down' : 'up');
+    const queue = [];
+    Object.keys(toggles || {}).forEach((id) => { if (toggles[id] && byId.has(id)) out.set(id, byId.get(id).group === 'drug' ? 'on' : 'lost'); });
+    out.forEach((state, id) => {
+      (edges || []).filter((e) => e.from === id && e.type === 'inhibits' && !out.has(e.to)).forEach((e) => {
+        const dir = state === 'on' ? 'down' : 'up';
+        if (add(e.to, dir)) queue.push([e.to, dir]);
+      });
+    });
+    while (queue.length) {
+      const [id, dir] = queue.shift();
+      (edges || []).filter((e) => e.from === id && !out.has(e.to)).forEach((e) => {
+        const d = e.type === 'inhibits' ? flip(dir) : POSITIVE.has(e.type) ? dir : null;
+        if (d && add(e.to, d)) queue.push([e.to, d]);
+      });
+    }
+    marks.forEach((set, id) => out.set(id, set.size > 1 ? 'mixed' : [...set][0]));
+    return out;
+  }
+
+  /* ---------- glossary term matching ---------- */
+  // A term is matched case-sensitively when it looks like an acronym/symbol: it has an upper-case
+  // letter after the first character (PCNA, PI3K, mTOR, BCL-2) or is 3 characters or shorter (Km, p53).
+  function isCaseSensitiveTerm(t) { return /\S[A-Z]/.test(t) || t.length <= 3; }
+  const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // glossary: [{ term, aliases[], definition, module }] -> matcher used by glossarySegments().
+  function buildGlossaryMatcher(glossary) {
+    const forms = []; // { form, lower, entry, cs }
+    (glossary || []).forEach((entry, idx) => {
+      if (!entry || typeof entry.term !== 'string') return;
+      [entry.term].concat(Array.isArray(entry.aliases) ? entry.aliases : []).forEach((f) => {
+        const form = String(f || '').trim();
+        if (form.length < 2) return;
+        forms.push({ form, lower: form.toLowerCase(), entry, idx, cs: isCaseSensitiveTerm(form) });
+      });
+    });
+    if (!forms.length) return null;
+    forms.sort((a, b) => b.form.length - a.form.length);
+    const byLower = new Map();
+    forms.forEach((f) => { if (!byLower.has(f.lower)) byLower.set(f.lower, []); byLower.get(f.lower).push(f); });
+    const alt = [...byLower.keys()].map(escRe).join('|');
+    // Whole words only; an optional plural "s"/"es" is allowed (CDKs, kinases).
+    const re = new RegExp('(?<![\\p{L}\\p{N}])(?:' + alt + ')(?:e?s)?(?![\\p{L}\\p{N}])', 'giu');
+    return { re, byLower, size: forms.length };
+  }
+  // Split text into [{t:'text', v}] / [{t:'term', v, entry}] segments, marking only the first
+  // occurrence of each glossary entry (tracked in `seen`, a Set shared across a card).
+  function glossarySegments(text, matcher, seen) {
+    const s = String(text || '');
+    if (!matcher || !s) return [{ t: 'text', v: s }];
+    const out = [];
+    let last = 0, m;
+    matcher.re.lastIndex = 0;
+    while ((m = matcher.re.exec(s))) {
+      const word = m[0];
+      const lw = word.toLowerCase();
+      const cands = matcher.byLower.get(lw) || matcher.byLower.get(lw.replace(/es$/, '')) || matcher.byLower.get(lw.replace(/s$/, '')) || [];
+      const hit = cands.find((f) => !f.cs || word.startsWith(f.form));
+      if (!hit) { matcher.re.lastIndex = m.index + 1; continue; }
+      if (seen && seen.has(hit.entry)) continue;
+      if (seen) seen.add(hit.entry);
+      if (m.index > last) out.push({ t: 'text', v: s.slice(last, m.index) });
+      out.push({ t: 'term', v: word, entry: hit.entry });
+      last = m.index + word.length;
+    }
+    if (last < s.length) out.push({ t: 'text', v: s.slice(last) });
+    return out.length ? out : [{ t: 'text', v: s }];
+  }
+  // Group glossary entries A–Z (non-letters under '#'), sorted case-insensitively.
+  function glossaryIndex(glossary) {
+    const groups = new Map();
+    (glossary || []).filter((g) => g && g.term).slice().sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }))
+      .forEach((g) => { const c = g.term.trim().charAt(0).toUpperCase(); const k = /[A-Z]/.test(c) ? c : '#'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
+    return [...groups.entries()].sort((a, b) => (a[0] === '#' ? -1 : b[0] === '#' ? 1 : a[0].localeCompare(b[0])));
+  }
+
+  /* ---------- "what next" recommendation ---------- */
+  // Recommends the module to work on next: the most recently touched unfinished module, otherwise
+  // the first available one in curriculum (tier) order. Returns { id, reason } or null.
+  function recommendNext(curriculum, contentIds, progress) {
+    const p = progress || {};
+    const last = p.last && p.last.module;
+    if (last && contentIds.has(last) && moduleState(last, curriculum, contentIds, p) === 'inprogress') return { id: last, reason: 'continue' };
+    const ordered = curriculum.modules.slice().sort((a, b) => (a.tier || 0) - (b.tier || 0));
+    const inprog = ordered.find((m) => moduleState(m.id, curriculum, contentIds, p) === 'inprogress');
+    if (inprog) return { id: inprog.id, reason: 'continue' };
+    const avail = ordered.find((m) => moduleState(m.id, curriculum, contentIds, p) === 'available');
+    return avail ? { id: avail.id, reason: 'start' } : null;
+  }
+
   /* ---------- math helpers for bespoke diagrams ---------- */
   const michaelisMenten = (S, Vmax, Km, I, Ki) => (Vmax * S) / (Km * (1 + (I || 0) / (Ki || 1)) + S);
   const hill = (C, EC50, Emax, n, E0) => (E0 || 0) + (Emax * Math.pow(C, n)) / (Math.pow(EC50, n) + Math.pow(C, n));
@@ -456,5 +602,6 @@
     shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
     levelFromXp, updateStreak, currentStreak, treeLayout, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
+    flowWalkOrder, flowEffects, flowToggleable, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext,
   };
 });

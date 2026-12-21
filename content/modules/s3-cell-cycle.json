@@ -33,6 +33,24 @@
             "kind": "bespoke",
             "name": "cell-cycle",
             "caption": "G1 → S → G2 → M, with the restriction point in late G1 and checkpoints guarding each transition."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a cell loses RB. What happens at the restriction point?",
+            "options": [
+              "The cell can no longer enter S phase",
+              "E2F is free, so the cell passes into S phase without proper growth-factor control",
+              "It arrests in M phase",
+              "Nothing"
+            ],
+            "answer": 1,
+            "explanation": "RB holds E2F in check until CDK4/6–cyclin D phosphorylates it; without RB, the restriction point no longer gates entry to S phase.",
+            "cite": [
+              1,
+              2,
+              3,
+              4
+            ]
           }
         },
         {
@@ -604,7 +622,7 @@
       "type": "tf",
       "q": "Cancer-associated mutations mostly drive continuous division by compromising the cell's ability to exit the cell cycle.",
       "answer": true,
-      "explanation": "This is the central argument of Matthews et al. (2022).",
+      "explanation": "This is the central argument of the cited 2022 review.",
       "cite": [
         10
       ]

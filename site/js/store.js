@@ -7,7 +7,7 @@
 
   const blank = () => ({
     version: 1, xp: 0, xpByDay: {}, streak: { count: 0, lastDay: null, best: 0 }, dailyGoal: 50,
-    modules: {}, srs: {}, reviews: 0, achievements: {}, settings: { theme: 'auto', motion: 'auto' }, created: Date.now(),
+    modules: {}, srs: {}, reviews: 0, achievements: {}, settings: { theme: 'auto', motion: 'auto', sound: 'off' }, created: Date.now(),
   });
 
   let state = load();

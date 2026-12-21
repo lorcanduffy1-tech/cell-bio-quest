@@ -52,6 +52,21 @@
             "kind": "bespoke",
             "name": "antibody",
             "caption": "IgG: two Fab arms bind the antigen; the Fc stem, carrying an N-linked glycan at Asn297, engages Fcγ receptors, complement (C1q) and FcRn."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: the Fc region of an IgG is removed, leaving only the Fab arms. Which function is lost?",
+            "options": [
+              "Binding the antigen",
+              "Recruiting Fcγ-receptor effector cells and complement",
+              "Recognising the epitope",
+              "Being a protein"
+            ],
+            "answer": 1,
+            "explanation": "Fab arms bind antigen; the Fc stem engages Fcγ receptors, C1q and FcRn, so effector functions such as ADCC are lost.",
+            "cite": [
+              17
+            ]
           }
         },
         {
@@ -490,7 +505,7 @@
     },
     {
       "type": "multi",
-      "q": "Which statements about core fucose removal (afucosylation) are supported by Shields et al.? (Select all that apply)",
+      "q": "Which statements about removing core fucose from an IgG1 antibody (afucosylation) are correct? (Select all that apply)",
       "options": [
         "Binding to FcγRIIIA improved up to 50-fold",
         "ADCC by NK cells and monocytes increased",
@@ -534,7 +549,7 @@
     },
     {
       "type": "cloze",
-      "q": "Köhler and Milstein's 1975 method fused antibody-producing cells with myeloma cells to create a ___.",
+      "q": "Fusing an antibody-producing B cell with an immortal myeloma cell creates a ___, which secretes a single monoclonal antibody indefinitely.",
       "accept": [
         "hybridoma",
         "hybridomas"

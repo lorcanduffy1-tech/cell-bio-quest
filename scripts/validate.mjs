@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Validates module JSON files against docs/CONTENT_SPEC.md.
-// Usage: node scripts/validate.mjs [file ...]   (no args = all modules)
+// Validates module JSON files (and content/glossary.json if present) against docs/CONTENT_SPEC.md.
+// Usage: node scripts/validate.mjs [file ...]   (no args = all modules + glossary)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,13 +14,15 @@ const BESPOKE = new Set(['cell', 'dna-helix', 'replication-fork', 'central-dogma
 const SRC_TYPES = new Set(['textbook', 'review', 'primary', 'regulatory', 'database', 'guideline', 'web']);
 
 let files = process.argv.slice(2);
+const validateAll = !files.length;
 if (!files.length) {
   const dir = path.join(root, 'content/modules');
   files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f));
 }
 
 let totalErrors = 0;
-for (const file of files) {
+const glossPath = path.join(root, 'content/glossary.json');
+for (const file of files.filter((f) => path.resolve(f) !== glossPath)) {
   const errs = [];
   const warn = [];
   let m;
@@ -105,7 +107,12 @@ for (const file of files) {
         if (!b.md) E(`${bw}: missing md`);
         if (/<[a-z]/i.test(b.md || '')) E(`${bw}: raw HTML not allowed`);
         cites(bw, b.cite);
-      } else if (b.type === 'visual') { checkV(bw, b.visual); cites(bw, b.cite, b.visual?.kind !== 'bespoke'); visuals++; }
+      } else if (b.type === 'visual') {
+        checkV(bw, b.visual); cites(bw, b.cite, b.visual?.kind !== 'bespoke'); visuals++;
+        // Optional predict-then-reveal question, asked before the visual is shown.
+        if (b.predict !== undefined) checkQ(`${bw} predict`, b.predict);
+        if (b.visual && b.visual.predict !== undefined) E(`${bw}: put "predict" on the block, not inside "visual"`);
+      }
       else if (b.type === 'check') { checkQ(bw, b.question); hasCheck = true; }
       else E(`${bw}: unknown block type ${b.type}`);
     });
@@ -123,6 +130,43 @@ for (const file of files) {
   if (errs.length) { console.log(`✗ ${name}: ${errs.length} error(s)`); errs.forEach((e) => console.log(`   - ${e}`)); }
   else console.log(`✓ ${name}`);
   warn.forEach((w) => console.log(`   (warning) ${w}`));
+  totalErrors += errs.length;
+}
+// Glossary (optional): content/glossary.json = [{ term, aliases[], definition, module, cite? }].
+const glossFile = path.join(root, 'content/glossary.json');
+if (fs.existsSync(glossFile) && (validateAll || files.some((f) => path.resolve(f) === glossFile))) {
+  const errs = [];
+  let g = null;
+  try { g = JSON.parse(fs.readFileSync(glossFile, 'utf8')); } catch (e) { errs.push(`INVALID JSON: ${e.message}`); }
+  if (g && !Array.isArray(g)) errs.push('must be an array of { term, aliases, definition, module }');
+  const seenForms = new Map();
+  const moduleSources = (id) => {
+    const f = path.join(root, 'content/modules', id + '.json');
+    try { return new Set(JSON.parse(fs.readFileSync(f, 'utf8')).sources.map((x) => x.id)); } catch (e) { return null; }
+  };
+  (Array.isArray(g) ? g : []).forEach((t, i) => {
+    const w = `entry ${i + 1}${t && t.term ? ` ("${t.term}")` : ''}`;
+    if (!t || typeof t !== 'object') return errs.push(`${w}: not an object`);
+    if (typeof t.term !== 'string' || !t.term.trim()) errs.push(`${w}: missing term`);
+    if (typeof t.definition !== 'string' || !t.definition.trim()) errs.push(`${w}: missing definition`);
+    if (/<[a-z]/i.test(t.definition || '')) errs.push(`${w}: raw HTML not allowed`);
+    if (t.aliases !== undefined && (!Array.isArray(t.aliases) || t.aliases.some((a) => typeof a !== 'string' || !a.trim()))) errs.push(`${w}: aliases must be an array of non-empty strings`);
+    if (typeof t.module !== 'string' || !ids.has(t.module)) errs.push(`${w}: module "${t.module}" not in curriculum`);
+    [t.term].concat(t.aliases || []).forEach((f) => {
+      if (typeof f !== 'string') return;
+      const k = f.trim().toLowerCase();
+      if (seenForms.has(k)) errs.push(`${w}: duplicate term/alias "${f}" (also in ${seenForms.get(k)})`);
+      else seenForms.set(k, w);
+    });
+    if (t.cite !== undefined) {
+      const srcs = typeof t.module === 'string' ? moduleSources(t.module) : null;
+      if (!Array.isArray(t.cite) || !t.cite.length) errs.push(`${w}: cite must be a non-empty array of source ids`);
+      else if (!srcs) errs.push(`${w}: cite given but module file content/modules/${t.module}.json is missing`);
+      else t.cite.forEach((c) => { if (!srcs.has(c)) errs.push(`${w}: cites unknown source ${c} of ${t.module}`); });
+    }
+  });
+  if (errs.length) { console.log(`✗ glossary.json: ${errs.length} error(s)`); errs.forEach((e) => console.log(`   - ${e}`)); }
+  else console.log(`✓ glossary.json (${g.length} terms)`);
   totalErrors += errs.length;
 }
 process.exit(totalErrors ? 1 : 0);

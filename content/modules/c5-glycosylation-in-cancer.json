@@ -16,18 +16,25 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Almost every protein on the cell surface carries **glycans** – chains of sugars added in the endoplasmic reticulum and Golgi. Pinho and Reis (2015) review how glycans take part in cell signalling, cell–matrix interactions, invasion, angiogenesis, immune modulation and metastasis. Changes in glycosylation are not just a side-effect of cancer: they **regulate the development and progression of cancer**, and they provide **biomarkers** and **therapeutic targets**.",
-          "cite": [1]
+          "md": "Almost every protein on the cell surface carries **glycans** – chains of sugars added in the endoplasmic reticulum and Golgi. A 2015 study review how glycans take part in cell signalling, cell–matrix interactions, invasion, angiogenesis, immune modulation and metastasis. Changes in glycosylation are not just a side-effect of cancer: they **regulate the development and progression of cancer**, and they provide **biomarkers** and **therapeutic targets**.",
+          "cite": [
+            1
+          ]
         },
         {
           "type": "text",
           "md": "Mucin-type **O-glycans** start when the sugar N-acetylgalactosamine (GalNAc) is attached to a serine or threonine: this simplest structure, **GalNAcα1-Ser/Thr**, is the **Tn antigen**. Normally the enzyme **core 1 β3-galactosyltransferase (T-synthase)** adds galactose to make the **T antigen** (Galβ1-3GalNAcα1-Ser/Thr), which is then extended into longer O-glycans.",
-          "cite": [2]
+          "cite": [
+            2
+          ]
         },
         {
           "type": "text",
-          "md": "Ju and Cummings (2002) discovered that T-synthase needs a dedicated molecular chaperone, **Cosmc** (core 1 β3-Gal-T-specific molecular chaperone), encoded on the **X chromosome (Xq23)**. Without Cosmc, T-synthase misfolds and is sent to the **proteasome**, so cells display Tn instead of extended O-glycans. In 2008 the same group showed that **somatic loss-of-function mutations in Cosmc** explain Tn and **sialyl-Tn (STn)** expression in colon cancer and melanoma cell lines and in cervical cancer specimens.",
-          "cite": [2, 3]
+          "md": "A 2002 study discovered that T-synthase needs a dedicated molecular chaperone, **Cosmc** (core 1 β3-Gal-T-specific molecular chaperone), encoded on the **X chromosome (Xq23)**. Without Cosmc, T-synthase misfolds and is sent to the **proteasome**, so cells display Tn instead of extended O-glycans. In 2008 the same group showed that **somatic loss-of-function mutations in Cosmc** explain Tn and **sialyl-Tn (STn)** expression in colon cancer and melanoma cell lines and in cervical cancer specimens.",
+          "cite": [
+            2,
+            3
+          ]
         },
         {
           "type": "visual",
@@ -35,19 +42,39 @@
             "kind": "steps",
             "title": "How a truncated O-glycan arises",
             "steps": [
-              { "label": "GalNAc added", "detail": "GalNAc is attached to serine/threonine: this is the Tn antigen (GalNAcα1-Ser/Thr)." },
-              { "label": "T-synthase acts (normal)", "detail": "Core 1 β3-galactosyltransferase adds galactose, making the T antigen, the precursor for many extended O-glycans." },
-              { "label": "Cosmc folds T-synthase", "detail": "The X-linked chaperone Cosmc is required for active T-synthase." },
-              { "label": "Cosmc mutated (cancer)", "detail": "Without Cosmc, T-synthase is degraded by the proteasome." },
-              { "label": "Tn / sialyl-Tn on surface", "detail": "Cells now display the truncated Tn and sialyl-Tn tumour-associated carbohydrate antigens." }
+              {
+                "label": "GalNAc added",
+                "detail": "GalNAc is attached to serine/threonine: this is the Tn antigen (GalNAcα1-Ser/Thr)."
+              },
+              {
+                "label": "T-synthase acts (normal)",
+                "detail": "Core 1 β3-galactosyltransferase adds galactose, making the T antigen, the precursor for many extended O-glycans."
+              },
+              {
+                "label": "Cosmc folds T-synthase",
+                "detail": "The X-linked chaperone Cosmc is required for active T-synthase."
+              },
+              {
+                "label": "Cosmc mutated (cancer)",
+                "detail": "Without Cosmc, T-synthase is degraded by the proteasome."
+              },
+              {
+                "label": "Tn / sialyl-Tn on surface",
+                "detail": "Cells now display the truncated Tn and sialyl-Tn tumour-associated carbohydrate antigens."
+              }
             ]
           },
-          "cite": [2, 3]
+          "cite": [
+            2,
+            3
+          ]
         },
         {
           "type": "keyfact",
-          "md": "**Tn and sialyl-Tn** are among the most common tumour-associated carbohydrate antigens; somatic mutations in the T-synthase chaperone **COSMC** are one cause (Ju et al., 2008).",
-          "cite": [3]
+          "md": "**Tn and sialyl-Tn** are among the most common tumour-associated carbohydrate antigens; somatic mutations in the T-synthase chaperone **COSMC** are one cause.",
+          "cite": [
+            3
+          ]
         },
         {
           "type": "check",
@@ -61,8 +88,11 @@
               "It has lost E-selectin"
             ],
             "answer": 1,
-            "explanation": "Jurkat cells have a normal T-synthase gene but a mutated Cosmc; T-synthase is then degraded and Tn accumulates (Ju & Cummings 2002). Somatic Cosmc mutations explain Tn/STn in several cancers (Ju et al. 2008).",
-            "cite": [2, 3]
+            "explanation": "Jurkat cells have a normal T-synthase gene but a mutated Cosmc; T-synthase is then degraded and Tn accumulates. Somatic Cosmc mutations explain Tn/STn in several cancers.",
+            "cite": [
+              2,
+              3
+            ]
           }
         }
       ]
@@ -74,17 +104,24 @@
         {
           "type": "text",
           "md": "Increased **sialylation** and increased **β1,6-branching** of N-glycans are among the most notable glycan changes associated with neoplastic transformation. Dennis and colleagues (1987) showed that metastatic tumour cells that lost **β1,6-GlcNAc-transferase V** activity (the enzyme now called **MGAT5**) also lost metastatic potential, while increased β1,6-branching in a non-metastatic mammary carcinoma correlated with acquiring metastatic potential.",
-          "cite": [4]
+          "cite": [
+            4
+          ]
         },
         {
           "type": "text",
-          "md": "**Sialyl-Lewis X (sLeX)** and **sialyl-Lewis A (sLeA)** are sialylated and fucosylated glycans and are ligands for **E-selectin**, an adhesion molecule on cytokine-activated endothelial cells (the cells lining blood vessels). Takada et al. (1993) found that all 12 epithelial cancer cell lines they tested adhered to activated endothelium in an E-selectin-dependent way; colon and pancreatic lines relied mostly on sLeA, while lung and liver lines also used sLeX. This mimics how white blood cells leave the bloodstream.",
-          "cite": [7]
+          "md": "**Sialyl-Lewis X (sLeX)** and **sialyl-Lewis A (sLeA)** are sialylated and fucosylated glycans and are ligands for **E-selectin**, an adhesion molecule on cytokine-activated endothelial cells (the cells lining blood vessels). A 1993 study found that all 12 epithelial cancer cell lines they tested adhered to activated endothelium in an E-selectin-dependent way; colon and pancreatic lines relied mostly on sLeA, while lung and liver lines also used sLeX. This mimics how white blood cells leave the bloodstream.",
+          "cite": [
+            7
+          ]
         },
         {
           "type": "text",
-          "md": "MGAT5 products are the preferred scaffold for **poly-N-acetyllactosamine**, which binds **galectin-3**. Partridge et al. (2004) showed that galectin-3 cross-links MGAT5-modified N-glycans on **EGF and TGF-β receptors**, forming a surface **lattice** that delays their removal by endocytosis. MGAT5 was rate-limiting for cytokine signalling, epithelial–mesenchymal transition, motility and metastasis. In mice lacking Mgat5, oncogene-induced mammary tumour growth and metastasis were considerably reduced (Granovsky et al., 2000).",
-          "cite": [6, 5]
+          "md": "MGAT5 products are the preferred scaffold for **poly-N-acetyllactosamine**, which binds **galectin-3**. A 2004 study showed that galectin-3 cross-links MGAT5-modified N-glycans on **EGF and TGF-β receptors**, forming a surface **lattice** that delays their removal by endocytosis. MGAT5 was rate-limiting for cytokine signalling, epithelial–mesenchymal transition, motility and metastasis. In mice lacking Mgat5, oncogene-induced mammary tumour growth and metastasis were considerably reduced.",
+          "cite": [
+            6,
+            5
+          ]
         },
         {
           "type": "visual",
@@ -92,6 +129,22 @@
             "kind": "bespoke",
             "name": "n-glycan",
             "caption": "An N-glycan built in the ER and Golgi. MGAT5 adds the β1,6-GlcNAc branch that is extended with poly-N-acetyllactosamine, the ligand for galectin-3."
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: MGAT5 is knocked out in a tumour. What happens to galectin-3 binding at the cell surface?",
+            "options": [
+              "It increases",
+              "It falls, because the β1,6-branch carrying its poly-LacNAc ligand is lost",
+              "It is unchanged",
+              "Galectin-3 starts binding DNA"
+            ],
+            "answer": 1,
+            "explanation": "MGAT5 adds the β1,6-GlcNAc branch extended with poly-N-acetyllactosamine, the ligand for galectin-3; without it, the galectin lattice is weakened.",
+            "cite": [
+              13,
+              14
+            ]
           }
         },
         {
@@ -100,37 +153,105 @@
             "kind": "flow",
             "title": "From altered glycans to metastasis",
             "nodes": [
-              { "id": "mgat5", "label": "MGAT5 up", "detail": "β1,6-GlcNAc branching enzyme, up-regulated in carcinomas.", "group": "process" },
-              { "id": "lac", "label": "Branched poly-LacNAc N-glycans", "detail": "Preferred ligand for galectin-3.", "group": "metabolite" },
-              { "id": "gal3", "label": "Galectin-3 lattice", "detail": "Cross-links glycans on EGF and TGF-β receptors, delaying endocytosis.", "group": "process" },
-              { "id": "sig", "label": "Sustained receptor signalling", "detail": "Promotes EMT, motility and metastasis.", "group": "outcome" },
-              { "id": "sle", "label": "sLeX / sLeA", "detail": "Sialylated, fucosylated glycans on cancer cells.", "group": "ligand" },
-              { "id": "esel", "label": "E-selectin on activated endothelium", "detail": "Binds sLeX/sLeA.", "group": "receptor" },
-              { "id": "adh", "label": "Adhesion to vessel wall", "detail": "A step towards leaving the circulation.", "group": "outcome" }
+              {
+                "id": "mgat5",
+                "label": "MGAT5 up",
+                "detail": "β1,6-GlcNAc branching enzyme, up-regulated in carcinomas.",
+                "group": "process"
+              },
+              {
+                "id": "lac",
+                "label": "Branched poly-LacNAc N-glycans",
+                "detail": "Preferred ligand for galectin-3.",
+                "group": "metabolite"
+              },
+              {
+                "id": "gal3",
+                "label": "Galectin-3 lattice",
+                "detail": "Cross-links glycans on EGF and TGF-β receptors, delaying endocytosis.",
+                "group": "process"
+              },
+              {
+                "id": "sig",
+                "label": "Sustained receptor signalling",
+                "detail": "Promotes EMT, motility and metastasis.",
+                "group": "outcome"
+              },
+              {
+                "id": "sle",
+                "label": "sLeX / sLeA",
+                "detail": "Sialylated, fucosylated glycans on cancer cells.",
+                "group": "ligand"
+              },
+              {
+                "id": "esel",
+                "label": "E-selectin on activated endothelium",
+                "detail": "Binds sLeX/sLeA.",
+                "group": "receptor"
+              },
+              {
+                "id": "adh",
+                "label": "Adhesion to vessel wall",
+                "detail": "A step towards leaving the circulation.",
+                "group": "outcome"
+              }
             ],
             "edges": [
-              { "from": "mgat5", "to": "lac", "label": "makes", "type": "converts" },
-              { "from": "lac", "to": "gal3", "label": "binds", "type": "activates" },
-              { "from": "gal3", "to": "sig", "label": "keeps receptors on surface", "type": "leads" },
-              { "from": "sle", "to": "esel", "label": "ligand for", "type": "activates" },
-              { "from": "esel", "to": "adh", "label": "mediates", "type": "leads" }
+              {
+                "from": "mgat5",
+                "to": "lac",
+                "label": "makes",
+                "type": "converts"
+              },
+              {
+                "from": "lac",
+                "to": "gal3",
+                "label": "binds",
+                "type": "activates"
+              },
+              {
+                "from": "gal3",
+                "to": "sig",
+                "label": "keeps receptors on surface",
+                "type": "leads"
+              },
+              {
+                "from": "sle",
+                "to": "esel",
+                "label": "ligand for",
+                "type": "activates"
+              },
+              {
+                "from": "esel",
+                "to": "adh",
+                "label": "mediates",
+                "type": "leads"
+              }
             ]
           },
-          "cite": [6, 7]
+          "cite": [
+            6,
+            7
+          ]
         },
         {
           "type": "keyfact",
           "md": "**sLeX and sLeA** on cancer cells are ligands for **E-selectin** on activated endothelium; **MGAT5** branching plus **galectin-3** forms a lattice that keeps growth-factor receptors at the cell surface.",
-          "cite": [7, 6]
+          "cite": [
+            7,
+            6
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "tf",
-            "q": "In Partridge et al. (2004), galectin-3 binding to MGAT5-modified N-glycans speeded up endocytic removal of EGF and TGF-β receptors.",
+            "q": "Galectin-3 binding to MGAT5-modified N-glycans speeds up endocytic removal of EGF and TGF-β receptors from the cell surface.",
             "answer": false,
             "explanation": "The opposite: galectin-3 cross-linking **delayed** their removal by constitutive endocytosis, increasing sensitivity to cytokines.",
-            "cite": [6]
+            "cite": [
+              6
+            ]
           }
         }
       ]
@@ -141,52 +262,97 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Some of the most used blood tests in oncology detect glycans or glycoproteins. **CA19-9** was defined by a monoclonal antibody raised against colorectal carcinoma cells. Magnani et al. (1982) showed its antigen is a ganglioside carrying a **sialylated lacto-N-fucopentaose II** – a sialylated derivative of the Lewis A (Lea) blood-group hapten, i.e. **sialyl-Lewis A**. It was found in many colon, gastric and pancreatic carcinomas but not in normal adult tissues tested.",
-          "cite": [8]
+          "md": "Some of the most used blood tests in oncology detect glycans or glycoproteins. **CA19-9** was defined by a monoclonal antibody raised against colorectal carcinoma cells. A 1982 study showed its antigen is a ganglioside carrying a **sialylated lacto-N-fucopentaose II** – a sialylated derivative of the Lewis A (Lea) blood-group hapten, i.e. **sialyl-Lewis A**. It was found in many colon, gastric and pancreatic carcinomas but not in normal adult tissues tested.",
+          "cite": [
+            8
+          ]
         },
         {
           "type": "text",
-          "md": "Ballehaninna and Chamberlain (2012) reviewed CA19-9 in pancreatic cancer. In symptomatic patients it has a sensitivity of **79–81%** and specificity of **82–90%**, but it is **not useful for screening** because its positive predictive value is only **0.5–0.9%**. False negatives occur in people with the **Lewis-negative phenotype (5–10%)**, who cannot make the antigen, and false positives rise with **obstructive jaundice**. Its main uses are prognosis and monitoring response.",
-          "cite": [9]
+          "md": "A 2012 study reviewed CA19-9 in pancreatic cancer. In symptomatic patients it has a sensitivity of **79–81%** and specificity of **82–90%**, but it is **not useful for screening** because its positive predictive value is only **0.5–0.9%**. False negatives occur in people with the **Lewis-negative phenotype (5–10%)**, who cannot make the antigen, and false positives rise with **obstructive jaundice**. Its main uses are prognosis and monitoring response.",
+          "cite": [
+            9
+          ]
         },
         {
           "type": "text",
-          "md": "**CA-125** was defined by the antibody OC 125. Bast et al. (1983) found serum CA-125 above 35 U/mL in 82% of patients with surgically confirmed ovarian carcinoma but in only 1% of healthy people, and rising or falling levels tracked disease course in 93% of instances. Yin and Lloyd (2001) cloned the antigen and showed it is a new, heavily glycosylated mucin, **MUC16**.",
-          "cite": [10, 11]
+          "md": "**CA-125** was defined by the antibody OC 125. A 1983 study found serum CA-125 above 35 U/mL in 82% of patients with surgically confirmed ovarian carcinoma but in only 1% of healthy people, and rising or falling levels tracked disease course in 93% of instances. A 2001 study cloned the antigen and showed it is a new, heavily glycosylated mucin, **MUC16**.",
+          "cite": [
+            10,
+            11
+          ]
         },
         {
           "type": "visual",
           "visual": {
             "kind": "compare",
             "title": "Two glycan-based tumour markers",
-            "columns": ["", "CA19-9", "CA-125"],
+            "columns": [
+              "",
+              "CA19-9",
+              "CA-125"
+            ],
             "rows": [
-              ["What it is", "Sialyl-Lewis A glycan (sialylated lacto-N-fucopentaose II)", "Epitope on the mucin MUC16"],
-              ["Main cancer", "Pancreatic (also other GI cancers)", "Epithelial ovarian cancer"],
-              ["Key use", "Prognosis and monitoring; not screening", "Monitoring treatment response"],
-              ["Key limitation", "Absent in Lewis-negative people (5–10%); raised in obstructive jaundice", "Raised in some non-malignant conditions (6% of patients with benign disease above 35 U/mL in Bast 1983)"]
+              [
+                "What it is",
+                "Sialyl-Lewis A glycan (sialylated lacto-N-fucopentaose II)",
+                "Epitope on the mucin MUC16"
+              ],
+              [
+                "Main cancer",
+                "Pancreatic (also other GI cancers)",
+                "Epithelial ovarian cancer"
+              ],
+              [
+                "Key use",
+                "Prognosis and monitoring; not screening",
+                "Monitoring treatment response"
+              ],
+              [
+                "Key limitation",
+                "Absent in Lewis-negative people (5–10%); raised in obstructive jaundice",
+                "Raised in some non-malignant conditions (6% of patients with benign disease above 35 U/mL in Bast 1983)"
+              ]
             ]
           },
-          "cite": [8, 9, 10, 11]
+          "cite": [
+            8,
+            9,
+            10,
+            11
+          ]
         },
         {
           "type": "pharma",
           "md": "Biomarkers like CA19-9 and CA-125 are used in trials to track response, but a low positive predictive value means a marker that is fine for **monitoring** can still fail as a **screening** test. Glycan changes also offer **targets**: Pinho and Reis highlight cancer glycans as specific targets for therapeutic intervention.",
-          "cite": [9, 1]
+          "cite": [
+            9,
+            1
+          ]
         },
         {
           "type": "keyfact",
           "md": "**CA19-9 = sialyl-Lewis A**; **CA-125 = MUC16**. Both are best for **monitoring**, not population screening.",
-          "cite": [8, 11, 9]
+          "cite": [
+            8,
+            11,
+            9
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "cloze",
             "q": "The CA-125 ovarian cancer antigen is carried by the mucin ___.",
-            "accept": ["MUC16", "MUC-16", "CA125/MUC16"],
-            "explanation": "Yin & Lloyd (2001) cloned CA125 and designated it the mucin MUC16.",
-            "cite": [11]
+            "accept": [
+              "MUC16",
+              "MUC-16",
+              "CA125/MUC16"
+            ],
+            "explanation": "A 2001 study cloned CA125 and designated it the mucin MUC16.",
+            "cite": [
+              11
+            ]
           }
         }
       ]
@@ -198,12 +364,18 @@
         {
           "type": "text",
           "md": "A key cancer change is **hypersialylation** – a general increase in sialic acid-capped glycans on the cell surface, caused by altered expression of **sialyltransferases** and **sialidases** (Pearce & Läubli, 2016). Sialic acids are read by **Siglecs** (sialic acid-binding immunoglobulin-like lectins), many of which are **inhibitory receptors** on immune cells. Normally sialic acids act as 'self-associated molecular patterns' that help prevent autoimmunity.",
-          "cite": [12, 14]
+          "cite": [
+            12,
+            14
+          ]
         },
         {
           "type": "text",
-          "md": "Tumours can exploit this. **Siglec-7 and Siglec-9** are inhibitory receptors on human **natural killer (NK) cells**, and their ligands were found on human cancers of different histological types (Jandus et al., 2014). Stanczak et al. (2018) found Siglec-9 up-regulated on **tumour-infiltrating T cells** in lung, colorectal and ovarian cancer, often together with PD-1; blocking the sialoglycan–Siglec pathway increased anticancer immunity in vitro and in mice.",
-          "cite": [13, 14]
+          "md": "Tumours can exploit this. **Siglec-7 and Siglec-9** are inhibitory receptors on human **natural killer (NK) cells**, and their ligands were found on human cancers of different histological types. A 2018 study found Siglec-9 up-regulated on **tumour-infiltrating T cells** in lung, colorectal and ovarian cancer, often together with PD-1; blocking the sialoglycan–Siglec pathway increased anticancer immunity in vitro and in mice.",
+          "cite": [
+            13,
+            14
+          ]
         },
         {
           "type": "visual",
@@ -211,36 +383,91 @@
             "kind": "flow",
             "title": "The sialic acid–Siglec 'glyco-immune checkpoint'",
             "nodes": [
-              { "id": "st", "label": "Sialyltransferases up", "detail": "Altered sialyltransferase/sialidase expression in cancer.", "group": "process" },
-              { "id": "sia", "label": "Hypersialylated tumour glycans", "detail": "Act as 'self' signals.", "group": "ligand" },
-              { "id": "siglec", "label": "Inhibitory Siglecs (e.g. Siglec-7, -9)", "detail": "On NK cells, myeloid cells and some tumour-infiltrating T cells.", "group": "receptor" },
-              { "id": "supp", "label": "Immune cell inhibition", "detail": "Reduced anti-tumour activity – a PD-1-like brake.", "group": "outcome" },
-              { "id": "sialidase", "label": "Antibody–sialidase conjugate", "detail": "αHER2–sialidase strips sialoglycans from tumour cells (preclinical, Gray et al. 2020).", "group": "drug" }
+              {
+                "id": "st",
+                "label": "Sialyltransferases up",
+                "detail": "Altered sialyltransferase/sialidase expression in cancer.",
+                "group": "process"
+              },
+              {
+                "id": "sia",
+                "label": "Hypersialylated tumour glycans",
+                "detail": "Act as 'self' signals.",
+                "group": "ligand"
+              },
+              {
+                "id": "siglec",
+                "label": "Inhibitory Siglecs (e.g. Siglec-7, -9)",
+                "detail": "On NK cells, myeloid cells and some tumour-infiltrating T cells.",
+                "group": "receptor"
+              },
+              {
+                "id": "supp",
+                "label": "Immune cell inhibition",
+                "detail": "Reduced anti-tumour activity – a PD-1-like brake.",
+                "group": "outcome"
+              },
+              {
+                "id": "sialidase",
+                "label": "Antibody–sialidase conjugate",
+                "detail": "αHER2–sialidase strips sialoglycans from tumour cells (preclinical, Gray et al. 2020).",
+                "group": "drug"
+              }
             ],
             "edges": [
-              { "from": "st", "to": "sia", "label": "produce", "type": "converts" },
-              { "from": "sia", "to": "siglec", "label": "engage", "type": "activates" },
-              { "from": "siglec", "to": "supp", "label": "signal", "type": "leads" },
-              { "from": "sialidase", "to": "sia", "label": "removes", "type": "inhibits" }
+              {
+                "from": "st",
+                "to": "sia",
+                "label": "produce",
+                "type": "converts"
+              },
+              {
+                "from": "sia",
+                "to": "siglec",
+                "label": "engage",
+                "type": "activates"
+              },
+              {
+                "from": "siglec",
+                "to": "supp",
+                "label": "signal",
+                "type": "leads"
+              },
+              {
+                "from": "sialidase",
+                "to": "sia",
+                "label": "removes",
+                "type": "inhibits"
+              }
             ]
           },
-          "cite": [12, 13, 14, 15]
+          "cite": [
+            12,
+            13,
+            14,
+            15
+          ]
         },
         {
           "type": "pharma",
-          "md": "Sialoglycans are not 'druggable' in the usual sense, so Gray et al. (2020) built an **antibody–sialidase conjugate**: an anti-HER2 antibody fused to an enzyme that removes sialic acids from breast cancer cells. In mouse breast cancer models it increased immune cell infiltration and prolonged survival, an effect that depended on the Siglec-E checkpoint receptor on tumour-infiltrating myeloid cells. This was preclinical work at publication (2020).",
-          "cite": [15]
+          "md": "Sialoglycans are not 'druggable' in the usual sense, so a 2020 study built an **antibody–sialidase conjugate**: an anti-HER2 antibody fused to an enzyme that removes sialic acids from breast cancer cells. In mouse breast cancer models it increased immune cell infiltration and prolonged survival, an effect that depended on the Siglec-E checkpoint receptor on tumour-infiltrating myeloid cells. This was preclinical work at publication (2020).",
+          "cite": [
+            15
+          ]
         },
         {
           "type": "keyfact",
           "md": "Cancer **hypersialylation** engages inhibitory **Siglec** receptors on immune cells, acting as a targetable **glyco-immune checkpoint** alongside PD-1 and CTLA-4.",
-          "cite": [12, 15]
+          "cite": [
+            12,
+            15
+          ]
         },
         {
           "type": "check",
           "question": {
             "type": "mcq",
-            "q": "Why did Gray et al. (2020) attach a sialidase to an anti-HER2 antibody?",
+            "q": "Why would you attach a sialidase enzyme to an anti-HER2 antibody?",
             "options": [
               "To deliver a cytotoxic payload to the nucleus",
               "To selectively strip sialoglycans from HER2-positive tumour cells and relieve Siglec-mediated immune suppression",
@@ -249,7 +476,9 @@
             ],
             "answer": 1,
             "explanation": "The conjugate removed sialoglycans from breast cancer cells; its benefit in mice depended on the Siglec-E checkpoint receptor.",
-            "cite": [15]
+            "cite": [
+              15
+            ]
           }
         }
       ]
@@ -260,14 +489,34 @@
       "type": "match",
       "q": "Match each glycan or protein to its role in cancer.",
       "pairs": [
-        ["Tn antigen", "GalNAcα1-Ser/Thr: a truncated O-glycan"],
-        ["Cosmc", "Chaperone required for active T-synthase"],
-        ["sLeX / sLeA", "Ligands for E-selectin on endothelium"],
-        ["MGAT5", "Adds β1,6-GlcNAc branches to N-glycans"],
-        ["Siglec-9", "Inhibitory sialic acid receptor on immune cells"]
+        [
+          "Tn antigen",
+          "GalNAcα1-Ser/Thr: a truncated O-glycan"
+        ],
+        [
+          "Cosmc",
+          "Chaperone required for active T-synthase"
+        ],
+        [
+          "sLeX / sLeA",
+          "Ligands for E-selectin on endothelium"
+        ],
+        [
+          "MGAT5",
+          "Adds β1,6-GlcNAc branches to N-glycans"
+        ],
+        [
+          "Siglec-9",
+          "Inhibitory sialic acid receptor on immune cells"
+        ]
       ],
       "explanation": "Ju & Cummings 2002; Takada 1993; Partridge 2004; Stanczak 2018.",
-      "cite": [2, 7, 6, 14]
+      "cite": [
+        2,
+        7,
+        6,
+        14
+      ]
     },
     {
       "type": "mcq",
@@ -280,7 +529,10 @@
       ],
       "answer": 2,
       "explanation": "Magnani 1982 identified the antigen as sialylated lacto-N-fucopentaose II (sialyl-Lea). Ballehaninna & Chamberlain 2012: false negatives in Lewis-negative phenotype (5–10%); not useful for screening (PPV 0.5–0.9%); false positives with obstructive jaundice.",
-      "cite": [8, 9]
+      "cite": [
+        8,
+        9
+      ]
     },
     {
       "type": "order",
@@ -291,15 +543,20 @@
         "O-glycans stop at GalNAcα1-Ser/Thr",
         "Tn and sialyl-Tn antigens appear on the cell surface"
       ],
-      "explanation": "Cosmc is required for T-synthase activity; without it T-synthase is targeted to proteasomes and Tn/STn are expressed (Ju & Cummings 2002; Ju et al. 2008).",
-      "cite": [2, 3]
+      "explanation": "Cosmc is required for T-synthase activity; without it T-synthase is targeted to proteasomes and Tn/STn are expressed.",
+      "cite": [
+        2,
+        3
+      ]
     },
     {
       "type": "tf",
       "q": "Mgat5-deficient mice developed considerably less mammary tumour growth and metastasis driven by polyomavirus middle T than littermates expressing Mgat5.",
       "answer": true,
-      "explanation": "Granovsky et al. (2000) reported exactly this; Mgat5 glycans amplified PI3K–PKB signalling.",
-      "cite": [5]
+      "explanation": "A 2000 study reported exactly this; Mgat5 glycans amplified PI3K–PKB signalling.",
+      "cite": [
+        5
+      ]
     },
     {
       "type": "multi",
@@ -310,13 +567,21 @@
         "Hypersialylation",
         "Complete loss of all cell-surface glycans"
       ],
-      "answers": [0, 1, 2],
+      "answers": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Ju 2008 (Tn/STn), Dennis 1987 (β1,6-branching and sialylation), Pearce & Läubli 2016 (hypersialylation). Cancer cells alter, rather than lose, their glycans.",
-      "cite": [3, 4, 12]
+      "cite": [
+        3,
+        4,
+        12
+      ]
     },
     {
       "type": "mcq",
-      "q": "Takada et al. (1993) found that colon and pancreatic cancer cell lines adhered to activated endothelium mainly via…",
+      "q": "Colon and pancreatic cancer cells stick to activated blood-vessel lining, an early step in leaving the bloodstream, mainly through which glycan–lectin pair?",
       "options": [
         "sialyl-Lewis A binding E-selectin",
         "Tn antigen binding galectin-3",
@@ -325,29 +590,51 @@
       ],
       "answer": 0,
       "explanation": "Adhesion of six cell lines, mostly of colon and pancreas origin, depended almost exclusively on sialyl Lea; lung and liver lines also used sialyl Lex.",
-      "cite": [7]
+      "cite": [
+        7
+      ]
     },
     {
       "type": "cloze",
       "q": "Galectin-3 cross-links MGAT5-modified N-glycans on growth-factor receptors, forming a surface ___ that delays endocytosis.",
-      "accept": ["lattice", "galectin lattice"],
+      "accept": [
+        "lattice",
+        "galectin lattice"
+      ],
       "explanation": "Partridge et al. 2004 – the galectin lattice balances receptor surface retention against loss by endocytosis.",
-      "cite": [6]
-    },
-    {
-      "type": "tf",
-      "q": "In Bast et al. (1983), serum CA-125 above 35 U/mL was found in about 82% of patients with surgically demonstrated ovarian carcinoma.",
-      "answer": true,
-      "explanation": "83 of 101 patients (82%) had elevated levels, versus 1% of 888 healthy people.",
-      "cite": [10]
+      "cite": [
+        6
+      ]
     },
     {
       "type": "mcq",
-      "q": "Stanczak et al. (2018) found Siglec-9 on tumour-infiltrating T cells often co-expressed with which other inhibitory receptor?",
-      "options": ["CD28", "PD-1", "E-selectin", "MGAT5"],
+      "q": "Serum CA-125 was raised in 82% of patients with surgically confirmed ovarian carcinoma but in about 1% of healthy people, and its levels rose and fell with the disease. What is its best use?",
+      "answer": 0,
+      "explanation": "In the original study, 83 of 101 patients (82%) had raised levels versus 1% of 888 healthy people. The assay was developed to monitor the course of epithelial ovarian cancer.",
+      "cite": [
+        10
+      ],
+      "options": [
+        "Monitoring the course of disease in a patient known to have ovarian cancer",
+        "Ruling out all cancers in the general population",
+        "Choosing a kinase inhibitor",
+        "Measuring tumour mutational burden"
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Tumour-infiltrating T cells that express the glycan-binding inhibitory receptor Siglec-9 often co-express which other inhibitory receptor, suggesting a combination strategy?",
+      "options": [
+        "CD28",
+        "PD-1",
+        "E-selectin",
+        "MGAT5"
+      ],
       "answer": 1,
       "explanation": "Siglec-9-expressing T cells co-expressed several inhibitory receptors, including PD-1.",
-      "cite": [14]
+      "cite": [
+        14
+      ]
     },
     {
       "type": "mcq",
@@ -360,35 +647,201 @@
       ],
       "answer": 1,
       "explanation": "Gray et al. 2020: αHER2–sialidase conjugate enhanced immune infiltration and prolonged survival, dependent on Siglec-E.",
-      "cite": [15]
+      "cite": [
+        15
+      ]
     }
   ],
   "flashcards": [
-    { "front": "Tn antigen", "back": "GalNAcα1-Ser/Thr – the truncated first sugar of a mucin-type O-glycan.", "cite": [2] },
-    { "front": "COSMC", "back": "X-linked (Xq23) chaperone required for active T-synthase; somatic mutations cause Tn/sialyl-Tn in cancers.", "cite": [2, 3] },
-    { "front": "MGAT5", "back": "β1,6-GlcNAc-transferase V; makes branched N-glycans linked to metastasis; ligand scaffold for galectin-3.", "cite": [4, 6] },
-    { "front": "Galectin lattice", "back": "Galectin-3 cross-links branched N-glycans on EGF/TGF-β receptors, delaying endocytosis and sustaining signalling.", "cite": [6] },
-    { "front": "sLeX / sLeA", "back": "Sialylated, fucosylated glycans; ligands for E-selectin on activated endothelium.", "cite": [7] },
-    { "front": "CA19-9", "back": "Sialyl-Lewis A antigen; pancreatic cancer marker for prognosis/monitoring, not screening; absent in Lewis-negative people.", "cite": [8, 9] },
-    { "front": "CA-125", "back": "Epitope on the mucin MUC16; used to monitor epithelial ovarian cancer.", "cite": [10, 11] },
-    { "front": "Hypersialylation", "back": "General up-regulation of sialylated glycans on cancer cells via altered sialyltransferase/sialidase expression.", "cite": [12] },
-    { "front": "Siglecs", "back": "Sialic acid-binding Ig-like lectins; many are inhibitory immune receptors (e.g. Siglec-7/-9) exploited by tumours.", "cite": [13, 14] }
+    {
+      "front": "Tn antigen",
+      "back": "GalNAcα1-Ser/Thr – the truncated first sugar of a mucin-type O-glycan.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "COSMC",
+      "back": "X-linked (Xq23) chaperone required for active T-synthase; somatic mutations cause Tn/sialyl-Tn in cancers.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "front": "MGAT5",
+      "back": "β1,6-GlcNAc-transferase V; makes branched N-glycans linked to metastasis; ligand scaffold for galectin-3.",
+      "cite": [
+        4,
+        6
+      ]
+    },
+    {
+      "front": "Galectin lattice",
+      "back": "Galectin-3 cross-links branched N-glycans on EGF/TGF-β receptors, delaying endocytosis and sustaining signalling.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "sLeX / sLeA",
+      "back": "Sialylated, fucosylated glycans; ligands for E-selectin on activated endothelium.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "CA19-9",
+      "back": "Sialyl-Lewis A antigen; pancreatic cancer marker for prognosis/monitoring, not screening; absent in Lewis-negative people.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "front": "CA-125",
+      "back": "Epitope on the mucin MUC16; used to monitor epithelial ovarian cancer.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "front": "Hypersialylation",
+      "back": "General up-regulation of sialylated glycans on cancer cells via altered sialyltransferase/sialidase expression.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "front": "Siglecs",
+      "back": "Sialic acid-binding Ig-like lectins; many are inhibitory immune receptors (e.g. Siglec-7/-9) exploited by tumours.",
+      "cite": [
+        13,
+        14
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Pinho SS, Reis CA. (2015). Glycosylation in cancer: mechanisms and clinical implications. Nat Rev Cancer 15(9):540-555.", "url": "https://doi.org/10.1038/nrc3982", "doi": "10.1038/nrc3982", "pmid": "26289314", "type": "review" },
-    { "id": 2, "citation": "Ju T, Cummings RD. (2002). A unique molecular chaperone Cosmc required for activity of the mammalian core 1 beta 3-galactosyltransferase. PNAS 99(26):16613-16618.", "url": "https://doi.org/10.1073/pnas.262438199", "doi": "10.1073/pnas.262438199", "pmid": "12464682", "type": "primary" },
-    { "id": 3, "citation": "Ju T, et al. (2008). Human tumor antigens Tn and sialyl Tn arise from mutations in Cosmc. Cancer Res 68(6):1636-1646.", "url": "https://doi.org/10.1158/0008-5472.CAN-07-2345", "doi": "10.1158/0008-5472.CAN-07-2345", "pmid": "18339842", "type": "primary" },
-    { "id": 4, "citation": "Dennis JW, Laferté S, Waghorne C, Breitman ML, Kerbel RS. (1987). Beta 1-6 branching of Asn-linked oligosaccharides is directly associated with metastasis. Science 236(4801):582-585.", "url": "https://doi.org/10.1126/science.2953071", "doi": "10.1126/science.2953071", "pmid": "2953071", "type": "primary" },
-    { "id": 5, "citation": "Granovsky M, et al. (2000). Suppression of tumor growth and metastasis in Mgat5-deficient mice. Nat Med 6(3):306-312.", "url": "https://doi.org/10.1038/73163", "doi": "10.1038/73163", "pmid": "10700233", "type": "primary" },
-    { "id": 6, "citation": "Partridge EA, et al. (2004). Regulation of cytokine receptors by Golgi N-glycan processing and endocytosis. Science 306(5693):120-124.", "url": "https://doi.org/10.1126/science.1102109", "doi": "10.1126/science.1102109", "pmid": "15459394", "type": "primary" },
-    { "id": 7, "citation": "Takada A, et al. (1993). Contribution of carbohydrate antigens sialyl Lewis A and sialyl Lewis X to adhesion of human cancer cells to vascular endothelium. Cancer Res 53(2):354-361.", "url": "https://pubmed.ncbi.nlm.nih.gov/7678075/", "doi": null, "pmid": "7678075", "type": "primary" },
-    { "id": 8, "citation": "Magnani JL, et al. (1982). A monoclonal antibody-defined antigen associated with gastrointestinal cancer is a ganglioside containing sialylated lacto-N-fucopentaose II. J Biol Chem 257(23):14365-14369.", "url": "https://pubmed.ncbi.nlm.nih.gov/7142214/", "doi": null, "pmid": "7142214", "type": "primary" },
-    { "id": 9, "citation": "Ballehaninna UK, Chamberlain RS. (2012). The clinical utility of serum CA 19-9 in the diagnosis, prognosis and management of pancreatic adenocarcinoma: an evidence based appraisal. J Gastrointest Oncol 3(2):105-119.", "url": "https://doi.org/10.3978/j.issn.2078-6891.2011.021", "doi": "10.3978/j.issn.2078-6891.2011.021", "pmid": "22811878", "type": "review" },
-    { "id": 10, "citation": "Bast RC Jr, et al. (1983). A radioimmunoassay using a monoclonal antibody to monitor the course of epithelial ovarian cancer. N Engl J Med 309(15):883-887.", "url": "https://doi.org/10.1056/NEJM198310133091503", "doi": "10.1056/NEJM198310133091503", "pmid": "6310399", "type": "primary" },
-    { "id": 11, "citation": "Yin BW, Lloyd KO. (2001). Molecular cloning of the CA125 ovarian cancer antigen: identification as a new mucin, MUC16. J Biol Chem 276(29):27371-27375.", "url": "https://doi.org/10.1074/jbc.M103554200", "doi": "10.1074/jbc.M103554200", "pmid": "11369781", "type": "primary" },
-    { "id": 12, "citation": "Pearce OMT, Läubli H. (2016). Sialic acids in cancer biology and immunity. Glycobiology 26(2):111-128.", "url": "https://doi.org/10.1093/glycob/cwv097", "doi": "10.1093/glycob/cwv097", "pmid": "26518624", "type": "review" },
-    { "id": 13, "citation": "Jandus C, et al. (2014). Interactions between Siglec-7/9 receptors and ligands influence NK cell-dependent tumor immunosurveillance. J Clin Invest 124(4):1810-1820.", "url": "https://doi.org/10.1172/JCI65899", "doi": "10.1172/JCI65899", "pmid": "24569453", "type": "primary" },
-    { "id": 14, "citation": "Stanczak MA, et al. (2018). Self-associated molecular patterns mediate cancer immune evasion by engaging Siglecs on T cells. J Clin Invest 128(11):4912-4923.", "url": "https://doi.org/10.1172/JCI120612", "doi": "10.1172/JCI120612", "pmid": "30130255", "type": "primary" },
-    { "id": 15, "citation": "Gray MA, et al. (2020). Targeted glycan degradation potentiates the anticancer immune response in vivo. Nat Chem Biol 16(12):1376-1384.", "url": "https://doi.org/10.1038/s41589-020-0622-x", "doi": "10.1038/s41589-020-0622-x", "pmid": "32807964", "type": "primary" }
+    {
+      "id": 1,
+      "citation": "Pinho SS, Reis CA. (2015). Glycosylation in cancer: mechanisms and clinical implications. Nat Rev Cancer 15(9):540-555.",
+      "url": "https://doi.org/10.1038/nrc3982",
+      "doi": "10.1038/nrc3982",
+      "pmid": "26289314",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Ju T, Cummings RD. (2002). A unique molecular chaperone Cosmc required for activity of the mammalian core 1 beta 3-galactosyltransferase. PNAS 99(26):16613-16618.",
+      "url": "https://doi.org/10.1073/pnas.262438199",
+      "doi": "10.1073/pnas.262438199",
+      "pmid": "12464682",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Ju T, et al. (2008). Human tumor antigens Tn and sialyl Tn arise from mutations in Cosmc. Cancer Res 68(6):1636-1646.",
+      "url": "https://doi.org/10.1158/0008-5472.CAN-07-2345",
+      "doi": "10.1158/0008-5472.CAN-07-2345",
+      "pmid": "18339842",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Dennis JW, Laferté S, Waghorne C, Breitman ML, Kerbel RS. (1987). Beta 1-6 branching of Asn-linked oligosaccharides is directly associated with metastasis. Science 236(4801):582-585.",
+      "url": "https://doi.org/10.1126/science.2953071",
+      "doi": "10.1126/science.2953071",
+      "pmid": "2953071",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "Granovsky M, et al. (2000). Suppression of tumor growth and metastasis in Mgat5-deficient mice. Nat Med 6(3):306-312.",
+      "url": "https://doi.org/10.1038/73163",
+      "doi": "10.1038/73163",
+      "pmid": "10700233",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Partridge EA, et al. (2004). Regulation of cytokine receptors by Golgi N-glycan processing and endocytosis. Science 306(5693):120-124.",
+      "url": "https://doi.org/10.1126/science.1102109",
+      "doi": "10.1126/science.1102109",
+      "pmid": "15459394",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Takada A, et al. (1993). Contribution of carbohydrate antigens sialyl Lewis A and sialyl Lewis X to adhesion of human cancer cells to vascular endothelium. Cancer Res 53(2):354-361.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7678075/",
+      "doi": null,
+      "pmid": "7678075",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Magnani JL, et al. (1982). A monoclonal antibody-defined antigen associated with gastrointestinal cancer is a ganglioside containing sialylated lacto-N-fucopentaose II. J Biol Chem 257(23):14365-14369.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7142214/",
+      "doi": null,
+      "pmid": "7142214",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Ballehaninna UK, Chamberlain RS. (2012). The clinical utility of serum CA 19-9 in the diagnosis, prognosis and management of pancreatic adenocarcinoma: an evidence based appraisal. J Gastrointest Oncol 3(2):105-119.",
+      "url": "https://doi.org/10.3978/j.issn.2078-6891.2011.021",
+      "doi": "10.3978/j.issn.2078-6891.2011.021",
+      "pmid": "22811878",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Bast RC Jr, et al. (1983). A radioimmunoassay using a monoclonal antibody to monitor the course of epithelial ovarian cancer. N Engl J Med 309(15):883-887.",
+      "url": "https://doi.org/10.1056/NEJM198310133091503",
+      "doi": "10.1056/NEJM198310133091503",
+      "pmid": "6310399",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Yin BW, Lloyd KO. (2001). Molecular cloning of the CA125 ovarian cancer antigen: identification as a new mucin, MUC16. J Biol Chem 276(29):27371-27375.",
+      "url": "https://doi.org/10.1074/jbc.M103554200",
+      "doi": "10.1074/jbc.M103554200",
+      "pmid": "11369781",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Pearce OMT, Läubli H. (2016). Sialic acids in cancer biology and immunity. Glycobiology 26(2):111-128.",
+      "url": "https://doi.org/10.1093/glycob/cwv097",
+      "doi": "10.1093/glycob/cwv097",
+      "pmid": "26518624",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Jandus C, et al. (2014). Interactions between Siglec-7/9 receptors and ligands influence NK cell-dependent tumor immunosurveillance. J Clin Invest 124(4):1810-1820.",
+      "url": "https://doi.org/10.1172/JCI65899",
+      "doi": "10.1172/JCI65899",
+      "pmid": "24569453",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Stanczak MA, et al. (2018). Self-associated molecular patterns mediate cancer immune evasion by engaging Siglecs on T cells. J Clin Invest 128(11):4912-4923.",
+      "url": "https://doi.org/10.1172/JCI120612",
+      "doi": "10.1172/JCI120612",
+      "pmid": "30130255",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Gray MA, et al. (2020). Targeted glycan degradation potentiates the anticancer immune response in vivo. Nat Chem Biol 16(12):1376-1384.",
+      "url": "https://doi.org/10.1038/s41589-020-0622-x",
+      "doi": "10.1038/s41589-020-0622-x",
+      "pmid": "32807964",
+      "type": "primary"
+    }
   ]
 }
