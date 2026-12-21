@@ -1,798 +1,798 @@
 {
- "id": "s1-cell-signalling",
- "title": "Cell signalling and receptors",
- "summary": "How cells send and receive chemical messages: the main signal types, the four big receptor families, second messengers, kinases and molecular switches, and how signals are amplified and switched off.",
- "objectives": [
-  "Distinguish endocrine, paracrine, autocrine and juxtacrine signalling",
-  "Describe how GPCRs, receptor tyrosine kinases, cytokine receptors and nuclear receptors are activated",
-  "Explain how second messengers, kinases, phosphatases and small GTPases relay signals",
-  "Explain signal amplification and termination, and why broken off-switches matter in cancer"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "How cells talk: signal types and receptors",
-   "blocks": [
+  "id": "s1-cell-signalling",
+  "title": "Cell signalling and receptors",
+  "summary": "How cells send and receive chemical messages: the main signal types, the four big receptor families, second messengers, kinases and molecular switches, and how signals are amplified and switched off.",
+  "objectives": [
+    "Distinguish endocrine, paracrine, autocrine and juxtacrine signalling",
+    "Describe how GPCRs, receptor tyrosine kinases, cytokine receptors and nuclear receptors are activated",
+    "Explain how second messengers, kinases, phosphatases and small GTPases relay signals",
+    "Explain signal amplification and termination, and why broken off-switches matter in cancer"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "Cells constantly send and receive chemical messages. A signalling molecule (the **ligand**) binds a **receptor** on or in the target cell, which converts the message into a change inside the cell. In **paracrine** signalling, ligands diffuse locally to nearby cells and are quickly degraded, so responses are fast and brief. In **endocrine** signalling, **hormones** travel through the bloodstream to distant targets; responses are slower but last longer.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "type": "text",
-     "md": "In **autocrine** signalling a cell responds to a ligand it released itself (it can also affect nearby cells of the same type). Some signals pass directly between touching cells: small molecules and ions such as Ca²⁺ move through **gap junctions**. Contact-dependent (**juxtacrine**) signalling also uses membrane-bound ligands: the Notch receptor, for example, is activated by a ligand presented on a *neighbouring* cell, making it a short-range communication system.",
-     "cite": [
-      1,
-      11
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Where the receptor sits depends on the ligand. **Small hydrophobic** ligands such as steroid hormones (e.g. estradiol, testosterone) cross the plasma membrane and bind **intracellular receptors**; the ligand–receptor complex moves into the nucleus and changes transcription. These **nuclear receptors** are ligand-activated transcription factors that also respond to lipophilic vitamins, sterols and bile acids. **Water-soluble** ligands (peptides, proteins, many small polar molecules) cannot cross the membrane and instead bind **cell-surface receptors**.",
-     "cite": [
-      1,
-      10
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Four ways to send a signal",
-      "columns": [
-       "",
-       "Distance",
-       "Example / feature"
-      ],
-      "rows": [
-       [
-        "Endocrine",
-        "Long (via blood)",
-        "Hormones; slower, longer-lasting responses"
-       ],
-       [
-        "Paracrine",
-        "Short (local diffusion)",
-        "Quick, brief responses; ligand degraded fast"
-       ],
-       [
-        "Autocrine",
-        "Self / same-type neighbours",
-        "Cell responds to its own ligand"
-       ],
-       [
-        "Juxtacrine / direct",
-        "Touching cells",
-        "Notch ligand on neighbour; ions through gap junctions"
-       ]
+      "id": "l1",
+      "title": "How cells talk: signal types and receptors",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Cells constantly send and receive chemical messages. A signalling molecule (the **ligand**) binds a **receptor** on or in the target cell, which converts the message into a change inside the cell. In **paracrine** signalling, ligands diffuse locally to nearby cells and are quickly degraded, so responses are fast and brief. In **endocrine** signalling, **hormones** travel through the bloodstream to distant targets; responses are slower but last longer.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In **autocrine** signalling a cell responds to a ligand it released itself (it can also affect nearby cells of the same type). Some signals pass directly between touching cells: small molecules and ions such as Ca²⁺ move through **gap junctions**. Contact-dependent (**juxtacrine**) signalling also uses membrane-bound ligands: the Notch receptor, for example, is activated by a ligand presented on a *neighbouring* cell, making it a short-range communication system.",
+          "cite": [
+            1,
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Where the receptor sits depends on the ligand. **Small hydrophobic** ligands such as steroid hormones (e.g. estradiol, testosterone) cross the plasma membrane and bind **intracellular receptors**; the ligand–receptor complex moves into the nucleus and changes transcription. These **nuclear receptors** are ligand-activated transcription factors that also respond to lipophilic vitamins, sterols and bile acids. **Water-soluble** ligands (peptides, proteins, many small polar molecules) cannot cross the membrane and instead bind **cell-surface receptors**.",
+          "cite": [
+            1,
+            10
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Four ways to send a signal",
+            "columns": [
+              "",
+              "Distance",
+              "Example / feature"
+            ],
+            "rows": [
+              [
+                "Endocrine",
+                "Long (via blood)",
+                "Hormones; slower, longer-lasting responses"
+              ],
+              [
+                "Paracrine",
+                "Short (local diffusion)",
+                "Quick, brief responses; ligand degraded fast"
+              ],
+              [
+                "Autocrine",
+                "Self / same-type neighbours",
+                "Cell responds to its own ligand"
+              ],
+              [
+                "Juxtacrine / direct",
+                "Touching cells",
+                "Notch ligand on neighbour; ions through gap junctions"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            11
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Hydrophobic ligands (steroids) → **intracellular/nuclear receptors** that act as transcription factors. Hydrophilic ligands → **cell-surface receptors**.",
+          "cite": [
+            1,
+            10
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** nuclear receptors are targets for many drugs. Some ligands act as agonists, some as antagonists, and a special class (**selective modulators**) behaves as an agonist in some tissues and an antagonist in others.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A peptide hormone is secreted by an endocrine gland and acts on liver cells. Where is its receptor most likely to be?",
+            "options": [
+              "On the liver-cell surface",
+              "In the liver-cell nucleus",
+              "Inside the mitochondria",
+              "In the endoplasmic reticulum lumen"
+            ],
+            "answer": 0,
+            "explanation": "Peptides are water-soluble and generally cannot cross the plasma membrane, so they bind the extracellular domain of cell-surface receptors. Hydrophobic steroids are the ones that use intracellular receptors.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
-     },
-     "cite": [
-      1,
-      11
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "Hydrophobic ligands (steroids) → **intracellular/nuclear receptors** that act as transcription factors. Hydrophilic ligands → **cell-surface receptors**.",
-     "cite": [
-      1,
-      10
-     ]
+      "id": "l2",
+      "title": "Four receptor families",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Cell-surface receptors have three parts: an extracellular ligand-binding domain, a transmembrane domain and an intracellular domain. They fall into three broad classes. **Ion channel-linked receptors** open a pore for specific ions when ligand binds. **G-protein-coupled receptors (GPCRs)** all have **seven transmembrane domains**; ligand binding activates a G protein, which then acts on an ion channel or enzyme. **Enzyme-linked receptors** have an enzyme activity in (or associated with) their intracellular domain.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "How a GPCR switches on its G protein: the heterotrimeric G protein has α, β and γ subunits. An activated receptor makes the α subunit swap **GDP for GTP**; the α subunit then separates from the βγ pair and both can act on targets. When α hydrolyses GTP back to GDP, the signal ends. Cholera toxin modifies a G protein so it stays active, which keeps a chloride channel open and causes massive fluid loss.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Receptor tyrosine kinases (RTKs)** are the main enzyme-linked receptors for growth factors. Humans have **58 RTKs in 20 subfamilies**. Ligand binding brings two receptors together (dimerisation), and each kinase domain phosphorylates tyrosines on its partner (**trans-phosphorylation**). Some phosphotyrosines switch the kinase fully on; others become docking sites for signalling proteins carrying **SH2** or **PTB** domains, which bind phosphotyrosine.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Many **cytokine receptors** have no kinase of their own. Instead they carry associated **Janus kinases (JAKs)**. Cytokine binding brings JAKs together so they activate each other and phosphorylate **STAT** proteins; phosphorylated STATs dimerise, enter the nucleus and bind DNA. Mammals use just **4 JAKs** (JAK1, JAK2, JAK3, TYK2) and **7 STATs** for more than 50 cytokines and growth factors.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "rtk-cascade",
+            "caption": "A receptor tyrosine kinase dimerises, trans-phosphorylates and recruits adaptor proteins that switch on RAS and the kinase cascade beneath it."
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "GPCRs: **7 transmembrane helices** + heterotrimeric G protein (GDP→GTP). RTKs: **dimerise and trans-phosphorylate tyrosines**, creating SH2 docking sites. Cytokine receptors: borrow **JAKs** to activate **STATs**.",
+          "cite": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** about **475 FDA-approved drugs (~34% of all)** act on 108 different GPCRs, making GPCRs the most intensively studied drug-target family. RTKs are classic cancer targets: lapatinib blocks autophosphorylation of HER2, an RTK that is permanently activated in about 30% of human breast cancers. **Ruxolitinib** (a JAK1/JAK2 inhibitor for polycythaemia vera and myelofibrosis) was the first FDA-approved JAK inhibitor.",
+          "cite": [
+            4,
+            1,
+            9
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each receptor class to its defining feature.",
+            "pairs": [
+              [
+                "GPCR",
+                "Seven transmembrane domains; activates a heterotrimeric G protein"
+              ],
+              [
+                "Receptor tyrosine kinase",
+                "Dimerises and phosphorylates tyrosines on its partner"
+              ],
+              [
+                "Cytokine receptor",
+                "Uses associated JAKs to phosphorylate STATs"
+              ],
+              [
+                "Nuclear receptor",
+                "Ligand-activated transcription factor for steroids"
+              ]
+            ],
+            "explanation": "Each class converts ligand binding into a different first intracellular event: G-protein activation, tyrosine trans-phosphorylation, JAK activation, or direct gene regulation.",
+            "cite": [
+              1,
+              5,
+              9,
+              10
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** nuclear receptors are targets for many drugs. Some ligands act as agonists, some as antagonists, and a special class (**selective modulators**) behaves as an agonist in some tissues and an antagonist in others.",
-     "cite": [
-      10
-     ]
+      "id": "l3",
+      "title": "Relays inside the cell: second messengers, kinases and switches",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Once a receptor is activated, the message is passed down a chain of proteins called a **signalling pathway** or cascade. Many steps use **phosphorylation**: a **kinase** transfers a phosphate group, usually onto a serine, threonine or tyrosine residue, which can switch an enzyme on or create a binding site. A **phosphatase** removes the phosphate and reverses the effect. The human genome encodes **518 protein kinase genes** (the 'kinome'), and 244 of them map to disease loci or cancer amplicons.",
+          "cite": [
+            2,
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Second messengers** are small molecules that spread the signal inside the cell. **cAMP** is made from ATP by **adenylyl cyclase** and activates **protein kinase A (PKA)**; **phosphodiesterase** degrades cAMP to AMP to end the signal. **Phospholipase C** cleaves the membrane lipid PIP₂ into **DAG**, which stays in the membrane and activates **protein kinase C (PKC)**, and **IP₃**, which opens Ca²⁺ channels in the endoplasmic reticulum. **Ca²⁺** itself then acts as a messenger, triggering, for example, insulin release or muscle contraction.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Two classic second-messenger routes",
+            "nodes": [
+              {
+                "id": "gpcr",
+                "label": "Activated GPCR",
+                "group": "receptor",
+                "detail": "Ligand-bound receptor activates a G protein."
+              },
+              {
+                "id": "ac",
+                "label": "Adenylyl cyclase",
+                "group": "process",
+                "detail": "Makes cAMP from ATP."
+              },
+              {
+                "id": "camp",
+                "label": "cAMP",
+                "group": "metabolite",
+                "detail": "Second messenger; degraded to AMP by phosphodiesterase."
+              },
+              {
+                "id": "pka",
+                "label": "PKA",
+                "group": "kinase",
+                "detail": "cAMP-dependent kinase; phosphorylates Ser/Thr residues."
+              },
+              {
+                "id": "plc",
+                "label": "Phospholipase C",
+                "group": "process",
+                "detail": "Cleaves PIP2 into DAG and IP3."
+              },
+              {
+                "id": "dag",
+                "label": "DAG",
+                "group": "metabolite",
+                "detail": "Stays in the membrane; activates PKC."
+              },
+              {
+                "id": "ip3",
+                "label": "IP3",
+                "group": "metabolite",
+                "detail": "Diffuses to ER Ca2+ channels."
+              },
+              {
+                "id": "ca",
+                "label": "Ca2+ release",
+                "group": "metabolite",
+                "detail": "Ca2+ from ER stores acts as a messenger."
+              },
+              {
+                "id": "pkc",
+                "label": "PKC",
+                "group": "kinase",
+                "detail": "Protein kinase C."
+              }
+            ],
+            "edges": [
+              {
+                "from": "gpcr",
+                "to": "ac",
+                "type": "activates"
+              },
+              {
+                "from": "ac",
+                "to": "camp",
+                "type": "converts"
+              },
+              {
+                "from": "camp",
+                "to": "pka",
+                "type": "activates"
+              },
+              {
+                "from": "gpcr",
+                "to": "plc",
+                "type": "activates",
+                "label": "some G proteins"
+              },
+              {
+                "from": "plc",
+                "to": "dag",
+                "type": "converts"
+              },
+              {
+                "from": "plc",
+                "to": "ip3",
+                "type": "converts"
+              },
+              {
+                "from": "dag",
+                "to": "pkc",
+                "type": "activates"
+              },
+              {
+                "from": "ip3",
+                "to": "ca",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Small GTPases** are molecular on/off switches. They are OFF when bound to GDP and ON when bound to GTP. **GEFs** (guanine-nucleotide exchange factors) switch them on by making GDP fall off so GTP can bind; **GAPs** (GTPase-activating proteins) switch them off by speeding up the GTPase's otherwise sluggish hydrolysis of GTP. **RAS** is the most famous example: it relays signals from RTKs to the RAF kinase.",
+          "cite": [
+            7,
+            8,
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Small GTPase switch: **GDP = off, GTP = on**. GEFs turn it on; GAPs turn it off.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** cancer-causing RAS mutations at codons G12, G13 and Q61 slow GTP hydrolysis so much that most of the RAS protein sits in the active GTP-bound state. Among RAS missense mutations in cancer, about 85% are in **KRAS**. Losing a GAP (such as neurofibromin, NF1) can drive tumours in a similar way.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "The enzyme ___ converts cAMP to AMP, terminating the cAMP signal.",
+            "accept": [
+              "phosphodiesterase",
+              "PDE",
+              "cAMP phosphodiesterase"
+            ],
+            "explanation": "Phosphodiesterase degrades cAMP to AMP, which shuts off PKA activation.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
     },
     {
-     "type": "check",
-     "question": {
+      "id": "l4",
+      "title": "Amplification, responses and switching off",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Signalling pathways **amplify** messages. One ligand binds one receptor, but if that receptor activates an enzyme, each enzyme can activate many copies of the next component, and so on down the cascade. A few hormone molecules can therefore change the behaviour of a whole cell.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Outputs differ by cell type. In muscle, adrenaline acts on β-adrenergic receptors, raising cAMP and activating PKA; PKA phosphorylates enzymes so glycogen is broken down into glucose and glycogen synthesis is inhibited, preparing the cell for 'fight or flight'. Growth factors acting on RTKs activate RAS and the MAP kinase pathway, which drives expression of proteins that help start cell division. Other signals trigger **apoptosis** (programmed cell death).",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Signals must also stop. Termination mechanisms include degrading the ligand or removing it from the receptor, **phosphatases** removing phosphate groups, **phosphodiesterase** breaking down cAMP, Ca²⁺ pumps returning calcium to stores, and **GTP hydrolysis** turning off G proteins. When an off-switch fails, the pathway stays on, which is a common theme in cancer.",
+          "cite": [
+            3,
+            1,
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Life cycle of a signal",
+            "steps": [
+              {
+                "label": "1. Reception",
+                "detail": "Ligand binds a specific receptor (surface or intracellular)."
+              },
+              {
+                "label": "2. Transduction",
+                "detail": "The receptor changes shape and activates the first intracellular component (G protein, kinase or JAK)."
+              },
+              {
+                "label": "3. Amplification",
+                "detail": "Enzymes and second messengers multiply the signal down the cascade."
+              },
+              {
+                "label": "4. Response",
+                "detail": "Changes in metabolism, gene expression, growth or survival."
+              },
+              {
+                "label": "5. Termination",
+                "detail": "Ligand removal, phosphatases, phosphodiesterase, Ca2+ pumps and GTP hydrolysis switch the pathway off."
+              }
+            ]
+          },
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "A healthy pathway needs both an ON mechanism and an OFF mechanism. Oncogenic mutations often **remove the off-switch**, e.g. RAS mutants that cannot hydrolyse GTP efficiently.",
+          "cite": [
+            3,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "order",
+            "q": "Put these steps of epinephrine (adrenaline) signalling in muscle in order.",
+            "items": [
+              "Adrenaline binds the β-adrenergic receptor",
+              "cAMP rises",
+              "PKA is activated",
+              "Glycogen breakdown is stimulated"
+            ],
+            "explanation": "Receptor → second messenger (cAMP) → kinase (PKA) → metabolic response (glycogen breakdown).",
+            "cite": [
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
       "type": "mcq",
-      "q": "A peptide hormone is secreted by an endocrine gland and acts on liver cells. Where is its receptor most likely to be?",
+      "q": "A mutation makes the Gα subunit unable to hydrolyse GTP. What happens to signalling?",
       "options": [
-       "On the liver-cell surface",
-       "In the liver-cell nucleus",
-       "Inside the mitochondria",
-       "In the endoplasmic reticulum lumen"
+        "The G protein stays active and signalling persists",
+        "The G protein can never be activated",
+        "The receptor is degraded immediately",
+        "cAMP can no longer be made"
       ],
       "answer": 0,
-      "explanation": "Peptides are water-soluble and generally cannot cross the plasma membrane, so they bind the extracellular domain of cell-surface receptors. Hydrophobic steroids are the ones that use intracellular receptors.",
+      "explanation": "GTP hydrolysis to GDP is what ends G-protein signalling. If it cannot happen, Gα stays in the active state, which is how cholera toxin keeps its target G protein on.",
       "cite": [
-       1
+        1
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "Four receptor families",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Cell-surface receptors have three parts: an extracellular ligand-binding domain, a transmembrane domain and an intracellular domain. They fall into three broad classes. **Ion channel-linked receptors** open a pore for specific ions when ligand binds. **G-protein-coupled receptors (GPCRs)** all have **seven transmembrane domains**; ligand binding activates a G protein, which then acts on an ion channel or enzyme. **Enzyme-linked receptors** have an enzyme activity in (or associated with) their intracellular domain.",
-     "cite": [
-      1
-     ]
     },
     {
-     "type": "text",
-     "md": "How a GPCR switches on its G protein: the heterotrimeric G protein has α, β and γ subunits. An activated receptor makes the α subunit swap **GDP for GTP**; the α subunit then separates from the βγ pair and both can act on targets. When α hydrolyses GTP back to GDP, the signal ends. Cholera toxin modifies a G protein so it stays active, which keeps a chloride channel open and causes massive fluid loss.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "type": "text",
-     "md": "**Receptor tyrosine kinases (RTKs)** are the main enzyme-linked receptors for growth factors. Humans have **58 RTKs in 20 subfamilies**. Ligand binding brings two receptors together (dimerisation), and each kinase domain phosphorylates tyrosines on its partner (**trans-phosphorylation**). Some phosphotyrosines switch the kinase fully on; others become docking sites for signalling proteins carrying **SH2** or **PTB** domains, which bind phosphotyrosine.",
-     "cite": [
-      1,
-      5
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Many **cytokine receptors** have no kinase of their own. Instead they carry associated **Janus kinases (JAKs)**. Cytokine binding brings JAKs together so they activate each other and phosphorylate **STAT** proteins; phosphorylated STATs dimerise, enter the nucleus and bind DNA. Mammals use just **4 JAKs** (JAK1, JAK2, JAK3, TYK2) and **7 STATs** for more than 50 cytokines and growth factors.",
-     "cite": [
-      9
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "rtk-cascade",
-      "caption": "A receptor tyrosine kinase dimerises, trans-phosphorylates and recruits adaptor proteins that switch on RAS and the kinase cascade beneath it."
-     }
-    },
-    {
-     "type": "keyfact",
-     "md": "GPCRs: **7 transmembrane helices** + heterotrimeric G protein (GDP→GTP). RTKs: **dimerise and trans-phosphorylate tyrosines**, creating SH2 docking sites. Cytokine receptors: borrow **JAKs** to activate **STATs**.",
-     "cite": [
-      1,
-      5,
-      9
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** about **475 FDA-approved drugs (~34% of all)** act on 108 different GPCRs, making GPCRs the most intensively studied drug-target family. RTKs are classic cancer targets: lapatinib blocks autophosphorylation of HER2, an RTK that is permanently activated in about 30% of human breast cancers. **Ruxolitinib** (a JAK1/JAK2 inhibitor for polycythaemia vera and myelofibrosis) was the first FDA-approved JAK inhibitor.",
-     "cite": [
-      4,
-      1,
-      9
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "match",
-      "q": "Match each receptor class to its defining feature.",
-      "pairs": [
-       [
-        "GPCR",
-        "Seven transmembrane domains; activates a heterotrimeric G protein"
-       ],
-       [
-        "Receptor tyrosine kinase",
-        "Dimerises and phosphorylates tyrosines on its partner"
-       ],
-       [
-        "Cytokine receptor",
-        "Uses associated JAKs to phosphorylate STATs"
-       ],
-       [
-        "Nuclear receptor",
-        "Ligand-activated transcription factor for steroids"
-       ]
+      "type": "multi",
+      "q": "Which of the following are second messengers?",
+      "options": [
+        "cAMP",
+        "IP3",
+        "Ca2+",
+        "Insulin",
+        "DAG"
       ],
-      "explanation": "Each class converts ligand binding into a different first intracellular event: G-protein activation, tyrosine trans-phosphorylation, JAK activation, or direct gene regulation.",
+      "answers": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "cAMP, IP3, DAG and Ca2+ are small intracellular messengers. Insulin is a first messenger (an extracellular hormone).",
       "cite": [
-       1,
-       5,
-       9,
-       10
+        2
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "Relays inside the cell: second messengers, kinases and switches",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Once a receptor is activated, the message is passed down a chain of proteins called a **signalling pathway** or cascade. Many steps use **phosphorylation**: a **kinase** transfers a phosphate group, usually onto a serine, threonine or tyrosine residue, which can switch an enzyme on or create a binding site. A **phosphatase** removes the phosphate and reverses the effect. The human genome encodes **518 protein kinase genes** (the 'kinome'), and 244 of them map to disease loci or cancer amplicons.",
-     "cite": [
-      2,
-      6
-     ]
     },
     {
-     "type": "text",
-     "md": "**Second messengers** are small molecules that spread the signal inside the cell. **cAMP** is made from ATP by **adenylyl cyclase** and activates **protein kinase A (PKA)**; **phosphodiesterase** degrades cAMP to AMP to end the signal. **Phospholipase C** cleaves the membrane lipid PIP₂ into **DAG**, which stays in the membrane and activates **protein kinase C (PKC)**, and **IP₃**, which opens Ca²⁺ channels in the endoplasmic reticulum. **Ca²⁺** itself then acts as a messenger, triggering, for example, insulin release or muscle contraction.",
-     "cite": [
-      2
-     ]
+      "type": "tf",
+      "q": "Most receptor tyrosine kinases are activated by ligand-induced dimerisation followed by tyrosine phosphorylation of the partner receptor's kinase domain.",
+      "answer": true,
+      "explanation": "The general scheme is dimerisation and trans-phosphorylation, although the detailed ways ligands induce dimerisation differ between RTK families. Not all RTKs need ligand to dimerise: the insulin and IGF1 receptors sit on the cell surface as pre-formed, disulfide-linked dimers.",
+      "cite": [
+        5,
+        1
+      ]
     },
     {
-     "type": "visual",
-     "visual": {
-      "kind": "flow",
-      "title": "Two classic second-messenger routes",
-      "nodes": [
-       {
-        "id": "gpcr",
-        "label": "Activated GPCR",
-        "group": "receptor",
-        "detail": "Ligand-bound receptor activates a G protein."
-       },
-       {
-        "id": "ac",
-        "label": "Adenylyl cyclase",
-        "group": "kinase",
-        "detail": "Makes cAMP from ATP."
-       },
-       {
-        "id": "camp",
-        "label": "cAMP",
-        "group": "metabolite",
-        "detail": "Second messenger; degraded to AMP by phosphodiesterase."
-       },
-       {
-        "id": "pka",
-        "label": "PKA",
-        "group": "kinase",
-        "detail": "cAMP-dependent kinase; phosphorylates Ser/Thr residues."
-       },
-       {
-        "id": "plc",
-        "label": "Phospholipase C",
-        "group": "kinase",
-        "detail": "Cleaves PIP2 into DAG and IP3."
-       },
-       {
-        "id": "dag",
-        "label": "DAG",
-        "group": "metabolite",
-        "detail": "Stays in the membrane; activates PKC."
-       },
-       {
-        "id": "ip3",
-        "label": "IP3",
-        "group": "metabolite",
-        "detail": "Diffuses to ER Ca2+ channels."
-       },
-       {
-        "id": "ca",
-        "label": "Ca2+ release",
-        "group": "metabolite",
-        "detail": "Ca2+ from ER stores acts as a messenger."
-       },
-       {
-        "id": "pkc",
-        "label": "PKC",
-        "group": "kinase",
-        "detail": "Protein kinase C."
-       }
+      "type": "mcq",
+      "q": "A tumour has lost both copies of a gene encoding a RAS GAP. What is the most likely effect?",
+      "options": [
+        "RAS spends more time bound to GTP",
+        "RAS cannot bind GTP",
+        "RAS is permanently GDP-bound",
+        "Receptor tyrosine kinases are destroyed"
       ],
-      "edges": [
-       {
-        "from": "gpcr",
-        "to": "ac",
-        "type": "activates"
-       },
-       {
-        "from": "ac",
-        "to": "camp",
-        "type": "converts"
-       },
-       {
-        "from": "camp",
-        "to": "pka",
-        "type": "activates"
-       },
-       {
-        "from": "gpcr",
-        "to": "plc",
-        "type": "activates",
-        "label": "some G proteins"
-       },
-       {
-        "from": "plc",
-        "to": "dag",
-        "type": "converts"
-       },
-       {
-        "from": "plc",
-        "to": "ip3",
-        "type": "converts"
-       },
-       {
-        "from": "dag",
-        "to": "pkc",
-        "type": "activates"
-       },
-       {
-        "from": "ip3",
-        "to": "ca",
-        "type": "leads"
-       }
+      "answer": 0,
+      "explanation": "GAPs accelerate GTP hydrolysis to switch RAS off. Without the GAP, RAS stays GTP-bound (active) for longer, which is why NF1 (neurofibromin) loss resembles RAS mutation.",
+      "cite": [
+        7,
+        8
       ]
-     },
-     "cite": [
-      2
-     ]
     },
     {
-     "type": "text",
-     "md": "**Small GTPases** are molecular on/off switches. They are OFF when bound to GDP and ON when bound to GTP. **GEFs** (guanine-nucleotide exchange factors) switch them on by making GDP fall off so GTP can bind; **GAPs** (GTPase-activating proteins) switch them off by speeding up the GTPase's otherwise sluggish hydrolysis of GTP. **RAS** is the most famous example: it relays signals from RTKs to the RAF kinase.",
-     "cite": [
-      7,
-      8,
-      2
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Small GTPase switch: **GDP = off, GTP = on**. GEFs turn it on; GAPs turn it off.",
-     "cite": [
-      7
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** cancer-causing RAS mutations at codons G12, G13 and Q61 slow GTP hydrolysis so much that most of the RAS protein sits in the active GTP-bound state. Among RAS missense mutations in cancer, about 85% are in **KRAS**. Losing a GAP (such as neurofibromin, NF1) can drive tumours in a similar way.",
-     "cite": [
-      8
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "cloze",
-      "q": "The enzyme ___ converts cAMP to AMP, terminating the cAMP signal.",
+      "q": "Phospholipase C splits PIP2 into DAG and ___.",
       "accept": [
-       "phosphodiesterase",
-       "PDE",
-       "cAMP phosphodiesterase"
+        "IP3",
+        "inositol trisphosphate",
+        "inositol 1,4,5-trisphosphate"
       ],
-      "explanation": "Phosphodiesterase degrades cAMP to AMP, which shuts off PKA activation.",
+      "explanation": "PLC produces DAG (activates PKC) and IP3 (releases Ca2+ from the ER).",
       "cite": [
-       2
+        2
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "Amplification, responses and switching off",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "Signalling pathways **amplify** messages. One ligand binds one receptor, but if that receptor activates an enzyme, each enzyme can activate many copies of the next component, and so on down the cascade. A few hormone molecules can therefore change the behaviour of a whole cell.",
-     "cite": [
-      2
-     ]
     },
     {
-     "type": "text",
-     "md": "Outputs differ by cell type. In muscle, adrenaline acts on β-adrenergic receptors, raising cAMP and activating PKA; PKA phosphorylates enzymes so glycogen is broken down into glucose and glycogen synthesis is inhibited, preparing the cell for 'fight or flight'. Growth factors acting on RTKs activate RAS and the MAP kinase pathway, which drives expression of proteins that help start cell division. Other signals trigger **apoptosis** (programmed cell death).",
-     "cite": [
-      3
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Signals must also stop. Termination mechanisms include degrading the ligand or removing it from the receptor, **phosphatases** removing phosphate groups, **phosphodiesterase** breaking down cAMP, Ca²⁺ pumps returning calcium to stores, and **GTP hydrolysis** turning off G proteins. When an off-switch fails, the pathway stays on, which is a common theme in cancer.",
-     "cite": [
-      3,
-      1,
-      8
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "steps",
-      "title": "Life cycle of a signal",
-      "steps": [
-       {
-        "label": "1. Reception",
-        "detail": "Ligand binds a specific receptor (surface or intracellular)."
-       },
-       {
-        "label": "2. Transduction",
-        "detail": "The receptor changes shape and activates the first intracellular component (G protein, kinase or JAK)."
-       },
-       {
-        "label": "3. Amplification",
-        "detail": "Enzymes and second messengers multiply the signal down the cascade."
-       },
-       {
-        "label": "4. Response",
-        "detail": "Changes in metabolism, gene expression, growth or survival."
-       },
-       {
-        "label": "5. Termination",
-        "detail": "Ligand removal, phosphatases, phosphodiesterase, Ca2+ pumps and GTP hydrolysis switch the pathway off."
-       }
+      "type": "match",
+      "q": "Match the enzyme to its role.",
+      "pairs": [
+        [
+          "Kinase",
+          "Adds a phosphate group"
+        ],
+        [
+          "Phosphatase",
+          "Removes a phosphate group"
+        ],
+        [
+          "GEF",
+          "Switches a small GTPase on"
+        ],
+        [
+          "GAP",
+          "Switches a small GTPase off"
+        ]
+      ],
+      "explanation": "Kinases and phosphatases are opposing writers and erasers of phosphorylation; GEFs and GAPs are the on and off controllers of GTPases.",
+      "cite": [
+        2,
+        7
       ]
-     },
-     "cite": [
-      2,
-      3
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "A healthy pathway needs both an ON mechanism and an OFF mechanism. Oncogenic mutations often **remove the off-switch**, e.g. RAS mutants that cannot hydrolyse GTP efficiently.",
-     "cite": [
-      3,
-      8
-     ]
+      "type": "mcq",
+      "q": "Roughly what share of FDA-approved drugs act on GPCRs (Hauser et al., 2017)?",
+      "options": [
+        "About a third",
+        "About 5%",
+        "About 75%",
+        "Almost none"
+      ],
+      "answer": 0,
+      "explanation": "Hauser et al. counted 475 drugs, about 34% of all FDA-approved drugs, acting at 108 GPCRs.",
+      "cite": [
+        4
+      ]
     },
     {
-     "type": "check",
-     "question": {
+      "type": "mcq",
+      "q": "Which statement about steroid hormone signalling is correct?",
+      "options": [
+        "The receptor is a ligand-activated transcription factor",
+        "The hormone binds a GPCR on the cell surface",
+        "The hormone works through JAK kinases",
+        "It requires adenylyl cyclase"
+      ],
+      "answer": 0,
+      "explanation": "Steroids are hydrophobic, cross the membrane and bind intracellular (nuclear) receptors that regulate transcription.",
+      "cite": [
+        1,
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "JAK–STAT signalling allows dozens of cytokines to act through only a handful of JAKs and STATs.",
+      "answer": true,
+      "explanation": "Mammals use 4 JAKs and 7 STATs for more than 50 cytokines and growth factors.",
+      "cite": [
+        9
+      ]
+    },
+    {
       "type": "order",
-      "q": "Put these steps of epinephrine (adrenaline) signalling in muscle in order.",
+      "q": "Order the events in JAK–STAT signalling.",
       "items": [
-       "Adrenaline binds the β-adrenergic receptor",
-       "cAMP rises",
-       "PKA is activated",
-       "Glycogen breakdown is stimulated"
+        "Cytokine binds its receptor",
+        "Receptor-associated JAKs activate each other",
+        "JAKs phosphorylate STATs",
+        "STATs dimerise and move to the nucleus",
+        "STATs bind DNA and change gene expression"
       ],
-      "explanation": "Receptor → second messenger (cAMP) → kinase (PKA) → metabolic response (glycogen breakdown).",
+      "explanation": "Cytokine → JAK activation → STAT phosphorylation → dimerisation and nuclear entry → transcription.",
       "cite": [
-       3
+        9
       ]
-     }
+    },
+    {
+      "type": "mcq",
+      "q": "Why is signal amplification useful?",
+      "options": [
+        "A few ligand molecules can trigger a large cellular response",
+        "It prevents any response to low hormone levels",
+        "It makes signals last forever",
+        "It removes the need for receptors"
+      ],
+      "answer": 0,
+      "explanation": "Each activated enzyme can activate many molecules of the next component, multiplying the signal.",
+      "cite": [
+        2
+      ]
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "mcq",
-   "q": "A mutation makes the Gα subunit unable to hydrolyse GTP. What happens to signalling?",
-   "options": [
-    "The G protein stays active and signalling persists",
-    "The G protein can never be activated",
-    "The receptor is degraded immediately",
-    "cAMP can no longer be made"
-   ],
-   "answer": 0,
-   "explanation": "GTP hydrolysis to GDP is what ends G-protein signalling. If it cannot happen, Gα stays in the active state, which is how cholera toxin keeps its target G protein on.",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "type": "multi",
-   "q": "Which of the following are second messengers?",
-   "options": [
-    "cAMP",
-    "IP3",
-    "Ca2+",
-    "Insulin",
-    "DAG"
-   ],
-   "answers": [
-    0,
-    1,
-    2,
-    4
-   ],
-   "explanation": "cAMP, IP3, DAG and Ca2+ are small intracellular messengers. Insulin is a first messenger (an extracellular hormone).",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Most receptor tyrosine kinases are activated by ligand-induced dimerisation followed by tyrosine phosphorylation of the partner receptor's kinase domain.",
-   "answer": true,
-   "explanation": "The general scheme is dimerisation and trans-phosphorylation, although the detailed ways ligands induce dimerisation differ between RTK families. Not all RTKs need ligand to dimerise: the insulin and IGF1 receptors sit on the cell surface as pre-formed, disulfide-linked dimers.",
-   "cite": [
-    5,
-    1
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "A tumour has lost both copies of a gene encoding a RAS GAP. What is the most likely effect?",
-   "options": [
-    "RAS spends more time bound to GTP",
-    "RAS cannot bind GTP",
-    "RAS is permanently GDP-bound",
-    "Receptor tyrosine kinases are destroyed"
-   ],
-   "answer": 0,
-   "explanation": "GAPs accelerate GTP hydrolysis to switch RAS off. Without the GAP, RAS stays GTP-bound (active) for longer, which is why NF1 (neurofibromin) loss resembles RAS mutation.",
-   "cite": [
-    7,
-    8
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "Phospholipase C splits PIP2 into DAG and ___.",
-   "accept": [
-    "IP3",
-    "inositol trisphosphate",
-    "inositol 1,4,5-trisphosphate"
-   ],
-   "explanation": "PLC produces DAG (activates PKC) and IP3 (releases Ca2+ from the ER).",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match the enzyme to its role.",
-   "pairs": [
-    [
-     "Kinase",
-     "Adds a phosphate group"
-    ],
-    [
-     "Phosphatase",
-     "Removes a phosphate group"
-    ],
-    [
-     "GEF",
-     "Switches a small GTPase on"
-    ],
-    [
-     "GAP",
-     "Switches a small GTPase off"
-    ]
-   ],
-   "explanation": "Kinases and phosphatases are opposing writers and erasers of phosphorylation; GEFs and GAPs are the on and off controllers of GTPases.",
-   "cite": [
-    2,
-    7
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Roughly what share of FDA-approved drugs act on GPCRs (Hauser et al., 2017)?",
-   "options": [
-    "About a third",
-    "About 5%",
-    "About 75%",
-    "Almost none"
-   ],
-   "answer": 0,
-   "explanation": "Hauser et al. counted 475 drugs, about 34% of all FDA-approved drugs, acting at 108 GPCRs.",
-   "cite": [
-    4
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Which statement about steroid hormone signalling is correct?",
-   "options": [
-    "The receptor is a ligand-activated transcription factor",
-    "The hormone binds a GPCR on the cell surface",
-    "The hormone works through JAK kinases",
-    "It requires adenylyl cyclase"
-   ],
-   "answer": 0,
-   "explanation": "Steroids are hydrophobic, cross the membrane and bind intracellular (nuclear) receptors that regulate transcription.",
-   "cite": [
-    1,
-    10
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "JAK–STAT signalling allows dozens of cytokines to act through only a handful of JAKs and STATs.",
-   "answer": true,
-   "explanation": "Mammals use 4 JAKs and 7 STATs for more than 50 cytokines and growth factors.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Order the events in JAK–STAT signalling.",
-   "items": [
-    "Cytokine binds its receptor",
-    "Receptor-associated JAKs activate each other",
-    "JAKs phosphorylate STATs",
-    "STATs dimerise and move to the nucleus",
-    "STATs bind DNA and change gene expression"
-   ],
-   "explanation": "Cytokine → JAK activation → STAT phosphorylation → dimerisation and nuclear entry → transcription.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Why is signal amplification useful?",
-   "options": [
-    "A few ligand molecules can trigger a large cellular response",
-    "It prevents any response to low hormone levels",
-    "It makes signals last forever",
-    "It removes the need for receptors"
-   ],
-   "answer": 0,
-   "explanation": "Each activated enzyme can activate many molecules of the next component, multiplying the signal.",
-   "cite": [
-    2
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "Paracrine vs endocrine",
-   "back": "Paracrine: local diffusion, brief. Endocrine: hormone via bloodstream, slower and longer-lasting.",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "GPCR hallmark",
-   "back": "Seven transmembrane domains; activates a heterotrimeric G protein (GDP→GTP on Gα).",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "RTK activation",
-   "back": "Ligand-induced dimerisation → tyrosine trans-phosphorylation → SH2/PTB docking sites.",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "front": "How many human RTKs?",
-   "back": "58, in 20 subfamilies.",
-   "cite": [
-    5
-   ]
-  },
-  {
-   "front": "Human kinome size",
-   "back": "518 protein kinase genes.",
-   "cite": [
-    6
-   ]
-  },
-  {
-   "front": "GEF vs GAP",
-   "back": "GEF turns a small GTPase ON (GDP out, GTP in). GAP turns it OFF (speeds GTP hydrolysis).",
-   "cite": [
-    7
-   ]
-  },
-  {
-   "front": "cAMP pathway",
-   "back": "Adenylyl cyclase makes cAMP → activates PKA; phosphodiesterase ends it.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "PLC products",
-   "back": "DAG (activates PKC) + IP3 (releases Ca2+ from ER).",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "JAK–STAT parts list",
-   "back": "4 JAKs (JAK1, JAK2, JAK3, TYK2) and 7 STATs, used by >50 cytokines.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "front": "Share of FDA drugs on GPCRs",
-   "back": "~34% (475 drugs, 108 GPCRs; 2017 analysis).",
-   "cite": [
-    4
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.1: Signaling Molecules and Cellular Receptors.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 2,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.2: Propagation of the Signal.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 3,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 4,
-   "citation": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017). Trends in GPCR drug discovery: new agents, targets and indications. Nature Reviews Drug Discovery 16(12):829-842.",
-   "url": "https://doi.org/10.1038/nrd.2017.178",
-   "doi": "10.1038/nrd.2017.178",
-   "pmid": "29075003",
-   "type": "review"
-  },
-  {
-   "id": 5,
-   "citation": "Lemmon MA, Schlessinger J (2010). Cell signaling by receptor tyrosine kinases. Cell 141(7):1117-1134.",
-   "url": "https://doi.org/10.1016/j.cell.2010.06.011",
-   "doi": "10.1016/j.cell.2010.06.011",
-   "pmid": "20602996",
-   "type": "review"
-  },
-  {
-   "id": 6,
-   "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002). The protein kinase complement of the human genome. Science 298(5600):1912-1934.",
-   "url": "https://doi.org/10.1126/science.1075762",
-   "doi": "10.1126/science.1075762",
-   "pmid": "12471243",
-   "type": "review"
-  },
-  {
-   "id": 7,
-   "citation": "Cherfils J, Zeghouf M (2013). Regulation of small GTPases by GEFs, GAPs, and GDIs. Physiological Reviews 93(1):269-309.",
-   "url": "https://doi.org/10.1152/physrev.00003.2012",
-   "doi": "10.1152/physrev.00003.2012",
-   "pmid": "23303910",
-   "type": "review"
-  },
-  {
-   "id": 8,
-   "citation": "Simanshu DK, Nissley DV, McCormick F (2017). RAS proteins and their regulators in human disease. Cell 170(1):17-33.",
-   "url": "https://doi.org/10.1016/j.cell.2017.06.009",
-   "doi": "10.1016/j.cell.2017.06.009",
-   "pmid": "28666118",
-   "type": "review"
-  },
-  {
-   "id": 9,
-   "citation": "Villarino AV, Kanno Y, Ferdinand JR, O'Shea JJ (2015). Mechanisms of Jak/STAT signaling in immunity and disease. Journal of Immunology 194(1):21-27.",
-   "url": "https://doi.org/10.4049/jimmunol.1401867",
-   "doi": "10.4049/jimmunol.1401867",
-   "pmid": "25527793",
-   "type": "review"
-  },
-  {
-   "id": 10,
-   "citation": "Burris TP, Solt LA, Wang Y, et al. (2013). Nuclear receptors and their selective pharmacologic modulators. Pharmacological Reviews 65(2):710-778.",
-   "url": "https://doi.org/10.1124/pr.112.006833",
-   "doi": "10.1124/pr.112.006833",
-   "pmid": "23457206",
-   "type": "review"
-  },
-  {
-   "id": 11,
-   "citation": "Kopan R, Ilagan MX (2009). The canonical Notch signaling pathway: unfolding the activation mechanism. Cell 137(2):216-233.",
-   "url": "https://doi.org/10.1016/j.cell.2009.03.045",
-   "doi": "10.1016/j.cell.2009.03.045",
-   "pmid": "19379690",
-   "type": "review"
-  }
- ]
+  ],
+  "flashcards": [
+    {
+      "front": "Paracrine vs endocrine",
+      "back": "Paracrine: local diffusion, brief. Endocrine: hormone via bloodstream, slower and longer-lasting.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "GPCR hallmark",
+      "back": "Seven transmembrane domains; activates a heterotrimeric G protein (GDP→GTP on Gα).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "RTK activation",
+      "back": "Ligand-induced dimerisation → tyrosine trans-phosphorylation → SH2/PTB docking sites.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "How many human RTKs?",
+      "back": "58, in 20 subfamilies.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Human kinome size",
+      "back": "518 protein kinase genes.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "GEF vs GAP",
+      "back": "GEF turns a small GTPase ON (GDP out, GTP in). GAP turns it OFF (speeds GTP hydrolysis).",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "cAMP pathway",
+      "back": "Adenylyl cyclase makes cAMP → activates PKA; phosphodiesterase ends it.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "PLC products",
+      "back": "DAG (activates PKC) + IP3 (releases Ca2+ from ER).",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "JAK–STAT parts list",
+      "back": "4 JAKs (JAK1, JAK2, JAK3, TYK2) and 7 STATs, used by >50 cytokines.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "Share of FDA drugs on GPCRs",
+      "back": "~34% (475 drugs, 108 GPCRs; 2017 analysis).",
+      "cite": [
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.1: Signaling Molecules and Cellular Receptors.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.2: Propagation of the Signal.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Hauser AS, Attwood MM, Rask-Andersen M, Schiöth HB, Gloriam DE (2017). Trends in GPCR drug discovery: new agents, targets and indications. Nature Reviews Drug Discovery 16(12):829-842.",
+      "url": "https://doi.org/10.1038/nrd.2017.178",
+      "doi": "10.1038/nrd.2017.178",
+      "pmid": "29075003",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Lemmon MA, Schlessinger J (2010). Cell signaling by receptor tyrosine kinases. Cell 141(7):1117-1134.",
+      "url": "https://doi.org/10.1016/j.cell.2010.06.011",
+      "doi": "10.1016/j.cell.2010.06.011",
+      "pmid": "20602996",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Manning G, Whyte DB, Martinez R, Hunter T, Sudarsanam S (2002). The protein kinase complement of the human genome. Science 298(5600):1912-1934.",
+      "url": "https://doi.org/10.1126/science.1075762",
+      "doi": "10.1126/science.1075762",
+      "pmid": "12471243",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Cherfils J, Zeghouf M (2013). Regulation of small GTPases by GEFs, GAPs, and GDIs. Physiological Reviews 93(1):269-309.",
+      "url": "https://doi.org/10.1152/physrev.00003.2012",
+      "doi": "10.1152/physrev.00003.2012",
+      "pmid": "23303910",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Simanshu DK, Nissley DV, McCormick F (2017). RAS proteins and their regulators in human disease. Cell 170(1):17-33.",
+      "url": "https://doi.org/10.1016/j.cell.2017.06.009",
+      "doi": "10.1016/j.cell.2017.06.009",
+      "pmid": "28666118",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Villarino AV, Kanno Y, Ferdinand JR, O'Shea JJ (2015). Mechanisms of Jak/STAT signaling in immunity and disease. Journal of Immunology 194(1):21-27.",
+      "url": "https://doi.org/10.4049/jimmunol.1401867",
+      "doi": "10.4049/jimmunol.1401867",
+      "pmid": "25527793",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Burris TP, Solt LA, Wang Y, et al. (2013). Nuclear receptors and their selective pharmacologic modulators. Pharmacological Reviews 65(2):710-778.",
+      "url": "https://doi.org/10.1124/pr.112.006833",
+      "doi": "10.1124/pr.112.006833",
+      "pmid": "23457206",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Kopan R, Ilagan MX (2009). The canonical Notch signaling pathway: unfolding the activation mechanism. Cell 137(2):216-233.",
+      "url": "https://doi.org/10.1016/j.cell.2009.03.045",
+      "doi": "10.1016/j.cell.2009.03.045",
+      "pmid": "19379690",
+      "type": "review"
+    }
+  ]
 }

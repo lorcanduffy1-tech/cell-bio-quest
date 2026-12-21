@@ -170,7 +170,7 @@
                 "id": "crbn",
                 "label": "CRBN–CRL4 E3 ligase",
                 "detail": "Cereblon is the substrate receptor of a cullin-4 RING ligase (with DDB1).",
-                "group": "receptor"
+                "group": "process"
               },
               {
                 "id": "ikzf",

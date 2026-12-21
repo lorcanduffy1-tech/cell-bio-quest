@@ -1,812 +1,812 @@
 {
- "id": "s4-cell-death",
- "title": "Cell death: apoptosis and beyond",
- "summary": "How cells die on purpose: intrinsic (mitochondrial) and extrinsic (death-receptor) apoptosis, the BCL-2 family and caspases, p53-driven apoptosis, and the newer death modes (necroptosis, ferroptosis, pyroptosis) plus autophagy and senescence, with BCL-2 inhibitors as the flagship drug story.",
- "objectives": [
-  "Describe the intrinsic apoptosis pathway from BH3-only proteins to caspase-3",
-  "Describe extrinsic apoptosis and how BID links it to mitochondria",
-  "Explain how p53 and the BCL-2 family decide cell fate and how BH3 mimetics such as venetoclax work",
-  "Compare necroptosis, ferroptosis, pyroptosis, autophagy and senescence by their key molecules"
- ],
- "lessons": [
-  {
-   "id": "l1",
-   "title": "Why cells kill themselves: apoptosis basics",
-   "blocks": [
+  "id": "s4-cell-death",
+  "title": "Cell death: apoptosis and beyond",
+  "summary": "How cells die on purpose: intrinsic (mitochondrial) and extrinsic (death-receptor) apoptosis, the BCL-2 family and caspases, p53-driven apoptosis, and the newer death modes (necroptosis, ferroptosis, pyroptosis) plus autophagy and senescence, with BCL-2 inhibitors as the flagship drug story.",
+  "objectives": [
+    "Describe the intrinsic apoptosis pathway from BH3-only proteins to caspase-3",
+    "Describe extrinsic apoptosis and how BID links it to mitochondria",
+    "Explain how p53 and the BCL-2 family decide cell fate and how BH3 mimetics such as venetoclax work",
+    "Compare necroptosis, ferroptosis, pyroptosis, autophagy and senescence by their key molecules"
+  ],
+  "lessons": [
     {
-     "type": "text",
-     "md": "In 1972 Kerr, Wyllie and Currie proposed the term **apoptosis** for a controlled form of cell deletion that plays a role complementary but opposite to mitosis in regulating cell numbers. The dying cell condenses and breaks into membrane-bound fragments (**apoptotic bodies**) that neighbouring cells engulf and digest. They noted that apoptosis occurs in healthy adult tissues, during embryonic development, spontaneously in untreated tumours, and in at least some types of therapy-induced tumour regression.",
-     "cite": [
-      1
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Apoptosis removes damaged, unneeded or dangerous cells without spilling their contents. Examples include removing the webbing between developing fingers and toes, eliminating immature T cells that react to the body's own proteins, and killing cells that lose contact with the extracellular matrix and so stop receiving survival signals.",
-     "cite": [
-      11
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Today, cell death is classified by its molecular machinery. The Nomenclature Committee on Cell Death (NCCD) defines many forms of **regulated cell death**, including intrinsic and extrinsic apoptosis, necroptosis, ferroptosis, pyroptosis, autophagy-dependent cell death and immunogenic cell death, and treats cellular senescence alongside them. The demolition phase of apoptosis is carried out by **executioner caspases** (proteases), mainly **caspase-3** and caspase-7, which cause DNA fragmentation, exposure of phosphatidylserine on the cell surface and formation of apoptotic bodies.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Apoptosis = tidy, programmed cell suicide carried out by **caspases** (especially caspase-3), producing apoptotic bodies that are engulfed by other cells.",
-     "cite": [
-      1,
-      2
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
-      "type": "tf",
-      "q": "Apoptosis was first described as a process that works in the opposite direction to mitosis in controlling cell populations.",
-      "answer": true,
-      "explanation": "Kerr, Wyllie and Currie (1972) described apoptosis as playing a complementary but opposite role to mitosis.",
-      "cite": [
-       1
+      "id": "l1",
+      "title": "Why cells kill themselves: apoptosis basics",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "In 1972 Kerr, Wyllie and Currie proposed the term **apoptosis** for a controlled form of cell deletion that plays a role complementary but opposite to mitosis in regulating cell numbers. The dying cell condenses and breaks into membrane-bound fragments (**apoptotic bodies**) that neighbouring cells engulf and digest. They noted that apoptosis occurs in healthy adult tissues, during embryonic development, spontaneously in untreated tumours, and in at least some types of therapy-induced tumour regression.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Apoptosis removes damaged, unneeded or dangerous cells without spilling their contents. Examples include removing the webbing between developing fingers and toes, eliminating immature T cells that react to the body's own proteins, and killing cells that lose contact with the extracellular matrix and so stop receiving survival signals.",
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Today, cell death is classified by its molecular machinery. The Nomenclature Committee on Cell Death (NCCD) defines many forms of **regulated cell death**, including intrinsic and extrinsic apoptosis, necroptosis, ferroptosis, pyroptosis, autophagy-dependent cell death and immunogenic cell death, and treats cellular senescence alongside them. The demolition phase of apoptosis is carried out by **executioner caspases** (proteases), mainly **caspase-3** and caspase-7, which cause DNA fragmentation, exposure of phosphatidylserine on the cell surface and formation of apoptotic bodies.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Apoptosis = tidy, programmed cell suicide carried out by **caspases** (especially caspase-3), producing apoptotic bodies that are engulfed by other cells.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Apoptosis was first described as a process that works in the opposite direction to mitosis in controlling cell populations.",
+            "answer": true,
+            "explanation": "Kerr, Wyllie and Currie (1972) described apoptosis as playing a complementary but opposite role to mitosis.",
+            "cite": [
+              1
+            ]
+          }
+        }
       ]
-     }
+    },
+    {
+      "id": "l2",
+      "title": "The intrinsic (mitochondrial) pathway and the BCL-2 family",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The decisive step of **intrinsic apoptosis** is **mitochondrial outer membrane permeabilisation (MOMP)**: holes are punched in the outer membrane of mitochondria. MOMP is controlled by the **BCL-2 protein family**, which share one to four BCL-2 homology (BH) domains. The pore-formers are **BAX** and **BAK**. They are held in check by **anti-apoptotic** members such as BCL-2 itself, BCL-XL, MCL1, BCL-W and BFL-1.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Stress signals act through **BH3-only proteins**. Some, such as **PUMA** (p53-upregulated modulator of apoptosis), BIM and NOXA, are switched on mainly by increased transcription; others, such as BID, are activated by cleavage. 'Activator' BH3-only proteins (BID, BIM, PUMA, NOXA) bind BAX/BAK and trigger their activation; others neutralise the anti-apoptotic proteins. This is how **p53**, after irreparable DNA damage, can tip a cell towards apoptosis.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Once MOMP occurs, **cytochrome c** (normally an electron carrier in the respiratory chain) leaks into the cytosol. It binds **APAF1** and pro-caspase-9 to form a large complex called the **apoptosome**, which activates **caspase-9**. Caspase-9 then activates the executioner caspases-3 and -7. MOMP also releases SMAC, which neutralises XIAP, a protein that blocks caspases.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "apoptosis",
+            "caption": "Intrinsic and extrinsic routes to apoptosis: BH3-only proteins activate BAX/BAK, cytochrome c forms the apoptosome with APAF1 and caspase-9, and caspase-8 links death receptors to the same executioner caspases."
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Intrinsic apoptosis step by step",
+            "steps": [
+              {
+                "label": "1. Stress",
+                "detail": "DNA damage, oncogene stress or growth-factor withdrawal."
+              },
+              {
+                "label": "2. BH3-only proteins rise",
+                "detail": "e.g. PUMA and NOXA (transcriptionally induced), BIM, BID."
+              },
+              {
+                "label": "3. BAX/BAK activate",
+                "detail": "Anti-apoptotic BCL-2, BCL-XL and MCL1 are overwhelmed; BAX/BAK oligomerise."
+              },
+              {
+                "label": "4. MOMP",
+                "detail": "Pores form in the mitochondrial outer membrane."
+              },
+              {
+                "label": "5. Cytochrome c release",
+                "detail": "Cytochrome c (and SMAC) enter the cytosol."
+              },
+              {
+                "label": "6. Apoptosome",
+                "detail": "Cytochrome c + APAF1 + pro-caspase-9 → active caspase-9."
+              },
+              {
+                "label": "7. Execution",
+                "detail": "Caspase-3 and -7 dismantle the cell."
+              }
+            ]
+          },
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Intrinsic apoptosis: **BH3-only → BAX/BAK → MOMP → cytochrome c → APAF1 apoptosome → caspase-9 → caspase-3/7**. BCL-2, BCL-XL and MCL1 are the brakes.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** **venetoclax** is an FDA-approved **BH3 mimetic**: it binds BCL-2 and kills chronic lymphocytic leukaemia (CLL) cells by mimicking BH3-only proteins. In a phase 1 study of 116 patients with relapsed or refractory CLL/SLL, 79% responded and 20% had complete remissions; tumour lysis syndrome (from very rapid cancer-cell death) was a key early risk managed by a stepwise dose ramp-up. MCL1 inhibitors were in development as of 2018.",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which protein directly forms pores in the mitochondrial outer membrane during intrinsic apoptosis?",
+            "options": [
+              "BAX/BAK",
+              "BCL-2",
+              "Cytochrome c",
+              "Caspase-8"
+            ],
+            "answer": 0,
+            "explanation": "BAX and BAK (and BOK) are the BCL-2 family members that form pores. BCL-2 blocks them; cytochrome c is released through the pores; caspase-8 belongs to the extrinsic pathway.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "The extrinsic pathway: death receptors and caspase-8",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Extrinsic apoptosis** starts outside the cell. **Death receptors** on the plasma membrane, including FAS (CD95), TNFR1 and the TRAIL receptors DR4 and DR5, are activated when their ligands bind. The receptor tails then assemble a multiprotein platform such as the **death-inducing signalling complex (DISC)**, where the adaptor FADD recruits and activates **caspase-8**.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In some cells ('type I', e.g. lymphocytes) caspase-8 activates caspase-3 and -7 directly. In others ('type II', including hepatocytes and most cancer cells) XIAP restrains the executioners, so caspase-8 must also cleave **BID** to truncated BID (tBID). tBID travels to mitochondria and triggers BAX/BAK-dependent MOMP, linking the extrinsic pathway into the intrinsic amplifier.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Extrinsic and intrinsic apoptosis converge",
+            "nodes": [
+              {
+                "id": "lig",
+                "label": "FAS ligand / TRAIL",
+                "group": "ligand",
+                "detail": "Death ligands bind death receptors."
+              },
+              {
+                "id": "dr",
+                "label": "Death receptor + DISC",
+                "group": "receptor",
+                "detail": "FADD recruits caspase-8."
+              },
+              {
+                "id": "c8",
+                "label": "Caspase-8",
+                "group": "process",
+                "detail": "Initiator caspase of the extrinsic pathway."
+              },
+              {
+                "id": "bid",
+                "label": "BID → tBID",
+                "group": "process",
+                "detail": "Cleaved by caspase-8; activates BAX/BAK."
+              },
+              {
+                "id": "dna",
+                "label": "DNA damage → p53",
+                "group": "process",
+                "detail": "Induces BH3-only PUMA and NOXA."
+              },
+              {
+                "id": "bcl2",
+                "label": "BCL-2 / BCL-XL / MCL1",
+                "group": "inhibitor",
+                "detail": "Anti-apoptotic brakes on BAX/BAK."
+              },
+              {
+                "id": "ven",
+                "label": "Venetoclax",
+                "group": "drug",
+                "detail": "BH3 mimetic that inhibits BCL-2."
+              },
+              {
+                "id": "bax",
+                "label": "BAX/BAK → MOMP",
+                "group": "process",
+                "detail": "Pores in the mitochondrial outer membrane."
+              },
+              {
+                "id": "cyt",
+                "label": "Cytochrome c + APAF1 → caspase-9",
+                "group": "process",
+                "detail": "The apoptosome."
+              },
+              {
+                "id": "c3",
+                "label": "Caspase-3/7",
+                "group": "outcome",
+                "detail": "Executioner caspases dismantle the cell."
+              }
+            ],
+            "edges": [
+              {
+                "from": "lig",
+                "to": "dr",
+                "type": "activates"
+              },
+              {
+                "from": "dr",
+                "to": "c8",
+                "type": "activates"
+              },
+              {
+                "from": "c8",
+                "to": "c3",
+                "type": "activates",
+                "label": "type I cells"
+              },
+              {
+                "from": "c8",
+                "to": "bid",
+                "type": "converts"
+              },
+              {
+                "from": "bid",
+                "to": "bax",
+                "type": "activates"
+              },
+              {
+                "from": "dna",
+                "to": "bax",
+                "type": "activates",
+                "label": "via PUMA/NOXA"
+              },
+              {
+                "from": "bcl2",
+                "to": "bax",
+                "type": "inhibits"
+              },
+              {
+                "from": "ven",
+                "to": "bcl2",
+                "type": "inhibits"
+              },
+              {
+                "from": "bax",
+                "to": "cyt",
+                "type": "leads"
+              },
+              {
+                "from": "cyt",
+                "to": "c3",
+                "type": "activates"
+              }
+            ]
+          },
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Extrinsic apoptosis: **death ligand → death receptor → DISC (FADD) → caspase-8 → caspase-3/7**, with BID cleavage to tBID recruiting the mitochondrial pathway in type II cells.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "In type II cells, caspase-8 cleaves the BH3-only protein ___ to engage the mitochondrial pathway.",
+            "accept": [
+              "BID",
+              "tBID"
+            ],
+            "explanation": "Caspase-8 generates truncated BID (tBID), which activates BAX/BAK at mitochondria.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Beyond apoptosis: necroptosis, ferroptosis, pyroptosis, autophagy and senescence",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Necroptosis** is a regulated, necrosis-like death that depends on the kinases **RIPK1** (in some settings) and **RIPK3** and their substrate **MLKL**. RIPK3 phosphorylates MLKL, which forms oligomers that move to the plasma membrane and break it open. Caspase-8 (with FADD and c-FLIP) normally holds necroptosis in check, so when caspase-8 is inactive, RIPK1 can activate RIPK3 instead.",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Ferroptosis**, named in 2012, is an **iron-dependent** non-apoptotic death driven by toxic **lipid peroxidation**. The small molecule erastin causes it by blocking cystine uptake through the cystine/glutamate antiporter (system xc⁻), which depletes glutathione. The main natural brake is **GPX4**, a glutathione-dependent enzyme that converts lipid hydroperoxides into harmless lipid alcohols. In a screen of 177 cancer cell lines, diffuse large B-cell lymphomas and renal cell carcinomas were particularly sensitive to GPX4-regulated ferroptosis.",
+          "cite": [
+            6,
+            2,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Pyroptosis** is an inflammatory death in which **gasdermin** proteins punch pores in the plasma membrane. Inflammatory caspases (caspase-1, -4, -5 and -11) cleave **gasdermin D**, releasing its pore-forming N-terminal domain. **Autophagy** delivers cell material to lysosomes for degradation and recycling; it has **opposing, context-dependent roles** in cancer, and both stimulating and inhibiting it have been proposed as therapies. **Cellular senescence** is an irreversible loss of proliferative potential accompanied by a **senescence-associated secretory phenotype (SASP)** that affects neighbouring cells.",
+          "cite": [
+            8,
+            2,
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Ways for a cell to die (or stop)",
+            "columns": [
+              "Process",
+              "Key molecules",
+              "Membrane / outcome",
+              "Caspases involved?"
+            ],
+            "rows": [
+              [
+                "Intrinsic apoptosis",
+                "BCL-2 family, BAX/BAK, cytochrome c, caspase-9, caspase-3",
+                "Apoptotic bodies, engulfed",
+                "Yes: caspase-9 then caspase-3/7"
+              ],
+              [
+                "Extrinsic apoptosis",
+                "Death receptors, FADD, caspase-8",
+                "Apoptotic bodies, engulfed",
+                "Yes: caspase-8 then caspase-3/7"
+              ],
+              [
+                "Necroptosis",
+                "RIPK1, RIPK3, MLKL",
+                "MLKL ruptures plasma membrane",
+                "Proceeds when caspase-8 is inactive"
+              ],
+              [
+                "Ferroptosis",
+                "Iron, lipid peroxides; brake = GPX4",
+                "Oxidative membrane damage",
+                "No: distinct from apoptosis"
+              ],
+              [
+                "Pyroptosis",
+                "Inflammatory caspases, gasdermin D",
+                "Gasdermin pores",
+                "Inflammatory caspases (1, 4, 5, 11)"
+              ],
+              [
+                "Senescence",
+                "Permanent arrest + SASP",
+                "Cell lives on, stops dividing; SASP affects neighbours",
+                "Not a death mode"
+              ]
+            ]
+          },
+          "cite": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Non-apoptotic executioners: **MLKL** (necroptosis), **lipid peroxides with GPX4 as the brake** (ferroptosis), **gasdermin D** (pyroptosis).",
+          "cite": [
+            2,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** clinical attempts to inhibit autophagy in cancer have mainly used the lysosome inhibitors **chloroquine** and **hydroxychloroquine**; tumours such as KRAS-driven pancreatic cancer are thought to be especially autophagy-dependent. Ferroptosis inducers prevented tumour growth in mouse xenografts, and interest is growing in **senotherapy** (drugs that target senescent cells). Each remains an area of active research rather than standard therapy.",
+          "cite": [
+            9,
+            7,
+            10
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each death mode to its key executioner.",
+            "pairs": [
+              [
+                "Necroptosis",
+                "MLKL"
+              ],
+              [
+                "Ferroptosis",
+                "Lipid peroxidation (restrained by GPX4)"
+              ],
+              [
+                "Pyroptosis",
+                "Gasdermin D pores"
+              ],
+              [
+                "Intrinsic apoptosis",
+                "Apoptosome and caspase-9"
+              ]
+            ],
+            "explanation": "Each regulated death pathway has a defining effector.",
+            "cite": [
+              2,
+              7,
+              8
+            ]
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "l2",
-   "title": "The intrinsic (mitochondrial) pathway and the BCL-2 family",
-   "blocks": [
+  ],
+  "quiz": [
     {
-     "type": "text",
-     "md": "The decisive step of **intrinsic apoptosis** is **mitochondrial outer membrane permeabilisation (MOMP)**: holes are punched in the outer membrane of mitochondria. MOMP is controlled by the **BCL-2 protein family**, which share one to four BCL-2 homology (BH) domains. The pore-formers are **BAX** and **BAK**. They are held in check by **anti-apoptotic** members such as BCL-2 itself, BCL-XL, MCL1, BCL-W and BFL-1.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Stress signals act through **BH3-only proteins**. Some, such as **PUMA** (p53-upregulated modulator of apoptosis), BIM and NOXA, are switched on mainly by increased transcription; others, such as BID, are activated by cleavage. 'Activator' BH3-only proteins (BID, BIM, PUMA, NOXA) bind BAX/BAK and trigger their activation; others neutralise the anti-apoptotic proteins. This is how **p53**, after irreparable DNA damage, can tip a cell towards apoptosis.",
-     "cite": [
-      2,
-      3
-     ]
-    },
-    {
-     "type": "text",
-     "md": "Once MOMP occurs, **cytochrome c** (normally an electron carrier in the respiratory chain) leaks into the cytosol. It binds **APAF1** and pro-caspase-9 to form a large complex called the **apoptosome**, which activates **caspase-9**. Caspase-9 then activates the executioner caspases-3 and -7. MOMP also releases SMAC, which neutralises XIAP, a protein that blocks caspases.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "bespoke",
-      "name": "apoptosis",
-      "caption": "Intrinsic and extrinsic routes to apoptosis: BH3-only proteins activate BAX/BAK, cytochrome c forms the apoptosome with APAF1 and caspase-9, and caspase-8 links death receptors to the same executioner caspases."
-     }
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "steps",
-      "title": "Intrinsic apoptosis step by step",
-      "steps": [
-       {
-        "label": "1. Stress",
-        "detail": "DNA damage, oncogene stress or growth-factor withdrawal."
-       },
-       {
-        "label": "2. BH3-only proteins rise",
-        "detail": "e.g. PUMA and NOXA (transcriptionally induced), BIM, BID."
-       },
-       {
-        "label": "3. BAX/BAK activate",
-        "detail": "Anti-apoptotic BCL-2, BCL-XL and MCL1 are overwhelmed; BAX/BAK oligomerise."
-       },
-       {
-        "label": "4. MOMP",
-        "detail": "Pores form in the mitochondrial outer membrane."
-       },
-       {
-        "label": "5. Cytochrome c release",
-        "detail": "Cytochrome c (and SMAC) enter the cytosol."
-       },
-       {
-        "label": "6. Apoptosome",
-        "detail": "Cytochrome c + APAF1 + pro-caspase-9 → active caspase-9."
-       },
-       {
-        "label": "7. Execution",
-        "detail": "Caspase-3 and -7 dismantle the cell."
-       }
-      ]
-     },
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "keyfact",
-     "md": "Intrinsic apoptosis: **BH3-only → BAX/BAK → MOMP → cytochrome c → APAF1 apoptosome → caspase-9 → caspase-3/7**. BCL-2, BCL-XL and MCL1 are the brakes.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** **venetoclax** is an FDA-approved **BH3 mimetic**: it binds BCL-2 and kills chronic lymphocytic leukaemia (CLL) cells by mimicking BH3-only proteins. In a phase 1 study of 116 patients with relapsed or refractory CLL/SLL, 79% responded and 20% had complete remissions; tumour lysis syndrome (from very rapid cancer-cell death) was a key early risk managed by a stepwise dose ramp-up. MCL1 inhibitors were in development as of 2018.",
-     "cite": [
-      2,
-      4
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "mcq",
-      "q": "Which protein directly forms pores in the mitochondrial outer membrane during intrinsic apoptosis?",
+      "q": "A cancer cell over-expresses BCL-2. Which drug class is designed to restore its ability to undergo apoptosis?",
       "options": [
-       "BAX/BAK",
-       "BCL-2",
-       "Cytochrome c",
-       "Caspase-8"
+        "BH3 mimetics such as venetoclax",
+        "Caspase inhibitors",
+        "GPX4 activators",
+        "RIPK3 inhibitors"
       ],
       "answer": 0,
-      "explanation": "BAX and BAK (and BOK) are the BCL-2 family members that form pores. BCL-2 blocks them; cytochrome c is released through the pores; caspase-8 belongs to the extrinsic pathway.",
+      "explanation": "Venetoclax binds BCL-2 and mimics BH3-only proteins, freeing BAX/BAK to trigger MOMP.",
       "cite": [
-       2
+        2,
+        4
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l3",
-   "title": "The extrinsic pathway: death receptors and caspase-8",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**Extrinsic apoptosis** starts outside the cell. **Death receptors** on the plasma membrane, including FAS (CD95), TNFR1 and the TRAIL receptors DR4 and DR5, are activated when their ligands bind. The receptor tails then assemble a multiprotein platform such as the **death-inducing signalling complex (DISC)**, where the adaptor FADD recruits and activates **caspase-8**.",
-     "cite": [
-      2
-     ]
     },
     {
-     "type": "text",
-     "md": "In some cells ('type I', e.g. lymphocytes) caspase-8 activates caspase-3 and -7 directly. In others ('type II', including hepatocytes and most cancer cells) XIAP restrains the executioners, so caspase-8 must also cleave **BID** to truncated BID (tBID). tBID travels to mitochondria and triggers BAX/BAK-dependent MOMP, linking the extrinsic pathway into the intrinsic amplifier.",
-     "cite": [
-      2
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "flow",
-      "title": "Extrinsic and intrinsic apoptosis converge",
-      "nodes": [
-       {
-        "id": "lig",
-        "label": "FAS ligand / TRAIL",
-        "group": "ligand",
-        "detail": "Death ligands bind death receptors."
-       },
-       {
-        "id": "dr",
-        "label": "Death receptor + DISC",
-        "group": "receptor",
-        "detail": "FADD recruits caspase-8."
-       },
-       {
-        "id": "c8",
-        "label": "Caspase-8",
-        "group": "kinase",
-        "detail": "Initiator caspase of the extrinsic pathway."
-       },
-       {
-        "id": "bid",
-        "label": "BID → tBID",
-        "group": "process",
-        "detail": "Cleaved by caspase-8; activates BAX/BAK."
-       },
-       {
-        "id": "dna",
-        "label": "DNA damage → p53",
-        "group": "process",
-        "detail": "Induces BH3-only PUMA and NOXA."
-       },
-       {
-        "id": "bcl2",
-        "label": "BCL-2 / BCL-XL / MCL1",
-        "group": "inhibitor",
-        "detail": "Anti-apoptotic brakes on BAX/BAK."
-       },
-       {
-        "id": "ven",
-        "label": "Venetoclax",
-        "group": "drug",
-        "detail": "BH3 mimetic that inhibits BCL-2."
-       },
-       {
-        "id": "bax",
-        "label": "BAX/BAK → MOMP",
-        "group": "process",
-        "detail": "Pores in the mitochondrial outer membrane."
-       },
-       {
-        "id": "cyt",
-        "label": "Cytochrome c + APAF1 → caspase-9",
-        "group": "process",
-        "detail": "The apoptosome."
-       },
-       {
-        "id": "c3",
-        "label": "Caspase-3/7",
-        "group": "outcome",
-        "detail": "Executioner caspases dismantle the cell."
-       }
+      "type": "order",
+      "q": "Order the events of intrinsic apoptosis.",
+      "items": [
+        "BH3-only proteins are induced",
+        "BAX/BAK oligomerise",
+        "MOMP releases cytochrome c",
+        "Apoptosome activates caspase-9",
+        "Caspase-3/7 dismantle the cell"
       ],
-      "edges": [
-       {
-        "from": "lig",
-        "to": "dr",
-        "type": "activates"
-       },
-       {
-        "from": "dr",
-        "to": "c8",
-        "type": "activates"
-       },
-       {
-        "from": "c8",
-        "to": "c3",
-        "type": "activates",
-        "label": "type I cells"
-       },
-       {
-        "from": "c8",
-        "to": "bid",
-        "type": "converts"
-       },
-       {
-        "from": "bid",
-        "to": "bax",
-        "type": "activates"
-       },
-       {
-        "from": "dna",
-        "to": "bax",
-        "type": "activates",
-        "label": "via PUMA/NOXA"
-       },
-       {
-        "from": "bcl2",
-        "to": "bax",
-        "type": "inhibits"
-       },
-       {
-        "from": "ven",
-        "to": "bcl2",
-        "type": "inhibits"
-       },
-       {
-        "from": "bax",
-        "to": "cyt",
-        "type": "leads"
-       },
-       {
-        "from": "cyt",
-        "to": "c3",
-        "type": "activates"
-       }
+      "explanation": "BH3-only signals → BAX/BAK → MOMP → apoptosome/caspase-9 → executioner caspases.",
+      "cite": [
+        2
       ]
-     },
-     "cite": [
-      2,
-      4
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "Extrinsic apoptosis: **death ligand → death receptor → DISC (FADD) → caspase-8 → caspase-3/7**, with BID cleavage to tBID recruiting the mitochondrial pathway in type II cells.",
-     "cite": [
-      2
-     ]
+      "type": "multi",
+      "q": "Which proteins are anti-apoptotic members of the BCL-2 family?",
+      "options": [
+        "BCL-2",
+        "BCL-XL",
+        "MCL1",
+        "BAX",
+        "PUMA"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "BCL-2, BCL-XL and MCL1 (plus BCL-W and BFL-1) inhibit apoptosis. BAX is a pore-forming effector; PUMA is a pro-apoptotic BH3-only protein.",
+      "cite": [
+        2
+      ]
     },
     {
-     "type": "check",
-     "question": {
+      "type": "mcq",
+      "q": "Which initiator caspase is activated at the death-inducing signalling complex?",
+      "options": [
+        "Caspase-8",
+        "Caspase-9",
+        "Caspase-3",
+        "Caspase-1"
+      ],
+      "answer": 0,
+      "explanation": "FADD recruits caspase-8 to the DISC. Caspase-9 is activated in the apoptosome; caspase-3 is an executioner; caspase-1 is inflammatory.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Ferroptosis is a caspase-dependent form of apoptosis.",
+      "answer": false,
+      "explanation": "Ferroptosis is iron-dependent, non-apoptotic and driven by lipid peroxidation; it is morphologically, biochemically and genetically distinct from apoptosis.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Erastin causes ferroptosis mainly by…",
+      "options": [
+        "Blocking cystine import via system xc⁻, depleting glutathione",
+        "Directly activating caspase-3",
+        "Cleaving gasdermin D",
+        "Phosphorylating MLKL"
+      ],
+      "answer": 0,
+      "explanation": "Erastin inhibits the cystine/glutamate antiporter, starving the cell of cysteine for glutathione synthesis, which cripples GPX4 and allows lipid peroxides to accumulate.",
+      "cite": [
+        6,
+        2
+      ]
+    },
+    {
       "type": "cloze",
-      "q": "In type II cells, caspase-8 cleaves the BH3-only protein ___ to engage the mitochondrial pathway.",
+      "q": "Inflammatory caspases trigger pyroptosis by cleaving gasdermin ___.",
       "accept": [
-       "BID",
-       "tBID"
+        "D",
+        "GSDMD"
       ],
-      "explanation": "Caspase-8 generates truncated BID (tBID), which activates BAX/BAK at mitochondria.",
+      "explanation": "Cleavage of gasdermin D releases its pore-forming N-terminal domain.",
       "cite": [
-       2
+        8
       ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "l4",
-   "title": "Beyond apoptosis: necroptosis, ferroptosis, pyroptosis, autophagy and senescence",
-   "blocks": [
-    {
-     "type": "text",
-     "md": "**Necroptosis** is a regulated, necrosis-like death that depends on the kinases **RIPK1** (in some settings) and **RIPK3** and their substrate **MLKL**. RIPK3 phosphorylates MLKL, which forms oligomers that move to the plasma membrane and break it open. Caspase-8 (with FADD and c-FLIP) normally holds necroptosis in check, so when caspase-8 is inactive, RIPK1 can activate RIPK3 instead.",
-     "cite": [
-      2,
-      5
-     ]
     },
     {
-     "type": "text",
-     "md": "**Ferroptosis**, named in 2012, is an **iron-dependent** non-apoptotic death driven by toxic **lipid peroxidation**. The small molecule erastin causes it by blocking cystine uptake through the cystine/glutamate antiporter (system xc⁻), which depletes glutathione. The main natural brake is **GPX4**, a glutathione-dependent enzyme that converts lipid hydroperoxides into harmless lipid alcohols. In a screen of 177 cancer cell lines, diffuse large B-cell lymphomas and renal cell carcinomas were particularly sensitive to GPX4-regulated ferroptosis.",
-     "cite": [
-      6,
-      2,
-      7
-     ]
+      "type": "tf",
+      "q": "Autophagy always suppresses cancer, so stimulating it is the accepted therapeutic strategy.",
+      "answer": false,
+      "explanation": "Autophagy has opposing, context-dependent roles in cancer; both stimulating and inhibiting it have been proposed, and targeting it is sometimes viewed as controversial.",
+      "cite": [
+        9
+      ]
     },
     {
-     "type": "text",
-     "md": "**Pyroptosis** is an inflammatory death in which **gasdermin** proteins punch pores in the plasma membrane. Inflammatory caspases (caspase-1, -4, -5 and -11) cleave **gasdermin D**, releasing its pore-forming N-terminal domain. **Autophagy** delivers cell material to lysosomes for degradation and recycling; it has **opposing, context-dependent roles** in cancer, and both stimulating and inhibiting it have been proposed as therapies. **Cellular senescence** is an irreversible loss of proliferative potential accompanied by a **senescence-associated secretory phenotype (SASP)** that affects neighbouring cells.",
-     "cite": [
-      8,
-      2,
-      9
-     ]
-    },
-    {
-     "type": "visual",
-     "visual": {
-      "kind": "compare",
-      "title": "Ways for a cell to die (or stop)",
-      "columns": [
-       "Process",
-       "Key molecules",
-       "Membrane / outcome",
-       "Caspases involved?"
+      "type": "mcq",
+      "q": "In which situation does RIPK1 most readily activate RIPK3 to drive necroptosis after TNFR1 stimulation?",
+      "options": [
+        "When caspase-8 is inactive",
+        "When BCL-2 is overexpressed",
+        "When GPX4 is highly active",
+        "When cytochrome c is retained in mitochondria"
       ],
-      "rows": [
-       [
-        "Intrinsic apoptosis",
-        "BCL-2 family, BAX/BAK, cytochrome c, caspase-9, caspase-3",
-        "Apoptotic bodies, engulfed",
-        "Yes: caspase-9 then caspase-3/7"
-       ],
-       [
-        "Extrinsic apoptosis",
-        "Death receptors, FADD, caspase-8",
-        "Apoptotic bodies, engulfed",
-        "Yes: caspase-8 then caspase-3/7"
-       ],
-       [
-        "Necroptosis",
-        "RIPK1, RIPK3, MLKL",
-        "MLKL ruptures plasma membrane",
-        "Proceeds when caspase-8 is inactive"
-       ],
-       [
-        "Ferroptosis",
-        "Iron, lipid peroxides; brake = GPX4",
-        "Oxidative membrane damage",
-        "No: distinct from apoptosis"
-       ],
-       [
-        "Pyroptosis",
-        "Inflammatory caspases, gasdermin D",
-        "Gasdermin pores",
-        "Inflammatory caspases (1, 4, 5, 11)"
-       ],
-       [
-        "Senescence",
-        "Permanent arrest + SASP",
-        "Cell lives on, stops dividing; SASP affects neighbours",
-        "Not a death mode"
-       ]
+      "answer": 0,
+      "explanation": "Caspase-8 with FADD and c-FLIP tonically inhibits necroptosis; when caspase-8 is inactive, RIPK1 activates RIPK3, which phosphorylates MLKL.",
+      "cite": [
+        2
       ]
-     },
-     "cite": [
-      2,
-      5,
-      6,
-      7,
-      8
-     ]
     },
     {
-     "type": "keyfact",
-     "md": "Non-apoptotic executioners: **MLKL** (necroptosis), **lipid peroxides with GPX4 as the brake** (ferroptosis), **gasdermin D** (pyroptosis).",
-     "cite": [
-      2,
-      7,
-      8
-     ]
-    },
-    {
-     "type": "pharma",
-     "md": "**Why this matters for drugs:** clinical attempts to inhibit autophagy in cancer have mainly used the lysosome inhibitors **chloroquine** and **hydroxychloroquine**; tumours such as KRAS-driven pancreatic cancer are thought to be especially autophagy-dependent. Ferroptosis inducers prevented tumour growth in mouse xenografts, and interest is growing in **senotherapy** (drugs that target senescent cells). Each remains an area of active research rather than standard therapy.",
-     "cite": [
-      9,
-      7,
-      10
-     ]
-    },
-    {
-     "type": "check",
-     "question": {
       "type": "match",
-      "q": "Match each death mode to its key executioner.",
+      "q": "Match the term to its definition.",
       "pairs": [
-       [
-        "Necroptosis",
-        "MLKL"
-       ],
-       [
-        "Ferroptosis",
-        "Lipid peroxidation (restrained by GPX4)"
-       ],
-       [
-        "Pyroptosis",
-        "Gasdermin D pores"
-       ],
-       [
-        "Intrinsic apoptosis",
-        "Apoptosome and caspase-9"
-       ]
+        [
+          "MOMP",
+          "Permeabilisation of the mitochondrial outer membrane"
+        ],
+        [
+          "Apoptosome",
+          "Cytochrome c + APAF1 + caspase-9 complex"
+        ],
+        [
+          "DISC",
+          "Death-receptor platform that activates caspase-8"
+        ],
+        [
+          "SASP",
+          "Secretory profile of senescent cells"
+        ]
       ],
-      "explanation": "Each regulated death pathway has a defining effector.",
+      "explanation": "These acronyms label the key control points of cell death and senescence.",
       "cite": [
-       2,
-       7,
-       8
+        2
       ]
-     }
+    },
+    {
+      "type": "mcq",
+      "q": "In the phase 1 venetoclax study in relapsed CLL, what proportion of the 116 patients responded?",
+      "options": [
+        "79%",
+        "20%",
+        "41%",
+        "5%"
+      ],
+      "answer": 0,
+      "explanation": "92 of 116 (79%) responded; 20% had complete remission.",
+      "cite": [
+        4
+      ]
     }
-   ]
-  }
- ],
- "quiz": [
-  {
-   "type": "mcq",
-   "q": "A cancer cell over-expresses BCL-2. Which drug class is designed to restore its ability to undergo apoptosis?",
-   "options": [
-    "BH3 mimetics such as venetoclax",
-    "Caspase inhibitors",
-    "GPX4 activators",
-    "RIPK3 inhibitors"
-   ],
-   "answer": 0,
-   "explanation": "Venetoclax binds BCL-2 and mimics BH3-only proteins, freeing BAX/BAK to trigger MOMP.",
-   "cite": [
-    2,
-    4
-   ]
-  },
-  {
-   "type": "order",
-   "q": "Order the events of intrinsic apoptosis.",
-   "items": [
-    "BH3-only proteins are induced",
-    "BAX/BAK oligomerise",
-    "MOMP releases cytochrome c",
-    "Apoptosome activates caspase-9",
-    "Caspase-3/7 dismantle the cell"
-   ],
-   "explanation": "BH3-only signals → BAX/BAK → MOMP → apoptosome/caspase-9 → executioner caspases.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "multi",
-   "q": "Which proteins are anti-apoptotic members of the BCL-2 family?",
-   "options": [
-    "BCL-2",
-    "BCL-XL",
-    "MCL1",
-    "BAX",
-    "PUMA"
-   ],
-   "answers": [
-    0,
-    1,
-    2
-   ],
-   "explanation": "BCL-2, BCL-XL and MCL1 (plus BCL-W and BFL-1) inhibit apoptosis. BAX is a pore-forming effector; PUMA is a pro-apoptotic BH3-only protein.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Which initiator caspase is activated at the death-inducing signalling complex?",
-   "options": [
-    "Caspase-8",
-    "Caspase-9",
-    "Caspase-3",
-    "Caspase-1"
-   ],
-   "answer": 0,
-   "explanation": "FADD recruits caspase-8 to the DISC. Caspase-9 is activated in the apoptosome; caspase-3 is an executioner; caspase-1 is inflammatory.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Ferroptosis is a caspase-dependent form of apoptosis.",
-   "answer": false,
-   "explanation": "Ferroptosis is iron-dependent, non-apoptotic and driven by lipid peroxidation; it is morphologically, biochemically and genetically distinct from apoptosis.",
-   "cite": [
-    6
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "Erastin causes ferroptosis mainly by…",
-   "options": [
-    "Blocking cystine import via system xc⁻, depleting glutathione",
-    "Directly activating caspase-3",
-    "Cleaving gasdermin D",
-    "Phosphorylating MLKL"
-   ],
-   "answer": 0,
-   "explanation": "Erastin inhibits the cystine/glutamate antiporter, starving the cell of cysteine for glutathione synthesis, which cripples GPX4 and allows lipid peroxides to accumulate.",
-   "cite": [
-    6,
-    2
-   ]
-  },
-  {
-   "type": "cloze",
-   "q": "Inflammatory caspases trigger pyroptosis by cleaving gasdermin ___.",
-   "accept": [
-    "D",
-    "GSDMD"
-   ],
-   "explanation": "Cleavage of gasdermin D releases its pore-forming N-terminal domain.",
-   "cite": [
-    8
-   ]
-  },
-  {
-   "type": "tf",
-   "q": "Autophagy always suppresses cancer, so stimulating it is the accepted therapeutic strategy.",
-   "answer": false,
-   "explanation": "Autophagy has opposing, context-dependent roles in cancer; both stimulating and inhibiting it have been proposed, and targeting it is sometimes viewed as controversial.",
-   "cite": [
-    9
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "In which situation does RIPK1 most readily activate RIPK3 to drive necroptosis after TNFR1 stimulation?",
-   "options": [
-    "When caspase-8 is inactive",
-    "When BCL-2 is overexpressed",
-    "When GPX4 is highly active",
-    "When cytochrome c is retained in mitochondria"
-   ],
-   "answer": 0,
-   "explanation": "Caspase-8 with FADD and c-FLIP tonically inhibits necroptosis; when caspase-8 is inactive, RIPK1 activates RIPK3, which phosphorylates MLKL.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "match",
-   "q": "Match the term to its definition.",
-   "pairs": [
-    [
-     "MOMP",
-     "Permeabilisation of the mitochondrial outer membrane"
-    ],
-    [
-     "Apoptosome",
-     "Cytochrome c + APAF1 + caspase-9 complex"
-    ],
-    [
-     "DISC",
-     "Death-receptor platform that activates caspase-8"
-    ],
-    [
-     "SASP",
-     "Secretory profile of senescent cells"
-    ]
-   ],
-   "explanation": "These acronyms label the key control points of cell death and senescence.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "type": "mcq",
-   "q": "In the phase 1 venetoclax study in relapsed CLL, what proportion of the 116 patients responded?",
-   "options": [
-    "79%",
-    "20%",
-    "41%",
-    "5%"
-   ],
-   "answer": 0,
-   "explanation": "92 of 116 (79%) responded; 20% had complete remission.",
-   "cite": [
-    4
-   ]
-  }
- ],
- "flashcards": [
-  {
-   "front": "Who coined 'apoptosis' and when?",
-   "back": "Kerr, Wyllie and Currie, 1972.",
-   "cite": [
-    1
-   ]
-  },
-  {
-   "front": "Executioner caspases",
-   "back": "Caspase-3 and caspase-7.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Pore-forming BCL-2 proteins",
-   "back": "BAX and BAK (also BOK).",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Apoptosome",
-   "back": "Cytochrome c + APAF1 + pro-caspase-9 → active caspase-9.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Extrinsic initiator",
-   "back": "Death receptor → FADD/DISC → caspase-8.",
-   "cite": [
-    2
-   ]
-  },
-  {
-   "front": "Venetoclax",
-   "back": "BH3 mimetic that inhibits BCL-2; approved for CLL.",
-   "cite": [
-    2,
-    4
-   ]
-  },
-  {
-   "front": "Necroptosis executioner",
-   "back": "MLKL, phosphorylated by RIPK3.",
-   "cite": [
-    2,
-    5
-   ]
-  },
-  {
-   "front": "Ferroptosis brake",
-   "back": "GPX4 (glutathione-dependent reduction of lipid hydroperoxides).",
-   "cite": [
-    2,
-    7
-   ]
-  },
-  {
-   "front": "Pyroptosis executioner",
-   "back": "Gasdermin D, cleaved by inflammatory caspases.",
-   "cite": [
-    8
-   ]
-  },
-  {
-   "front": "Senescence",
-   "back": "Irreversible loss of proliferative potential with a SASP.",
-   "cite": [
-    2
-   ]
-  }
- ],
- "sources": [
-  {
-   "id": 1,
-   "citation": "Kerr JF, Wyllie AH, Currie AR (1972). Apoptosis: a basic biological phenomenon with wide-ranging implications in tissue kinetics. British Journal of Cancer 26(4):239-257.",
-   "url": "https://doi.org/10.1038/bjc.1972.33",
-   "doi": "10.1038/bjc.1972.33",
-   "pmid": "4561027",
-   "type": "primary"
-  },
-  {
-   "id": 2,
-   "citation": "Galluzzi L, Vitale I, Aaronson SA, et al. (2018). Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death and Differentiation 25(3):486-541.",
-   "url": "https://doi.org/10.1038/s41418-017-0012-4",
-   "doi": "10.1038/s41418-017-0012-4",
-   "pmid": "29362479",
-   "type": "guideline"
-  },
-  {
-   "id": 3,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 10.3: Control of the Cell Cycle.",
-   "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  },
-  {
-   "id": 4,
-   "citation": "Roberts AW, Davids MS, Pagel JM, et al. (2016). Targeting BCL2 with venetoclax in relapsed chronic lymphocytic leukemia. New England Journal of Medicine 374(4):311-322.",
-   "url": "https://doi.org/10.1056/NEJMoa1513257",
-   "doi": "10.1056/NEJMoa1513257",
-   "pmid": "26639348",
-   "type": "primary"
-  },
-  {
-   "id": 5,
-   "citation": "Weinlich R, Oberst A, Beere HM, Green DR (2017). Necroptosis in development, inflammation and disease. Nature Reviews Molecular Cell Biology 18(2):127-136.",
-   "url": "https://doi.org/10.1038/nrm.2016.149",
-   "doi": "10.1038/nrm.2016.149",
-   "pmid": "27999438",
-   "type": "review"
-  },
-  {
-   "id": 6,
-   "citation": "Dixon SJ, Lemberg KM, Lamprecht MR, et al. (2012). Ferroptosis: an iron-dependent form of nonapoptotic cell death. Cell 149(5):1060-1072.",
-   "url": "https://doi.org/10.1016/j.cell.2012.03.042",
-   "doi": "10.1016/j.cell.2012.03.042",
-   "pmid": "22632970",
-   "type": "primary"
-  },
-  {
-   "id": 7,
-   "citation": "Yang WS, SriRamaratnam R, Welsch ME, et al. (2014). Regulation of ferroptotic cancer cell death by GPX4. Cell 156(1-2):317-331.",
-   "url": "https://doi.org/10.1016/j.cell.2013.12.010",
-   "doi": "10.1016/j.cell.2013.12.010",
-   "pmid": "24439385",
-   "type": "primary"
-  },
-  {
-   "id": 8,
-   "citation": "Shi J, Zhao Y, Wang K, et al. (2015). Cleavage of GSDMD by inflammatory caspases determines pyroptotic cell death. Nature 526(7575):660-665.",
-   "url": "https://doi.org/10.1038/nature15514",
-   "doi": "10.1038/nature15514",
-   "pmid": "26375003",
-   "type": "primary"
-  },
-  {
-   "id": 9,
-   "citation": "Levy JMM, Towers CG, Thorburn A (2017). Targeting autophagy in cancer. Nature Reviews Cancer 17(9):528-542.",
-   "url": "https://doi.org/10.1038/nrc.2017.53",
-   "doi": "10.1038/nrc.2017.53",
-   "pmid": "28751651",
-   "type": "review"
-  },
-  {
-   "id": 10,
-   "citation": "Gorgoulis V, Adams PD, Alimonti A, et al. (2019). Cellular senescence: defining a path forward. Cell 179(4):813-827.",
-   "url": "https://doi.org/10.1016/j.cell.2019.10.005",
-   "doi": "10.1016/j.cell.2019.10.005",
-   "pmid": "31675495",
-   "type": "review"
-  },
-  {
-   "id": 11,
-   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
-   "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
-   "doi": null,
-   "pmid": null,
-   "type": "textbook"
-  }
- ]
+  ],
+  "flashcards": [
+    {
+      "front": "Who coined 'apoptosis' and when?",
+      "back": "Kerr, Wyllie and Currie, 1972.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Executioner caspases",
+      "back": "Caspase-3 and caspase-7.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Pore-forming BCL-2 proteins",
+      "back": "BAX and BAK (also BOK).",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Apoptosome",
+      "back": "Cytochrome c + APAF1 + pro-caspase-9 → active caspase-9.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Extrinsic initiator",
+      "back": "Death receptor → FADD/DISC → caspase-8.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Venetoclax",
+      "back": "BH3 mimetic that inhibits BCL-2; approved for CLL.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "front": "Necroptosis executioner",
+      "back": "MLKL, phosphorylated by RIPK3.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "front": "Ferroptosis brake",
+      "back": "GPX4 (glutathione-dependent reduction of lipid hydroperoxides).",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "front": "Pyroptosis executioner",
+      "back": "Gasdermin D, cleaved by inflammatory caspases.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Senescence",
+      "back": "Irreversible loss of proliferative potential with a SASP.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Kerr JF, Wyllie AH, Currie AR (1972). Apoptosis: a basic biological phenomenon with wide-ranging implications in tissue kinetics. British Journal of Cancer 26(4):239-257.",
+      "url": "https://doi.org/10.1038/bjc.1972.33",
+      "doi": "10.1038/bjc.1972.33",
+      "pmid": "4561027",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Galluzzi L, Vitale I, Aaronson SA, et al. (2018). Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death and Differentiation 25(3):486-541.",
+      "url": "https://doi.org/10.1038/s41418-017-0012-4",
+      "doi": "10.1038/s41418-017-0012-4",
+      "pmid": "29362479",
+      "type": "guideline"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 10.3: Control of the Cell Cycle.",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Roberts AW, Davids MS, Pagel JM, et al. (2016). Targeting BCL2 with venetoclax in relapsed chronic lymphocytic leukemia. New England Journal of Medicine 374(4):311-322.",
+      "url": "https://doi.org/10.1056/NEJMoa1513257",
+      "doi": "10.1056/NEJMoa1513257",
+      "pmid": "26639348",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "Weinlich R, Oberst A, Beere HM, Green DR (2017). Necroptosis in development, inflammation and disease. Nature Reviews Molecular Cell Biology 18(2):127-136.",
+      "url": "https://doi.org/10.1038/nrm.2016.149",
+      "doi": "10.1038/nrm.2016.149",
+      "pmid": "27999438",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Dixon SJ, Lemberg KM, Lamprecht MR, et al. (2012). Ferroptosis: an iron-dependent form of nonapoptotic cell death. Cell 149(5):1060-1072.",
+      "url": "https://doi.org/10.1016/j.cell.2012.03.042",
+      "doi": "10.1016/j.cell.2012.03.042",
+      "pmid": "22632970",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Yang WS, SriRamaratnam R, Welsch ME, et al. (2014). Regulation of ferroptotic cancer cell death by GPX4. Cell 156(1-2):317-331.",
+      "url": "https://doi.org/10.1016/j.cell.2013.12.010",
+      "doi": "10.1016/j.cell.2013.12.010",
+      "pmid": "24439385",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Shi J, Zhao Y, Wang K, et al. (2015). Cleavage of GSDMD by inflammatory caspases determines pyroptotic cell death. Nature 526(7575):660-665.",
+      "url": "https://doi.org/10.1038/nature15514",
+      "doi": "10.1038/nature15514",
+      "pmid": "26375003",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Levy JMM, Towers CG, Thorburn A (2017). Targeting autophagy in cancer. Nature Reviews Cancer 17(9):528-542.",
+      "url": "https://doi.org/10.1038/nrc.2017.53",
+      "doi": "10.1038/nrc.2017.53",
+      "pmid": "28751651",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Gorgoulis V, Adams PD, Alimonti A, et al. (2019). Cellular senescence: defining a path forward. Cell 179(4):813-827.",
+      "url": "https://doi.org/10.1016/j.cell.2019.10.005",
+      "doi": "10.1016/j.cell.2019.10.005",
+      "pmid": "31675495",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 9.3: Response to the Signal.",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    }
+  ]
 }

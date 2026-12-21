@@ -14,120 +14,810 @@
       "id": "l1",
       "title": "Antibody anatomy and where therapeutic antibodies came from",
       "blocks": [
-        { "type": "text", "md": "An IgG antibody is Y-shaped. The two arms are **Fab** regions (fragment, antigen-binding), which grab the target. The stem is the **Fc** region (fragment, crystallisable), which binds **Fcγ receptors (FcγR)** on immune cells. Humans have four IgG subclasses, **IgG1, IgG2, IgG3 and IgG4**, which differ mainly in their hinge and upper CH2 domains, so they trigger immune cells and complement to different degrees.", "cite": [3, 4] },
-        { "type": "text", "md": "The Fc also binds the **neonatal Fc receptor (FcRn)**, which gives IgG its long half-life in the blood. Among the subclasses, **IgG1** has the highest FcγR-binding affinity, followed by IgG3, IgG2 and IgG4, which is why IgG1 is the usual choice when a drug is meant to recruit immune killers.", "cite": [3, 4] },
-        { "type": "text", "md": "In 1975 Georges Köhler and César Milstein fused antibody-making mouse spleen cells with myeloma cells to make **hybridomas**: immortal cell lines that secrete one antibody of predefined specificity. The first therapeutic monoclonals were mouse proteins, which were highly immunogenic, limiting efficacy and causing severe infusion reactions. **Chimeric**, then **humanised**, then **fully human** antibodies were much less immunogenic.", "cite": [1, 5] },
-        { "type": "text", "md": "Antibody names traditionally end in **-mab**, with a source infix: **-xi-** for chimeric (ri**tuxi**mab, ce**tuxi**mab), **-zu-** for humanised (trastu**zu**mab, bevaci**zu**mab) and **-u-** for human. The WHO dropped the source infix for new names in 2017, and in 2021 replaced the -mab stem for new antibodies with four new stems: **-tug, -bart, -mig and -ment**.", "cite": [6, 7] },
-        { "type": "visual", "visual": { "kind": "bespoke", "name": "antibody", "caption": "IgG: two Fab arms bind the antigen; the Fc stem, carrying an N-linked glycan at Asn297, engages Fcγ receptors, complement (C1q) and FcRn." } },
-        { "type": "keyfact", "md": "At least 212 antibody therapeutics have been approved worldwide, with tens of millions of patients treated.", "cite": [2] },
-        { "type": "check", "question": { "type": "mcq", "q": "From its name alone, what can you infer about trastuzumab?", "options": ["It is a fully mouse antibody", "It is a humanised antibody (-zu-)", "It is a small-molecule kinase inhibitor", "It is a chimeric antibody (-xi-)"], "answer": 1, "explanation": "Under the classic naming scheme, the **-zu-** infix before -mab marked a humanised antibody.", "cite": [6] } }
+        {
+          "type": "text",
+          "md": "An IgG antibody is Y-shaped. The two arms are **Fab** regions (fragment, antigen-binding), which grab the target. The stem is the **Fc** region (fragment, crystallisable), which binds **Fcγ receptors (FcγR)** on immune cells. Humans have four IgG subclasses, **IgG1, IgG2, IgG3 and IgG4**, which differ mainly in their hinge and upper CH2 domains, so they trigger immune cells and complement to different degrees.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The Fc also binds the **neonatal Fc receptor (FcRn)**, which gives IgG its long half-life in the blood. Among the subclasses, **IgG1** has the highest FcγR-binding affinity, followed by IgG3, IgG2 and IgG4, which is why IgG1 is the usual choice when a drug is meant to recruit immune killers.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In 1975 Georges Köhler and César Milstein fused antibody-making mouse spleen cells with myeloma cells to make **hybridomas**: immortal cell lines that secrete one antibody of predefined specificity. The first therapeutic monoclonals were mouse proteins, which were highly immunogenic, limiting efficacy and causing severe infusion reactions. **Chimeric**, then **humanised**, then **fully human** antibodies were much less immunogenic.",
+          "cite": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Antibody names traditionally end in **-mab**, with a source infix: **-xi-** for chimeric (ri**tuxi**mab, ce**tuxi**mab), **-zu-** for humanised (trastu**zu**mab, bevaci**zu**mab) and **-u-** for human. The WHO dropped the source infix for new names in 2017, and in 2021 replaced the -mab stem for new antibodies with four new stems: **-tug, -bart, -mig and -ment**.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "antibody",
+            "caption": "IgG: two Fab arms bind the antigen; the Fc stem, carrying an N-linked glycan at Asn297, engages Fcγ receptors, complement (C1q) and FcRn."
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "At least 212 antibody therapeutics have been approved worldwide, with tens of millions of patients treated.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "From its name alone, what can you infer about trastuzumab?",
+            "options": [
+              "It is a fully mouse antibody",
+              "It is a humanised antibody (-zu-)",
+              "It is a small-molecule kinase inhibitor",
+              "It is a chimeric antibody (-xi-)"
+            ],
+            "answer": 1,
+            "explanation": "Under the classic naming scheme, the **-zu-** infix before -mab marked a humanised antibody.",
+            "cite": [
+              6
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "How antibodies kill or block cancer cells",
       "blocks": [
-        { "type": "text", "md": "Weiner and colleagues describe antibodies as versatile platforms. Some act through **signalling blockade**: binding a receptor (such as EGFR) or soaking up a growth factor (such as VEGF) so the signal never arrives. Others act through the **immune system**, using their Fc to call in killers.", "cite": [8] },
-        { "type": "text", "md": "Fc-dependent killing has three main forms. In **ADCC** (antibody-dependent cell-mediated cytotoxicity), natural killer cells bearing FcγRIIIA recognise the antibody-coated tumour cell and kill it. In **ADCP** (antibody-dependent cellular phagocytosis), macrophages engulf it. In **CDC** (complement-dependent cytotoxicity), the Fc binds **C1q** and triggers the complement cascade.", "cite": [3, 4, 9] },
-        { "type": "visual", "visual": { "kind": "flow", "title": "Antibody mechanisms of action", "nodes": [
-          { "id": "mab", "label": "Therapeutic IgG", "detail": "Fab binds the target; Fc engages immune effectors.", "group": "drug" },
-          { "id": "block", "label": "Signal blockade", "detail": "Blocks a receptor or neutralises a ligand.", "group": "process" },
-          { "id": "adcc", "label": "ADCC", "detail": "NK cells use FcγRIIIA to kill antibody-coated cells.", "group": "process" },
-          { "id": "adcp", "label": "ADCP", "detail": "Macrophages engulf antibody-coated cells.", "group": "process" },
-          { "id": "cdc", "label": "CDC", "detail": "Fc binds C1q, starting the complement cascade.", "group": "process" },
-          { "id": "death", "label": "Tumour cell death or growth arrest", "detail": "The end result of one or more mechanisms.", "group": "outcome" }
-        ], "edges": [
-          { "from": "mab", "to": "block", "type": "leads" },
-          { "from": "mab", "to": "adcc", "type": "leads" },
-          { "from": "mab", "to": "adcp", "type": "leads" },
-          { "from": "mab", "to": "cdc", "type": "leads" },
-          { "from": "block", "to": "death", "type": "leads" },
-          { "from": "adcc", "to": "death", "type": "leads" },
-          { "from": "adcp", "to": "death", "type": "leads" },
-          { "from": "cdc", "to": "death", "type": "leads" }
-        ] }, "cite": [8, 3, 4] },
-        { "type": "keyfact", "md": "Fc effector functions are tuned by IgG subclass, allotype and the **Fc glycan**, a sugar attached to the antibody's heavy chain.", "cite": [3] },
-        { "type": "check", "question": { "type": "match", "q": "Match each mechanism to the immune component that carries it out.", "pairs": [["ADCC", "NK cells via FcγRIIIA"], ["ADCP", "Macrophages (phagocytosis)"], ["CDC", "Complement, starting with C1q"], ["Ligand blockade", "Fab neutralises a growth factor"]], "explanation": "ADCC uses NK cells, ADCP uses phagocytes, CDC uses the complement cascade triggered by C1q binding to Fc, and blockade relies on the Fab alone.", "cite": [3, 4, 8, 9] } }
+        {
+          "type": "text",
+          "md": "Weiner and colleagues describe antibodies as versatile platforms. Some act through **signalling blockade**: binding a receptor (such as EGFR) or soaking up a growth factor (such as VEGF) so the signal never arrives. Others act through the **immune system**, using their Fc to call in killers.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Fc-dependent killing has three main forms. In **ADCC** (antibody-dependent cell-mediated cytotoxicity), natural killer cells bearing FcγRIIIA recognise the antibody-coated tumour cell and kill it. In **ADCP** (antibody-dependent cellular phagocytosis), macrophages engulf it. In **CDC** (complement-dependent cytotoxicity), the Fc binds **C1q** and triggers the complement cascade.",
+          "cite": [
+            3,
+            4,
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Antibody mechanisms of action",
+            "nodes": [
+              {
+                "id": "mab",
+                "label": "Therapeutic IgG",
+                "detail": "Fab binds the target; Fc engages immune effectors.",
+                "group": "drug"
+              },
+              {
+                "id": "block",
+                "label": "Signal blockade",
+                "detail": "Blocks a receptor or neutralises a ligand.",
+                "group": "process"
+              },
+              {
+                "id": "adcc",
+                "label": "ADCC",
+                "detail": "NK cells use FcγRIIIA to kill antibody-coated cells.",
+                "group": "process"
+              },
+              {
+                "id": "adcp",
+                "label": "ADCP",
+                "detail": "Macrophages engulf antibody-coated cells.",
+                "group": "process"
+              },
+              {
+                "id": "cdc",
+                "label": "CDC",
+                "detail": "Fc binds C1q, starting the complement cascade.",
+                "group": "process"
+              },
+              {
+                "id": "death",
+                "label": "Tumour cell death or growth arrest",
+                "detail": "The end result of one or more mechanisms.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "mab",
+                "to": "block",
+                "type": "leads"
+              },
+              {
+                "from": "mab",
+                "to": "adcc",
+                "type": "leads"
+              },
+              {
+                "from": "mab",
+                "to": "adcp",
+                "type": "leads"
+              },
+              {
+                "from": "mab",
+                "to": "cdc",
+                "type": "leads"
+              },
+              {
+                "from": "block",
+                "to": "death",
+                "type": "leads"
+              },
+              {
+                "from": "adcc",
+                "to": "death",
+                "type": "leads"
+              },
+              {
+                "from": "adcp",
+                "to": "death",
+                "type": "leads"
+              },
+              {
+                "from": "cdc",
+                "to": "death",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            8,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Fc effector functions are tuned by IgG subclass, allotype and the **Fc glycan**, a sugar attached to the antibody's heavy chain.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each mechanism to the immune component that carries it out.",
+            "pairs": [
+              [
+                "ADCC",
+                "NK cells via FcγRIIIA"
+              ],
+              [
+                "ADCP",
+                "Macrophages (phagocytosis)"
+              ],
+              [
+                "CDC",
+                "Complement, starting with C1q"
+              ],
+              [
+                "Ligand blockade",
+                "Fab neutralises a growth factor"
+              ]
+            ],
+            "explanation": "ADCC uses NK cells, ADCP uses phagocytes, CDC uses the complement cascade triggered by C1q binding to Fc, and blockade relies on the Fab alone.",
+            "cite": [
+              3,
+              4,
+              8,
+              9
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "Four landmark cancer antibodies",
       "blocks": [
-        { "type": "text", "md": "**Trastuzumab** targets **HER2**, a growth factor receptor that is amplified and overexpressed in 25–30% of breast cancers. In the pivotal trial, adding trastuzumab to chemotherapy for HER2-overexpressing metastatic breast cancer lengthened median survival from 20.3 to 25.1 months. The key toxicity was **cardiac dysfunction**, seen in 27% of patients given trastuzumab with an anthracycline and cyclophosphamide.", "cite": [10] },
-        { "type": "text", "md": "**Cetuximab** is a chimeric antibody that blocks **EGFR**. It was active in irinotecan-refractory colorectal cancer, alone or with irinotecan. But Karapetis and colleagues showed that patients whose tumours carried **mutated KRAS** got no benefit, while those with **wild-type KRAS** lived longer (median 9.5 vs 4.8 months). KRAS sits downstream of EGFR, so a mutant KRAS keeps the pathway on regardless of the blocked receptor.", "cite": [11, 12] },
-        { "type": "text", "md": "**Rituximab** is a chimeric antibody against **CD20**, a B-cell surface protein. Adding it to CHOP chemotherapy in elderly patients with diffuse large B-cell lymphoma raised complete responses from 63% to 76% and improved overall survival. **Bevacizumab** binds the angiogenesis signal **VEGF**; added to irinotecan-fluorouracil-leucovorin chemotherapy it extended median survival in metastatic colorectal cancer from 15.6 to 20.3 months, with more hypertension.", "cite": [13, 14] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Four landmark oncology antibodies", "columns": ["Antibody", "Target", "Format", "Landmark setting", "Main mechanism / caveat"], "rows": [
-          ["Trastuzumab", "HER2 receptor", "Humanised (-zu-)", "HER2-overexpressing metastatic breast cancer", "Receptor blockade plus Fc effects; cardiac dysfunction"],
-          ["Cetuximab", "EGFR", "Chimeric (-xi-)", "Metastatic colorectal cancer", "Receptor blockade; no benefit if KRAS mutant"],
-          ["Rituximab", "CD20 on B cells", "Chimeric (-xi-)", "Diffuse large B-cell lymphoma (with CHOP)", "Fc-mediated killing"],
-          ["Bevacizumab", "VEGF (a ligand)", "Humanised (-zu-)", "Metastatic colorectal cancer (with IFL)", "Ligand neutralisation; hypertension"]
-        ] }, "cite": [10, 11, 12, 13, 14, 6, 8] },
-        { "type": "pharma", "md": "Why this matters for drugs: cetuximab shows that a biomarker can predict *non*-response. Testing KRAS before prescribing spares patients a drug that cannot work for them.", "cite": [12] },
-        { "type": "check", "question": { "type": "mcq", "q": "A patient with metastatic colorectal cancer has a KRAS exon 2 mutation. Based on Karapetis et al., what benefit should you expect from cetuximab?", "options": ["Large survival benefit", "No significant survival benefit", "Benefit only if HER2 is also amplified", "Benefit only with rituximab"], "answer": 1, "explanation": "In patients with mutated KRAS, cetuximab did not improve overall survival (hazard ratio 0.98) or progression-free survival.", "cite": [12] } }
+        {
+          "type": "text",
+          "md": "**Trastuzumab** targets **HER2**, a growth factor receptor that is overexpressed in about 15–20% of breast cancers (early studies reported 25–30%). In the pivotal trial, adding trastuzumab to chemotherapy for HER2-overexpressing metastatic breast cancer lengthened median survival from 20.3 to 25.1 months. The key toxicity was **cardiac dysfunction**, seen in 27% of patients given trastuzumab with an anthracycline and cyclophosphamide.",
+          "cite": [
+            10,
+            18
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Cetuximab** is a chimeric antibody that blocks **EGFR**. It was active in irinotecan-refractory colorectal cancer, alone or with irinotecan. But Karapetis and colleagues showed that patients whose tumours carried **mutated KRAS** got no benefit, while those with **wild-type KRAS** lived longer (median 9.5 vs 4.8 months). KRAS sits downstream of EGFR, so a mutant KRAS keeps the pathway on regardless of the blocked receptor.",
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Rituximab** is a chimeric antibody against **CD20**, a B-cell surface protein. Adding it to CHOP chemotherapy in elderly patients with diffuse large B-cell lymphoma raised complete responses from 63% to 76% and improved overall survival. **Bevacizumab** binds the angiogenesis signal **VEGF**; added to irinotecan-fluorouracil-leucovorin chemotherapy it extended median survival in metastatic colorectal cancer from 15.6 to 20.3 months, with more hypertension.",
+          "cite": [
+            13,
+            14
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Four landmark oncology antibodies",
+            "columns": [
+              "Antibody",
+              "Target",
+              "Format",
+              "Landmark setting",
+              "Main mechanism / caveat"
+            ],
+            "rows": [
+              [
+                "Trastuzumab",
+                "HER2 receptor",
+                "Humanised (-zu-)",
+                "HER2-overexpressing metastatic breast cancer",
+                "Receptor blockade plus Fc effects; cardiac dysfunction"
+              ],
+              [
+                "Cetuximab",
+                "EGFR",
+                "Chimeric (-xi-)",
+                "Metastatic colorectal cancer",
+                "Receptor blockade; no benefit if KRAS mutant"
+              ],
+              [
+                "Rituximab",
+                "CD20 on B cells",
+                "Chimeric (-xi-)",
+                "Diffuse large B-cell lymphoma (with CHOP)",
+                "Fc-mediated killing"
+              ],
+              [
+                "Bevacizumab",
+                "VEGF (a ligand)",
+                "Humanised (-zu-)",
+                "Metastatic colorectal cancer (with IFL)",
+                "Ligand neutralisation; hypertension"
+              ]
+            ]
+          },
+          "cite": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            6,
+            8
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: cetuximab shows that a biomarker can predict *non*-response. Testing KRAS before prescribing spares patients a drug that cannot work for them.",
+          "cite": [
+            12
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A patient with metastatic colorectal cancer has a KRAS exon 2 mutation. Based on Karapetis et al., what benefit should you expect from cetuximab?",
+            "options": [
+              "Large survival benefit",
+              "No significant survival benefit",
+              "Benefit only if HER2 is also amplified",
+              "Benefit only with rituximab"
+            ],
+            "answer": 1,
+            "explanation": "In patients with mutated KRAS, cetuximab did not improve overall survival (hazard ratio 0.98) or progression-free survival.",
+            "cite": [
+              12
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l4",
       "title": "Sugar engineering of the Fc, and biosimilars",
       "blocks": [
-        { "type": "text", "md": "Every IgG carries an N-linked glycan (a branched sugar chain) on **asparagine 297** in the Fc. Shields and colleagues made IgG1 lacking the **core fucose** sugar on this glycan. Losing fucose did not change binding to FcγRI, C1q or FcRn, but improved binding to **FcγRIIIA** up to **50-fold**, and enhanced ADCC by NK cells and monocytes, especially at low antibody doses.", "cite": [15] },
-        { "type": "text", "md": "**Obinutuzumab** is a type 2, **glycoengineered** anti-CD20 antibody. In patients with chronic lymphocytic leukaemia and other illnesses, obinutuzumab plus chlorambucil beat rituximab plus chlorambucil for progression-free survival (hazard ratio 0.39) and gave more complete responses (20.7% vs 7.0%), with more infusion reactions and neutropenia.", "cite": [16] },
-        { "type": "text", "md": "A **biosimilar** is a biologic that is **highly similar** to an FDA-approved reference product and has **no clinically meaningful differences** in safety, purity and potency. In the US, the Biologics Price Competition and Innovation Act of 2009 created an abbreviated approval pathway. An **interchangeable** biosimilar may be substituted at the pharmacy without the prescriber, depending on state law.", "cite": [17] },
-        { "type": "pharma", "md": "Why this matters for drugs: Fc glycosylation is a **critical quality attribute**. A change in cell line or culture conditions that shifts fucosylation could change ADCC, which is one reason biosimilar developers must match glycan profiles and why immunogenicity is compared with the originator.", "cite": [15, 5, 17] },
-        { "type": "visual", "visual": { "kind": "timeline", "title": "From hybridoma to engineered antibodies", "events": [
-          { "year": "1975", "label": "Hybridomas", "detail": "Köhler and Milstein make continuous cultures of fused cells secreting antibody of predefined specificity." },
-          { "year": "2001", "label": "Trastuzumab pivotal trial", "detail": "Slamon et al. show survival benefit in HER2-overexpressing breast cancer." },
-          { "year": "2002", "label": "Afucosylation boosts FcγRIIIA binding", "detail": "Shields et al.: up to 50-fold better binding and stronger ADCC." },
-          { "year": "2008", "label": "KRAS predicts cetuximab failure", "detail": "Karapetis et al. in colorectal cancer." },
-          { "year": "2014", "label": "Glycoengineered obinutuzumab", "detail": "Beats rituximab in CLL with coexisting conditions." },
-          { "year": "2021", "label": "New antibody naming stems", "detail": "WHO adopts -tug, -bart, -mig and -ment for new antibodies." }
-        ] }, "cite": [1, 10, 15, 12, 16, 7] },
-        { "type": "check", "question": { "type": "tf", "q": "Removing core fucose from the IgG1 Fc glycan mainly improves binding to C1q, boosting complement-dependent cytotoxicity.", "answer": false, "explanation": "False. Shields et al. found no effect on C1q binding; the big gain (up to 50-fold) was in binding to FcγRIIIA, which drives ADCC.", "cite": [15] } }
+        {
+          "type": "text",
+          "md": "Every IgG carries an N-linked glycan (a branched sugar chain) on **asparagine 297** in the Fc. Shields and colleagues made IgG1 lacking the **core fucose** sugar on this glycan. Losing fucose did not change binding to FcγRI, C1q or FcRn, but improved binding to **FcγRIIIA** up to **50-fold**, and enhanced ADCC by NK cells and monocytes, especially at low antibody doses.",
+          "cite": [
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Obinutuzumab** is a type 2, **glycoengineered** anti-CD20 antibody. In patients with chronic lymphocytic leukaemia and other illnesses, obinutuzumab plus chlorambucil beat rituximab plus chlorambucil for progression-free survival (hazard ratio 0.39) and gave more complete responses (20.7% vs 7.0%), with more infusion reactions and neutropenia.",
+          "cite": [
+            16
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **biosimilar** is a biologic that is **highly similar** to an FDA-approved reference product and has **no clinically meaningful differences** in safety, purity and potency. In the US, the Biologics Price Competition and Innovation Act of 2009 created an abbreviated approval pathway. An **interchangeable** biosimilar may be substituted at the pharmacy without the prescriber, depending on state law.",
+          "cite": [
+            17
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: Fc glycosylation is a **critical quality attribute**. A change in cell line or culture conditions that shifts fucosylation could change ADCC, which is one reason biosimilar developers must match glycan profiles and why immunogenicity is compared with the originator.",
+          "cite": [
+            15,
+            5,
+            17
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "timeline",
+            "title": "From hybridoma to engineered antibodies",
+            "events": [
+              {
+                "year": "1975",
+                "label": "Hybridomas",
+                "detail": "Köhler and Milstein make continuous cultures of fused cells secreting antibody of predefined specificity."
+              },
+              {
+                "year": "2001",
+                "label": "Trastuzumab pivotal trial",
+                "detail": "Slamon et al. show survival benefit in HER2-overexpressing breast cancer."
+              },
+              {
+                "year": "2002",
+                "label": "Afucosylation boosts FcγRIIIA binding",
+                "detail": "Shields et al.: up to 50-fold better binding and stronger ADCC."
+              },
+              {
+                "year": "2008",
+                "label": "KRAS predicts cetuximab failure",
+                "detail": "Karapetis et al. in colorectal cancer."
+              },
+              {
+                "year": "2014",
+                "label": "Glycoengineered obinutuzumab",
+                "detail": "Beats rituximab in CLL with coexisting conditions."
+              },
+              {
+                "year": "2021",
+                "label": "New antibody naming stems",
+                "detail": "WHO adopts -tug, -bart, -mig and -ment for new antibodies."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            10,
+            15,
+            12,
+            16,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Removing core fucose from the IgG1 Fc glycan mainly improves binding to C1q, boosting complement-dependent cytotoxicity.",
+            "answer": false,
+            "explanation": "False. Shields et al. found no effect on C1q binding; the big gain (up to 50-fold) was in binding to FcγRIIIA, which drives ADCC.",
+            "cite": [
+              15
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "match", "q": "Match each antibody to its target.", "pairs": [["Trastuzumab", "HER2"], ["Cetuximab", "EGFR"], ["Rituximab", "CD20"], ["Bevacizumab", "VEGF"], ["Obinutuzumab", "CD20 (glycoengineered)"]], "explanation": "Each target is stated in the pivotal trial reports.", "cite": [10, 11, 13, 14, 16] },
-    { "type": "mcq", "q": "Which IgG subclass has the highest FcγR-binding affinity and is therefore favoured when ADCC is wanted?", "options": ["IgG1", "IgG2", "IgG4", "All are equal"], "answer": 0, "explanation": "IgG1 has the highest FcγR affinity, followed by IgG3, IgG2 and IgG4.", "cite": [4] },
-    { "type": "multi", "q": "Which statements about core fucose removal (afucosylation) are supported by Shields et al.? (Select all that apply)", "options": ["Binding to FcγRIIIA improved up to 50-fold", "ADCC by NK cells and monocytes increased", "Binding to FcRn was unchanged", "Binding to C1q increased sharply"], "answers": [0, 1, 2], "explanation": "Afucosylated IgG1 bound FcγRIIIA up to 50-fold better and gave stronger ADCC; FcγRI, C1q and FcRn binding were unaffected.", "cite": [15] },
-    { "type": "tf", "q": "Humanised antibodies are always less immunogenic than chimeric antibodies.", "answer": false, "explanation": "False. Doevendans and Schellekens note that, unexpectedly, humanised mAbs generally show immunogenicity similar to chimeric antibodies.", "cite": [5] },
-    { "type": "mcq", "q": "A drug developer wants an anti-CD20 antibody with stronger NK-cell killing than rituximab. Which engineering change is best supported?", "options": ["Switch to IgG4", "Remove core fucose from the Fc glycan", "Delete the Fab arms", "Add more fucose"], "answer": 1, "explanation": "Afucosylation increases FcγRIIIA binding and ADCC; obinutuzumab is a glycoengineered anti-CD20 antibody that outperformed rituximab in CLL.", "cite": [15, 16] },
-    { "type": "cloze", "q": "Köhler and Milstein's 1975 method fused antibody-producing cells with myeloma cells to create a ___.", "accept": ["hybridoma", "hybridomas"], "explanation": "Their paper described 'continuous cultures of fused cells secreting antibody of predefined specificity': **hybridomas**.", "cite": [1, 2] },
-    { "type": "mcq", "q": "What is the main serious toxicity to monitor when trastuzumab is combined with anthracycline chemotherapy?", "options": ["Hearing loss", "Cardiac dysfunction", "Hyperglycaemia", "Skin cancer"], "answer": 1, "explanation": "NYHA class III–IV cardiac dysfunction occurred in 27% of patients given an anthracycline, cyclophosphamide and trastuzumab.", "cite": [10] },
-    { "type": "order", "q": "Order antibody formats from most mouse-derived to least.", "items": ["Murine (mouse) antibody", "Chimeric antibody (-xi-)", "Humanised antibody (-zu-)", "Fully human antibody (-u-)"], "explanation": "Therapeutic antibodies moved from murine to chimeric, humanised and fully human formats to reduce immunogenicity.", "cite": [5, 6] },
-    { "type": "mcq", "q": "Which statement correctly defines a biosimilar in the US?", "options": ["An identical generic copy of a small molecule", "A biologic highly similar to a reference product with no clinically meaningful differences in safety, purity and potency", "Any antibody against the same target", "A new antibody with improved efficacy"], "answer": 1, "explanation": "This is the FDA definition; biosimilars use an abbreviated pathway created in 2009.", "cite": [17] },
-    { "type": "tf", "q": "Bevacizumab binds a soluble ligand (VEGF) rather than a receptor on the tumour cell.", "answer": true, "explanation": "True. Bevacizumab is an antibody against vascular endothelial growth factor.", "cite": [14] }
+    {
+      "type": "match",
+      "q": "Match each antibody to its target.",
+      "pairs": [
+        [
+          "Trastuzumab",
+          "HER2"
+        ],
+        [
+          "Cetuximab",
+          "EGFR"
+        ],
+        [
+          "Rituximab",
+          "CD20"
+        ],
+        [
+          "Bevacizumab",
+          "VEGF"
+        ],
+        [
+          "Obinutuzumab",
+          "CD20 (glycoengineered)"
+        ]
+      ],
+      "explanation": "Each target is stated in the pivotal trial reports.",
+      "cite": [
+        10,
+        11,
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which IgG subclass has the highest FcγR-binding affinity and is therefore favoured when ADCC is wanted?",
+      "options": [
+        "IgG1",
+        "IgG2",
+        "IgG4",
+        "All are equal"
+      ],
+      "answer": 0,
+      "explanation": "IgG1 has the highest FcγR affinity, followed by IgG3, IgG2 and IgG4.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about core fucose removal (afucosylation) are supported by Shields et al.? (Select all that apply)",
+      "options": [
+        "Binding to FcγRIIIA improved up to 50-fold",
+        "ADCC by NK cells and monocytes increased",
+        "Binding to FcRn was unchanged",
+        "Binding to C1q increased sharply"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Afucosylated IgG1 bound FcγRIIIA up to 50-fold better and gave stronger ADCC; FcγRI, C1q and FcRn binding were unaffected.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Humanised antibodies are always less immunogenic than chimeric antibodies.",
+      "answer": false,
+      "explanation": "False. Doevendans and Schellekens note that, unexpectedly, humanised mAbs generally show immunogenicity similar to chimeric antibodies.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug developer wants an anti-CD20 antibody with stronger NK-cell killing than rituximab. Which engineering change is best supported?",
+      "options": [
+        "Switch to IgG4",
+        "Remove core fucose from the Fc glycan",
+        "Delete the Fab arms",
+        "Add more fucose"
+      ],
+      "answer": 1,
+      "explanation": "Afucosylation increases FcγRIIIA binding and ADCC; obinutuzumab is a glycoengineered anti-CD20 antibody that outperformed rituximab in CLL.",
+      "cite": [
+        15,
+        16
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Köhler and Milstein's 1975 method fused antibody-producing cells with myeloma cells to create a ___.",
+      "accept": [
+        "hybridoma",
+        "hybridomas"
+      ],
+      "explanation": "Their paper described 'continuous cultures of fused cells secreting antibody of predefined specificity': **hybridomas**.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the main serious toxicity to monitor when trastuzumab is combined with anthracycline chemotherapy?",
+      "options": [
+        "Hearing loss",
+        "Cardiac dysfunction",
+        "Hyperglycaemia",
+        "Skin cancer"
+      ],
+      "answer": 1,
+      "explanation": "NYHA class III–IV cardiac dysfunction occurred in 27% of patients given an anthracycline, cyclophosphamide and trastuzumab.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order antibody formats from most mouse-derived to least.",
+      "items": [
+        "Murine (mouse) antibody",
+        "Chimeric antibody (-xi-)",
+        "Humanised antibody (-zu-)",
+        "Fully human antibody (-u-)"
+      ],
+      "explanation": "Therapeutic antibodies moved from murine to chimeric, humanised and fully human formats to reduce immunogenicity.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which statement correctly defines a biosimilar in the US?",
+      "options": [
+        "An identical generic copy of a small molecule",
+        "A biologic highly similar to a reference product with no clinically meaningful differences in safety, purity and potency",
+        "Any antibody against the same target",
+        "A new antibody with improved efficacy"
+      ],
+      "answer": 1,
+      "explanation": "This is the FDA definition; biosimilars use an abbreviated pathway created in 2009.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Bevacizumab binds a soluble ligand (VEGF) rather than a receptor on the tumour cell.",
+      "answer": true,
+      "explanation": "True. Bevacizumab is an antibody against vascular endothelial growth factor.",
+      "cite": [
+        14
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Fab vs Fc", "back": "Fab binds antigen; Fc binds Fcγ receptors, C1q and FcRn.", "cite": [4, 3] },
-    { "front": "FcRn", "back": "Neonatal Fc receptor; gives IgG its long half-life.", "cite": [3] },
-    { "front": "Hybridoma inventors and year", "back": "Köhler and Milstein, 1975.", "cite": [1] },
-    { "front": "-xi- / -zu- / -u- in an antibody name", "back": "Chimeric / humanised / human (source infix dropped for new names in 2017).", "cite": [6] },
-    { "front": "New WHO antibody stems (2021)", "back": "-tug, -bart, -mig, -ment.", "cite": [7] },
-    { "front": "ADCC", "back": "NK cells kill antibody-coated cells via FcγRIIIA.", "cite": [4, 15] },
-    { "front": "Effect of Fc afucosylation", "back": "Up to 50-fold better FcγRIIIA binding and stronger ADCC.", "cite": [15] },
-    { "front": "KRAS mutant colorectal cancer and cetuximab", "back": "No benefit; use requires KRAS wild-type.", "cite": [12] },
-    { "front": "Biosimilar", "back": "Highly similar to a reference biologic; no clinically meaningful differences.", "cite": [17] },
-    { "front": "Obinutuzumab", "back": "Type 2, glycoengineered anti-CD20; beat rituximab with chlorambucil in CLL.", "cite": [16] }
+    {
+      "front": "Fab vs Fc",
+      "back": "Fab binds antigen; Fc binds Fcγ receptors, C1q and FcRn.",
+      "cite": [
+        4,
+        3
+      ]
+    },
+    {
+      "front": "FcRn",
+      "back": "Neonatal Fc receptor; gives IgG its long half-life.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Hybridoma inventors and year",
+      "back": "Köhler and Milstein, 1975.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "-xi- / -zu- / -u- in an antibody name",
+      "back": "Chimeric / humanised / human (source infix dropped for new names in 2017).",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "New WHO antibody stems (2021)",
+      "back": "-tug, -bart, -mig, -ment.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "ADCC",
+      "back": "NK cells kill antibody-coated cells via FcγRIIIA.",
+      "cite": [
+        4,
+        15
+      ]
+    },
+    {
+      "front": "Effect of Fc afucosylation",
+      "back": "Up to 50-fold better FcγRIIIA binding and stronger ADCC.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "front": "KRAS mutant colorectal cancer and cetuximab",
+      "back": "No benefit; use requires KRAS wild-type.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "front": "Biosimilar",
+      "back": "Highly similar to a reference biologic; no clinically meaningful differences.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "front": "Obinutuzumab",
+      "back": "Type 2, glycoengineered anti-CD20; beat rituximab with chlorambucil in CLL.",
+      "cite": [
+        16
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Köhler G, Milstein C. (1975). Continuous cultures of fused cells secreting antibody of predefined specificity. Nature 256(5517):495-497.", "url": "https://doi.org/10.1038/256495a0", "doi": "10.1038/256495a0", "pmid": "1172191", "type": "primary" },
-    { "id": 2, "citation": "Chan AC, Martyn GD, Carter PJ. (2025). Fifty years of monoclonals: the past, present and future of antibody therapeutics. Nature Reviews Immunology 25(10):745-765.", "url": "https://doi.org/10.1038/s41577-025-01207-9", "doi": "10.1038/s41577-025-01207-9", "pmid": "40775487", "type": "review" },
-    { "id": 3, "citation": "Vidarsson G, Dekkers G, Rispens T. (2014). IgG subclasses and allotypes: from structure to effector functions. Frontiers in Immunology 5:520.", "url": "https://doi.org/10.3389/fimmu.2014.00520", "doi": "10.3389/fimmu.2014.00520", "pmid": "25368619", "type": "review" },
-    { "id": 4, "citation": "Yu J, Song Y, Tian W. (2020). How to select IgG subclasses in developing anti-tumor therapeutic antibodies. Journal of Hematology & Oncology 13(1):45.", "url": "https://doi.org/10.1186/s13045-020-00876-4", "doi": "10.1186/s13045-020-00876-4", "pmid": "32370812", "type": "review" },
-    { "id": 5, "citation": "Doevendans E, Schellekens H. (2019). Immunogenicity of innovative and biosimilar monoclonal antibodies. Antibodies 8(1):21.", "url": "https://doi.org/10.3390/antib8010021", "doi": "10.3390/antib8010021", "pmid": "31544827", "type": "review" },
-    { "id": 6, "citation": "Parren PWHI, Carter PJ, Plückthun A. (2017). Changes to International Nonproprietary Names for antibody therapeutics 2017 and beyond: of mice, men and more. mAbs 9(6):898-906.", "url": "https://doi.org/10.1080/19420862.2017.1341029", "doi": "10.1080/19420862.2017.1341029", "pmid": "28621572", "type": "review" },
-    { "id": 7, "citation": "Guimaraes Koch SS, et al. (2022). International nonproprietary names for monoclonal antibodies: an evolving nomenclature system. mAbs 14(1):2075078.", "url": "https://doi.org/10.1080/19420862.2022.2075078", "doi": "10.1080/19420862.2022.2075078", "pmid": "35584276", "type": "guideline" },
-    { "id": 8, "citation": "Weiner LM, Surana R, Wang S. (2010). Monoclonal antibodies: versatile platforms for cancer immunotherapy. Nature Reviews Immunology 10(5):317-327.", "url": "https://doi.org/10.1038/nri2744", "doi": "10.1038/nri2744", "pmid": "20414205", "type": "review" },
-    { "id": 9, "citation": "de Taeye SW, Rispens T, Vidarsson G. (2019). The ligands for human IgG and their effector functions. Antibodies 8(2):30.", "url": "https://doi.org/10.3390/antib8020030", "doi": "10.3390/antib8020030", "pmid": "31544836", "type": "review" },
-    { "id": 10, "citation": "Slamon DJ, et al. (2001). Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. New England Journal of Medicine 344(11):783-792.", "url": "https://doi.org/10.1056/NEJM200103153441101", "doi": "10.1056/NEJM200103153441101", "pmid": "11248153", "type": "primary" },
-    { "id": 11, "citation": "Cunningham D, et al. (2004). Cetuximab monotherapy and cetuximab plus irinotecan in irinotecan-refractory metastatic colorectal cancer. New England Journal of Medicine 351(4):337-345.", "url": "https://doi.org/10.1056/NEJMoa033025", "doi": "10.1056/NEJMoa033025", "pmid": "15269313", "type": "primary" },
-    { "id": 12, "citation": "Karapetis CS, et al. (2008). K-ras mutations and benefit from cetuximab in advanced colorectal cancer. New England Journal of Medicine 359(17):1757-1765.", "url": "https://doi.org/10.1056/NEJMoa0804385", "doi": "10.1056/NEJMoa0804385", "pmid": "18946061", "type": "primary" },
-    { "id": 13, "citation": "Coiffier B, et al. (2002). CHOP chemotherapy plus rituximab compared with CHOP alone in elderly patients with diffuse large-B-cell lymphoma. New England Journal of Medicine 346(4):235-242.", "url": "https://doi.org/10.1056/NEJMoa011795", "doi": "10.1056/NEJMoa011795", "pmid": "11807147", "type": "primary" },
-    { "id": 14, "citation": "Hurwitz H, et al. (2004). Bevacizumab plus irinotecan, fluorouracil, and leucovorin for metastatic colorectal cancer. New England Journal of Medicine 350(23):2335-2342.", "url": "https://doi.org/10.1056/NEJMoa032691", "doi": "10.1056/NEJMoa032691", "pmid": "15175435", "type": "primary" },
-    { "id": 15, "citation": "Shields RL, et al. (2002). Lack of fucose on human IgG1 N-linked oligosaccharide improves binding to human FcγRIII and antibody-dependent cellular toxicity. Journal of Biological Chemistry 277(30):26733-26740.", "url": "https://doi.org/10.1074/jbc.M202069200", "doi": "10.1074/jbc.M202069200", "pmid": "11986321", "type": "primary" },
-    { "id": 16, "citation": "Goede V, et al. (2014). Obinutuzumab plus chlorambucil in patients with CLL and coexisting conditions. New England Journal of Medicine 370(12):1101-1110.", "url": "https://doi.org/10.1056/NEJMoa1313984", "doi": "10.1056/NEJMoa1313984", "pmid": "24401022", "type": "primary" },
-    { "id": 17, "citation": "US Food and Drug Administration. Biosimilars: Review and Approval. Accessed December 2026.", "url": "https://www.fda.gov/drugs/biosimilars/review-and-approval", "doi": null, "pmid": null, "type": "regulatory" }
+    {
+      "id": 1,
+      "citation": "Köhler G, Milstein C. (1975). Continuous cultures of fused cells secreting antibody of predefined specificity. Nature 256(5517):495-497.",
+      "url": "https://doi.org/10.1038/256495a0",
+      "doi": "10.1038/256495a0",
+      "pmid": "1172191",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Chan AC, Martyn GD, Carter PJ. (2025). Fifty years of monoclonals: the past, present and future of antibody therapeutics. Nature Reviews Immunology 25(10):745-765.",
+      "url": "https://doi.org/10.1038/s41577-025-01207-9",
+      "doi": "10.1038/s41577-025-01207-9",
+      "pmid": "40775487",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Vidarsson G, Dekkers G, Rispens T. (2014). IgG subclasses and allotypes: from structure to effector functions. Frontiers in Immunology 5:520.",
+      "url": "https://doi.org/10.3389/fimmu.2014.00520",
+      "doi": "10.3389/fimmu.2014.00520",
+      "pmid": "25368619",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Yu J, Song Y, Tian W. (2020). How to select IgG subclasses in developing anti-tumor therapeutic antibodies. Journal of Hematology & Oncology 13(1):45.",
+      "url": "https://doi.org/10.1186/s13045-020-00876-4",
+      "doi": "10.1186/s13045-020-00876-4",
+      "pmid": "32370812",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Doevendans E, Schellekens H. (2019). Immunogenicity of innovative and biosimilar monoclonal antibodies. Antibodies 8(1):21.",
+      "url": "https://doi.org/10.3390/antib8010021",
+      "doi": "10.3390/antib8010021",
+      "pmid": "31544827",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Parren PWHI, Carter PJ, Plückthun A. (2017). Changes to International Nonproprietary Names for antibody therapeutics 2017 and beyond: of mice, men and more. mAbs 9(6):898-906.",
+      "url": "https://doi.org/10.1080/19420862.2017.1341029",
+      "doi": "10.1080/19420862.2017.1341029",
+      "pmid": "28621572",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Guimaraes Koch SS, et al. (2022). International nonproprietary names for monoclonal antibodies: an evolving nomenclature system. mAbs 14(1):2075078.",
+      "url": "https://doi.org/10.1080/19420862.2022.2075078",
+      "doi": "10.1080/19420862.2022.2075078",
+      "pmid": "35584276",
+      "type": "guideline"
+    },
+    {
+      "id": 8,
+      "citation": "Weiner LM, Surana R, Wang S. (2010). Monoclonal antibodies: versatile platforms for cancer immunotherapy. Nature Reviews Immunology 10(5):317-327.",
+      "url": "https://doi.org/10.1038/nri2744",
+      "doi": "10.1038/nri2744",
+      "pmid": "20414205",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "de Taeye SW, Rispens T, Vidarsson G. (2019). The ligands for human IgG and their effector functions. Antibodies 8(2):30.",
+      "url": "https://doi.org/10.3390/antib8020030",
+      "doi": "10.3390/antib8020030",
+      "pmid": "31544836",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Slamon DJ, et al. (2001). Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. New England Journal of Medicine 344(11):783-792.",
+      "url": "https://doi.org/10.1056/NEJM200103153441101",
+      "doi": "10.1056/NEJM200103153441101",
+      "pmid": "11248153",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Cunningham D, et al. (2004). Cetuximab monotherapy and cetuximab plus irinotecan in irinotecan-refractory metastatic colorectal cancer. New England Journal of Medicine 351(4):337-345.",
+      "url": "https://doi.org/10.1056/NEJMoa033025",
+      "doi": "10.1056/NEJMoa033025",
+      "pmid": "15269313",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Karapetis CS, et al. (2008). K-ras mutations and benefit from cetuximab in advanced colorectal cancer. New England Journal of Medicine 359(17):1757-1765.",
+      "url": "https://doi.org/10.1056/NEJMoa0804385",
+      "doi": "10.1056/NEJMoa0804385",
+      "pmid": "18946061",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Coiffier B, et al. (2002). CHOP chemotherapy plus rituximab compared with CHOP alone in elderly patients with diffuse large-B-cell lymphoma. New England Journal of Medicine 346(4):235-242.",
+      "url": "https://doi.org/10.1056/NEJMoa011795",
+      "doi": "10.1056/NEJMoa011795",
+      "pmid": "11807147",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Hurwitz H, et al. (2004). Bevacizumab plus irinotecan, fluorouracil, and leucovorin for metastatic colorectal cancer. New England Journal of Medicine 350(23):2335-2342.",
+      "url": "https://doi.org/10.1056/NEJMoa032691",
+      "doi": "10.1056/NEJMoa032691",
+      "pmid": "15175435",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Shields RL, et al. (2002). Lack of fucose on human IgG1 N-linked oligosaccharide improves binding to human FcγRIII and antibody-dependent cellular toxicity. Journal of Biological Chemistry 277(30):26733-26740.",
+      "url": "https://doi.org/10.1074/jbc.M202069200",
+      "doi": "10.1074/jbc.M202069200",
+      "pmid": "11986321",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Goede V, et al. (2014). Obinutuzumab plus chlorambucil in patients with CLL and coexisting conditions. New England Journal of Medicine 370(12):1101-1110.",
+      "url": "https://doi.org/10.1056/NEJMoa1313984",
+      "doi": "10.1056/NEJMoa1313984",
+      "pmid": "24401022",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "US Food and Drug Administration. Biosimilars: Review and Approval. Accessed December 2026.",
+      "url": "https://www.fda.gov/drugs/biosimilars/review-and-approval",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 18,
+      "citation": "Liu F, Ke J, Song Y. (2020). T-DM1-induced thrombocytopenia in breast cancer patients: New perspectives. Biomedicine & Pharmacotherapy, 129, 110407.",
+      "url": "https://doi.org/10.1016/j.biopha.2020.110407",
+      "doi": "10.1016/j.biopha.2020.110407",
+      "pmid": "32570117",
+      "type": "review"
+    }
   ]
 }

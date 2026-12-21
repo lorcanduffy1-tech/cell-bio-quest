@@ -318,7 +318,7 @@
                 "id": "gfat",
                 "label": "GFAT",
                 "detail": "Glutamine:fructose-6-phosphate amidotransferase, the rate-limiting HBP enzyme.",
-                "group": "kinase"
+                "group": "process"
               },
               {
                 "id": "udp",
@@ -330,7 +330,7 @@
                 "id": "ogt",
                 "label": "OGT",
                 "detail": "Adds O-GlcNAc to Ser/Thr of nuclear, cytoplasmic and mitochondrial proteins.",
-                "group": "kinase"
+                "group": "process"
               },
               {
                 "id": "prot",

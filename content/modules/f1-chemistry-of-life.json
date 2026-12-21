@@ -14,97 +14,663 @@
       "id": "l1",
       "title": "Atoms and the bonds that matter",
       "blocks": [
-        { "type": "text", "md": "Living things are made mostly of four elements: **oxygen, carbon, hydrogen and nitrogen**. In the human body oxygen is about 65% of mass, carbon about 18%, hydrogen about 10% and nitrogen about 3%. What makes biology interesting is not the atoms themselves but how they stick together.", "cite": [1] },
-        { "type": "text", "md": "A **covalent bond** forms when two atoms *share* electrons. It is the strong, durable bond that holds the backbone of DNA and proteins together. Sharing can be equal (**nonpolar**, as in O₂ or methane) or unequal (**polar**, as in water), which leaves small partial charges on the atoms. An **ionic bond** forms when one atom *transfers* an electron to another and the resulting oppositely charged ions attract, as in table salt; ionic bonds are less common in living organisms than covalent bonds.", "cite": [1] },
-        { "type": "text", "md": "Two weaker attractions do much of the day-to-day work in cells. A **hydrogen bond** is a weak attraction between a slightly positive hydrogen and a slightly negative atom such as oxygen. One is easily broken, but many together are strong enough to hold the two strands of DNA together and to stabilise protein shapes. **Van der Waals interactions** are even weaker attractions that arise from fluctuating electron clouds and only act when molecules are very close.", "cite": [1] },
-        { "type": "keyfact", "md": "Strength ranking (strongest to weakest): **covalent > ionic > hydrogen bonds and van der Waals interactions**. Strong bonds build molecules; weak, reversible interactions let molecules recognise and release each other.", "cite": [1] },
-        { "type": "text", "md": "The **hydrophobic effect** is the tendency of oil and water to segregate. Nonpolar (\"water-fearing\") molecules are pushed together by the surrounding water rather than by a strong attraction to each other. This effect drives phospholipids to form membranes and helps proteins fold and assemble into complexes.", "cite": [8, 5] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Chemical interactions in biology", "columns": ["", "How it works", "Relative strength", "Biological example"], "rows": [
-          ["Covalent bond", "Atoms share electron pairs", "Strongest", "Sugar–phosphate backbone of DNA; peptide bonds"],
-          ["Ionic bond", "Electron transfer; opposite charges attract", "Weaker than covalent", "Na⁺Cl⁻ (table salt)"],
-          ["Hydrogen bond", "Partial + H attracted to partial − O or N", "Weak (but many add up)", "A–T and G–C base pairs; protein α-helices"],
-          ["Van der Waals", "Fluctuating electron density, very short range", "Weakest", "Close packing inside folded proteins"],
-          ["Hydrophobic effect", "Water pushes nonpolar groups together", "Collective effect", "Membrane bilayers; protein cores"]
-        ] }, "cite": [1, 8] },
-        { "type": "check", "question": { "type": "mcq", "q": "Two DNA strands can be pulled apart by heating without breaking the strands themselves. Which interaction is being broken?", "options": ["Covalent phosphodiester bonds", "Hydrogen bonds between bases", "Ionic bonds between phosphates", "Peptide bonds"], "answer": 1, "explanation": "Hydrogen bonds are individually weak and easily broken, yet together they hold the two DNA strands together. The covalent backbone of each strand stays intact.", "cite": [1, 7] } }
+        {
+          "type": "text",
+          "md": "Living things are made mostly of four elements: **oxygen, carbon, hydrogen and nitrogen**. In the human body oxygen is about 65% of mass, carbon about 18%, hydrogen about 10% and nitrogen about 3%. What makes biology interesting is not the atoms themselves but how they stick together.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **covalent bond** forms when two atoms *share* electrons. It is the strong, durable bond that holds the backbone of DNA and proteins together. Sharing can be equal (**nonpolar**, as in O₂ or methane) or unequal (**polar**, as in water), which leaves small partial charges on the atoms. An **ionic bond** forms when one atom *transfers* an electron to another and the resulting oppositely charged ions attract, as in table salt; ionic bonds are less common in living organisms than covalent bonds.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two weaker attractions do much of the day-to-day work in cells. A **hydrogen bond** is a weak attraction between a slightly positive hydrogen and a slightly negative atom such as oxygen. One is easily broken, but many together are strong enough to hold the two strands of DNA together and to stabilise protein shapes. **Van der Waals interactions** are even weaker attractions that arise from fluctuating electron clouds and only act when molecules are very close.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Strength ranking (strongest to weakest): **covalent > ionic > hydrogen bonds and van der Waals interactions**. Strong bonds build molecules; weak, reversible interactions let molecules recognise and release each other.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **hydrophobic effect** is the tendency of oil and water to segregate. Nonpolar (\"water-fearing\") molecules are pushed together by the surrounding water rather than by a strong attraction to each other. This effect drives phospholipids to form membranes and helps proteins fold and assemble into complexes.",
+          "cite": [
+            8,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Chemical interactions in biology",
+            "columns": [
+              "",
+              "How it works",
+              "Relative strength",
+              "Biological example"
+            ],
+            "rows": [
+              [
+                "Covalent bond",
+                "Atoms share electron pairs",
+                "Strongest",
+                "Sugar–phosphate backbone of DNA; peptide bonds"
+              ],
+              [
+                "Ionic bond",
+                "Electron transfer; opposite charges attract",
+                "Weaker than covalent",
+                "Na⁺Cl⁻ (table salt)"
+              ],
+              [
+                "Hydrogen bond",
+                "Partial + H attracted to partial − O or N",
+                "Weak (but many add up)",
+                "A–T and G–C base pairs; protein α-helices"
+              ],
+              [
+                "Van der Waals",
+                "Fluctuating electron density, very short range",
+                "Weakest",
+                "Close packing inside folded proteins"
+              ],
+              [
+                "Hydrophobic effect",
+                "Water pushes nonpolar groups together",
+                "Collective effect",
+                "Membrane bilayers; protein cores"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Two DNA strands can be pulled apart by heating without breaking the strands themselves. Which interaction is being broken?",
+            "options": [
+              "Covalent phosphodiester bonds",
+              "Hydrogen bonds between bases",
+              "Ionic bonds between phosphates",
+              "Peptide bonds"
+            ],
+            "answer": 1,
+            "explanation": "Hydrogen bonds are individually weak and easily broken, yet together they hold the two DNA strands together. The covalent backbone of each strand stays intact.",
+            "cite": [
+              1,
+              7
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l2",
       "title": "Water, pH and buffers",
       "blocks": [
-        { "type": "text", "md": "Oxygen pulls electrons more strongly than hydrogen, so a water molecule has a slightly negative oxygen and slightly positive hydrogens. Neighbouring water molecules therefore hydrogen-bond to one another. Polar and charged substances that dissolve in water are **hydrophilic**; nonpolar substances such as oils and fats are **hydrophobic**. Water surrounds dissolved ions with **hydration shells**, which is why salt dissociates into Na⁺ and Cl⁻.", "cite": [2] },
-        { "type": "text", "md": "**pH** is the negative base-10 logarithm of the hydrogen ion (H⁺) concentration. Pure water has 1 × 10⁻⁷ mol/L H⁺, so its pH is 7.0. The scale runs from 0 to 14: below 7 is acidic, above 7 is alkaline (basic). Because the scale is logarithmic, one pH unit is a tenfold change in H⁺ concentration.", "cite": [2] },
-        { "type": "visual", "visual": { "kind": "scale", "title": "Typical pH values", "unit": "pH", "log": false, "items": [
-          { "label": "Stomach", "value": 2, "detail": "pH about 1–2" },
-          { "label": "Inside a cell", "value": 6.8, "detail": "Cytoplasm about 6.8" },
-          { "label": "Pure water", "value": 7.0, "detail": "Neutral: [H⁺] = 10⁻⁷ mol/L" },
-          { "label": "Blood", "value": 7.4, "detail": "Held near 7.4 by the bicarbonate buffer" },
-          { "label": "Seawater", "value": 8.0, "detail": "Slightly alkaline" }
-        ] }, "cite": [2] },
-        { "type": "text", "md": "A **buffer** soaks up excess H⁺ or OH⁻ so that pH barely moves. Blood is buffered by carbonic acid (H₂CO₃), bicarbonate (HCO₃⁻) and carbon dioxide (CO₂): excess carbonic acid is converted to CO₂, which is breathed out through the lungs.", "cite": [2] },
-        { "type": "keyfact", "md": "pH = −log₁₀[H⁺]. Blood sits near **pH 7.4**, the cell interior near **6.8**, and the stomach at **1–2**.", "cite": [2] },
-        { "type": "pharma", "md": "**Why this matters for drugs:** a pill must dissolve in water (gut fluid) *and* cross fatty cell membranes. Lipinski's \"rule of 5\", from Pfizer, predicts that poor absorption or permeation is more likely when a molecule has more than 5 hydrogen-bond donors, more than 10 hydrogen-bond acceptors, a molecular weight above 500, or a calculated log P (a measure of oil-versus-water preference) above 5. Bond chemistry and the hydrophobic effect are therefore day-one concepts in medicinal chemistry.", "cite": [9] },
-        { "type": "check", "question": { "type": "cloze", "q": "A solution at pH 5 has ___ times more H⁺ than a solution at pH 7.", "accept": ["100", "one hundred", "a hundred"], "explanation": "pH is a base-10 logarithm, so a 2-unit drop is a 10 × 10 = 100-fold increase in H⁺ concentration.", "cite": [2] } }
+        {
+          "type": "text",
+          "md": "Oxygen pulls electrons more strongly than hydrogen, so a water molecule has a slightly negative oxygen and slightly positive hydrogens. Neighbouring water molecules therefore hydrogen-bond to one another. Polar and charged substances that dissolve in water are **hydrophilic**; nonpolar substances such as oils and fats are **hydrophobic**. Water surrounds dissolved ions with **hydration shells**, which is why salt dissociates into Na⁺ and Cl⁻.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**pH** is the negative base-10 logarithm of the hydrogen ion (H⁺) concentration. Pure water has 1 × 10⁻⁷ mol/L H⁺, so its pH is 7.0. The scale runs from 0 to 14: below 7 is acidic, above 7 is alkaline (basic). Because the scale is logarithmic, one pH unit is a tenfold change in H⁺ concentration.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "scale",
+            "title": "Typical pH values",
+            "unit": "pH",
+            "log": false,
+            "items": [
+              {
+                "label": "Stomach",
+                "value": 2,
+                "detail": "pH about 1–2"
+              },
+              {
+                "label": "Inside a cell",
+                "value": 7.2,
+                "detail": "Cytosol about 7.2"
+              },
+              {
+                "label": "Pure water",
+                "value": 7.0,
+                "detail": "Neutral: [H⁺] = 10⁻⁷ mol/L"
+              },
+              {
+                "label": "Blood",
+                "value": 7.4,
+                "detail": "Held near 7.4 by the bicarbonate buffer"
+              },
+              {
+                "label": "Seawater",
+                "value": 8.0,
+                "detail": "Slightly alkaline"
+              }
+            ]
+          },
+          "cite": [
+            2,
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **buffer** soaks up excess H⁺ or OH⁻ so that pH barely moves. Blood is buffered by carbonic acid (H₂CO₃), bicarbonate (HCO₃⁻) and carbon dioxide (CO₂): excess carbonic acid is converted to CO₂, which is breathed out through the lungs.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "pH = −log₁₀[H⁺]. Blood sits near **pH 7.4**, the cytosol near **7.2**, and the stomach at **1–2**.",
+          "cite": [
+            2,
+            10
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Why this matters for drugs:** a pill must dissolve in water (gut fluid) *and* cross fatty cell membranes. Lipinski's \"rule of 5\", from Pfizer, predicts that poor absorption or permeation is more likely when a molecule has more than 5 hydrogen-bond donors, more than 10 hydrogen-bond acceptors, a molecular weight above 500, or a calculated log P (a measure of oil-versus-water preference) above 5. Bond chemistry and the hydrophobic effect are therefore day-one concepts in medicinal chemistry.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "A solution at pH 5 has ___ times more H⁺ than a solution at pH 7.",
+            "accept": [
+              "100",
+              "one hundred",
+              "a hundred"
+            ],
+            "explanation": "pH is a base-10 logarithm, so a 2-unit drop is a 10 × 10 = 100-fold increase in H⁺ concentration.",
+            "cite": [
+              2
+            ]
+          }
+        }
       ]
     },
     {
       "id": "l3",
       "title": "The four classes of macromolecules",
       "blocks": [
-        { "type": "text", "md": "Cells build big molecules (**polymers**) from small repeating units (**monomers**). There are four major classes of biological macromolecules: **carbohydrates, lipids, proteins and nucleic acids**.", "cite": [3] },
-        { "type": "text", "md": "Monomers are joined by **dehydration synthesis** (also called condensation): a covalent bond forms and a molecule of water is released. The reverse, **hydrolysis**, adds a water molecule across the bond to split the polymer. Enzymes speed up both: for example amylase breaks down starch, proteases such as pepsin break down proteins, and lipases break down fats.", "cite": [3] },
-        { "type": "visual", "visual": { "kind": "steps", "title": "Building and breaking a polymer", "steps": [
-          { "label": "Two monomers", "detail": "e.g. two glucose molecules, each with –OH groups" },
-          { "label": "Dehydration synthesis", "detail": "An –OH from one and an –H from the other leave as H₂O" },
-          { "label": "New covalent bond", "detail": "A glycosidic bond now links the sugars (here, maltose)" },
-          { "label": "Hydrolysis", "detail": "Adding H₂O back across the bond, usually with an enzyme, splits the dimer into monomers" }
-        ] }, "cite": [3, 4] },
-        { "type": "text", "md": "**Carbohydrates** are built from monosaccharides with a roughly 1:2:1 carbon:hydrogen:oxygen ratio; glucose is C₆H₁₂O₆. Sugars join through **glycosidic bonds** into disaccharides (sucrose, lactose, maltose) and polysaccharides: starch and glycogen store energy, while cellulose (β-linked, which humans cannot digest) and chitin are structural. **Lipids** are mostly nonpolar: fats are glycerol plus three fatty acids joined by ester bonds, phospholipids are amphipathic membrane builders, and steroids such as cholesterol have four fused rings.", "cite": [4, 5] },
-        { "type": "text", "md": "**Proteins** are chains of the 20 common **amino acids** joined by peptide bonds; the side chain (R group) gives each amino acid its character. **Nucleic acids** (DNA and RNA) are chains of **nucleotides**, each made of a nitrogenous base, a five-carbon sugar and phosphate, joined by phosphodiester linkages between the 5′ carbon of one sugar and the 3′ carbon of the next.", "cite": [6, 7] },
-        { "type": "visual", "visual": { "kind": "compare", "title": "Macromolecules at a glance", "columns": ["Class", "Monomer", "Linking bond", "Main jobs"], "rows": [
-          ["Carbohydrates", "Monosaccharide (e.g. glucose)", "Glycosidic bond", "Energy, storage (glycogen), structure (cellulose)"],
-          ["Lipids", "Not a true polymer: glycerol + fatty acids", "Ester bond", "Long-term energy, membranes, hormones"],
-          ["Proteins", "Amino acid (20 common)", "Peptide bond", "Enzymes, structure, signalling, transport"],
-          ["Nucleic acids", "Nucleotide", "Phosphodiester linkage", "Store and transmit genetic information"]
-        ] }, "cite": [3, 4, 5, 6, 7] },
-        { "type": "keyfact", "md": "Condensation builds (water out); hydrolysis breaks (water in).", "cite": [3] },
-        { "type": "check", "question": { "type": "match", "q": "Match each macromolecule class to its building block.", "pairs": [["Protein", "Amino acid"], ["Nucleic acid", "Nucleotide"], ["Polysaccharide", "Monosaccharide"], ["Triglyceride", "Glycerol + 3 fatty acids"]], "explanation": "Proteins are polymers of amino acids, nucleic acids of nucleotides, and polysaccharides of monosaccharides. Fats (triglycerides) are glycerol esterified to three fatty acids.", "cite": [3, 4, 5, 6, 7] } }
+        {
+          "type": "text",
+          "md": "Cells build big molecules (**polymers**) from small repeating units (**monomers**). There are four major classes of biological macromolecules: **carbohydrates, lipids, proteins and nucleic acids**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Monomers are joined by **dehydration synthesis** (also called condensation): a covalent bond forms and a molecule of water is released. The reverse, **hydrolysis**, adds a water molecule across the bond to split the polymer. Enzymes speed up both: for example amylase breaks down starch, proteases such as pepsin break down proteins, and lipases break down fats.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Building and breaking a polymer",
+            "steps": [
+              {
+                "label": "Two monomers",
+                "detail": "e.g. two glucose molecules, each with –OH groups"
+              },
+              {
+                "label": "Dehydration synthesis",
+                "detail": "An –OH from one and an –H from the other leave as H₂O"
+              },
+              {
+                "label": "New covalent bond",
+                "detail": "A glycosidic bond now links the sugars (here, maltose)"
+              },
+              {
+                "label": "Hydrolysis",
+                "detail": "Adding H₂O back across the bond, usually with an enzyme, splits the dimer into monomers"
+              }
+            ]
+          },
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Carbohydrates** are built from monosaccharides with a roughly 1:2:1 carbon:hydrogen:oxygen ratio; glucose is C₆H₁₂O₆. Sugars join through **glycosidic bonds** into disaccharides (sucrose, lactose, maltose) and polysaccharides: starch and glycogen store energy, while cellulose (β-linked, which humans cannot digest) and chitin are structural. **Lipids** are mostly nonpolar: fats are glycerol plus three fatty acids joined by ester bonds, phospholipids are amphipathic membrane builders, and steroids such as cholesterol have four fused rings.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Proteins** are chains of the 20 common **amino acids** joined by peptide bonds; the side chain (R group) gives each amino acid its character. **Nucleic acids** (DNA and RNA) are chains of **nucleotides**, each made of a nitrogenous base, a five-carbon sugar and phosphate, joined by phosphodiester linkages between the 5′ carbon of one sugar and the 3′ carbon of the next.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Macromolecules at a glance",
+            "columns": [
+              "Class",
+              "Monomer",
+              "Linking bond",
+              "Main jobs"
+            ],
+            "rows": [
+              [
+                "Carbohydrates",
+                "Monosaccharide (e.g. glucose)",
+                "Glycosidic bond",
+                "Energy, storage (glycogen), structure (cellulose)"
+              ],
+              [
+                "Lipids",
+                "Not a true polymer: glycerol + fatty acids",
+                "Ester bond",
+                "Long-term energy, membranes, hormones"
+              ],
+              [
+                "Proteins",
+                "Amino acid (20 common)",
+                "Peptide bond",
+                "Enzymes, structure, signalling, transport"
+              ],
+              [
+                "Nucleic acids",
+                "Nucleotide",
+                "Phosphodiester linkage",
+                "Store and transmit genetic information"
+              ]
+            ]
+          },
+          "cite": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Condensation builds (water out); hydrolysis breaks (water in).",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each macromolecule class to its building block.",
+            "pairs": [
+              [
+                "Protein",
+                "Amino acid"
+              ],
+              [
+                "Nucleic acid",
+                "Nucleotide"
+              ],
+              [
+                "Polysaccharide",
+                "Monosaccharide"
+              ],
+              [
+                "Triglyceride",
+                "Glycerol + 3 fatty acids"
+              ]
+            ],
+            "explanation": "Proteins are polymers of amino acids, nucleic acids of nucleotides, and polysaccharides of monosaccharides. Fats (triglycerides) are glycerol esterified to three fatty acids.",
+            "cite": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
       ]
     }
   ],
   "quiz": [
-    { "type": "mcq", "q": "Why does a phospholipid spontaneously form a bilayer in water?", "options": ["Its tails form covalent bonds with each other", "Its hydrophilic head faces water while its hydrophobic tails are pushed together away from water", "Ionic bonds between phosphate groups pull the tails inward", "Water molecules covalently bind the fatty acid tails"], "answer": 1, "explanation": "Phospholipids are amphipathic: a hydrophilic phosphate head and hydrophobic fatty-acid tails. The hydrophobic effect drives the tails together, giving a bilayer with heads facing water.", "cite": [5, 8] },
-    { "type": "tf", "q": "Ionic bonds are more common than covalent bonds in the molecules of living organisms.", "answer": false, "explanation": "Covalent bonds are much more common in biological molecules such as DNA and proteins; ionic bonds are less common in living organisms.", "cite": [1] },
-    { "type": "cloze", "q": "The bond that joins two monosaccharides is called a ___ bond.", "accept": ["glycosidic", "glycosidic bond", "glycoside"], "explanation": "A glycosidic bond forms between two sugars by dehydration synthesis.", "cite": [4] },
-    { "type": "mcq", "q": "A patient's blood pH falls from 7.4 to 7.1. By roughly how much has the H⁺ concentration changed?", "options": ["It has fallen by about 30%", "It has roughly doubled", "It has risen about 30-fold", "It has not changed; pH measures OH⁻"], "answer": 1, "explanation": "pH is −log₁₀[H⁺]. A drop of 0.3 units means [H⁺] increased by 10^0.3 ≈ 2-fold. Small pH changes are big chemical changes.", "cite": [2] },
-    { "type": "multi", "q": "Which of these are weak, individually easily broken interactions? (Select all that apply.)", "options": ["Hydrogen bonds", "Van der Waals interactions", "Peptide bonds", "Phosphodiester linkages"], "answers": [0, 1], "explanation": "Hydrogen bonds and van der Waals interactions are weaker than ionic and covalent bonds. Peptide bonds and phosphodiester linkages are covalent backbone bonds.", "cite": [1, 6, 7] },
-    { "type": "order", "q": "Rank these from strongest to weakest.", "items": ["Covalent bond", "Ionic bond", "Hydrogen bond", "Van der Waals interaction"], "explanation": "Covalent bonds are strongest; ionic bonds are not as strong as covalent; hydrogen bonds and van der Waals interactions are weaker still, van der Waals acting only at very close range.", "cite": [1] },
-    { "type": "mcq", "q": "Starch and cellulose are both polymers of glucose, yet humans digest only starch. Why?", "options": ["Cellulose contains nitrogen", "They differ in the α versus β orientation of their glycosidic linkages", "Cellulose is a lipid", "Starch is joined by peptide bonds"], "answer": 1, "explanation": "Starch has α linkages and cellulose has β linkages, giving different structures; humans can digest starch but not cellulose.", "cite": [4] },
-    { "type": "match", "q": "Match the process or term to its description.", "pairs": [["Dehydration synthesis", "Joins monomers, releasing water"], ["Hydrolysis", "Splits a polymer by adding water"], ["Buffer", "Resists changes in pH"], ["Amphipathic", "Has both hydrophilic and hydrophobic parts"]], "explanation": "Condensation and hydrolysis are mirror-image reactions; bicarbonate is the main blood buffer; phospholipids are the classic amphipathic molecule.", "cite": [2, 3, 5] },
-    { "type": "mcq", "q": "A drug candidate has molecular weight 720, 7 H-bond donors and clogP 6. According to Lipinski's rule of 5 it is most likely to have…", "options": ["Excellent oral absorption", "Poor absorption or permeation", "No measurable solubility in any solvent", "Guaranteed toxicity"], "answer": 1, "explanation": "The rule of 5 flags MW > 500, > 5 H-bond donors and cLogP > 5 as predictors of poor absorption or permeation. It is a probability rule of thumb, not a guarantee.", "cite": [9] },
-    { "type": "tf", "q": "In DNA, a G–C base pair is held by three hydrogen bonds, while an A–T pair is held by two.", "answer": true, "explanation": "Thymine forms two hydrogen bonds with adenine; guanine forms three with cytosine.", "cite": [7] }
+    {
+      "type": "mcq",
+      "q": "Why does a phospholipid spontaneously form a bilayer in water?",
+      "options": [
+        "Its tails form covalent bonds with each other",
+        "Its hydrophilic head faces water while its hydrophobic tails are pushed together away from water",
+        "Ionic bonds between phosphate groups pull the tails inward",
+        "Water molecules covalently bind the fatty acid tails"
+      ],
+      "answer": 1,
+      "explanation": "Phospholipids are amphipathic: a hydrophilic phosphate head and hydrophobic fatty-acid tails. The hydrophobic effect drives the tails together, giving a bilayer with heads facing water.",
+      "cite": [
+        5,
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Ionic bonds are more common than covalent bonds in the molecules of living organisms.",
+      "answer": false,
+      "explanation": "Covalent bonds are much more common in biological molecules such as DNA and proteins; ionic bonds are less common in living organisms.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The bond that joins two monosaccharides is called a ___ bond.",
+      "accept": [
+        "glycosidic",
+        "glycosidic bond",
+        "glycoside"
+      ],
+      "explanation": "A glycosidic bond forms between two sugars by dehydration synthesis.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient's blood pH falls from 7.4 to 7.1. By roughly how much has the H⁺ concentration changed?",
+      "options": [
+        "It has fallen by about 30%",
+        "It has roughly doubled",
+        "It has risen about 30-fold",
+        "It has not changed; pH measures OH⁻"
+      ],
+      "answer": 1,
+      "explanation": "pH is −log₁₀[H⁺]. A drop of 0.3 units means [H⁺] increased by 10^0.3 ≈ 2-fold. Small pH changes are big chemical changes.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which of these are weak, individually easily broken interactions? (Select all that apply.)",
+      "options": [
+        "Hydrogen bonds",
+        "Van der Waals interactions",
+        "Peptide bonds",
+        "Phosphodiester linkages"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Hydrogen bonds and van der Waals interactions are weaker than ionic and covalent bonds. Peptide bonds and phosphodiester linkages are covalent backbone bonds.",
+      "cite": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Rank these from strongest to weakest.",
+      "items": [
+        "Covalent bond",
+        "Ionic bond",
+        "Hydrogen bond",
+        "Van der Waals interaction"
+      ],
+      "explanation": "Covalent bonds are strongest; ionic bonds are not as strong as covalent; hydrogen bonds and van der Waals interactions are weaker still, van der Waals acting only at very close range.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Starch and cellulose are both polymers of glucose, yet humans digest only starch. Why?",
+      "options": [
+        "Cellulose contains nitrogen",
+        "They differ in the α versus β orientation of their glycosidic linkages",
+        "Cellulose is a lipid",
+        "Starch is joined by peptide bonds"
+      ],
+      "answer": 1,
+      "explanation": "Starch has α linkages and cellulose has β linkages, giving different structures; humans can digest starch but not cellulose.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the process or term to its description.",
+      "pairs": [
+        [
+          "Dehydration synthesis",
+          "Joins monomers, releasing water"
+        ],
+        [
+          "Hydrolysis",
+          "Splits a polymer by adding water"
+        ],
+        [
+          "Buffer",
+          "Resists changes in pH"
+        ],
+        [
+          "Amphipathic",
+          "Has both hydrophilic and hydrophobic parts"
+        ]
+      ],
+      "explanation": "Condensation and hydrolysis are mirror-image reactions; bicarbonate is the main blood buffer; phospholipids are the classic amphipathic molecule.",
+      "cite": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug candidate has molecular weight 720, 7 H-bond donors and clogP 6. According to Lipinski's rule of 5 it is most likely to have…",
+      "options": [
+        "Excellent oral absorption",
+        "Poor absorption or permeation",
+        "No measurable solubility in any solvent",
+        "Guaranteed toxicity"
+      ],
+      "answer": 1,
+      "explanation": "The rule of 5 flags MW > 500, > 5 H-bond donors and cLogP > 5 as predictors of poor absorption or permeation. It is a probability rule of thumb, not a guarantee.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "In DNA, a G–C base pair is held by three hydrogen bonds, while an A–T pair is held by two.",
+      "answer": true,
+      "explanation": "Thymine forms two hydrogen bonds with adenine; guanine forms three with cytosine.",
+      "cite": [
+        7
+      ]
+    }
   ],
   "flashcards": [
-    { "front": "Four most abundant elements in the human body", "back": "O (~65%), C (~18%), H (~10%), N (~3%)", "cite": [1] },
-    { "front": "Polar vs nonpolar covalent bond", "back": "Polar: electrons shared unequally (partial charges, e.g. water). Nonpolar: shared equally (e.g. O₂, CH₄).", "cite": [1] },
-    { "front": "Hydrophobic effect", "back": "Tendency of oil and water to segregate; drives membrane formation and protein folding/assembly.", "cite": [8] },
-    { "front": "Definition of pH", "back": "−log₁₀[H⁺]; pure water = 7; each unit = 10-fold change", "cite": [2] },
-    { "front": "Main blood buffer system", "back": "Carbonic acid / bicarbonate / CO₂; keeps blood near pH 7.4", "cite": [2] },
-    { "front": "Dehydration synthesis vs hydrolysis", "back": "Dehydration: monomers joined, water released. Hydrolysis: water added, bond split.", "cite": [3] },
-    { "front": "Four classes of macromolecules", "back": "Carbohydrates, lipids, proteins, nucleic acids", "cite": [3] },
-    { "front": "Lipinski's rule of 5", "back": "Poor absorption more likely if >5 H-bond donors, >10 acceptors, MW >500, cLogP >5", "cite": [9] },
-    { "front": "Purines vs pyrimidines", "back": "Purines (A, G): two rings. Pyrimidines (C, T, U): one ring.", "cite": [7] }
+    {
+      "front": "Four most abundant elements in the human body",
+      "back": "O (~65%), C (~18%), H (~10%), N (~3%)",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Polar vs nonpolar covalent bond",
+      "back": "Polar: electrons shared unequally (partial charges, e.g. water). Nonpolar: shared equally (e.g. O₂, CH₄).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Hydrophobic effect",
+      "back": "Tendency of oil and water to segregate; drives membrane formation and protein folding/assembly.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Definition of pH",
+      "back": "−log₁₀[H⁺]; pure water = 7; each unit = 10-fold change",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Main blood buffer system",
+      "back": "Carbonic acid / bicarbonate / CO₂; keeps blood near pH 7.4",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Dehydration synthesis vs hydrolysis",
+      "back": "Dehydration: monomers joined, water released. Hydrolysis: water added, bond split.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Four classes of macromolecules",
+      "back": "Carbohydrates, lipids, proteins, nucleic acids",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Lipinski's rule of 5",
+      "back": "Poor absorption more likely if >5 H-bond donors, >10 acceptors, MW >500, cLogP >5",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "Purines vs pyrimidines",
+      "back": "Purines (A, G): two rings. Pyrimidines (C, T, U): one ring.",
+      "cite": [
+        7
+      ]
+    }
   ],
   "sources": [
-    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 2.1: Atoms, Isotopes, Ions, and Molecules: The Building Blocks.", "url": "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 2.2: Water.", "url": "https://openstax.org/books/biology-2e/pages/2-2-water", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 3, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.1: Synthesis of Biological Macromolecules.", "url": "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 4, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.2: Carbohydrates.", "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 5, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.3: Lipids.", "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 6, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.4: Proteins.", "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 7, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.5: Nucleic Acids.", "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids", "doi": null, "pmid": null, "type": "textbook" },
-    { "id": 8, "citation": "Chandler D. (2005). Interfaces and the driving force of hydrophobic assembly. Nature 437(7059):640–647.", "url": "https://doi.org/10.1038/nature04162", "doi": "10.1038/nature04162", "pmid": "16193038", "type": "review" },
-    { "id": 9, "citation": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. (2001). Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Adv Drug Deliv Rev 46(1–3):3–26.", "url": "https://doi.org/10.1016/s0169-409x(00)00129-0", "doi": "10.1016/s0169-409x(00)00129-0", "pmid": "11259830", "type": "review" }
+    {
+      "id": 1,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 2.1: Atoms, Isotopes, Ions, and Molecules: The Building Blocks.",
+      "url": "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 2.2: Water.",
+      "url": "https://openstax.org/books/biology-2e/pages/2-2-water",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.1: Synthesis of Biological Macromolecules.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.2: Carbohydrates.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 5,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.3: Lipids.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 6,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.4: Proteins.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 7,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.5: Nucleic Acids.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 8,
+      "citation": "Chandler D. (2005). Interfaces and the driving force of hydrophobic assembly. Nature 437(7059):640–647.",
+      "url": "https://doi.org/10.1038/nature04162",
+      "doi": "10.1038/nature04162",
+      "pmid": "16193038",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. (2001). Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Adv Drug Deliv Rev 46(1–3):3–26.",
+      "url": "https://doi.org/10.1016/s0169-409x(00)00129-0",
+      "doi": "10.1016/s0169-409x(00)00129-0",
+      "pmid": "11259830",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Casey JR, Grinstein S, Orlowski J. (2010). Sensors and regulators of intracellular pH. Nature Reviews Molecular Cell Biology, 11(1), 50-61.",
+      "url": "https://doi.org/10.1038/nrm2820",
+      "doi": "10.1038/nrm2820",
+      "pmid": "19997129",
+      "type": "review"
+    }
   ]
 }
