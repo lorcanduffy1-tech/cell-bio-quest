@@ -1,0 +1,855 @@
+{
+ "id": "d5-hormone-therapy",
+ "title": "Hormone therapies",
+ "summary": "Many breast and prostate cancers grow on hormone signals. Learn how nuclear receptors work and how tamoxifen, aromatase inhibitors, SERDs, GnRH drugs, abiraterone and enzalutamide cut those signals, and how tumours fight back.",
+ "objectives": [
+  "Explain how oestrogen and androgen receptors act as hormone-switched transcription factors",
+  "Compare SERMs, aromatase inhibitors and SERDs (including oral SERDs) in breast cancer",
+  "Explain how ESR1 mutations cause resistance and how they are used as a biomarker",
+  "Describe androgen deprivation therapy, GnRH agonists vs antagonists, abiraterone and AR antagonists",
+  "Explain mechanisms of castration resistance, including AR-V7"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Hormones as growth signals: nuclear receptors",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Some cancers grow because a hormone tells them to. Steroid hormones such as **oestrogen** and **androgens** (e.g. testosterone) are fat-soluble, so they cross the cell membrane and bind receptors *inside* the cell. These receptors belong to the **nuclear receptor superfamily**, which also includes receptors for thyroid hormone and retinoic acid; they act as hormone-switched **transcription factors** that control genes directly.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "How does the switch work? When an activating hormone (an **agonist**) binds the receptor's **ligand-binding domain**, the receptor recruits **coactivator** proteins that turn on target genes. Shiau and colleagues solved crystal structures of the oestrogen receptor (ER): with an agonist bound, a coactivator peptide docks into a groove on the receptor surface. With the tamoxifen metabolite 4-hydroxytamoxifen bound, a flexible segment called **helix 12** folds into that groove and blocks the coactivator.",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "type": "text",
+     "md": "In prostate cancer the same logic applies to the **androgen receptor (AR)**: androgens bind and activate AR, which switches on genes that make prostate cells (normal and cancerous) grow. About 80% of people diagnosed with breast cancer have hormone-receptor-positive tumours, which is why hormone therapy is one of the most widely used cancer treatments.",
+     "cite": [
+      13,
+      6
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "flow",
+      "title": "Ways to cut a hormone-driven growth signal",
+      "nodes": [
+       {
+        "id": "brain",
+        "label": "GnRH / LHRH (brain)",
+        "detail": "Hypothalamic hormone that drives the pituitary to stimulate the ovaries or testes.",
+        "group": "ligand"
+       },
+       {
+        "id": "gonad",
+        "label": "Ovaries / testes",
+        "detail": "Main source of oestrogen (premenopausal women) or testosterone (men).",
+        "group": "process"
+       },
+       {
+        "id": "synth",
+        "label": "Hormone synthesis enzymes",
+        "detail": "Aromatase turns androgens into oestrogens; CYP17 is needed to make testosterone.",
+        "group": "kinase"
+       },
+       {
+        "id": "rec",
+        "label": "ER or AR (nuclear receptor)",
+        "detail": "Hormone-activated transcription factor that recruits coactivators.",
+        "group": "receptor"
+       },
+       {
+        "id": "genes",
+        "label": "Growth genes on",
+        "detail": "Tumour cell proliferation.",
+        "group": "outcome"
+       },
+       {
+        "id": "gnrh",
+        "label": "GnRH agonists/antagonists",
+        "detail": "Shut down the gonads: ovarian suppression or medical castration.",
+        "group": "drug"
+       },
+       {
+        "id": "ai",
+        "label": "Aromatase inhibitors / abiraterone",
+        "detail": "Block hormone synthesis (aromatase or CYP17).",
+        "group": "drug"
+       },
+       {
+        "id": "block",
+        "label": "Tamoxifen, SERDs, AR antagonists",
+        "detail": "Block or destroy the receptor itself.",
+        "group": "drug"
+       }
+      ],
+      "edges": [
+       {
+        "from": "brain",
+        "to": "gonad",
+        "label": "stimulates",
+        "type": "activates"
+       },
+       {
+        "from": "gonad",
+        "to": "synth",
+        "label": "supplies",
+        "type": "leads"
+       },
+       {
+        "from": "synth",
+        "to": "rec",
+        "label": "hormone binds",
+        "type": "activates"
+       },
+       {
+        "from": "rec",
+        "to": "genes",
+        "label": "transcribes",
+        "type": "activates"
+       },
+       {
+        "from": "gnrh",
+        "to": "gonad",
+        "label": "suppress",
+        "type": "inhibits"
+       },
+       {
+        "from": "ai",
+        "to": "synth",
+        "label": "block",
+        "type": "inhibits"
+       },
+       {
+        "from": "block",
+        "to": "rec",
+        "label": "antagonise/degrade",
+        "type": "inhibits"
+       }
+      ]
+     },
+     "cite": [
+      6,
+      13,
+      2
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Hormone therapies attack one signal at three levels: stop the gland making hormone (GnRH drugs), block the enzymes that synthesise it (aromatase, CYP17), or block/destroy the receptor (SERMs, SERDs, AR antagonists).",
+     "cite": [
+      6,
+      13
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "In the crystal structure of the oestrogen receptor bound to 4-hydroxytamoxifen, what blocks gene activation?",
+      "options": [
+       "The drug cleaves the receptor",
+       "Helix 12 occupies the coactivator-binding groove",
+       "The receptor cannot enter the cell",
+       "The drug binds DNA directly"
+      ],
+      "answer": 1,
+      "explanation": "Shiau and colleagues showed that with 4-hydroxytamoxifen bound, helix 12 folds into the coactivator recognition groove, mimicking the coactivator and blocking its binding.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Breast cancer: tamoxifen, aromatase inhibitors and SERDs",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Tamoxifen** is a **SERM** (selective oestrogen receptor modulator): it blocks oestrogen's effects in breast cells but acts like oestrogen in some other tissues, such as bone. For over 25 years it was the gold standard for ER-positive breast cancer, and it became the first cancer-prevention drug approved by the FDA to reduce breast-cancer incidence in high-risk women.",
+     "cite": [
+      6,
+      3
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The EBCTCG pooled 20 trials (21,457 women). In ER-positive disease, about 5 years of tamoxifen roughly halved recurrence in years 0-4 (rate ratio 0.53) and cut breast-cancer deaths by about a third over 15 years. In ER-negative disease it had little or no effect. There were small absolute increases in deaths from blood clots and uterine cancer, both only in women over 55.",
+     "cite": [
+      4
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**Aromatase inhibitors (AIs)** block aromatase, the enzyme that makes oestrogen, and are used mainly in postmenopausal women; premenopausal women need their ovaries suppressed too (e.g. with GnRH agonists). In a meta-analysis of 31,920 postmenopausal women, 5 years of an AI gave lower 10-year breast-cancer mortality than 5 years of tamoxifen (12.1% vs 14.2%).",
+     "cite": [
+      6,
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**SERDs** (selective oestrogen receptor degraders) block oestrogen's effects *and* destroy the receptor. **Fulvestrant** is an intramuscular SERD; in the FALCON trial in endocrine-naive advanced disease it beat the AI anastrozole (median progression-free survival 16.6 vs 13.8 months).",
+     "cite": [
+      6,
+      7
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "compare",
+      "title": "Breast cancer endocrine drugs",
+      "columns": [
+       "Class",
+       "Example",
+       "Mechanism",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "SERM",
+        "Tamoxifen",
+        "Blocks ER in breast; oestrogen-like in bone",
+        "Also used for prevention in high-risk women"
+       ],
+       [
+        "Aromatase inhibitor",
+        "Anastrozole",
+        "Blocks oestrogen synthesis",
+        "Mainly postmenopausal; premenopausal needs ovarian suppression"
+       ],
+       [
+        "SERD (injectable)",
+        "Fulvestrant",
+        "Blocks and degrades ER",
+        "Intramuscular injection"
+       ],
+       [
+        "Oral SERD",
+        "Elacestrant, imlunestrant",
+        "Blocks/degrades ER, taken by mouth",
+        "Approved for ESR1-mutated disease (2023, 2025)"
+       ],
+       [
+        "Ovarian suppression",
+        "GnRH agonists",
+        "Stops ovaries making oestrogen",
+        "Premenopausal women"
+       ]
+      ]
+     },
+     "cite": [
+      6,
+      3,
+      7,
+      10,
+      11
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "ER status was the only recorded factor that importantly predicted how much tamoxifen helped: a clear example of a predictive biomarker.",
+     "cite": [
+      4
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "tf",
+      "q": "Aromatase inhibitors alone are a suitable way to remove oestrogen in premenopausal women with working ovaries.",
+      "answer": false,
+      "explanation": "False. AIs are used primarily in postmenopausal women; in premenopausal women, ovarian function must also be suppressed (for example with GnRH agonists).",
+      "cite": [
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "ESR1 mutations and oral SERDs",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Many ER-positive cancers become resistant to hormone therapy after spreading. In 2013 Toy and colleagues found mutations in **ESR1**, the gene encoding ER, in the ligand-binding domain in 14 of 80 metastatic ER-positive tumours, including recurrent **Y537S**, **Y537N** and **D538G**. These mutant receptors stay in the active shape: they drive ER-dependent growth *without* hormone and reduce the efficacy of ER antagonists.",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "type": "text",
+     "md": "This explains why taking oestrogen away (as AIs do) stops working: the mutant receptor no longer needs it. The authors suggested that more potent ER antagonists might help, and that led to oral SERDs.",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**Elacestrant** is an oral SERD. In the EMERALD trial (patients previously treated with endocrine therapy and a CDK4/6 inhibitor), 47.8% had detectable ESR1 mutations. Elacestrant improved progression-free survival over standard endocrine therapy in all patients (hazard ratio 0.70) and more in ESR1-mutated patients (hazard ratio 0.55).",
+     "cite": [
+      9
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The FDA approved elacestrant on **27 January 2023** for ER-positive, HER2-negative, **ESR1-mutated** advanced breast cancer after at least one line of endocrine therapy, with **Guardant360 CDx**, a blood test of circulating tumour DNA, as companion diagnostic. A second oral ER antagonist, **imlunestrant**, was approved on **25 September 2025** for the same mutation-defined setting (EMBER-3: median PFS 5.5 vs 3.8 months).",
+     "cite": [
+      10,
+      11
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "Why this matters for drugs: ESR1 mutations show how resistance can create a new, testable biomarker. A blood-based 'liquid biopsy' picks patients for oral SERDs, so resistance biology fed straight into drug design and trial selection.",
+     "cite": [
+      8,
+      10
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "Why do ESR1 ligand-binding domain mutations cause resistance to aromatase inhibitors?",
+      "options": [
+       "They destroy the receptor",
+       "They let ER drive growth without oestrogen",
+       "They increase aromatase expression",
+       "They block tamoxifen uptake"
+      ],
+      "answer": 1,
+      "explanation": "Toy and colleagues showed mutant receptors (e.g. Y537S, D538G) favour the agonist conformation and drive ER-dependent transcription and proliferation in the absence of hormone, so depleting oestrogen no longer works.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Prostate cancer: androgen deprivation and castration resistance",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "In 1941 Charles Huggins and Clarence Hodges reported the effects of castration and of hormone injections in men with metastatic prostate cancer. Huggins shared the 1966 Nobel Prize in Physiology or Medicine 'for his discoveries concerning hormonal treatment of prostatic cancer'. Today **androgen deprivation therapy (ADT)** is the backbone of treatment. Almost all testosterone comes from the testes, so removing them (orchiectomy) or shutting them down medically lowers blood testosterone by 90-95%.",
+     "cite": [
+      20,
+      12,
+      13
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**LHRH (GnRH) agonists** such as leuprolide give 'medical castration' but first cause a temporary testosterone **flare** that can worsen bone pain. **Antagonists** (degarelix by injection, relugolix by mouth) do not cause a flare. In the HERO trial, oral relugolix kept 96.7% of men at castrate testosterone through 48 weeks vs 88.8% with leuprolide, and 56% reached castrate levels by day 4 (vs 0%).",
+     "cite": [
+      13,
+      14
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Small amounts of androgen are also made by the adrenal glands and by some prostate cancer cells. **Abiraterone** blocks **CYP17**, an enzyme needed to make testosterone, and is given with prednisone. In men with metastatic castration-resistant disease after docetaxel, it extended median overall survival from 10.9 to 14.8 months, with more fluid retention, high blood pressure and low potassium.",
+     "cite": [
+      13,
+      15
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**AR antagonists** compete with androgens for the receptor. First-generation drugs include bicalutamide; **enzalutamide** was designed to stay active when AR is overexpressed. It binds AR more tightly than bicalutamide, reduces AR entry into the nucleus and impairs DNA binding and coactivator recruitment. In AFFIRM it extended median survival after chemotherapy from 13.6 to 18.4 months.",
+     "cite": [
+      13,
+      16,
+      17
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Most prostate cancers eventually become **castration resistant**, growing despite very low androgen levels. Often AR signalling is restored, for example through raised AR levels or the splice variant **AR-V7**, which lacks the ligand-binding domain targeted by enzalutamide and abiraterone yet is always active. Other tumours bypass AR or become fully AR-independent.",
+     "cite": [
+      13,
+      16,
+      18,
+      19
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "steps",
+      "title": "How prostate cancer escapes hormone therapy",
+      "steps": [
+       {
+        "label": "Hormone-sensitive",
+        "detail": "Tumour growth depends on androgen activating AR; ADT shrinks it."
+       },
+       {
+        "label": "ADT lowers testosterone",
+        "detail": "Orchiectomy or GnRH drugs cut testicular testosterone by 90-95%."
+       },
+       {
+        "label": "Restored AR signalling",
+        "detail": "Tumour raises AR levels or uses adrenal/intratumoural androgens; abiraterone and enzalutamide target this stage."
+       },
+       {
+        "label": "Ligand-independent AR",
+        "detail": "Splice variants such as AR-V7 lack the ligand-binding domain and stay on."
+       },
+       {
+        "label": "AR bypass or independence",
+        "detail": "Other signalling routes, or loss of AR dependence entirely."
+       }
+      ]
+     },
+     "cite": [
+      13,
+      16,
+      18,
+      19
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "AR-V7 lacks the ligand-binding domain, the target of both enzalutamide and abiraterone. In one study, no AR-V7-positive patient had a PSA response to either drug.",
+     "cite": [
+      18
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "A man starting leuprolide reports worse bone pain in week 1. Which drug class would avoid this?",
+      "options": [
+       "First-generation AR antagonist alone",
+       "GnRH (LHRH) antagonist such as relugolix or degarelix",
+       "Aromatase inhibitor",
+       "SERD"
+      ],
+      "answer": 1,
+      "explanation": "LHRH agonists briefly increase LH and testosterone (flare), which can worsen bone pain. LHRH antagonists do not cause a testosterone flare.",
+      "cite": [
+       13,
+       14
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "type": "match",
+   "q": "Match each drug to its mechanism.",
+   "pairs": [
+    [
+     "Tamoxifen",
+     "Selective ER modulator (blocks ER in breast)"
+    ],
+    [
+     "Anastrozole",
+     "Aromatase inhibitor (blocks oestrogen synthesis)"
+    ],
+    [
+     "Fulvestrant",
+     "SERD: blocks and degrades ER"
+    ],
+    [
+     "Abiraterone",
+     "CYP17 inhibitor (blocks androgen synthesis)"
+    ],
+    [
+     "Enzalutamide",
+     "Androgen receptor antagonist"
+    ],
+    [
+     "Relugolix",
+     "Oral GnRH antagonist"
+    ]
+   ],
+   "explanation": "These sit at different points of the hormone axis: receptor (tamoxifen, fulvestrant, enzalutamide), synthesis (anastrozole, abiraterone) or gonadal control (relugolix).",
+   "cite": [
+    6,
+    13,
+    14,
+    7
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "In the 2011 EBCTCG meta-analysis, which factor most importantly predicted the proportional benefit of tamoxifen?",
+   "options": [
+    "Age",
+    "Nodal status",
+    "ER status",
+    "Use of chemotherapy"
+   ],
+   "answer": 2,
+   "explanation": "ER status was the only recorded factor importantly predictive; in ER-negative disease tamoxifen had little or no effect.",
+   "cite": [
+    4
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "ESR1 ligand-binding domain mutations make the oestrogen receptor active even without oestrogen.",
+   "answer": true,
+   "explanation": "True. Mutants such as Y537S and D538G favour the agonist conformation and drive ER-dependent transcription and proliferation without hormone.",
+   "cite": [
+    8
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "Which test was approved as companion diagnostic for elacestrant?",
+   "options": [
+    "BRACAnalysis CDx",
+    "Guardant360 CDx (circulating tumour DNA)",
+    "Oncotype DX",
+    "PD-L1 IHC 22C3"
+   ],
+   "answer": 1,
+   "explanation": "The FDA approved Guardant360 CDx, a blood-based ctDNA test detecting ESR1 missense mutations in the ligand-binding domain, alongside elacestrant on 27 January 2023.",
+   "cite": [
+    10
+   ]
+  },
+  {
+   "type": "multi",
+   "q": "Which statements about the HERO trial of relugolix vs leuprolide are correct? Select all that apply.",
+   "options": [
+    "Relugolix is taken by mouth",
+    "96.7% on relugolix maintained castration through 48 weeks",
+    "Leuprolide reached castrate testosterone faster than relugolix",
+    "Major adverse cardiovascular events were less frequent with relugolix (2.9% vs 6.2%)"
+   ],
+   "answers": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "Relugolix (oral) was superior for sustained castration (96.7% vs 88.8%), reached castrate levels on day 4 in 56% vs 0% with leuprolide, and had fewer MACE.",
+   "cite": [
+    14
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Order the typical progression of prostate cancer under hormone therapy.",
+   "items": [
+    "Hormone-sensitive disease responds to ADT",
+    "Castration resistance with restored AR signalling",
+    "Ligand-independent AR variants such as AR-V7",
+    "AR bypass or complete AR independence"
+   ],
+   "explanation": "Watson and colleagues group resistance into restored AR signalling, AR bypass and complete AR independence; AR-V7 is a ligand-independent form of restored signalling.",
+   "cite": [
+    19,
+    18
+   ]
+  },
+  {
+   "type": "cloze",
+   "q": "Abiraterone inhibits the enzyme ___, which is needed to make testosterone.",
+   "accept": [
+    "CYP17",
+    "CYP17A1",
+    "17α-hydroxylase/C17,20-lyase"
+   ],
+   "explanation": "Abiraterone is an androgen synthesis inhibitor that blocks CYP17, reducing androgen production, including the extragonadal androgen synthesis thought to fuel castration-resistant disease.",
+   "cite": [
+    13,
+    15
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "Enzalutamide was developed to overcome which feature of castration-resistant prostate cancer?",
+   "options": [
+    "Loss of AR expression",
+    "Elevated AR expression that makes older antiandrogens ineffective",
+    "Overactive aromatase",
+    "BRCA2 mutation"
+   ],
+   "answer": 1,
+   "explanation": "Tran and colleagues optimised MDV3100 (enzalutamide) to retain activity when AR is overexpressed, the driver of CRPC in their models; it binds AR more tightly than bicalutamide.",
+   "cite": [
+    16
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "In COU-AA-301, why was prednisone given alongside abiraterone, and what side effects were more common?",
+   "options": [
+    "To boost testosterone; nausea",
+    "Background therapy in both arms; mineralocorticoid effects such as fluid retention, hypertension and hypokalaemia were more common with abiraterone",
+    "To prevent flare; bone pain",
+    "To treat seizures; seizures"
+   ],
+   "answer": 1,
+   "explanation": "Both arms received prednisone 5 mg twice daily. Mineralocorticoid-related adverse events (fluid retention, hypertension, hypokalaemia) were more frequent with abiraterone.",
+   "cite": [
+    15
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "Fulvestrant beat anastrozole for progression-free survival in endocrine-naive advanced breast cancer in FALCON.",
+   "answer": true,
+   "explanation": "True: median PFS 16.6 vs 13.8 months (HR 0.797).",
+   "cite": [
+    7
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Nuclear receptor",
+   "back": "Hormone-activated transcription factor (e.g. ER, AR) that binds its ligand inside the cell and switches genes on.",
+   "cite": [
+    1,
+    2
+   ]
+  },
+  {
+   "front": "SERM",
+   "back": "Selective ER modulator: blocks ER in breast, acts like oestrogen in other tissues such as bone (e.g. tamoxifen).",
+   "cite": [
+    6
+   ]
+  },
+  {
+   "front": "SERD",
+   "back": "Selective ER degrader: blocks and destroys ER (fulvestrant; oral elacestrant).",
+   "cite": [
+    6
+   ]
+  },
+  {
+   "front": "Aromatase inhibitors are mainly for…",
+   "back": "Postmenopausal women (premenopausal need ovarian suppression too).",
+   "cite": [
+    6
+   ]
+  },
+  {
+   "front": "Common ESR1 resistance mutations",
+   "back": "Y537S, Y537N, D538G in the ligand-binding domain.",
+   "cite": [
+    8
+   ]
+  },
+  {
+   "front": "Elacestrant FDA approval",
+   "back": "27 January 2023, ESR1-mutated ER+/HER2- advanced breast cancer; Guardant360 CDx.",
+   "cite": [
+    10
+   ]
+  },
+  {
+   "front": "Testosterone flare",
+   "back": "Temporary testosterone rise when starting an LHRH agonist; antagonists avoid it.",
+   "cite": [
+    13
+   ]
+  },
+  {
+   "front": "Abiraterone target",
+   "back": "CYP17 (androgen synthesis).",
+   "cite": [
+    13,
+    15
+   ]
+  },
+  {
+   "front": "AR-V7",
+   "back": "AR splice variant lacking the ligand-binding domain; constitutively active; linked to enzalutamide/abiraterone resistance.",
+   "cite": [
+    18
+   ]
+  },
+  {
+   "front": "Huggins",
+   "back": "1966 Nobel Prize for hormonal treatment of prostatic cancer.",
+   "cite": [
+    12
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": 1,
+   "citation": "Evans RM. (1988). The steroid and thyroid hormone receptor superfamily. Science 240(4854):889-895.",
+   "url": "https://doi.org/10.1126/science.3283939",
+   "doi": "10.1126/science.3283939",
+   "pmid": "3283939",
+   "type": "review"
+  },
+  {
+   "id": 2,
+   "citation": "Shiau AK, et al. (1998). The structural basis of estrogen receptor/coactivator recognition and the antagonism of this interaction by tamoxifen. Cell 95(7):927-937.",
+   "url": "https://doi.org/10.1016/s0092-8674(00)81717-1",
+   "doi": "10.1016/s0092-8674(00)81717-1",
+   "pmid": "9875847",
+   "type": "primary"
+  },
+  {
+   "id": 3,
+   "citation": "Jordan VC. (2003). Tamoxifen: a most unlikely pioneering medicine. Nature Reviews Drug Discovery 2(3):205-213.",
+   "url": "https://doi.org/10.1038/nrd1031",
+   "doi": "10.1038/nrd1031",
+   "pmid": "12612646",
+   "type": "review"
+  },
+  {
+   "id": 4,
+   "citation": "Early Breast Cancer Trialists' Collaborative Group (EBCTCG). (2011). Relevance of breast cancer hormone receptors and other factors to the efficacy of adjuvant tamoxifen: patient-level meta-analysis of randomised trials. Lancet 378(9793):771-784.",
+   "url": "https://doi.org/10.1016/S0140-6736(11)60993-8",
+   "doi": "10.1016/S0140-6736(11)60993-8",
+   "pmid": "21802721",
+   "type": "primary"
+  },
+  {
+   "id": 5,
+   "citation": "Early Breast Cancer Trialists' Collaborative Group (EBCTCG). (2015). Aromatase inhibitors versus tamoxifen in early breast cancer: patient-level meta-analysis of the randomised trials. Lancet 386(10001):1341-1352.",
+   "url": "https://doi.org/10.1016/S0140-6736(15)61074-1",
+   "doi": "10.1016/S0140-6736(15)61074-1",
+   "pmid": "26211827",
+   "type": "primary"
+  },
+  {
+   "id": 6,
+   "citation": "National Cancer Institute. Hormone therapy for breast cancer (fact sheet; updated 23 September 2026).",
+   "url": "https://www.cancer.gov/types/breast/breast-hormone-therapy-fact-sheet",
+   "doi": null,
+   "pmid": null,
+   "type": "web"
+  },
+  {
+   "id": 7,
+   "citation": "Robertson JFR, et al. (2016). Fulvestrant 500 mg versus anastrozole 1 mg for hormone receptor-positive advanced breast cancer (FALCON). Lancet 388(10063):2997-3005.",
+   "url": "https://doi.org/10.1016/S0140-6736(16)32389-3",
+   "doi": "10.1016/S0140-6736(16)32389-3",
+   "pmid": "27908454",
+   "type": "primary"
+  },
+  {
+   "id": 8,
+   "citation": "Toy W, et al. (2013). ESR1 ligand-binding domain mutations in hormone-resistant breast cancer. Nature Genetics 45(12):1439-1445.",
+   "url": "https://doi.org/10.1038/ng.2822",
+   "doi": "10.1038/ng.2822",
+   "pmid": "24185512",
+   "type": "primary"
+  },
+  {
+   "id": 9,
+   "citation": "Bidard FC, et al. (2022). Elacestrant (oral selective estrogen receptor degrader) versus standard endocrine therapy for ER-positive, HER2-negative advanced breast cancer: results from the randomized phase III EMERALD trial. Journal of Clinical Oncology 40(28):3246-3256.",
+   "url": "https://doi.org/10.1200/JCO.22.00338",
+   "doi": "10.1200/JCO.22.00338",
+   "pmid": "35584336",
+   "type": "primary"
+  },
+  {
+   "id": 10,
+   "citation": "US Food and Drug Administration. (2023). FDA approves elacestrant for ER-positive, HER2-negative, ESR1-mutated advanced or metastatic breast cancer (27 January 2023).",
+   "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-elacestrant-er-positive-her2-negative-esr1-mutated-advanced-or-metastatic-breast-cancer",
+   "doi": null,
+   "pmid": null,
+   "type": "regulatory"
+  },
+  {
+   "id": 11,
+   "citation": "US Food and Drug Administration. (2025). FDA approves imlunestrant for ER-positive, HER2-negative, ESR1-mutated advanced or metastatic breast cancer (25 September 2025).",
+   "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-imlunestrant-er-positive-her2-negative-esr1-mutated-advanced-or-metastatic-breast",
+   "doi": null,
+   "pmid": null,
+   "type": "regulatory"
+  },
+  {
+   "id": 12,
+   "citation": "NobelPrize.org. The Nobel Prize in Physiology or Medicine 1966 (Peyton Rous and Charles Brenton Huggins).",
+   "url": "https://www.nobelprize.org/prizes/medicine/1966/summary/",
+   "doi": null,
+   "pmid": null,
+   "type": "web"
+  },
+  {
+   "id": 13,
+   "citation": "National Cancer Institute. Hormone therapy for prostate cancer (fact sheet; reviewed 4 October 2024).",
+   "url": "https://www.cancer.gov/types/prostate/prostate-hormone-therapy-fact-sheet",
+   "doi": null,
+   "pmid": null,
+   "type": "web"
+  },
+  {
+   "id": 14,
+   "citation": "Shore ND, et al. (2020). Oral relugolix for androgen-deprivation therapy in advanced prostate cancer (HERO). New England Journal of Medicine 382(23):2187-2196.",
+   "url": "https://doi.org/10.1056/NEJMoa2004325",
+   "doi": "10.1056/NEJMoa2004325",
+   "pmid": "32469183",
+   "type": "primary"
+  },
+  {
+   "id": 15,
+   "citation": "de Bono JS, et al. (2011). Abiraterone and increased survival in metastatic prostate cancer (COU-AA-301). New England Journal of Medicine 364(21):1995-2005.",
+   "url": "https://doi.org/10.1056/NEJMoa1014618",
+   "doi": "10.1056/NEJMoa1014618",
+   "pmid": "21612468",
+   "type": "primary"
+  },
+  {
+   "id": 16,
+   "citation": "Tran C, et al. (2009). Development of a second-generation antiandrogen for treatment of advanced prostate cancer. Science 324(5928):787-790.",
+   "url": "https://doi.org/10.1126/science.1168175",
+   "doi": "10.1126/science.1168175",
+   "pmid": "19359544",
+   "type": "primary"
+  },
+  {
+   "id": 17,
+   "citation": "Scher HI, et al. (2012). Increased survival with enzalutamide in prostate cancer after chemotherapy (AFFIRM). New England Journal of Medicine 367(13):1187-1197.",
+   "url": "https://doi.org/10.1056/NEJMoa1207506",
+   "doi": "10.1056/NEJMoa1207506",
+   "pmid": "22894553",
+   "type": "primary"
+  },
+  {
+   "id": 18,
+   "citation": "Antonarakis ES, et al. (2014). AR-V7 and resistance to enzalutamide and abiraterone in prostate cancer. New England Journal of Medicine 371(11):1028-1038.",
+   "url": "https://doi.org/10.1056/NEJMoa1315815",
+   "doi": "10.1056/NEJMoa1315815",
+   "pmid": "25184630",
+   "type": "primary"
+  },
+  {
+   "id": 20,
+   "citation": "Huggins C, Hodges CV. (1941; reprinted 2002). Studies on prostatic cancer: I. The effect of castration, of estrogen and of androgen injection on serum phosphatases in metastatic carcinoma of the prostate. Journal of Urology 168(1):9-12 (reprint of the original 1941 paper).",
+   "url": "https://doi.org/10.1016/s0022-5347(05)64820-3",
+   "doi": "10.1016/s0022-5347(05)64820-3",
+   "pmid": "12050481",
+   "type": "primary"
+  },
+  {
+   "id": 19,
+   "citation": "Watson PA, Arora VK, Sawyers CL. (2015). Emerging mechanisms of resistance to androgen receptor inhibitors in prostate cancer. Nature Reviews Cancer 15(12):701-711.",
+   "url": "https://doi.org/10.1038/nrc4016",
+   "doi": "10.1038/nrc4016",
+   "pmid": "26563462",
+   "type": "review"
+  }
+ ]
+}

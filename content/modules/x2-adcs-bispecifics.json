@@ -1,0 +1,341 @@
+{
+  "id": "x2-adcs-bispecifics",
+  "title": "Antibody-drug conjugates and bispecifics",
+  "summary": "Turn antibodies into guided missiles (ADCs) and into bridges that pull T cells onto tumours (bispecifics), and meet the drugs that are reshaping breast, bladder, lung and eye cancer treatment.",
+  "objectives": [
+    "Name the three parts of an ADC and explain drug-to-antibody ratio (DAR)",
+    "Trace how an ADC is internalised and releases its payload, and explain the bystander effect",
+    "Compare T-DM1 with trastuzumab deruxtecan and explain why the latter works in HER2-low disease",
+    "Describe sacituzumab govitecan, enfortumab vedotin and glycan-based site-specific conjugation",
+    "Explain how bispecific T-cell engagers such as tarlatamab and tebentafusp work and what their main toxicity is"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Anatomy of an antibody-drug conjugate",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "An **antibody-drug conjugate (ADC)** is a monoclonal antibody (mAb) covalently attached to a highly cytotoxic drug (the **payload**) through a chemical **linker**. The idea is to combine the antibody's specific targeting with a payload far too toxic to give on its own. The first ADC, gemtuzumab ozogamicin (Mylotarg), was approved by the US Food and Drug Administration (FDA) in 2000.",
+          "cite": [1]
+        },
+        {
+          "type": "text",
+          "md": "**Linkers** come in two families. **Cleavable** linkers break inside the cell: hydrazones are acid-sensitive, disulfides are cut by glutathione, and peptide linkers such as valine-citrulline are cut by lysosomal proteases like cathepsin B. **Non-cleavable** linkers (e.g. the thioether SMCC in T-DM1) only release the payload when the whole antibody is digested in the lysosome, leaving the drug attached to an amino acid.",
+          "cite": [1]
+        },
+        {
+          "type": "text",
+          "md": "**Payloads** fall into a few classes: microtubule inhibitors (MMAE, an auristatin; DM1, a maytansinoid), topoisomerase I inhibitors (DXd, SN-38) and DNA-damaging agents (calicheamicin, pyrrolobenzodiazepines). The **drug-to-antibody ratio (DAR)** is the average number of payload molecules per antibody: about 3.5 for T-DM1, 7–8 for trastuzumab deruxtecan, about 7.6 for sacituzumab govitecan and about 3.8 for enfortumab vedotin.",
+          "cite": [1]
+        },
+        {
+          "type": "visual",
+          "visual": { "kind": "bespoke", "name": "adc", "caption": "Antibody (targeting) + linker (stability and release) + payload (killing). DAR = payloads per antibody." }
+        },
+        {
+          "type": "keyfact",
+          "md": "ADC = **antibody + linker + payload**. DAR is the average number of payload molecules per antibody.",
+          "cite": [1]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each linker type to what cleaves it.",
+            "pairs": [
+              ["Hydrazone", "Acidic pH"],
+              ["Disulfide", "Glutathione"],
+              ["Valine-citrulline peptide", "Cathepsin B (lysosomal protease)"],
+              ["Thioether (SMCC)", "Nothing: needs full antibody degradation"]
+            ],
+            "explanation": "Cleavable linkers exploit conditions inside cells; non-cleavable linkers rely on lysosomal digestion of the antibody.",
+            "cite": [1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "How ADCs kill: internalisation and the bystander effect",
+      "blocks": [
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "The life of an ADC",
+            "steps": [
+              { "label": "Bind", "detail": "The antibody binds its antigen on the tumour cell surface." },
+              { "label": "Internalise", "detail": "The ADC-antigen complex is endocytosed into an early endosome." },
+              { "label": "Traffic", "detail": "Endosomes mature and fuse with lysosomes." },
+              { "label": "Release", "detail": "Chemical or enzymatic cleavage (or antibody digestion) frees the payload." },
+              { "label": "Kill", "detail": "The payload disrupts microtubules or DNA and the cell dies." },
+              { "label": "Bystander (optional)", "detail": "A membrane-permeable payload diffuses out and kills neighbouring antigen-negative cells." }
+            ]
+          },
+          "cite": [1, 2]
+        },
+        {
+          "type": "text",
+          "md": "After binding, the ADC is **endocytosed**, passes through endosomes and reaches **lysosomes**, where the payload is released and kills the cell. If the released payload can cross membranes, it can diffuse into **neighbouring cells**, even ones that lack the antigen. This is the **bystander effect**, useful because tumours are often heterogeneous in antigen expression.",
+          "cite": [1]
+        },
+        {
+          "type": "text",
+          "md": "A 2016 study compared trastuzumab deruxtecan (then DS-8201a) with T-DM1. DXd, the payload of trastuzumab deruxtecan, was **highly membrane-permeable**, whereas the T-DM1 metabolite (Lys-SMCC-DM1) was poorly permeable. In mixed cultures and mice with HER2-positive and HER2-negative cells, trastuzumab deruxtecan killed both, but T-DM1 did not. The effect was confined to cells next to HER2-positive cells, not distant tumours.",
+          "cite": [2]
+        },
+        {
+          "type": "pharma",
+          "md": "Linker and payload chemistry are design choices with trade-offs: a membrane-permeable payload adds bystander killing in heterogeneous tumours, while a charged, poorly permeable metabolite stays in the target cell. Toxicity remains a key issue for ADC development.",
+          "cite": [2, 3]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A tumour has patchy HER2 expression: half the cells are HER2-negative. Which property of an anti-HER2 ADC best helps kill the HER2-negative cells?",
+            "options": ["A higher-affinity antibody", "A non-cleavable linker", "A membrane-permeable payload that can diffuse to neighbouring cells", "A lower DAR"],
+            "answer": 2,
+            "explanation": "The bystander effect needs a payload that can leave the target cell and enter neighbours. DXd has this property; the T-DM1 metabolite does not.",
+            "cite": [1, 2]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "ADCs in the clinic",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**T-DM1** (ado-trastuzumab emtansine; FDA approval 2013) became standard for HER2-positive metastatic breast cancer after trastuzumab and a taxane. In the phase 3 **DESTINY-Breast03** trial (524 patients), **trastuzumab deruxtecan (T-DXd)** beat T-DM1: 75.8% vs 34.1% of patients were alive without progression at 12 months (hazard ratio 0.28), with response rates of 79.7% vs 34.2%. Interstitial lung disease or pneumonitis occurred in 10.5% with T-DXd vs 1.9% with T-DM1.",
+          "cite": [1, 4]
+        },
+        {
+          "type": "text",
+          "md": "Many 'HER2-negative' breast cancers have **HER2-low** expression (immunohistochemistry (IHC) score 1+, or 2+ with negative in situ hybridisation). Earlier HER2 drugs did not work here. In **DESTINY-Breast04** (557 patients), T-DXd improved median progression-free survival (9.9 vs 5.1 months) and overall survival (23.4 vs 16.8 months) versus chemotherapy in all patients. The FDA approved T-DXd for HER2-low breast cancer on **5 August 2022**.",
+          "cite": [5, 6]
+        },
+        {
+          "type": "text",
+          "md": "**Sacituzumab govitecan** targets **Trop-2** and carries SN-38 via a hydrolysable linker. In the **ASCENT** trial in metastatic triple-negative breast cancer it nearly doubled median overall survival versus chemotherapy (12.1 vs 6.7 months). **Enfortumab vedotin** targets **nectin-4** and carries MMAE. Combined with the checkpoint inhibitor pembrolizumab in **EV-302**, it nearly doubled overall survival versus platinum chemotherapy in untreated advanced urothelial cancer (31.5 vs 16.1 months); the FDA approved this combination on 15 December 2023.",
+          "cite": [1, 7, 8, 9]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Four landmark ADCs",
+            "columns": ["", "Target", "Payload (class)", "Linker", "Approx. DAR"],
+            "rows": [
+              ["T-DM1", "HER2", "DM1 (microtubule)", "Non-cleavable thioether", "3.5"],
+              ["Trastuzumab deruxtecan", "HER2", "DXd (topoisomerase I)", "Cleavable tetrapeptide", "7–8"],
+              ["Sacituzumab govitecan", "Trop-2", "SN-38 (topoisomerase I)", "Hydrolysable (CL2A)", "7.6"],
+              ["Enfortumab vedotin", "Nectin-4", "MMAE (microtubule)", "Protease-cleavable (vc)", "3.8"]
+            ]
+          },
+          "cite": [1]
+        },
+        {
+          "type": "text",
+          "md": "Most early ADCs were made by attaching payloads to random lysine or cysteine residues, which gives mixtures with different DARs. **Site-specific** methods give uniform products. One route uses the antibody's own conserved **N-glycan at asparagine 297** in the Fc region: enzymes trim and remodel the glycan to carry a reactive sugar, and the payload is then 'clicked' on. This keeps the payload away from the antigen-binding arms, and a 2022 study reported improved stability and therapeutic index versus T-DM1 in preclinical models.",
+          "cite": [1, 10]
+        },
+        {
+          "type": "keyfact",
+          "md": "T-DXd works in **HER2-low** breast cancer (IHC 1+ or 2+/ISH-negative), where older HER2 drugs failed; FDA approval came on 5 August 2022.",
+          "cite": [5, 6]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "In DESTINY-Breast03, interstitial lung disease was more common with trastuzumab deruxtecan than with T-DM1.",
+            "answer": true,
+            "explanation": "Adjudicated drug-related ILD or pneumonitis occurred in 10.5% with T-DXd and 1.9% with T-DM1, so lung toxicity monitoring matters with T-DXd.",
+            "cite": [4]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Bispecifics: bridging T cells to tumours",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **bispecific antibody (bsAb)** recognises two different epitopes or antigens. Formats range from small proteins made of two linked antigen-binding fragments to large IgG-like molecules with extra domains. The most powerful bsAbs are **obligate**: physically linking the two binding sites creates an activity that a mixture of the two parent antibodies cannot, such as tethering an immune effector cell to a target cell.",
+          "cite": [11]
+        },
+        {
+          "type": "text",
+          "md": "**T-cell engagers** bind **CD3** on T cells with one arm and a tumour antigen with the other, forcing a contact that activates T cells against the tumour. **Tarlatamab** binds **DLL3** (delta-like ligand 3) and CD3 for small-cell lung cancer (SCLC). In phase 2, the 10-mg dose gave a 40% response rate; the most common side effect was **cytokine-release syndrome (CRS)**, mostly grade 1–2 and in the first cycle. In the phase 3 **DeLLphi-304** trial (509 patients), tarlatamab improved median overall survival over chemotherapy (13.6 vs 8.3 months).",
+          "cite": [12, 13]
+        },
+        {
+          "type": "text",
+          "md": "Tarlatamab first received FDA **accelerated approval in 2024**, and on **19 November 2025** the FDA converted it to **traditional approval** for extensive-stage SCLC that progressed on or after platinum chemotherapy, based on DeLLphi-304, a textbook example of a confirmatory trial.",
+          "cite": [14]
+        },
+        {
+          "type": "text",
+          "md": "**Tebentafusp** is different: instead of an antibody arm, it uses an affinity-enhanced **T-cell receptor** that recognises a **gp100 peptide presented on HLA-A*02:01**, fused to an anti-CD3 effector. Because it reads an HLA-presented peptide, only HLA-A*02:01-positive patients are eligible. In metastatic uveal melanoma it improved 1-year overall survival (73% vs 59%; hazard ratio 0.51), and the FDA approved it on 25 January 2022.",
+          "cite": [15, 16]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "How a T-cell engager works",
+            "nodes": [
+              { "id": "tce", "label": "T-cell engager", "detail": "Bispecific: one arm binds CD3, the other a tumour antigen (e.g. DLL3, or gp100–HLA for tebentafusp).", "group": "drug" },
+              { "id": "cd3", "label": "CD3 on T cell", "detail": "Part of the T-cell receptor complex; engagement activates the T cell.", "group": "receptor" },
+              { "id": "ag", "label": "Tumour antigen", "detail": "DLL3 on SCLC cells; gp100 peptide on HLA-A*02:01 for uveal melanoma.", "group": "receptor" },
+              { "id": "synapse", "label": "Forced T cell–tumour contact", "detail": "The obligate bispecific links the two cells.", "group": "process" },
+              { "id": "kill", "label": "Tumour cell killing", "detail": "Activated T cells kill the bound tumour cell.", "group": "outcome" },
+              { "id": "crs", "label": "Cytokine-release syndrome", "detail": "Cytokine-mediated side effect of T-cell activation; mostly early and low-grade with tarlatamab.", "group": "outcome" }
+            ],
+            "edges": [
+              { "from": "tce", "to": "cd3", "label": "binds", "type": "activates" },
+              { "from": "tce", "to": "ag", "label": "binds", "type": "activates" },
+              { "from": "cd3", "to": "synapse", "type": "leads" },
+              { "from": "ag", "to": "synapse", "type": "leads" },
+              { "from": "synapse", "to": "kill", "type": "leads" },
+              { "from": "synapse", "to": "crs", "label": "cytokines", "type": "leads" }
+            ]
+          },
+          "cite": [11, 12, 15]
+        },
+        {
+          "type": "pharma",
+          "md": "T-cell engagers need patient selection (HLA type for tebentafusp) and monitoring for cytokine-mediated toxicity. With tarlatamab, grade 3 CRS was less common at 10 mg (1%) than 100 mg (6%), which helped favour the lower dose.",
+          "cite": [12, 15]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why can only HLA-A*02:01-positive patients receive tebentafusp?",
+            "options": ["It is metabolised by an HLA-dependent enzyme", "Its T-cell receptor arm recognises a gp100 peptide presented by HLA-A*02:01", "HLA-A*02:01 is the CD3 binding site", "It targets DLL3, which is only expressed with HLA-A*02:01"],
+            "answer": 1,
+            "explanation": "Tebentafusp is a gp100 peptide–HLA-directed CD3 T-cell engager; it only sees its target when gp100 is presented on HLA-A*02:01.",
+            "cite": [15, 16]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "order",
+      "q": "Order the steps from ADC administration to cell killing.",
+      "items": ["Antibody binds surface antigen", "Endocytosis into early endosome", "Fusion with lysosome", "Linker cleavage or antibody digestion releases payload", "Payload kills the cell"],
+      "explanation": "ADCs act after internalisation and lysosomal processing.",
+      "cite": [1]
+    },
+    {
+      "type": "mcq",
+      "q": "T-DM1 uses a non-cleavable SMCC linker. How is its active payload released?",
+      "options": ["Acid hydrolysis in the endosome", "Glutathione reduction in the cytoplasm", "Complete proteolytic digestion of the antibody in the lysosome", "Cathepsin B cleavage of a valine-citrulline peptide"],
+      "answer": 2,
+      "explanation": "Non-cleavable linkers need lysosomal digestion of trastuzumab, releasing a lysine-MCC-DM1 metabolite.",
+      "cite": [1]
+    },
+    {
+      "type": "multi",
+      "q": "Which ADCs carry a topoisomerase I inhibitor payload? Select all that apply.",
+      "options": ["Trastuzumab deruxtecan", "Sacituzumab govitecan", "Enfortumab vedotin", "T-DM1"],
+      "answers": [0, 1],
+      "explanation": "DXd and SN-38 are topoisomerase I inhibitors. Enfortumab vedotin carries MMAE and T-DM1 carries DM1, both microtubule inhibitors.",
+      "cite": [1]
+    },
+    {
+      "type": "cloze",
+      "q": "The average number of payload molecules attached to each antibody is the drug-to-antibody ___ (DAR).",
+      "accept": ["ratio"],
+      "explanation": "DAR ranges from about 3.5 (T-DM1) to 7–8 (trastuzumab deruxtecan).",
+      "cite": [1]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient's breast cancer is HER2 IHC 2+ with negative in situ hybridisation. Which statement is correct based on DESTINY-Breast04?",
+      "options": ["The tumour is HER2-positive, so T-DM1 is the standard", "The tumour is HER2-low and T-DXd improved survival versus chemotherapy", "HER2-directed ADCs cannot work because HER2 is not amplified", "Only HER2 IHC 0 tumours benefit from T-DXd"],
+      "answer": 1,
+      "explanation": "HER2-low was defined as IHC 1+ or IHC 2+/ISH-negative, and T-DXd improved both progression-free and overall survival in this group.",
+      "cite": [5]
+    },
+    {
+      "type": "match",
+      "q": "Match each drug to its target.",
+      "pairs": [
+        ["Sacituzumab govitecan", "Trop-2"],
+        ["Enfortumab vedotin", "Nectin-4"],
+        ["Tarlatamab", "DLL3 and CD3"],
+        ["Tebentafusp", "gp100–HLA-A*02:01 and CD3"]
+      ],
+      "explanation": "ADCs target one tumour antigen; T-cell engagers add a CD3-binding arm.",
+      "cite": [1, 12, 16]
+    },
+    {
+      "type": "tf",
+      "q": "In the 2016 preclinical study, the bystander killing by trastuzumab deruxtecan also killed HER2-negative tumours implanted on the opposite side of the mouse.",
+      "answer": false,
+      "explanation": "Bystander killing occurred only in cells neighbouring HER2-positive cells, not in distant HER2-negative tumours, suggesting low concern for systemic toxicity.",
+      "cite": [2]
+    },
+    {
+      "type": "mcq",
+      "q": "What was the most common adverse event with tarlatamab in the phase 2 trial?",
+      "options": ["Interstitial lung disease", "Cytokine-release syndrome", "Peripheral neuropathy", "Hyperglycaemia"],
+      "answer": 1,
+      "explanation": "CRS (51% at 10 mg, 61% at 100 mg) was most common, mostly grade 1–2 during cycle 1, reflecting T-cell activation.",
+      "cite": [12]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the main advantage of conjugating payloads to the conserved Fc N-glycan rather than to random lysines?",
+      "options": ["It increases the DAR to above 20", "It gives a homogeneous, site-specific product with the payload away from the antigen-binding Fab", "It removes the need for a linker", "It makes the antibody bispecific"],
+      "answer": 1,
+      "explanation": "Glycan remodelling at N297 yields homogeneous site-specific ADCs, keeping payloads away from the Fab; GlycoConnect showed improved stability and therapeutic index preclinically.",
+      "cite": [1, 10]
+    },
+    {
+      "type": "tf",
+      "q": "Tarlatamab's conversion from accelerated to traditional FDA approval was based on an overall survival benefit in the randomised phase 3 DeLLphi-304 trial.",
+      "answer": true,
+      "explanation": "DeLLphi-304 showed median OS of 13.6 vs 8.3 months versus chemotherapy, leading to traditional approval on 19 November 2025.",
+      "cite": [13, 14]
+    }
+  ],
+  "flashcards": [
+    { "front": "Three components of an ADC", "back": "Antibody, linker, cytotoxic payload.", "cite": [1] },
+    { "front": "DAR", "back": "Drug-to-antibody ratio: average payloads per antibody (T-DM1 ~3.5; T-DXd 7–8).", "cite": [1] },
+    { "front": "Bystander effect", "back": "A membrane-permeable payload released in a target cell diffuses to kill neighbouring (even antigen-negative) cells.", "cite": [1, 2] },
+    { "front": "HER2-low definition", "back": "IHC 1+, or IHC 2+ with negative in situ hybridisation.", "cite": [5] },
+    { "front": "Sacituzumab govitecan", "back": "Anti-Trop-2 ADC with SN-38 payload; ASCENT trial in triple-negative breast cancer.", "cite": [1, 7] },
+    { "front": "Enfortumab vedotin", "back": "Anti-nectin-4 ADC with MMAE; with pembrolizumab beat platinum chemo in EV-302 (urothelial).", "cite": [1, 8] },
+    { "front": "Tarlatamab", "back": "DLL3 × CD3 bispecific T-cell engager for small-cell lung cancer; traditional FDA approval 19 Nov 2025.", "cite": [12, 14] },
+    { "front": "Tebentafusp", "back": "gp100 peptide–HLA-A*02:01-directed CD3 T-cell engager for metastatic uveal melanoma (FDA 25 Jan 2022).", "cite": [15, 16] },
+    { "front": "Obligate bispecific", "back": "A bispecific whose function exists only because the two binding sites are physically linked (e.g. bridging a T cell to a tumour cell).", "cite": [11] },
+    { "front": "Site of glycan-based ADC conjugation", "back": "The conserved N-glycan at N297 in the antibody Fc region.", "cite": [1, 10] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Fu Z, Li S, Han S, Shi C, Zhang Y. (2022). Antibody drug conjugate: the \"biological missile\" for targeted cancer therapy. Signal Transduction and Targeted Therapy 7:93.", "url": "https://doi.org/10.1038/s41392-022-00947-7", "doi": "10.1038/s41392-022-00947-7", "pmid": "35318309", "type": "review" },
+    { "id": 2, "citation": "Ogitani Y, Hagihara K, Oitate M, Naito H, Agatsuma T. (2016). Bystander killing effect of DS-8201a, a novel anti-human epidermal growth factor receptor 2 antibody-drug conjugate, in tumors with HER2 heterogeneity. Cancer Science 107(7):1039-1046.", "url": "https://doi.org/10.1111/cas.12966", "doi": "10.1111/cas.12966", "pmid": "27166974", "type": "primary" },
+    { "id": 3, "citation": "Dumontet C, Reichert JM, Senter PD, et al. (2023). Antibody-drug conjugates come of age in oncology. Nature Reviews Drug Discovery 22(8):641-661.", "url": "https://doi.org/10.1038/s41573-023-00709-2", "doi": "10.1038/s41573-023-00709-2", "pmid": "37308581", "type": "review" },
+    { "id": 4, "citation": "Cortés J, Kim SB, Chung WP, et al. (2022). Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer (DESTINY-Breast03). New England Journal of Medicine 386(12):1143-1154.", "url": "https://doi.org/10.1056/NEJMoa2115022", "doi": "10.1056/NEJMoa2115022", "pmid": "35320644", "type": "primary" },
+    { "id": 5, "citation": "Modi S, Jacot W, Yamashita T, et al. (2022). Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer (DESTINY-Breast04). New England Journal of Medicine 387(1):9-20.", "url": "https://doi.org/10.1056/NEJMoa2203690", "doi": "10.1056/NEJMoa2203690", "pmid": "35665782", "type": "primary" },
+    { "id": 6, "citation": "U.S. Food and Drug Administration. (2022). FDA approves fam-trastuzumab deruxtecan-nxki for HER2-low breast cancer (5 August 2022).", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-fam-trastuzumab-deruxtecan-nxki-her2-low-breast-cancer", "doi": null, "pmid": null, "type": "regulatory" },
+    { "id": 7, "citation": "Bardia A, Hurvitz SA, Tolaney SM, et al. (2021). Sacituzumab Govitecan in Metastatic Triple-Negative Breast Cancer (ASCENT). New England Journal of Medicine 384(16):1529-1541.", "url": "https://doi.org/10.1056/NEJMoa2028485", "doi": "10.1056/NEJMoa2028485", "pmid": "33882206", "type": "primary" },
+    { "id": 8, "citation": "Powles T, Valderrama BP, Gupta S, et al. (2024). Enfortumab Vedotin and Pembrolizumab in Untreated Advanced Urothelial Cancer (EV-302). New England Journal of Medicine 390(10):875-888.", "url": "https://doi.org/10.1056/NEJMoa2312117", "doi": "10.1056/NEJMoa2312117", "pmid": "38446675", "type": "primary" },
+    { "id": 9, "citation": "U.S. Food and Drug Administration. (2023). FDA approves enfortumab vedotin-ejfv with pembrolizumab for locally advanced or metastatic urothelial cancer (15 December 2023).", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-enfortumab-vedotin-ejfv-pembrolizumab-locally-advanced-or-metastatic-urothelial-cancer", "doi": null, "pmid": null, "type": "regulatory" },
+    { "id": 10, "citation": "Wijdeven MA, van Geel R, Hoogenboom JH, et al. (2022). Enzymatic glycan remodeling-metal free click (GlycoConnect) provides homogenous antibody-drug conjugates with improved stability and therapeutic index without sequence engineering. mAbs 14(1):2078466.", "url": "https://doi.org/10.1080/19420862.2022.2078466", "doi": "10.1080/19420862.2022.2078466", "pmid": "35634725", "type": "primary" },
+    { "id": 11, "citation": "Labrijn AF, Janmaat ML, Reichert JM, et al. (2019). Bispecific antibodies: a mechanistic review of the pipeline. Nature Reviews Drug Discovery 18(8):585-608.", "url": "https://doi.org/10.1038/s41573-019-0028-1", "doi": "10.1038/s41573-019-0028-1", "pmid": "31175342", "type": "review" },
+    { "id": 12, "citation": "Ahn MJ, Cho BC, Felip E, et al. (2023). Tarlatamab for Patients with Previously Treated Small-Cell Lung Cancer (DeLLphi-301). New England Journal of Medicine 389(22):2063-2075.", "url": "https://doi.org/10.1056/NEJMoa2307980", "doi": "10.1056/NEJMoa2307980", "pmid": "37861218", "type": "primary" },
+    { "id": 13, "citation": "Mountzios G, Sun L, Cho BC, et al. (2025). Tarlatamab in Small-Cell Lung Cancer after Platinum-Based Chemotherapy (DeLLphi-304). New England Journal of Medicine 393(4):349-361.", "url": "https://doi.org/10.1056/NEJMoa2502099", "doi": "10.1056/NEJMoa2502099", "pmid": "40454646", "type": "primary" },
+    { "id": 14, "citation": "U.S. Food and Drug Administration. (2025). FDA grants traditional approval to tarlatamab-dlle for extensive stage small cell lung cancer (19 November 2025).", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-traditional-approval-tarlatamab-dlle-extensive-stage-small-cell-lung-cancer", "doi": null, "pmid": null, "type": "regulatory" },
+    { "id": 15, "citation": "Nathan P, Hassel JC, Rutkowski P, et al. (2021). Overall Survival Benefit with Tebentafusp in Metastatic Uveal Melanoma. New England Journal of Medicine 385(13):1196-1206.", "url": "https://doi.org/10.1056/NEJMoa2103485", "doi": "10.1056/NEJMoa2103485", "pmid": "34551229", "type": "primary" },
+    { "id": 16, "citation": "U.S. Food and Drug Administration. (2022). FDA approves tebentafusp-tebn for unresectable or metastatic uveal melanoma (25 January 2022).", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-tebentafusp-tebn-unresectable-or-metastatic-uveal-melanoma", "doi": null, "pmid": null, "type": "regulatory" }
+  ]
+}

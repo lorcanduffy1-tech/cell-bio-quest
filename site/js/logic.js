@@ -1,0 +1,423 @@
+/* Cell Bio Quest — pure logic (no DOM). Loaded as a classic script in the browser
+ * (window.CBQLogic) and via require() in Node tests. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.CBQLogic = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const PASS_MARK = 0.8;
+  const MATURE_DAYS = 10; // an item whose interval is >= this counts as "strong" for mastery
+
+  /* ---------- dates ---------- */
+  // Local calendar day number (days since epoch in the user's timezone).
+  function dayNumber(date) {
+    const d = date instanceof Date ? date : new Date(date == null ? Date.now() : date);
+    return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  }
+
+  /* ---------- hashing (stable item ids) ---------- */
+  function hash(str) {
+    let h = 2166136261 >>> 0; // FNV-1a
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36);
+  }
+  function questionKey(q) {
+    const body = q.q || '';
+    const extra = q.options ? q.options.join('|') : q.items ? q.items.join('|') : q.pairs ? q.pairs.map((p) => p.join('=')).join('|') : '';
+    return hash(q.type + '::' + body + '::' + extra);
+  }
+  function itemId(moduleId, kind, obj) {
+    return moduleId + '::' + kind + '::' + (kind === 'fc' ? hash(obj.front + '::' + obj.back) : questionKey(obj));
+  }
+
+  /* ---------- answer checking ---------- */
+  function normalize(s) {
+    return String(s == null ? '' : s)
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\u2010-\u2015\u2212]/g, '-')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[.!?;,]+$/, '')
+      .trim();
+  }
+  const squash = (s) => normalize(s).replace(/[\s\-]/g, '');
+  function clozeMatches(input, accept) {
+    const n = normalize(input);
+    if (!n) return false;
+    return (accept || []).some((a) => normalize(a) === n || squash(a) === squash(input));
+  }
+
+  // response formats:
+  //  mcq: index; multi: array of indices; tf: boolean; cloze: string;
+  //  order: array of ORIGINAL item indices in the learner's order; match: array where r[leftIdx] = rightIdx (original indices)
+  function checkAnswer(q, response) {
+    switch (q.type) {
+      case 'mcq': return { correct: response === q.answer, score: response === q.answer ? 1 : 0 };
+      case 'tf': return { correct: response === q.answer, score: response === q.answer ? 1 : 0 };
+      case 'multi': {
+        const want = new Set(q.answers);
+        const got = new Set(response || []);
+        let right = 0;
+        q.options.forEach((_, i) => { if (want.has(i) === got.has(i)) right++; });
+        const correct = right === q.options.length;
+        return { correct, score: correct ? 1 : 0, partial: right / q.options.length };
+      }
+      case 'cloze': { const ok = clozeMatches(response, q.accept); return { correct: ok, score: ok ? 1 : 0 }; }
+      case 'order': {
+        const r = response || [];
+        let right = 0;
+        q.items.forEach((_, i) => { if (r[i] === i) right++; });
+        // items with identical text are interchangeable
+        const correct = r.length === q.items.length && r.every((orig, pos) => q.items[orig] === q.items[pos]);
+        return { correct, score: correct ? 1 : 0, partial: right / q.items.length };
+      }
+      case 'match': {
+        const r = response || [];
+        let right = 0;
+        q.pairs.forEach((p, i) => { const j = r[i]; if (j != null && q.pairs[j] && q.pairs[j][1] === p[1]) right++; });
+        const correct = right === q.pairs.length;
+        return { correct, score: correct ? 1 : 0, partial: right / q.pairs.length };
+      }
+      default: return { correct: false, score: 0 };
+    }
+  }
+  function correctAnswerText(q) {
+    switch (q.type) {
+      case 'mcq': return q.options[q.answer];
+      case 'multi': return q.answers.map((i) => q.options[i]).join('; ');
+      case 'tf': return q.answer ? 'True' : 'False';
+      case 'cloze': return q.accept[0];
+      case 'order': return q.items.join(' → ');
+      case 'match': return q.pairs.map((p) => p[0] + ' — ' + p[1]).join('; ');
+      default: return '';
+    }
+  }
+
+  /* ---------- shuffling ---------- */
+  function shuffle(arr, rnd) {
+    const r = rnd || Math.random;
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  // Shuffle indices 0..n-1, guaranteeing the result is not already the identity (when n > 1).
+  function shuffledIndices(n, rnd) {
+    const idx = Array.from({ length: n }, (_, i) => i);
+    if (n < 2) return idx;
+    for (let tries = 0; tries < 20; tries++) {
+      const s = shuffle(idx, rnd);
+      if (s.some((v, i) => v !== i)) return s;
+    }
+    return idx.slice(1).concat(idx[0]);
+  }
+
+  /* ---------- SM-2 style scheduler ---------- */
+  // grade: 0 Again, 1 Hard, 2 Good, 3 Easy
+  function newCard(today) { return { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today, last: null }; }
+  function schedule(card, grade, today) {
+    const c = Object.assign({}, card);
+    const q = [1, 3, 4, 5][grade]; // SM-2 quality
+    c.ease = Math.max(1.3, +(c.ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))).toFixed(3));
+    if (grade === 0) {
+      c.reps = 0;
+      c.lapses = (c.lapses || 0) + 1;
+      c.interval = 0; // relearn: due again today
+    } else {
+      c.reps += 1;
+      if (c.reps === 1) c.interval = grade === 3 ? 3 : 1;
+      else if (c.reps === 2) c.interval = grade === 1 ? 3 : grade === 3 ? 8 : 6;
+      else {
+        const mult = grade === 1 ? 1.2 : grade === 3 ? c.ease * 1.3 : c.ease;
+        c.interval = Math.max(c.interval + 1, Math.round(c.interval * mult));
+      }
+    }
+    c.due = today + c.interval;
+    c.last = today;
+    return c;
+  }
+  function isDue(card, today) { return card && card.due <= today; }
+
+  /* ---------- unlock rules / module state ---------- */
+  function moduleState(id, curriculum, contentIds, progress) {
+    const m = curriculum.modules.find((x) => x.id === id);
+    if (!m) return 'unknown';
+    const p = (progress.modules || {})[id] || {};
+    if (p.passed) return 'completed';
+    const missing = missingPrereqs(id, curriculum, progress);
+    if (missing.length) return contentIds.has(id) ? 'locked' : 'soon';
+    if (!contentIds.has(id)) return 'soon';
+    if (p.started) return 'inprogress';
+    return 'available';
+  }
+  function missingPrereqs(id, curriculum, progress) {
+    const m = curriculum.modules.find((x) => x.id === id);
+    if (!m) return [];
+    return (m.prereqs || []).filter((pid) => !((progress.modules || {})[pid] || {}).passed);
+  }
+  // Dependants that become available now that `id` is passed.
+  function newlyUnlocked(id, curriculum, contentIds, progress) {
+    return curriculum.modules.filter((m) => (m.prereqs || []).includes(id) && missingPrereqs(m.id, curriculum, progress).length === 0)
+      .map((m) => ({ id: m.id, title: m.title, ready: contentIds.has(m.id) }));
+  }
+
+  /* ---------- mastery (0-3 crowns) ---------- */
+  function mastery(moduleProgress, srsCards, today) {
+    const p = moduleProgress || {};
+    if (!p.passed) return 0;
+    let crowns = 1;
+    if ((p.bestScore || 0) >= 0.9) crowns++;
+    const cards = srsCards || [];
+    if (cards.length) {
+      const strong = cards.filter((c) => c.interval >= MATURE_DAYS).length / cards.length;
+      if (strong >= 0.8) crowns++;
+    }
+    return crowns;
+  }
+  function strength(srsCards) {
+    const cards = srsCards || [];
+    if (!cards.length) return 0;
+    return cards.reduce((s, c) => s + Math.min(1, (c.interval || 0) / MATURE_DAYS), 0) / cards.length;
+  }
+
+  /* ---------- XP & levels ---------- */
+  // Level L requires 50 * L * (L - 1) cumulative XP (L1: 0, L2: 100, L3: 300, L4: 600 ...)
+  function levelFromXp(xp) {
+    let L = 1;
+    while (50 * (L + 1) * L <= xp) L++;
+    const base = 50 * L * (L - 1);
+    const next = 50 * (L + 1) * L;
+    return { level: L, into: xp - base, needed: next - base, next };
+  }
+  function updateStreak(streak, today) {
+    const s = Object.assign({ count: 0, lastDay: null, best: 0 }, streak);
+    if (s.lastDay === today) return s;
+    s.count = s.lastDay === today - 1 ? s.count + 1 : 1;
+    s.lastDay = today;
+    s.best = Math.max(s.best || 0, s.count);
+    return s;
+  }
+  function currentStreak(streak, today) {
+    if (!streak || streak.lastDay == null) return 0;
+    return streak.lastDay >= today - 1 ? streak.count : 0;
+  }
+
+  /* ---------- skill-tree layout ---------- */
+  // Rows = tiers; within a tier, order by barycentre of prerequisites (fewer crossings), then track order.
+  function treeLayout(curriculum, opts) {
+    const o = Object.assign({ colW: 150, rowH: 170, padX: 90, padY: 70 }, opts);
+    const trackOrder = new Map(curriculum.tracks.map((t, i) => [t.id, i]));
+    const tiers = new Map();
+    curriculum.modules.forEach((m, i) => {
+      const t = m.tier || 0;
+      if (!tiers.has(t)) tiers.set(t, []);
+      tiers.get(t).push({ m, i });
+    });
+    const tierKeys = [...tiers.keys()].sort((a, b) => a - b);
+    const maxCount = Math.max(...[...tiers.values()].map((v) => v.length));
+    const width = o.padX * 2 + (maxCount - 1) * o.colW;
+    const pos = {};
+    tierKeys.forEach((t, row) => {
+      const items = tiers.get(t);
+      items.forEach((it) => {
+        const ps = (it.m.prereqs || []).map((p) => pos[p]).filter(Boolean);
+        it.bary = ps.length ? ps.reduce((s, p) => s + p.x, 0) / ps.length : null;
+        it.track = trackOrder.has(it.m.track) ? trackOrder.get(it.m.track) : 99;
+      });
+      items.sort((a, b) => {
+        if (a.bary != null && b.bary != null && Math.abs(a.bary - b.bary) > 1) return a.bary - b.bary;
+        if (a.track !== b.track) return a.track - b.track;
+        return a.i - b.i;
+      });
+      const rowW = (items.length - 1) * o.colW;
+      const x0 = width / 2 - rowW / 2;
+      items.forEach((it, k) => { pos[it.m.id] = { x: x0 + k * o.colW, y: o.padY + row * o.rowH, tier: t, row }; });
+    });
+    const edges = [];
+    curriculum.modules.forEach((m) => (m.prereqs || []).forEach((p) => { if (pos[p]) edges.push({ from: p, to: m.id }); }));
+    return { pos, edges, width, height: o.padY * 2 + (tierKeys.length - 1) * o.rowH, tiers: tierKeys.map((t, row) => ({ tier: t, y: o.padY + row * o.rowH })) };
+  }
+
+  /* ---------- flow (DAG) layout: longest-path layering ---------- */
+  function flowLayout(nodes, edges) {
+    const ids = nodes.map((n) => n.id);
+    const preds = new Map(ids.map((id) => [id, []]));
+    const succs = new Map(ids.map((id) => [id, []]));
+    (edges || []).forEach((e) => {
+      if (preds.has(e.to) && succs.has(e.from) && e.from !== e.to) { preds.get(e.to).push(e.from); succs.get(e.from).push(e.to); }
+    });
+    // Drop back-edges (DFS) so cycles cannot cause infinite recursion.
+    const state = new Map();
+    const back = new Set();
+    const dfs = (u) => {
+      state.set(u, 1);
+      for (const v of succs.get(u)) {
+        if (state.get(v) === 1) back.add(u + '>' + v);
+        else if (!state.get(v)) dfs(v);
+      }
+      state.set(u, 2);
+    };
+    ids.forEach((id) => { if (!state.get(id)) dfs(id); });
+    const layer = new Map();
+    const getLayer = (id) => {
+      if (layer.has(id)) return layer.get(id);
+      layer.set(id, 0);
+      let l = 0;
+      for (const p of preds.get(id)) if (!back.has(p + '>' + id)) l = Math.max(l, getLayer(p) + 1);
+      layer.set(id, l);
+      return l;
+    };
+    ids.forEach(getLayer);
+    const layers = [];
+    ids.forEach((id) => { const l = layer.get(id); (layers[l] = layers[l] || []).push(id); });
+    for (let i = 0; i < layers.length; i++) if (!layers[i]) layers[i] = [];
+    // barycentre ordering: forward then backward sweep
+    const order = new Map();
+    layers.forEach((L) => L.forEach((id, i) => order.set(id, i)));
+    const sweep = (range, neigh) => {
+      for (const li of range) {
+        const L = layers[li];
+        const bc = new Map(L.map((id) => {
+          const ns = neigh.get(id).filter((n) => layer.get(n) !== li);
+          return [id, ns.length ? ns.reduce((s, n) => s + order.get(n), 0) / ns.length : order.get(id)];
+        }));
+        L.sort((a, b) => bc.get(a) - bc.get(b));
+        L.forEach((id, i) => order.set(id, i));
+      }
+    };
+    sweep([...layers.keys()].slice(1), preds);
+    sweep([...layers.keys()].reverse().slice(1), succs);
+    return { layers, layerOf: layer, back };
+  }
+
+  /* ---------- search ---------- */
+  function stripMd(s) { return String(s || '').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim(); }
+  function buildSearchIndex(content) {
+    const out = [];
+    for (const m of Object.values(content.modules || {})) {
+      (m.lessons || []).forEach((l, li) => {
+        l.blocks.forEach((b) => {
+          let text = '';
+          if (b.md) text = b.md;
+          else if (b.type === 'visual' && b.visual) {
+            const v = b.visual;
+            text = [v.title, v.caption, ...(v.steps || []).map((s) => s.label + ' ' + s.detail), ...(v.nodes || []).map((n) => n.label + ' ' + (n.detail || '')),
+              ...(v.stages || []).map((s) => s.label + ' ' + s.detail), ...(v.events || []).map((e) => e.year + ' ' + e.label + ' ' + (e.detail || '')),
+              ...(v.items || []).map((i) => i.label + ' ' + (i.detail || '')), ...(v.rows || []).map((r) => r.join(' '))].filter(Boolean).join(' · ');
+          }
+          if (text) out.push({ kind: 'lesson', moduleId: m.id, moduleTitle: m.title, lesson: li, lessonTitle: l.title, text: stripMd(text) });
+        });
+      });
+      (m.flashcards || []).forEach((f) => out.push({ kind: 'flashcard', moduleId: m.id, moduleTitle: m.title, text: stripMd(f.front + ' — ' + f.back), front: f.front, back: f.back }));
+    }
+    return out;
+  }
+  function search(index, query, limit) {
+    const terms = normalize(query).split(' ').filter((t) => t.length > 1);
+    if (!terms.length) return [];
+    const res = [];
+    for (const e of index) {
+      const t = e.text.toLowerCase();
+      if (!terms.every((x) => t.includes(x))) continue;
+      let score = 0;
+      terms.forEach((x) => { score += (t.split(x).length - 1); if (e.moduleTitle.toLowerCase().includes(x)) score += 2; });
+      const first = Math.min(...terms.map((x) => t.indexOf(x)));
+      const start = Math.max(0, first - 60);
+      const snippet = (start > 0 ? '…' : '') + e.text.slice(start, start + 200) + (start + 200 < e.text.length ? '…' : '');
+      res.push(Object.assign({}, e, { score, snippet, terms }));
+    }
+    res.sort((a, b) => b.score - a.score);
+    return res.slice(0, limit || 50);
+  }
+
+  /* ---------- markdown subset tokenizer (render happens in the DOM layer) ---------- */
+  // Returns [{type:'p'|'ul'|'ol', lines:[[inline tokens]] }] — inline tokens {t:'text'|'b'|'i'|'code'|'br', v}
+  function parseInline(s) {
+    const out = [];
+    const re = /(`[^`]+`)|(\*\*[^*]+?\*\*)|(__[^_]+?__)|(\*[^*\s][^*]*?\*)|(_[^_\s][^_]*?_)/g;
+    let last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push({ t: 'text', v: s.slice(last, m.index) });
+      const tok = m[0];
+      if (m[1]) out.push({ t: 'code', v: tok.slice(1, -1) });
+      else if (m[2] || m[3]) out.push({ t: 'b', v: parseInline(tok.slice(2, -2)) });
+      else out.push({ t: 'i', v: parseInline(tok.slice(1, -1)) });
+      last = m.index + tok.length;
+    }
+    if (last < s.length) out.push({ t: 'text', v: s.slice(last) });
+    return out;
+  }
+  function parseMarkdown(md) {
+    const blocks = [];
+    const paras = String(md || '').replace(/\r\n?/g, '\n').split(/\n\s*\n/);
+    for (const para of paras) {
+      const lines = para.split('\n').filter((l) => l.trim() !== '');
+      if (!lines.length) continue;
+      let cur = null;
+      for (const line of lines) {
+        const ul = /^\s*[-*+]\s+(.*)$/.exec(line);
+        const ol = /^\s*\d+[.)]\s+(.*)$/.exec(line);
+        const type = ul ? 'ul' : ol ? 'ol' : 'p';
+        const text = ul ? ul[1] : ol ? ol[1] : line;
+        if (!cur || cur.type !== type) { cur = { type, lines: [] }; blocks.push(cur); }
+        cur.lines.push(parseInline(text));
+      }
+    }
+    return blocks;
+  }
+
+  /* ---------- achievements ---------- */
+  const ACHIEVEMENTS = [
+    { id: 'first-lesson', name: 'First steps', desc: 'Complete your first lesson', icon: '👣' },
+    { id: 'first-module', name: 'Module master', desc: 'Pass your first boss quiz', icon: '🏆' },
+    { id: 'perfect', name: 'Flawless', desc: 'Score 100% on a boss quiz', icon: '💎' },
+    { id: 'streak-3', name: 'Warming up', desc: 'Reach a 3-day streak', icon: '🔥' },
+    { id: 'streak-5', name: 'On fire', desc: 'Reach a 5-day streak', icon: '🌋' },
+    { id: 'streak-30', name: 'Unstoppable', desc: 'Reach a 30-day streak', icon: '☄️' },
+    { id: 'review-50', name: 'Memory athlete', desc: 'Complete 50 spaced reviews', icon: '🧠' },
+    { id: 'goal', name: 'Goal getter', desc: 'Hit your daily XP goal', icon: '🎯' },
+    { id: 'track', name: 'Trailblazer', desc: 'Finish every module in a track', icon: '🗺️' },
+    { id: 'five-modules', name: 'Polymath', desc: 'Pass 5 modules', icon: '📚' },
+    { id: 'level-5', name: 'Level 5', desc: 'Reach level 5', icon: '⭐' },
+    { id: 'crowns', name: 'Crowned', desc: 'Earn 3 crowns on a module', icon: '👑' },
+  ];
+  // Returns ids of achievements whose conditions are met. `ctx` is computed by the app.
+  function earnedAchievements(ctx) {
+    const e = [];
+    if (ctx.lessonsDone >= 1) e.push('first-lesson');
+    if (ctx.modulesPassed >= 1) e.push('first-module');
+    if (ctx.perfect) e.push('perfect');
+    if (ctx.bestStreak >= 3) e.push('streak-3');
+    if (ctx.bestStreak >= 5) e.push('streak-5');
+    if (ctx.bestStreak >= 30) e.push('streak-30');
+    if (ctx.reviews >= 50) e.push('review-50');
+    if (ctx.goalHit) e.push('goal');
+    if (ctx.trackDone) e.push('track');
+    if (ctx.modulesPassed >= 5) e.push('five-modules');
+    if (ctx.level >= 5) e.push('level-5');
+    if (ctx.maxCrowns >= 3) e.push('crowns');
+    return e;
+  }
+  // A track counts as finished only when it has content for every module and all are passed.
+  function finishedTracks(curriculum, contentIds, progress) {
+    return curriculum.tracks.filter((t) => {
+      const ms = curriculum.modules.filter((m) => m.track === t.id && !m.fixture);
+      return ms.length > 0 && ms.every((m) => contentIds.has(m.id) && ((progress.modules || {})[m.id] || {}).passed);
+    }).map((t) => t.id);
+  }
+
+  /* ---------- math helpers for bespoke diagrams ---------- */
+  const michaelisMenten = (S, Vmax, Km, I, Ki) => (Vmax * S) / (Km * (1 + (I || 0) / (Ki || 1)) + S);
+  const hill = (C, EC50, Emax, n, E0) => (E0 || 0) + (Emax * Math.pow(C, n)) / (Math.pow(EC50, n) + Math.pow(C, n));
+
+  return {
+    PASS_MARK, MATURE_DAYS, dayNumber, hash, itemId, questionKey, normalize, clozeMatches, checkAnswer, correctAnswerText,
+    shuffle, shuffledIndices, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
+    levelFromXp, updateStreak, currentStreak, treeLayout, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
+    ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
+  };
+});

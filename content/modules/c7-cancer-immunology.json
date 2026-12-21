@@ -1,0 +1,344 @@
+{
+  "id": "c7-cancer-immunology",
+  "title": "Cancer immunology and immune evasion",
+  "summary": "Your immune system can recognise and kill cancer cells, and tumours that survive have learned to hide or switch it off. Learn the cancer-immunity cycle, immunoediting, neoantigens and the CTLA-4 and PD-1 checkpoints behind modern immunotherapy.",
+  "objectives": [
+    "Contrast innate and adaptive immunity and explain MHC class I and II antigen presentation",
+    "Explain T cell activation as signal 1 (TCR–peptide–MHC) plus signal 2 (CD28 co-stimulation)",
+    "Walk through the seven steps of the cancer-immunity cycle",
+    "Describe immunoediting (elimination, equilibrium, escape) and why neoantigens matter",
+    "Explain how CTLA-4 and PD-1/PD-L1 checkpoints and suppressive cells (Tregs, MDSCs, TAMs) let tumours evade immunity",
+    "Distinguish hot (inflamed) from cold (excluded or desert) tumours"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Immune basics: innate, adaptive and T cell activation",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The immune system has two arms. **Innate immunity** is rapid – it starts within minutes or hours – but has **no immunological memory**; its cells include macrophages, neutrophils, dendritic cells and **natural killer (NK) cells**. **Adaptive immunity** is **antigen-specific** and has **memory**. **Dendritic cells** are antigen-presenting cells (APCs) that act as messengers between the two arms (Marshall et al., 2018).",
+          "cite": [1]
+        },
+        {
+          "type": "text",
+          "md": "T cells cannot see whole proteins; they recognise short **peptides** displayed on **major histocompatibility complex (MHC)** molecules. **CD8+ cytotoxic T cells** recognise peptides on **MHC class I**, which displays fragments of proteins made inside the cell – including mutant cancer proteins. **CD4+ helper T cells** recognise peptides on **MHC class II** (Pardoll, 2012; Marshall et al., 2018).",
+          "cite": [2, 1, 4]
+        },
+        {
+          "type": "text",
+          "md": "Activation needs two signals. **Signal 1** is the T cell receptor (TCR) binding its peptide–MHC. **Signal 2** is **co-stimulation**, classically **CD28** on the T cell binding **CD80 (B7.1)** or **CD86 (B7.2)** on the APC. CD28 does not affect T cell activation unless the TCR is engaged first (Pardoll, 2012). Co-stimulatory and **co-inhibitory** receptors together determine the outcome of TCR signalling (Chen & Flies, 2013).",
+          "cite": [2, 3]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Signal 1** = TCR + peptide–MHC (class I → CD8+, class II → CD4+). **Signal 2** = CD28 + CD80/CD86. Co-inhibitory receptors act as brakes.",
+          "cite": [2, 3]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each immune component to its role.",
+            "pairs": [
+              ["MHC class I", "Presents peptides to CD8+ T cells"],
+              ["MHC class II", "Presents peptides to CD4+ T cells"],
+              ["CD28", "Co-stimulatory receptor (signal 2)"],
+              ["Dendritic cell", "Antigen-presenting cell linking innate and adaptive immunity"]
+            ],
+            "explanation": "Pardoll 2012; Marshall et al. 2018.",
+            "cite": [2, 1]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "The cancer-immunity cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chen and Mellman (2013) described anti-cancer immunity as a **cycle**. Dying cancer cells release antigens; dendritic cells capture and present them; T cells are primed and activated; they travel through the blood, infiltrate the tumour, recognise cancer cells and kill them – releasing more antigen and restarting the cycle. Killing tumour cells is only one step, and the cycle must balance recognising 'non-self' against preventing autoimmunity.",
+          "cite": [5, 7]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "cycle",
+            "title": "The cancer-immunity cycle (Chen & Mellman)",
+            "stages": [
+              { "label": "1. Antigen release", "detail": "Dying cancer cells release tumour antigens." },
+              { "label": "2. Antigen presentation", "detail": "Dendritic cells capture, process and present antigens." },
+              { "label": "3. Priming and activation", "detail": "Naive T cells are primed and activated (signal 1 + 2). CTLA-4 acts as a brake here." },
+              { "label": "4. Trafficking", "detail": "Activated T cells travel through the bloodstream to the tumour." },
+              { "label": "5. Infiltration", "detail": "T cells enter the tumour bed – blocked in 'excluded' tumours." },
+              { "label": "6. Recognition", "detail": "T cells recognise cancer cells via peptide–MHC I." },
+              { "label": "7. Killing", "detail": "Cytotoxic T cells kill cancer cells (e.g. granule exocytosis, Fas/FasL), releasing more antigen. PD-L1/PD-1 can block this step." }
+            ]
+          },
+          "cite": [5, 7, 2]
+        },
+        {
+          "type": "text",
+          "md": "The updated cycle (Mellman et al., 2023) stresses that **any step can become rate-limiting**, leaving the immune system unable to control the tumour. This explains why different patients need different interventions: a tumour that has no T cells needs help with priming or infiltration, while one full of T cells may just need its brakes released.",
+          "cite": [6]
+        },
+        {
+          "type": "keyfact",
+          "md": "Seven steps: **release → presentation → priming → trafficking → infiltration → recognition → killing**. Any one can be rate-limiting.",
+          "cite": [7, 6]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "order",
+            "q": "Put the cancer-immunity cycle steps in order.",
+            "items": [
+              "Release of cancer cell antigens",
+              "Antigen presentation by dendritic cells",
+              "T cell priming and activation",
+              "T cell trafficking to the tumour",
+              "T cell infiltration into the tumour",
+              "Recognition of cancer cells",
+              "Killing of cancer cells"
+            ],
+            "explanation": "The seven steps of the cancer-immunity cycle as summarised by Liu & Sun (2021) from Chen & Mellman (2013).",
+            "cite": [7, 5]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Immunoediting and neoantigens",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The immune system plays a **dual role** in cancer: it can destroy cancer cells, but it can also promote progression by **selecting** tumour cells fit to survive in an immunocompetent host (Schreiber, Old & Smyth, 2011). This is **cancer immunoediting**, which has three phases: **elimination** (immunosurveillance destroys the tumour), **equilibrium** (immunity holds the tumour in check) and **escape** (edited variants grow out) (Dunn, Old & Schreiber, 2004).",
+          "cite": [9, 8]
+        },
+        {
+          "type": "text",
+          "md": "What do T cells recognise on cancer cells? Increasingly the answer is **neoantigens** – new peptides that arise from **tumour-specific mutations**. Recognition of neoantigens appears to be a major factor in the activity of clinical immunotherapies, so **neoantigen load** may be a biomarker (Schumacher & Schreiber, 2015).",
+          "cite": [10]
+        },
+        {
+          "type": "pharma",
+          "md": "A striking test: Le et al. (2015) gave the anti-PD-1 antibody **pembrolizumab** to patients with **mismatch-repair-deficient** tumours, which carry many mutations (mean **1782** somatic mutations vs **73** in mismatch-repair-proficient tumours). Response rates were **40%** in mismatch-repair-deficient colorectal cancer versus **0%** in proficient colorectal cancer. Mismatch-repair status predicted benefit from checkpoint blockade.",
+          "cite": [11]
+        },
+        {
+          "type": "keyfact",
+          "md": "Immunoediting = **elimination, equilibrium, escape**. More mutations → more **neoantigens** → more T cell targets → better response to checkpoint blockade (e.g. mismatch-repair-deficient tumours).",
+          "cite": [8, 10, 11]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why did mismatch-repair-deficient tumours respond better to pembrolizumab in Le et al. (2015)?",
+            "options": [
+              "They lack MHC class I",
+              "They carry far more somatic mutations, which can encode non-self antigens",
+              "They express no PD-L1",
+              "They have no T cells"
+            ],
+            "answer": 1,
+            "explanation": "The trial hypothesis was that many somatic mutations encode 'non-self' immunogenic antigens; dMMR tumours averaged 1782 mutations vs 73, and high mutation load associated with longer PFS.",
+            "cite": [11, 10]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Checkpoints, suppressive cells and hot vs cold tumours",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Immune checkpoints** are inhibitory pathways that maintain **self-tolerance** and limit collateral tissue damage. Tumours **co-opt** them to resist T cells (Pardoll, 2012). **CTLA-4** (cytotoxic T-lymphocyte-associated antigen 4) binds the same ligands as CD28 – CD80 and CD86 – with much higher affinity, and mainly regulates the **early stages of T cell activation**. **PD-1** mainly limits T cell activity **in peripheral tissues**; its ligand **PD-L1** is induced on tumour cells by interferons, chiefly **IFN-γ**.",
+          "cite": [2]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "checkpoint",
+            "caption": "PD-1 on a T cell binds PD-L1 on a tumour cell, switching the T cell off. A blocking antibody releases the brake."
+          }
+        },
+        {
+          "type": "text",
+          "md": "Leach, Krummel and Allison (1996) showed that antibodies blocking CTLA-4 caused mice to reject tumours, including established ones, with immunity to re-challenge. In the phase 3 trial by Hodi et al. (2010), the anti-CTLA-4 antibody **ipilimumab** improved median overall survival in previously treated metastatic melanoma (**10.1 vs 6.4 months** for ipilimumab alone vs gp100 vaccine), the first agent of its class approved by the US FDA. Grade 3–4 **immune-related adverse events** occurred in 10–15% of patients.",
+          "cite": [12, 13, 2]
+        },
+        {
+          "type": "text",
+          "md": "Tumours also recruit **suppressive cells**. **Regulatory T cells (Tregs)**, defined by **FOXP3**, normally prevent autoimmunity but also suppress anti-tumour responses; heavy Treg infiltration often predicts poor prognosis (Tanaka & Sakaguchi, 2017). **Myeloid-derived suppressor cells (MDSCs)** expand in cancer and strongly suppress T cells (Gabrilovich & Nagaraj, 2009). **Tumour-associated macrophages (TAMs)** promote progression and metastasis and tame adaptive immunity; one strategy is to 're-educate' them to an anti-tumour **M1-like** state (Mantovani et al., 2017).",
+          "cite": [15, 14, 16]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Tumour immune phenotypes",
+            "columns": ["", "Inflamed ('hot')", "Immune-excluded ('cold')", "Immune-desert ('cold')"],
+            "rows": [
+              ["CD8+ T cells", "Infiltrate the tumour", "Stuck at the invasive margin", "Absent from tumour and margin"],
+              ["Typical features", "IFN-γ signalling, PD-L1, high mutation burden", "Infiltration blocked", "Often low mutation load, low MHC I, low PD-L1"],
+              ["Checkpoint inhibitor response", "Tends to be better", "Usually poor as monotherapy", "Usually poor as monotherapy"]
+            ]
+          },
+          "cite": [7, 17]
+        },
+        {
+          "type": "pharma",
+          "md": "Only a subset of patients have durable responses to anti-CTLA-4 or anti-PD-1/PD-L1 antibodies. Chen and Mellman (2017) proposed that tumour, host and environmental factors combine into a **cancer-immune set point** that predicts response. Much of today's immuno-oncology R&D aims to turn **cold tumours hot** – improving priming, trafficking or infiltration – so checkpoint inhibitors can work (Liu & Sun, 2021).",
+          "cite": [17, 7]
+        },
+        {
+          "type": "keyfact",
+          "md": "**CTLA-4** brakes early activation (outcompetes CD28 for CD80/CD86); **PD-1/PD-L1** brakes T cells in tissues. **Tregs, MDSCs and TAMs** add further suppression. Hot tumours respond best to checkpoint blockade.",
+          "cite": [2, 14, 15, 16, 7]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "PD-L1 expression on tumour cells is induced mainly by interferon-γ.",
+            "answer": true,
+            "explanation": "Pardoll (2012): PD-L1 is induced on most tumour cells in response to interferons, predominantly IFN-γ – so PD-L1 often marks a tumour already under T cell attack.",
+            "cite": [2]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "CTLA-4 inhibits T cell activation mainly by…",
+      "options": [
+        "Binding PD-L1 on tumour cells",
+        "Outcompeting CD28 for CD80/CD86 with higher affinity",
+        "Degrading MHC class I",
+        "Killing dendritic cells"
+      ],
+      "answer": 1,
+      "explanation": "CD28 and CTLA-4 share ligands CD80 and CD86; CTLA-4 has much higher affinity and is proposed to outcompete CD28 (Pardoll 2012).",
+      "cite": [2]
+    },
+    {
+      "type": "cloze",
+      "q": "The three phases of cancer immunoediting are elimination, equilibrium and ___.",
+      "accept": ["escape"],
+      "explanation": "Dunn, Old & Schreiber (2004).",
+      "cite": [8]
+    },
+    {
+      "type": "multi",
+      "q": "Which cell types suppress anti-tumour immunity? (Select all that apply.)",
+      "options": ["FOXP3+ regulatory T cells", "Myeloid-derived suppressor cells", "Tumour-associated macrophages", "Activated CD8+ cytotoxic T cells"],
+      "answers": [0, 1, 2],
+      "explanation": "Tanaka & Sakaguchi 2017 (Tregs); Gabrilovich & Nagaraj 2009 (MDSCs); Mantovani 2017 (TAMs). CD8+ CTLs are the killers.",
+      "cite": [15, 14, 16]
+    },
+    {
+      "type": "tf",
+      "q": "Innate immunity is antigen-specific and has long-lived memory.",
+      "answer": false,
+      "explanation": "Innate immunity is rapid with no memory; adaptive immunity is antigen-specific with memory (Marshall et al. 2018).",
+      "cite": [1]
+    },
+    {
+      "type": "mcq",
+      "q": "A biopsy shows CD8+ T cells crowded at the tumour edge but not inside. Which phenotype and which cycle step is failing?",
+      "options": [
+        "Inflamed; killing",
+        "Immune-excluded; infiltration",
+        "Immune-desert; antigen release",
+        "Inflamed; priming"
+      ],
+      "answer": 1,
+      "explanation": "Immune-excluded tumours have CD8+ T cells at the invasive margin that don't infiltrate – step 5 (infiltration) is limiting.",
+      "cite": [7, 6]
+    },
+    {
+      "type": "mcq",
+      "q": "In Hodi et al. (2010), what was median overall survival with ipilimumab alone versus gp100 alone?",
+      "options": ["10.1 vs 6.4 months", "20.3 vs 15.6 months", "32 vs 12 months", "6.4 vs 10.1 months"],
+      "answer": 0,
+      "explanation": "Ipilimumab alone 10.1 months vs gp100 6.4 months (HR 0.66).",
+      "cite": [13]
+    },
+    {
+      "type": "match",
+      "q": "Match the discovery to its finding.",
+      "pairs": [
+        ["Leach et al. 1996", "CTLA-4 blockade causes tumour rejection in mice"],
+        ["Hodi et al. 2010", "Ipilimumab improves survival in metastatic melanoma"],
+        ["Le et al. 2015", "Mismatch-repair deficiency predicts PD-1 blockade benefit"],
+        ["Schumacher & Schreiber 2015", "Neoantigens drive immunotherapy responses"]
+      ],
+      "explanation": "See each primary paper/review.",
+      "cite": [12, 13, 11, 10]
+    },
+    {
+      "type": "tf",
+      "q": "Systemically depleting all FOXP3+ Tregs can trigger autoimmunity, so researchers aim to target effector Tregs in tumours more specifically.",
+      "answer": true,
+      "explanation": "Tanaka & Sakaguchi (2017) note systemic Treg depletion may elicit deleterious autoimmunity; effector Tregs (e.g. CCR4+) are candidate targets.",
+      "cite": [15]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are immune checkpoints present in healthy people?",
+      "options": [
+        "To speed up tumour growth",
+        "To maintain self-tolerance and limit collateral tissue damage",
+        "To present antigens on MHC",
+        "To produce antibodies"
+      ],
+      "answer": 1,
+      "explanation": "Pardoll (2012): checkpoints are inhibitory pathways crucial for self-tolerance and for limiting the duration and amplitude of immune responses. Hence checkpoint inhibitors cause immune-related adverse events.",
+      "cite": [2]
+    },
+    {
+      "type": "order",
+      "q": "Order the immunoediting phases as a tumour develops.",
+      "items": ["Elimination", "Equilibrium", "Escape"],
+      "explanation": "Dunn, Old & Schreiber (2004).",
+      "cite": [8]
+    }
+  ],
+  "flashcards": [
+    { "front": "Signal 1 / signal 2", "back": "Signal 1: TCR binds peptide–MHC. Signal 2: CD28 binds CD80/CD86 (co-stimulation).", "cite": [2, 3] },
+    { "front": "MHC I vs MHC II", "back": "MHC I → CD8+ cytotoxic T cells; MHC II → CD4+ helper T cells.", "cite": [2, 1] },
+    { "front": "Cancer-immunity cycle", "back": "Release → presentation → priming → trafficking → infiltration → recognition → killing (Chen & Mellman 2013).", "cite": [5, 7] },
+    { "front": "Immunoediting", "back": "Elimination, equilibrium, escape: immunity both suppresses and sculpts tumours.", "cite": [8, 9] },
+    { "front": "Neoantigen", "back": "New peptide arising from a tumour-specific mutation; a key target of T cells in immunotherapy.", "cite": [10] },
+    { "front": "CTLA-4", "back": "Checkpoint that brakes early T cell activation; outcompetes CD28 for CD80/CD86. Target of ipilimumab.", "cite": [2, 13] },
+    { "front": "PD-1 / PD-L1", "back": "PD-1 limits T cells in peripheral tissues; PD-L1 induced on tumour cells by IFN-γ. Target of pembrolizumab.", "cite": [2, 11] },
+    { "front": "MDSCs", "back": "Myeloid-derived suppressor cells: heterogeneous myeloid cells that expand in cancer and suppress T cells.", "cite": [14] },
+    { "front": "Hot vs cold tumour", "back": "Hot = T-cell inflamed; cold = immune-excluded (T cells at margin) or immune-desert (no T cells).", "cite": [7] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Marshall JS, Warrington R, Watson W, Kim HL. (2018). An introduction to immunology and immunopathology. Allergy Asthma Clin Immunol 14(Suppl 2):49.", "url": "https://doi.org/10.1186/s13223-018-0278-1", "doi": "10.1186/s13223-018-0278-1", "pmid": "30263032", "type": "review" },
+    { "id": 2, "citation": "Pardoll DM. (2012). The blockade of immune checkpoints in cancer immunotherapy. Nat Rev Cancer 12(4):252-264.", "url": "https://doi.org/10.1038/nrc3239", "doi": "10.1038/nrc3239", "pmid": "22437870", "type": "review" },
+    { "id": 3, "citation": "Chen L, Flies DB. (2013). Molecular mechanisms of T cell co-stimulation and co-inhibition. Nat Rev Immunol 13(4):227-242.", "url": "https://doi.org/10.1038/nri3405", "doi": "10.1038/nri3405", "pmid": "23470321", "type": "review" },
+    { "id": 4, "citation": "Neefjes J, Jongsma ML, Paul P, Bakke O. (2011). Towards a systems understanding of MHC class I and MHC class II antigen presentation. Nat Rev Immunol 11(12):823-836.", "url": "https://doi.org/10.1038/nri3084", "doi": "10.1038/nri3084", "pmid": "22076556", "type": "review" },
+    { "id": 5, "citation": "Chen DS, Mellman I. (2013). Oncology meets immunology: the cancer-immunity cycle. Immunity 39(1):1-10.", "url": "https://doi.org/10.1016/j.immuni.2013.07.012", "doi": "10.1016/j.immuni.2013.07.012", "pmid": "23890059", "type": "review" },
+    { "id": 6, "citation": "Mellman I, Chen DS, Powles T, Turley SJ. (2023). The cancer-immunity cycle: Indication, genotype, and immunotype. Immunity 56(10):2188-2205.", "url": "https://doi.org/10.1016/j.immuni.2023.09.011", "doi": "10.1016/j.immuni.2023.09.011", "pmid": "37820582", "type": "review" },
+    { "id": 7, "citation": "Liu YT, Sun ZJ. (2021). Turning cold tumors into hot tumors by improving T-cell infiltration. Theranostics 11(11):5365-5386.", "url": "https://doi.org/10.7150/thno.58390", "doi": "10.7150/thno.58390", "pmid": "33859752", "type": "review" },
+    { "id": 8, "citation": "Dunn GP, Old LJ, Schreiber RD. (2004). The immunobiology of cancer immunosurveillance and immunoediting. Immunity 21(2):137-148.", "url": "https://doi.org/10.1016/j.immuni.2004.07.017", "doi": "10.1016/j.immuni.2004.07.017", "pmid": "15308095", "type": "review" },
+    { "id": 9, "citation": "Schreiber RD, Old LJ, Smyth MJ. (2011). Cancer immunoediting: integrating immunity's roles in cancer suppression and promotion. Science 331(6024):1565-1570.", "url": "https://doi.org/10.1126/science.1203486", "doi": "10.1126/science.1203486", "pmid": "21436444", "type": "review" },
+    { "id": 10, "citation": "Schumacher TN, Schreiber RD. (2015). Neoantigens in cancer immunotherapy. Science 348(6230):69-74.", "url": "https://doi.org/10.1126/science.aaa4971", "doi": "10.1126/science.aaa4971", "pmid": "25838375", "type": "review" },
+    { "id": 11, "citation": "Le DT, et al. (2015). PD-1 blockade in tumors with mismatch-repair deficiency. N Engl J Med 372(26):2509-2520.", "url": "https://doi.org/10.1056/NEJMoa1500596", "doi": "10.1056/NEJMoa1500596", "pmid": "26028255", "type": "primary" },
+    { "id": 12, "citation": "Leach DR, Krummel MF, Allison JP. (1996). Enhancement of antitumor immunity by CTLA-4 blockade. Science 271(5256):1734-1736.", "url": "https://doi.org/10.1126/science.271.5256.1734", "doi": "10.1126/science.271.5256.1734", "pmid": "8596936", "type": "primary" },
+    { "id": 13, "citation": "Hodi FS, et al. (2010). Improved survival with ipilimumab in patients with metastatic melanoma. N Engl J Med 363(8):711-723.", "url": "https://doi.org/10.1056/NEJMoa1003466", "doi": "10.1056/NEJMoa1003466", "pmid": "20525992", "type": "primary" },
+    { "id": 14, "citation": "Gabrilovich DI, Nagaraj S. (2009). Myeloid-derived suppressor cells as regulators of the immune system. Nat Rev Immunol 9(3):162-174.", "url": "https://doi.org/10.1038/nri2506", "doi": "10.1038/nri2506", "pmid": "19197294", "type": "review" },
+    { "id": 15, "citation": "Tanaka A, Sakaguchi S. (2017). Regulatory T cells in cancer immunotherapy. Cell Res 27(1):109-118.", "url": "https://doi.org/10.1038/cr.2016.151", "doi": "10.1038/cr.2016.151", "pmid": "27995907", "type": "review" },
+    { "id": 16, "citation": "Mantovani A, Marchesi F, Malesci A, Laghi L, Allavena P. (2017). Tumour-associated macrophages as treatment targets in oncology. Nat Rev Clin Oncol 14(7):399-416.", "url": "https://doi.org/10.1038/nrclinonc.2016.217", "doi": "10.1038/nrclinonc.2016.217", "pmid": "28117416", "type": "review" },
+    { "id": 17, "citation": "Chen DS, Mellman I. (2017). Elements of cancer immunity and the cancer-immune set point. Nature 541(7637):321-330.", "url": "https://doi.org/10.1038/nature21349", "doi": "10.1038/nature21349", "pmid": "28102259", "type": "review" }
+  ]
+}

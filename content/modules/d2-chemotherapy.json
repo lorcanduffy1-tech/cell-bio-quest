@@ -1,0 +1,897 @@
+{
+ "id": "d2-chemotherapy",
+ "title": "Classic cytotoxic chemotherapy",
+ "summary": "From wartime nitrogen mustards to taxanes: how the classic cytotoxic drug families damage DNA, starve it of building blocks or jam the mitotic spindle, and why they hit hair, gut and bone marrow too.",
+ "objectives": [
+  "Describe the origins of chemotherapy (nitrogen mustards, Farber's aminopterin) and the move to curative combination regimens",
+  "Explain how alkylating agents, platinum drugs, antimetabolites, topoisomerase poisons and microtubule agents kill cells",
+  "Distinguish cell-cycle phase-specific from phase-non-specific drugs",
+  "Explain the common toxicities of cytotoxic drugs from first principles",
+  "Apply the log-kill hypothesis to reason about repeated treatment cycles"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Where chemotherapy came from",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Modern drug treatment of cancer grew out of research programmes linked to the Second World War. DeVita and Chu describe how four war-related programmes, and the drugs that came from them, gave the impetus for the US to set up a national drug development effort, the **Cancer Chemotherapy National Service Center**, in 1955.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The first of these drugs were **nitrogen mustards**. A 1946 *JAMA* report by Goodman, Gilman and colleagues described using two nitrogen mustards to treat Hodgkin's disease, lymphosarcoma and leukaemia. Mustard drugs are **alkylating agents**: they attach alkyl groups to DNA. Cyclophosphamide, for example, works through its metabolite phosphoramide mustard.",
+     "cite": [
+      2,
+      5,
+      21
+     ]
+    },
+    {
+     "type": "text",
+     "md": "In 1948 Sidney Farber and Louis Diamond reported **temporary remissions** in children with acute leukaemia treated with the folic acid antagonist 4-aminopteroyl-glutamic acid (**aminopterin**). This was the first antifolate in clinical use; it was soon replaced by its close relative **methotrexate** because of toxicity.",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Combination chemotherapy cured acute childhood leukaemia and advanced Hodgkin's disease in the 1960s and early 1970s, overturning the belief that drugs could not cure advanced cancer.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "timeline",
+      "title": "Milestones of cytotoxic chemotherapy",
+      "events": [
+       {
+        "year": "1946",
+        "label": "Nitrogen mustard therapy",
+        "detail": "Goodman, Gilman and colleagues report nitrogen mustards for Hodgkin's disease, lymphosarcoma and leukaemia."
+       },
+       {
+        "year": "1948",
+        "label": "Aminopterin remissions",
+        "detail": "Farber and Diamond report temporary remissions in childhood acute leukaemia with a folic acid antagonist."
+       },
+       {
+        "year": "1955",
+        "label": "National screening programme",
+        "detail": "The US Cancer Chemotherapy National Service Center is established."
+       },
+       {
+        "year": "1965",
+        "label": "Platinum discovered by accident",
+        "detail": "Rosenberg and colleagues see that products from platinum electrodes stop E. coli dividing; the responsible compound was later identified as cisplatin."
+       },
+       {
+        "year": "1960s–70s",
+        "label": "Cures with combinations",
+        "detail": "Combination chemotherapy cures childhood leukaemia and advanced Hodgkin's disease."
+       },
+       {
+        "year": "1978",
+        "label": "Cisplatin approved",
+        "detail": "The FDA approves cisplatin (Platinol) for metastatic testicular or ovarian cancer in combination with other drugs, and for bladder cancer."
+       }
+      ]
+     },
+     "cite": [
+      1,
+      2,
+      3,
+      6,
+      23
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "Aminopterin, the drug in Farber's 1948 report, belongs to which drug class?",
+      "options": [
+       "Alkylating agent",
+       "Folic acid antagonist (antifolate)",
+       "Topoisomerase poison",
+       "Microtubule stabiliser"
+      ],
+      "answer": 1,
+      "explanation": "Farber and Diamond's paper title calls aminopterin a **folic acid antagonist**. Methotrexate later replaced it.",
+      "cite": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Breaking DNA: alkylators, platinum and topoisomerase poisons",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Cyclophosphamide** is the workhorse alkylating agent, but it is a **prodrug**: it does nothing until the liver converts it to 4-hydroxycyclophosphamide, which breaks down into the real alkylating species, **phosphoramide mustard**. Its dose-limiting toxicity is myelosuppression (bone marrow suppression), and long-term risks include infertility and second cancers.",
+     "cite": [
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**Cisplatin** was found by accident: in 1965 Rosenberg's group saw that products from platinum electrodes stopped *E. coli* from dividing, and the active species was later identified as cisplatin. Cisplatin **crosslinks purine bases** on DNA, interfering with repair and triggering apoptosis. Side effects such as kidney damage and hearing loss drove the use of relatives like **carboplatin** and **oxaliplatin**.",
+     "cite": [
+      6,
+      23,
+      7
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**Topoisomerases** cut and rejoin DNA to relieve the winding stress of replication. Drugs called **topoisomerase poisons** do not simply block the enzyme: they **trap the enzyme-DNA cleavage complex**, freezing it halfway so a temporary nick becomes lasting damage. Camptothecin derivatives (**irinotecan**, **topotecan**) trap topoisomerase I; **etoposide**, anthracyclines such as **doxorubicin**, and mitoxantrone trap topoisomerase II.",
+     "cite": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Topoisomerase poisons kill cells by *increasing* the level of covalent enzyme-cleaved DNA complexes, which are normal but short-lived reaction intermediates.",
+     "cite": [
+      13
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "Why this matters for drugs: regimens including etoposide or doxorubicin are linked to **treatment-related acute myeloid leukaemias** with rearrangements at chromosome band 11q23, and anthracyclines cause a cumulative, largely irreversible cardiomyopathy. Total lifetime dose is therefore tracked, and the iron chelator dexrazoxane can raise the tolerable cumulative dose.",
+     "cite": [
+      13,
+      15
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "tf",
+      "q": "Cyclophosphamide is directly active against tumour cells as soon as it enters the bloodstream.",
+      "answer": false,
+      "explanation": "False. Cyclophosphamide is inactive until the liver converts it to 4-hydroxycyclophosphamide, which breaks down to the active alkylator phosphoramide mustard.",
+      "cite": [
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Starving DNA synthesis: antimetabolites",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Antimetabolites** are look-alikes of the small molecules a cell needs to make DNA. **Methotrexate** binds tightly to **dihydrofolate reductase (DHFR)**, the enzyme that regenerates reduced folates. Without reduced folates the cell cannot make thymidylate (dTMP) or new purines, so DNA synthesis stops and the cell dies.",
+     "cite": [
+      4,
+      22
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**5-fluorouracil (5-FU)** is converted inside cells into **FdUMP** (fluorodeoxyuridylate), whose main target is **thymidylate synthase (TS)**, the enzyme that makes thymidylate. 5-FU is also converted to FUTP, which is built into RNA; this RNA route is linked to 5-FU's bone marrow and gut toxicity. High TS levels are one cause of 5-FU resistance.",
+     "cite": [
+      8,
+      9
+     ]
+    },
+    {
+     "type": "text",
+     "md": "**Gemcitabine** is a fluorinated copy of deoxycytidine. Its diphosphate inhibits **ribonucleotide reductase**, lowering the cell's dCTP, which helps the triphosphate get built into DNA. After it is incorporated, one more nucleotide is added and then DNA polymerase stalls: **masked chain termination**, which hides the drug from proofreading enzymes.",
+     "cite": [
+      10
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "flow",
+      "title": "Where antimetabolites hit nucleotide supply",
+      "nodes": [
+       {
+        "id": "dhf",
+        "label": "Dihydrofolate",
+        "detail": "Oxidised folate that must be recycled.",
+        "group": "metabolite"
+       },
+       {
+        "id": "dhfr",
+        "label": "DHFR",
+        "detail": "Dihydrofolate reductase regenerates reduced folates.",
+        "group": "process"
+       },
+       {
+        "id": "thf",
+        "label": "Reduced folates",
+        "detail": "One-carbon donors needed for thymidylate and purine synthesis.",
+        "group": "metabolite"
+       },
+       {
+        "id": "ts",
+        "label": "Thymidylate synthase",
+        "detail": "Converts dUMP to dTMP.",
+        "group": "process"
+       },
+       {
+        "id": "pur",
+        "label": "De novo purines",
+        "detail": "Purine synthesis also needs reduced folates.",
+        "group": "process"
+       },
+       {
+        "id": "rnr",
+        "label": "Ribonucleotide reductase",
+        "detail": "Makes the deoxynucleotides used for DNA synthesis.",
+        "group": "process"
+       },
+       {
+        "id": "dna",
+        "label": "DNA synthesis",
+        "detail": "Stalls when building blocks run out.",
+        "group": "outcome"
+       },
+       {
+        "id": "mtx",
+        "label": "Methotrexate",
+        "detail": "Tight-binding DHFR inhibitor.",
+        "group": "drug"
+       },
+       {
+        "id": "fu",
+        "label": "5-FU (as FdUMP)",
+        "detail": "FdUMP is the main active metabolite; TS is its primary target.",
+        "group": "drug"
+       },
+       {
+        "id": "gem",
+        "label": "Gemcitabine",
+        "detail": "Diphosphate inhibits ribonucleotide reductase; triphosphate causes masked chain termination.",
+        "group": "drug"
+       }
+      ],
+      "edges": [
+       {
+        "from": "dhf",
+        "to": "dhfr",
+        "type": "converts"
+       },
+       {
+        "from": "dhfr",
+        "to": "thf",
+        "type": "converts"
+       },
+       {
+        "from": "thf",
+        "to": "ts",
+        "type": "activates"
+       },
+       {
+        "from": "thf",
+        "to": "pur",
+        "type": "activates"
+       },
+       {
+        "from": "ts",
+        "to": "dna",
+        "type": "leads"
+       },
+       {
+        "from": "pur",
+        "to": "dna",
+        "type": "leads"
+       },
+       {
+        "from": "rnr",
+        "to": "dna",
+        "type": "leads"
+       },
+       {
+        "from": "mtx",
+        "to": "dhfr",
+        "type": "inhibits"
+       },
+       {
+        "from": "fu",
+        "to": "ts",
+        "type": "inhibits"
+       },
+       {
+        "from": "gem",
+        "to": "rnr",
+        "type": "inhibits"
+       }
+      ]
+     },
+     "cite": [
+      4,
+      8,
+      10
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Methotrexate's anticancer effect depends on blocking both thymidylate and de novo purine synthesis, secondary to DHFR inhibition; which route matters most varies between cell types.",
+     "cite": [
+      4
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "cloze",
+      "q": "The main enzyme target of 5-FU's active metabolite FdUMP is ___ synthase.",
+      "accept": [
+       "thymidylate",
+       "TS",
+       "thymidylate (TS)"
+      ],
+      "explanation": "FdUMP inhibits **thymidylate synthase**, cutting off the supply of thymidylate for DNA.",
+      "cite": [
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Jamming mitosis, side effects and the log-kill idea",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Microtubules are dynamic tubes of tubulin that form the mitotic spindle. **Vinca alkaloids** (vincristine, vinblastine), from the periwinkle plant, bind β-tubulin at the growing end and are **destabilisers**. **Taxanes** (paclitaxel, docetaxel) bind inside the microtubule and are **stabilisers**. At high doses the two classes have opposite effects on microtubule mass, but at clinical doses both suppress microtubule dynamics, causing mitotic arrest and apoptosis.",
+     "cite": [
+      14
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Drugs differ in *when* in the cell cycle they work. In classic experiments, DNA-synthesis inhibitors such as cytarabine and camptothecin were most toxic to **S-phase** cells, and phase-specific drugs gave survival curves that flattened out at high doses (cells in other phases escaped). Some agents, including 5-FU in that study, were not phase-specific.",
+     "cite": [
+      20
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Cytotoxic drugs hit fast-dividing *normal* tissues too. The gut lining is rich in rapidly dividing cells, and 60–100% of patients on high-dose chemotherapy have gut side effects such as mucositis and diarrhoea. Hair follicle cells are also hit: about 65% of patients get chemotherapy-induced hair loss. Bone marrow suppression is dose-limiting for drugs such as cyclophosphamide.",
+     "cite": [
+      16,
+      17,
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Skipper's **log-kill hypothesis**, from mouse leukaemia experiments, says a given dose kills a **constant fraction** of tumour cells, not a constant number. Each cycle drops the cell count by some logs, then regrowth resumes. Norton notes that human tumours often follow slower **Gompertzian** growth instead, which supports non-cross-resistant combinations and dose-dense schedules.",
+     "cite": [
+      18,
+      19,
+      21
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "compare",
+      "title": "The classic cytotoxic families",
+      "columns": [
+       "Class",
+       "Examples",
+       "Mechanism",
+       "Notable toxicity"
+      ],
+      "rows": [
+       [
+        "Alkylating agents",
+        "Cyclophosphamide, nitrogen mustards",
+        "Alkylate DNA (cyclophosphamide is a liver-activated prodrug)",
+        "Myelosuppression; infertility; second cancers"
+       ],
+       [
+        "Platinum agents",
+        "Cisplatin, carboplatin, oxaliplatin",
+        "Crosslink purine bases in DNA",
+        "Cisplatin: kidney damage, hearing loss"
+       ],
+       [
+        "Antimetabolites",
+        "Methotrexate, 5-FU, gemcitabine",
+        "Block DHFR, thymidylate synthase or ribonucleotide reductase; false nucleotides",
+        "Gut and marrow toxicity"
+       ],
+       [
+        "Topoisomerase poisons",
+        "Irinotecan, topotecan (TOP1); etoposide, doxorubicin (TOP2)",
+        "Trap enzyme-DNA cleavage complexes",
+        "TOP2: secondary AML; anthracyclines: cardiomyopathy"
+       ],
+       [
+        "Microtubule agents",
+        "Vincristine, vinblastine; paclitaxel, docetaxel",
+        "Suppress spindle dynamics (vincas destabilise, taxanes stabilise)",
+        "Neuropathy; neutropenia"
+       ]
+      ]
+     },
+     "cite": [
+      5,
+      7,
+      4,
+      8,
+      10,
+      11,
+      12,
+      13,
+      15,
+      14
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "Why this matters for drugs: the drug pump **P-glycoprotein** (an ABC transporter) is the best-established clinical cause of taxane resistance, which is why new microtubule agents (e.g. the epothilone ixabepilone) were designed to be poor P-gp substrates.",
+     "cite": [
+      14
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "A tumour of 10^10 cells receives a cycle that achieves a 3-log kill. Under the log-kill model, roughly how many cells remain?",
+      "options": [
+       "10^10 minus 3 cells",
+       "10^7 cells",
+       "10^3 cells",
+       "None: one cycle cures"
+      ],
+      "answer": 1,
+      "explanation": "Log kill is fractional: a 3-log kill leaves 1/1000 of the cells, so 10^10 becomes 10^7. Regrowth then resumes, which is why repeated cycles are needed.",
+      "cite": [
+       18,
+       19
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "type": "match",
+   "q": "Match each drug to its main molecular target.",
+   "pairs": [
+    [
+     "Methotrexate",
+     "Dihydrofolate reductase"
+    ],
+    [
+     "5-FU (as FdUMP)",
+     "Thymidylate synthase"
+    ],
+    [
+     "Irinotecan",
+     "Topoisomerase I"
+    ],
+    [
+     "Etoposide",
+     "Topoisomerase II"
+    ],
+    [
+     "Paclitaxel",
+     "Microtubules (stabilised)"
+    ]
+   ],
+   "explanation": "Methotrexate inhibits DHFR; FdUMP targets TS; irinotecan is a camptothecin TOP1 poison; etoposide traps TOP2; paclitaxel binds inside microtubules and stabilises them.",
+   "cite": [
+    4,
+    8,
+    11,
+    12,
+    14
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "Vincristine and paclitaxel have opposite effects on microtubule mass at high concentrations. Why do both still cause mitotic arrest at clinical doses?",
+   "options": [
+    "Both alkylate tubulin",
+    "At low concentrations both suppress microtubule dynamics, which the spindle needs",
+    "Both are converted to the same metabolite",
+    "Both inhibit topoisomerase II"
+   ],
+   "answer": 1,
+   "explanation": "Risinger and colleagues explain that at clinically relevant concentrations both stabilisers and destabilisers slow microtubule dynamics, giving mitotic arrest and apoptosis.",
+   "cite": [
+    14
+   ]
+  },
+  {
+   "type": "multi",
+   "q": "Which statements about cisplatin are supported? (Select all that apply)",
+   "options": [
+    "It forms crosslinks with purine bases in DNA",
+    "Its discovery began with platinum electrode products blocking E. coli division",
+    "Kidney damage and hearing loss are known side effects",
+    "It works by stabilising microtubules"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Cisplatin crosslinks purines; Rosenberg's 1965 E. coli observation led to its discovery; nephrotoxicity and hearing loss are typical. It does not act on microtubules.",
+   "cite": [
+    6,
+    23,
+    7
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "Topoisomerase poisons work mainly by stopping the enzyme from ever binding DNA.",
+   "answer": false,
+   "explanation": "False. Poisons such as etoposide and camptothecins **trap** the enzyme on DNA in its cut (cleavage complex) state, raising the level of enzyme-linked DNA breaks.",
+   "cite": [
+    12,
+    13
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "A patient with high tumour levels of thymidylate synthase responds poorly to 5-FU. What is the most direct explanation?",
+   "options": [
+    "More TS soaks up FdUMP and leaves enough active enzyme to make thymidylate",
+    "TS pumps 5-FU out of the cell",
+    "TS repairs platinum crosslinks",
+    "TS converts 5-FU to methotrexate"
+   ],
+   "answer": 0,
+   "explanation": "Raised expression or activity of TS, 5-FU's primary target, is a recognised mechanism of 5-FU resistance.",
+   "cite": [
+    8
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Put the steps of gemcitabine action in order.",
+   "items": [
+    "Deoxycytidine kinase phosphorylates gemcitabine",
+    "Gemcitabine diphosphate inhibits ribonucleotide reductase, lowering dCTP",
+    "Gemcitabine triphosphate is incorporated into growing DNA",
+    "One more nucleotide is added, then the polymerase stalls (masked chain termination)"
+   ],
+   "explanation": "Plunkett and colleagues describe phosphorylation by deoxycytidine kinase, self-potentiation through ribonucleotide reductase inhibition, incorporation and masked chain termination.",
+   "cite": [
+    10
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "Which side effect is best explained by chemotherapy hitting rapidly dividing normal cells?",
+   "options": [
+    "Hair loss",
+    "Cisplatin hearing loss",
+    "Anthracycline cardiomyopathy",
+    "Allergic reactions to drug solvents"
+   ],
+   "answer": 0,
+   "explanation": "Hair follicle keratinocytes divide rapidly, so about 65% of patients get chemotherapy-induced alopecia. Hearing loss and heart damage come from drug-specific effects on non-dividing tissues.",
+   "cite": [
+    17,
+    7,
+    15
+   ]
+  },
+  {
+   "type": "cloze",
+   "q": "Cyclophosphamide is a prodrug: the liver converts it, and the ultimate alkylating agent is phosphoramide ___.",
+   "accept": [
+    "mustard"
+   ],
+   "explanation": "4-hydroxycyclophosphamide breaks down to form **phosphoramide mustard**.",
+   "cite": [
+    5
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "Under Skipper's log-kill hypothesis, each dose kills a constant fraction of tumour cells rather than a fixed number.",
+   "answer": true,
+   "explanation": "True. Skipper concluded that a given dose kills a constant fraction of the population. Human tumours may follow Gompertzian growth, which refines this picture.",
+   "cite": [
+    19,
+    18
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "A patient has had several cycles of doxorubicin. Which concern makes doctors track the cumulative (lifetime) dose?",
+   "options": [
+    "Hearing loss",
+    "Dose-related, largely irreversible cardiomyopathy",
+    "Hair regrowth",
+    "Kidney stones"
+   ],
+   "answer": 1,
+   "explanation": "Anthracycline cardiomyopathy is cumulative and largely irreversible, so prevention and monitoring as patients approach toxic doses are key.",
+   "cite": [
+    15
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Who reported temporary remissions in childhood leukaemia with aminopterin, and when?",
+   "back": "Farber and Diamond, NEJM, 1948.",
+   "cite": [
+    3
+   ]
+  },
+  {
+   "front": "Methotrexate target",
+   "back": "Dihydrofolate reductase (DHFR), which blocks thymidylate and purine synthesis.",
+   "cite": [
+    4
+   ]
+  },
+  {
+   "front": "5-FU active metabolite and main target",
+   "back": "FdUMP, which targets thymidylate synthase.",
+   "cite": [
+    8
+   ]
+  },
+  {
+   "front": "Cyclophosphamide activation",
+   "back": "Liver converts it to 4-hydroxycyclophosphamide, which breaks down to phosphoramide mustard.",
+   "cite": [
+    5
+   ]
+  },
+  {
+   "front": "Cisplatin mechanism",
+   "back": "Crosslinks purine bases in DNA, then DNA damage and apoptosis.",
+   "cite": [
+    7
+   ]
+  },
+  {
+   "front": "Masked chain termination",
+   "back": "Gemcitabine is incorporated, one more nucleotide is added, then the polymerase stalls; proofreading cannot remove it.",
+   "cite": [
+    10
+   ]
+  },
+  {
+   "front": "Topoisomerase poison",
+   "back": "A drug that traps the enzyme-DNA cleavage complex (TOP1: irinotecan/topotecan; TOP2: etoposide/doxorubicin).",
+   "cite": [
+    11,
+    12
+   ]
+  },
+  {
+   "front": "Taxanes vs vincas",
+   "back": "Taxanes stabilise microtubules; vincas destabilise. Both suppress dynamics and cause mitotic arrest at clinical doses.",
+   "cite": [
+    14
+   ]
+  },
+  {
+   "front": "Log-kill hypothesis",
+   "back": "Each dose kills a constant fraction (not number) of tumour cells (Skipper).",
+   "cite": [
+    19,
+    18
+   ]
+  },
+  {
+   "front": "Best-established clinical taxane resistance mechanism",
+   "back": "Overexpression of the P-glycoprotein (ABC) drug efflux pump.",
+   "cite": [
+    14
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": 1,
+   "citation": "DeVita VT Jr, Chu E. (2008). A history of cancer chemotherapy. Cancer Research 68(21):8643-8653.",
+   "url": "https://doi.org/10.1158/0008-5472.CAN-07-6611",
+   "doi": "10.1158/0008-5472.CAN-07-6611",
+   "pmid": "18974103",
+   "type": "review"
+  },
+  {
+   "id": 2,
+   "citation": "Goodman LS, Wintrobe MM, Dameshek W, Goodman MJ, Gilman A, McLennan MT. Nitrogen mustard therapy (JAMA, 21 Sept 1946), reprinted as a Landmark Article in JAMA (1984) 251(17):2255-2261.",
+   "url": "https://doi.org/10.1001/jama.251.17.2255",
+   "doi": "10.1001/jama.251.17.2255",
+   "pmid": "6368885",
+   "type": "primary"
+  },
+  {
+   "id": 3,
+   "citation": "Farber S, Diamond LK. (1948). Temporary remissions in acute leukemia in children produced by folic acid antagonist, 4-aminopteroyl-glutamic acid. New England Journal of Medicine 238(23):787-793.",
+   "url": "https://doi.org/10.1056/NEJM194806032382301",
+   "doi": "10.1056/NEJM194806032382301",
+   "pmid": "18860765",
+   "type": "primary"
+  },
+  {
+   "id": 4,
+   "citation": "McGuire JJ. (2003). Anticancer antifolates: current status and future directions. Current Pharmaceutical Design 9(31):2593-2613.",
+   "url": "https://doi.org/10.2174/1381612033453712",
+   "doi": "10.2174/1381612033453712",
+   "pmid": "14529544",
+   "type": "review"
+  },
+  {
+   "id": 5,
+   "citation": "Moore MJ. (1991). Clinical pharmacokinetics of cyclophosphamide. Clinical Pharmacokinetics 20(3):194-208.",
+   "url": "https://doi.org/10.2165/00003088-199120030-00002",
+   "doi": "10.2165/00003088-199120030-00002",
+   "pmid": "2025981",
+   "type": "review"
+  },
+  {
+   "id": 6,
+   "citation": "Rosenberg B, Van Camp L, Krigas T. (1965). Inhibition of cell division in Escherichia coli by electrolysis products from a platinum electrode. Nature 205:698-699.",
+   "url": "https://doi.org/10.1038/205698a0",
+   "doi": "10.1038/205698a0",
+   "pmid": "14287410",
+   "type": "primary"
+  },
+  {
+   "id": 7,
+   "citation": "Dasari S, Tchounwou PB. (2014). Cisplatin in cancer therapy: molecular mechanisms of action. European Journal of Pharmacology 740:364-378.",
+   "url": "https://doi.org/10.1016/j.ejphar.2014.07.025",
+   "doi": "10.1016/j.ejphar.2014.07.025",
+   "pmid": "25058905",
+   "type": "review"
+  },
+  {
+   "id": 8,
+   "citation": "Gmeiner WH, Okechukwu CC. (2023). Review of 5-FU resistance mechanisms in colorectal cancer: clinical significance of attenuated on-target effects. Cancer Drug Resistance 6(2):257-272.",
+   "url": "https://doi.org/10.20517/cdr.2022.136",
+   "doi": "10.20517/cdr.2022.136",
+   "pmid": "37457133",
+   "type": "review"
+  },
+  {
+   "id": 9,
+   "citation": "Bré J, et al. (2023). The novel anti-cancer fluoropyrimidine NUC-3373 is a potent inhibitor of thymidylate synthase and an effective DNA-damaging agent. Cancer Chemotherapy and Pharmacology 91(5):401-412.",
+   "url": "https://doi.org/10.1007/s00280-023-04528-5",
+   "doi": "10.1007/s00280-023-04528-5",
+   "pmid": "37000221",
+   "type": "primary"
+  },
+  {
+   "id": 10,
+   "citation": "Plunkett W, Huang P, Gandhi V. (1995). Preclinical characteristics of gemcitabine. Anti-Cancer Drugs 6 Suppl 6:7-13.",
+   "url": "https://doi.org/10.1097/00001813-199512006-00002",
+   "doi": "10.1097/00001813-199512006-00002",
+   "pmid": "8718419",
+   "type": "review"
+  },
+  {
+   "id": 11,
+   "citation": "Pommier Y. (2006). Topoisomerase I inhibitors: camptothecins and beyond. Nature Reviews Cancer 6(10):789-802.",
+   "url": "https://doi.org/10.1038/nrc1977",
+   "doi": "10.1038/nrc1977",
+   "pmid": "16990856",
+   "type": "review"
+  },
+  {
+   "id": 12,
+   "citation": "Pommier Y, Leo E, Zhang H, Marchand C. (2010). DNA topoisomerases and their poisoning by anticancer and antibacterial drugs. Chemistry & Biology 17(5):421-433.",
+   "url": "https://doi.org/10.1016/j.chembiol.2010.04.012",
+   "doi": "10.1016/j.chembiol.2010.04.012",
+   "pmid": "20534341",
+   "type": "review"
+  },
+  {
+   "id": 13,
+   "citation": "Pendleton M, Lindsey RH Jr, Felix CA, Grimwade D, Osheroff N. (2014). Topoisomerase II and leukemia. Annals of the New York Academy of Sciences 1310:98-110.",
+   "url": "https://doi.org/10.1111/nyas.12358",
+   "doi": "10.1111/nyas.12358",
+   "pmid": "24495080",
+   "type": "review"
+  },
+  {
+   "id": 14,
+   "citation": "Risinger AL, Giles FJ, Mooberry SL. (2009). Microtubule dynamics as a target in oncology. Cancer Treatment Reviews 35(3):255-261.",
+   "url": "https://doi.org/10.1016/j.ctrv.2008.11.001",
+   "doi": "10.1016/j.ctrv.2008.11.001",
+   "pmid": "19117686",
+   "type": "review"
+  },
+  {
+   "id": 15,
+   "citation": "Keefe DL. (2001). Anthracycline-induced cardiomyopathy. Seminars in Oncology 28(4 Suppl 12):2-7.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11552224/",
+   "doi": null,
+   "pmid": "11552224",
+   "type": "review"
+  },
+  {
+   "id": 16,
+   "citation": "Akbarali HI, Muchhala KH, Jessup DK, Cheatham S. (2022). Chemotherapy induced gastrointestinal toxicities. Advances in Cancer Research 155:131-166.",
+   "url": "https://doi.org/10.1016/bs.acr.2022.02.007",
+   "doi": "10.1016/bs.acr.2022.02.007",
+   "pmid": "35779873",
+   "type": "review"
+  },
+  {
+   "id": 17,
+   "citation": "Wikramanayake TC, et al. (2023). Prevention and treatment of chemotherapy-induced alopecia: what is available and what is coming? Current Oncology 30(4):3609-3626.",
+   "url": "https://doi.org/10.3390/curroncol30040275",
+   "doi": "10.3390/curroncol30040275",
+   "pmid": "37185388",
+   "type": "review"
+  },
+  {
+   "id": 18,
+   "citation": "Norton L. (2001). Theoretical concepts and the emerging role of taxanes in adjuvant therapy. The Oncologist 6 Suppl 3:30-35.",
+   "url": "https://doi.org/10.1634/theoncologist.6-suppl_3-30",
+   "doi": "10.1634/theoncologist.6-suppl_3-30",
+   "pmid": "11346683",
+   "type": "review"
+  },
+  {
+   "id": 19,
+   "citation": "Gregory WM. (1992). Cell proliferation and the principles of cancer therapy. Chapter in a Springer book (summarises Skipper et al. 1964, 1967 and Skipper & Perry 1970).",
+   "url": "https://consensus.app/papers/details/w:71fc15f1-1965-42b6-879f-ee90cb347341/",
+   "doi": null,
+   "pmid": null,
+   "type": "textbook"
+  },
+  {
+   "id": 20,
+   "citation": "Bhuyan BK, Scheidt LG, Fraser TJ. (1972). Cell cycle phase specificity of antitumor agents. Cancer Research 32(2):398-407.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/4258018/",
+   "doi": null,
+   "pmid": "4258018",
+   "type": "primary"
+  },
+  {
+   "id": 21,
+   "citation": "Dy GK, Adjei AA. (2008). Systemic cancer therapy: evolution over the last 60 years. Cancer 113(7 Suppl):1857-1887.",
+   "url": "https://doi.org/10.1002/cncr.23651",
+   "doi": "10.1002/cncr.23651",
+   "pmid": "18798529",
+   "type": "review"
+  },
+  {
+   "id": 22,
+   "citation": "Purcell WT, Ettinger DS. (2003). Novel antifolate drugs. Current Oncology Reports 5(2):114-125.",
+   "url": "https://doi.org/10.1007/s11912-003-0098-3",
+   "doi": "10.1007/s11912-003-0098-3",
+   "pmid": "12583828",
+   "type": "review"
+  },
+  {
+   "id": 23,
+   "citation": "Monneret C. (2011). Platinum anticancer drugs. From serendipity to rational design. Annales Pharmaceutiques Françaises 69(6):286-295.",
+   "url": "https://doi.org/10.1016/j.pharma.2011.10.001",
+   "doi": "10.1016/j.pharma.2011.10.001",
+   "pmid": "22115131",
+   "type": "review"
+  }
+ ]
+}

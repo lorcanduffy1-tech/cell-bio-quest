@@ -1,0 +1,129 @@
+{
+  "id": "me3-tca-oxphos",
+  "title": "The TCA cycle and oxidative phosphorylation",
+  "summary": "Follow pyruvate into the mitochondrion: the TCA cycle strips its electrons, the electron transport chain pumps protons, and ATP synthase turns the gradient into ATP. Plus ROS, oncometabolites and drugs that hit mitochondria.",
+  "objectives": [
+    "Describe how pyruvate dehydrogenase links glycolysis to the TCA cycle",
+    "List the TCA cycle steps and the NADH, FADH2, GTP and CO2 made per turn",
+    "Explain how complexes I–IV and ATP synthase couple electron flow to ATP synthesis (chemiosmosis)",
+    "Explain how ROS arise and how mitochondria act as signalling hubs, with drug examples"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Into the mitochondrion: PDH",
+      "blocks": [
+        { "type": "text", "md": "Pyruvate made by glycolysis in the cytosol is moved into the **mitochondrial matrix**. There the **pyruvate dehydrogenase (PDH) complex** converts it into **acetyl-CoA** in three steps: a carboxyl group is removed as CO2, the remaining two-carbon group is oxidised (making NADH), and the acetyl group is attached to coenzyme A.", "cite": [2] },
+        { "type": "text", "md": "The PDH reaction is irreversible and is not technically part of the TCA (tricarboxylic acid) cycle itself; it is the gate into it. PDH is inhibited by its products acetyl-CoA and NADH and by ATP, and it is activated by calcium. So when the cell has plenty of energy, less pyruvate is committed to oxidation.", "cite": [1] },
+        { "type": "keyfact", "md": "Pyruvate → acetyl-CoA + CO2 + NADH, catalysed by **pyruvate dehydrogenase** in the mitochondrial matrix. This step is irreversible.", "cite": [1, 2] },
+        { "type": "check", "question": { "type": "mcq", "q": "Which change would be expected to *slow* the PDH reaction?", "options": ["A rise in mitochondrial NADH and acetyl-CoA", "A rise in mitochondrial calcium", "A fall in ATP", "A fall in acetyl-CoA"], "answer": 0, "explanation": "NADH and acetyl-CoA (products) and ATP inhibit PDH; calcium activates it.", "cite": [1] } }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Turning the TCA cycle",
+      "blocks": [
+        { "type": "text", "md": "The **TCA cycle** (also called the citric acid or Krebs cycle) runs in the mitochondrial matrix. Acetyl-CoA (2 carbons) joins oxaloacetate (4 carbons) to form citrate (6 carbons). Over eight steps, two carbons leave as CO2 and oxaloacetate is regenerated, so the cycle can turn again. All its enzymes are soluble except **succinate dehydrogenase**, which is embedded in the inner mitochondrial membrane.", "cite": [2] },
+        { "type": "visual", "visual": { "kind": "cycle", "title": "The TCA cycle", "stages": [
+          { "label": "Citrate synthase", "detail": "Acetyl-CoA + oxaloacetate → citrate. Irreversible." },
+          { "label": "Aconitase", "detail": "Citrate → isocitrate (isomerisation)." },
+          { "label": "Isocitrate dehydrogenase", "detail": "Isocitrate → α-ketoglutarate. Releases CO2, makes NADH. Irreversible." },
+          { "label": "α-Ketoglutarate dehydrogenase", "detail": "α-Ketoglutarate → succinyl-CoA. Releases CO2, makes NADH. Irreversible." },
+          { "label": "Succinyl-CoA synthetase", "detail": "Succinyl-CoA → succinate. Makes GTP (or ATP) by substrate-level phosphorylation." },
+          { "label": "Succinate dehydrogenase", "detail": "Succinate → fumarate. Reduces FAD to FADH2. Also complex II of the electron transport chain." },
+          { "label": "Fumarase", "detail": "Fumarate + water → malate." },
+          { "label": "Malate dehydrogenase", "detail": "Malate → oxaloacetate. Makes NADH; oxaloacetate is ready for the next turn." }
+        ] }, "cite": [2, 4, 1] },
+        { "type": "text", "md": "Per turn the cycle yields **3 NADH, 1 FADH2, 1 GTP** (convertible to ATP) and **2 CO2**. The irreversible steps are citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase; NADH inhibits the regulatory enzymes, while calcium activates isocitrate and α-ketoglutarate dehydrogenases.", "cite": [1] },
+        { "type": "text", "md": "The cycle is **amphibolic**: it both breaks things down and supplies building blocks. Citrate can be exported to the cytosol and split into acetyl-CoA for lipid synthesis; oxaloacetate can become aspartate for nucleotide synthesis. Intermediates drained this way are replenished by **anaplerosis**, for example glutamine → glutamate → α-ketoglutarate, or pyruvate carboxylase making oxaloacetate.", "cite": [1, 2] },
+        { "type": "keyfact", "md": "One TCA turn: **3 NADH + 1 FADH2 + 1 GTP + 2 CO2**. The cycle is a hub for both energy and biosynthesis.", "cite": [1] },
+        { "type": "check", "question": { "type": "cloze", "q": "The only TCA cycle enzyme embedded in the inner mitochondrial membrane is succinate ___.", "accept": ["dehydrogenase"], "explanation": "Succinate dehydrogenase is membrane-bound and doubles as complex II of the electron transport chain.", "cite": [2] } }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Electron transport and chemiosmosis",
+      "blocks": [
+        { "type": "text", "md": "NADH hands its electrons to **complex I** (NADH dehydrogenase); FADH2 electrons enter at **complex II** (succinate dehydrogenase), bypassing complex I. The lipid-soluble carrier **ubiquinone (Q)** ferries electron pairs to **complex III**, then **cytochrome c** carries electrons one at a time to **complex IV** (cytochrome c oxidase), which reduces oxygen to water.", "cite": [3] },
+        { "type": "text", "md": "As electrons flow, complexes I, III and IV **pump protons** from the matrix into the intermembrane space: 4 H+ each for complexes I and III and 2 H+ for complex IV, so 10 H+ per NADH and 6 H+ per FADH2. Complex II pumps none. This builds an electrochemical proton gradient, a process called **chemiosmosis**.", "cite": [1, 3] },
+        { "type": "visual", "visual": { "kind": "flow", "title": "Electron transport chain and ATP synthase", "nodes": [
+          { "id": "nadh", "label": "NADH", "detail": "From glycolysis, PDH and the TCA cycle.", "group": "metabolite" },
+          { "id": "fadh2", "label": "FADH2 (succinate)", "detail": "Generated at succinate dehydrogenase.", "group": "metabolite" },
+          { "id": "c1", "label": "Complex I", "detail": "NADH dehydrogenase; pumps 4 H+. Inhibited by metformin in cancer cell studies.", "group": "receptor" },
+          { "id": "c2", "label": "Complex II", "detail": "Succinate dehydrogenase; no proton pumping.", "group": "receptor" },
+          { "id": "q", "label": "Ubiquinone (Q)", "detail": "Lipid-soluble; carries electron pairs in the membrane.", "group": "metabolite" },
+          { "id": "c3", "label": "Complex III", "detail": "Pumps 4 H+.", "group": "receptor" },
+          { "id": "cytc", "label": "Cytochrome c", "detail": "Carries one electron at a time; if released to the cytosol it triggers apoptosis.", "group": "metabolite" },
+          { "id": "c4", "label": "Complex IV", "detail": "Cytochrome c oxidase; pumps 2 H+, reduces O2 to water. Inhibited by cyanide.", "group": "receptor" },
+          { "id": "grad", "label": "Proton gradient", "detail": "Electrochemical gradient across the inner membrane.", "group": "process" },
+          { "id": "atps", "label": "ATP synthase (complex V)", "detail": "Protons flowing back rotate F0, driving F1 to make ATP (~3 H+ per ATP, plus 1 H+ to import Pi).", "group": "kinase" },
+          { "id": "atp", "label": "ATP", "detail": "~2.5 per NADH; ~1.5 per FADH2.", "group": "outcome" }
+        ], "edges": [
+          { "from": "nadh", "to": "c1", "label": "2 e-", "type": "leads" },
+          { "from": "fadh2", "to": "c2", "label": "2 e-", "type": "leads" },
+          { "from": "c1", "to": "q", "type": "leads" },
+          { "from": "c2", "to": "q", "type": "leads" },
+          { "from": "q", "to": "c3", "type": "leads" },
+          { "from": "c3", "to": "cytc", "type": "leads" },
+          { "from": "cytc", "to": "c4", "type": "leads" },
+          { "from": "c1", "to": "grad", "label": "pumps H+", "type": "leads" },
+          { "from": "c3", "to": "grad", "label": "pumps H+", "type": "leads" },
+          { "from": "c4", "to": "grad", "label": "pumps H+", "type": "leads" },
+          { "from": "grad", "to": "atps", "label": "drives", "type": "activates" },
+          { "from": "atps", "to": "atp", "type": "converts" }
+        ] }, "cite": [1, 3, 7] },
+        { "type": "text", "md": "**ATP synthase** (complex V, F1F0-ATP synthase) lets protons flow back into the matrix, which rotates its F0 part and drives conformational changes in F1 that make ATP, acting like a tiny generator. Chemiosmosis produces about 90% of the ATP made during aerobic glucose breakdown. Estimates of total yield vary: the same review gives both **30** and **32 ATP per glucose**, depending on assumptions, using ~2.5 ATP per NADH and ~1.5 per FADH2.", "cite": [1, 3] },
+        { "type": "keyfact", "md": "Electron flow → proton pumping (I, III, IV) → proton gradient → ATP synthase. Roughly **30–32 ATP per glucose** when fully oxidised, versus 2 from glycolysis alone.", "cite": [1, 3] },
+        { "type": "text", "md": "**Uncouplers** such as 2,4-dinitrophenol (DNP) make the membrane leaky to protons, so electron transport continues but energy is released as heat rather than ATP. DNP was used as a weight-loss drug in the 1930s but proved toxic and was removed from the market, an early lesson in mitochondrial drug toxicity.", "cite": [1, 3] },
+        { "type": "check", "question": { "type": "mcq", "q": "Why does FADH2 yield fewer ATP than NADH?", "options": ["Its electrons enter at complex II, which pumps no protons, bypassing complex I", "FADH2 carries only one electron", "FADH2 electrons go directly to ATP synthase", "FADH2 is made in the cytosol and must be imported"], "answer": 0, "explanation": "FADH2 electrons skip complex I (4 H+), so fewer protons are pumped (6 vs 10 H+), giving ~1.5 vs ~2.5 ATP.", "cite": [1, 3] } }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "ROS, signalling and drugs that hit mitochondria",
+      "blocks": [
+        { "type": "text", "md": "A small fraction of electrons (estimated at under 0.1%) leaks from the chain and reduces oxygen by one electron, forming **superoxide** (O2•−), a **reactive oxygen species (ROS)**. In the matrix, SOD2 (superoxide dismutase 2) converts superoxide to hydrogen peroxide (H2O2), which glutathione peroxidases and peroxiredoxins remove using NADPH-dependent systems. Leakage rises when the proton gradient is high and ADP is scarce, or when the chain is blocked.", "cite": [1, 9] },
+        { "type": "text", "md": "Mitochondria are not just power plants; they are **signalling hubs**. They release acetyl-CoA, ROS such as H2O2 (which signals at low nanomolar levels) and, during apoptosis, **cytochrome c**, which triggers caspase-dependent cell death. They also buffer calcium via the mitochondrial calcium uniporter, and released mitochondrial DNA can activate innate immune signalling.", "cite": [1, 9] },
+        { "type": "text", "md": "Mutations in metabolic enzymes can create **oncometabolites**. Cancer-associated mutations at arginine 132 of **IDH1** (isocitrate dehydrogenase 1) give the enzyme a new activity: NADPH-dependent reduction of α-ketoglutarate to **R-2-hydroxyglutarate (2HG)**, which accumulates to high levels in IDH1-mutant gliomas.", "cite": [5] },
+        { "type": "pharma", "md": "**Drugs:** the FDA approved **ivosidenib** (Tibsovo), a small-molecule mutant-IDH1 inhibitor, on 20 July 2018 for adults with relapsed or refractory acute myeloid leukaemia with a susceptible IDH1 mutation; the complete remission plus CR with partial haematologic recovery rate was 33% in the pivotal single-arm trial. Targeting the chain itself is harder: the potent complex I inhibitor IACS-010759 had a narrow therapeutic index (raised blood lactate, neurotoxicity) and both phase I trials were discontinued.", "cite": [6, 8] },
+        { "type": "pharma", "md": "**Metformin**, a diabetes drug, inhibits mitochondrial complex I in cancer cells; in one study its anti-tumour effect in mice depended on this, because expressing a metformin-resistant yeast NADH dehydrogenase (NDI1) abolished it.", "cite": [7] },
+        { "type": "keyfact", "md": "Mutant IDH1 makes the oncometabolite **2-hydroxyglutarate**; ivosidenib (FDA 2018, R/R AML) inhibits mutant IDH1.", "cite": [5, 6] },
+        { "type": "check", "question": { "type": "multi", "q": "Which are signals released by mitochondria? (Select all that apply.)", "options": ["Cytochrome c (apoptosis)", "Hydrogen peroxide", "Acetyl-CoA", "Insulin"], "answers": [0, 1, 2], "explanation": "Mitochondria release cytochrome c, ROS such as H2O2, and acetyl-CoA. Insulin is a pancreatic hormone.", "cite": [1] } }
+      ]
+    }
+  ],
+  "quiz": [
+    { "type": "mcq", "q": "Cyanide inhibits complex IV. What happens to ATP synthesis by oxidative phosphorylation?", "options": ["It falls, because electron flow to oxygen stops and protons are no longer pumped", "It rises, because protons accumulate in the matrix", "It is unaffected because complex II still pumps protons", "It switches to using NADPH"], "answer": 0, "explanation": "Blocking complex IV halts electron flow through the chain, so proton pumping and the gradient that drives ATP synthase collapse. Complex II pumps no protons.", "cite": [1, 3] },
+    { "type": "cloze", "q": "Each turn of the TCA cycle produces ___ NADH.", "accept": ["3", "three"], "explanation": "3 NADH (isocitrate DH, α-KG DH, malate DH), 1 FADH2, 1 GTP and 2 CO2.", "cite": [1] },
+    { "type": "order", "q": "Order the path of electrons from NADH.", "items": ["NADH", "Complex I", "Ubiquinone (Q)", "Complex III", "Cytochrome c", "Complex IV", "Oxygen → water"], "explanation": "NADH → I → Q → III → cytochrome c → IV → O2.", "cite": [3] },
+    { "type": "tf", "q": "An uncoupler such as DNP increases ATP production because it speeds up electron transport.", "answer": false, "explanation": "Uncouplers let protons leak back without passing through ATP synthase, so energy is lost as heat and ATP synthesis falls even though electron transport may speed up.", "cite": [1, 3] },
+    { "type": "match", "q": "Match the complex to its feature.", "pairs": [["Complex I", "NADH dehydrogenase; pumps 4 H+"], ["Complex II", "Succinate dehydrogenase; pumps no protons"], ["Complex IV", "Cytochrome c oxidase; reduces O2 to water"], ["Complex V", "ATP synthase; uses the proton gradient"]], "explanation": "Complexes I, III and IV pump protons; II feeds electrons from succinate; V makes ATP.", "cite": [1, 3] },
+    { "type": "multi", "q": "Which TCA cycle steps release CO2? (Select all that apply.)", "options": ["Isocitrate dehydrogenase", "α-Ketoglutarate dehydrogenase", "Citrate synthase", "Fumarase"], "answers": [0, 1], "explanation": "The two oxidative decarboxylations (steps 3 and 4) release the two CO2 per turn.", "cite": [1, 2] },
+    { "type": "mcq", "q": "IDH1 R132H mutant gliomas accumulate 2HG. What new activity does the mutant enzyme have?", "options": ["NADPH-dependent reduction of α-ketoglutarate to R-2-hydroxyglutarate", "Faster conversion of isocitrate to α-ketoglutarate", "Production of succinate from fumarate", "Direct inhibition of complex I"], "answer": 0, "explanation": "Dang et al. (2009) showed a neomorphic activity: α-KG → R(−)-2HG using NADPH.", "cite": [5] },
+    { "type": "mcq", "q": "Why did development of the complex I inhibitor IACS-010759 stop?", "options": ["Dose-limiting toxicities (raised lactate, neurotoxicity) gave a narrow therapeutic index with limited antitumour activity", "It was approved and replaced by a newer drug", "It failed to inhibit complex I at any dose", "It was too selective for tumour cells"], "answer": 0, "explanation": "In two phase I trials, toxicity prevented adequate target exposure; no recommended phase 2 dose was established and both trials were discontinued.", "cite": [8] },
+    { "type": "tf", "q": "Superoxide production by mitochondria tends to increase when the proton gradient is high and ADP is limiting.", "answer": true, "explanation": "When ATP synthase is idle (little ADP), the gradient stays high, electron carriers stay reduced, and more electrons leak to O2.", "cite": [1] },
+    { "type": "mcq", "q": "Approximately how many ATP are made from the complete oxidation of one glucose?", "options": ["About 30–32", "2", "About 100", "About 8"], "answer": 0, "explanation": "Estimates of ~30–32 ATP reflect ~2.5 ATP per NADH and ~1.5 per FADH2; glycolysis alone nets 2.", "cite": [1] }
+  ],
+  "flashcards": [
+    { "front": "Enzyme linking glycolysis to the TCA cycle", "back": "Pyruvate dehydrogenase (pyruvate → acetyl-CoA + CO2 + NADH)", "cite": [1, 2] },
+    { "front": "Products per TCA turn", "back": "3 NADH, 1 FADH2, 1 GTP, 2 CO2", "cite": [1] },
+    { "front": "Protons pumped per NADH / FADH2", "back": "10 H+ / 6 H+", "cite": [1] },
+    { "front": "Final electron acceptor of the ETC", "back": "Oxygen, reduced to water at complex IV", "cite": [3] },
+    { "front": "Chemiosmosis", "back": "Using a proton gradient across the inner membrane to drive ATP synthase", "cite": [3] },
+    { "front": "Main ROS formed by electron leak", "back": "Superoxide; converted to H2O2 by SOD2 in the matrix", "cite": [1] },
+    { "front": "Oncometabolite made by mutant IDH1", "back": "R-2-hydroxyglutarate (2HG)", "cite": [5] },
+    { "front": "Ivosidenib", "back": "Mutant IDH1 inhibitor; FDA-approved 20 July 2018 for IDH1-mutant R/R AML", "cite": [6] },
+    { "front": "Anaplerosis", "back": "Refilling TCA intermediates, e.g. glutamine → α-ketoglutarate", "cite": [1] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Chandel NS (2021). Mitochondria. Cold Spring Harbor Perspectives in Biology 13(3):a040543.", "url": "https://doi.org/10.1101/cshperspect.a040543", "doi": "10.1101/cshperspect.a040543", "pmid": "33649187", "type": "review" },
+    { "id": 2, "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 7.3: Oxidation of Pyruvate and the Citric Acid Cycle. OpenStax.", "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 3, "citation": "Clark MA, Douglas M, Choi J (2018). Biology 2e, Section 7.4: Oxidative Phosphorylation. OpenStax.", "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 4, "citation": "McMurry J (2023). Organic Chemistry (OpenStax), Section 29.7: The Citric Acid Cycle. OpenStax.", "url": "https://openstax.org/books/organic-chemistry/pages/29-7-the-citric-acid-cycle", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 5, "citation": "Dang L, White DW, Gross S, et al. (2009). Cancer-associated IDH1 mutations produce 2-hydroxyglutarate. Nature 462(7274):739-744.", "url": "https://doi.org/10.1038/nature08617", "doi": "10.1038/nature08617", "pmid": "19935646", "type": "primary" },
+    { "id": 6, "citation": "Norsworthy KJ, Luo L, Hsu V, et al. (2019). FDA Approval Summary: Ivosidenib for Relapsed or Refractory Acute Myeloid Leukemia with an Isocitrate Dehydrogenase-1 Mutation. Clinical Cancer Research 25(11):3205-3209.", "url": "https://doi.org/10.1158/1078-0432.CCR-18-3749", "doi": "10.1158/1078-0432.CCR-18-3749", "pmid": "30692099", "type": "regulatory" },
+    { "id": 7, "citation": "Wheaton WW, Weinberg SE, Hamanaka RB, et al. (2014). Metformin inhibits mitochondrial complex I of cancer cells to reduce tumorigenesis. eLife 3:e02242.", "url": "https://doi.org/10.7554/eLife.02242", "doi": "10.7554/eLife.02242", "pmid": "24843020", "type": "primary" },
+    { "id": 8, "citation": "Yap TA, Daver N, Mahendra M, et al. (2023). Complex I inhibitor of oxidative phosphorylation in advanced solid tumors and acute myeloid leukemia: phase I trials. Nature Medicine 29(1):115-126.", "url": "https://doi.org/10.1038/s41591-022-02103-8", "doi": "10.1038/s41591-022-02103-8", "pmid": "36658425", "type": "primary" },
+    { "id": 9, "citation": "Chandel NS (2021). NADPH—The Forgotten Reducing Equivalent. Cold Spring Harbor Perspectives in Biology 13(6):a040550.", "url": "https://doi.org/10.1101/cshperspect.a040550", "doi": "10.1101/cshperspect.a040550", "pmid": "34074675", "type": "review" }
+  ]
+}

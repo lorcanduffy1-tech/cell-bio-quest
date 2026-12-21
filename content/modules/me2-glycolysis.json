@@ -1,0 +1,103 @@
+{
+  "id": "me2-glycolysis",
+  "title": "Glycolysis and fermentation",
+  "summary": "How cells import glucose, split it into pyruvate in ten steps, regenerate NAD+ by making lactate, and branch off into the pentose phosphate pathway, plus a first look at why cancer cells love glucose.",
+  "objectives": [
+    "Explain how GLUT transporters bring glucose into different tissues",
+    "Walk through the ten steps of glycolysis and identify the investment and payoff phases",
+    "Identify the three irreversible, regulated enzymes and their main regulators, including PKM2",
+    "Explain why cells make lactate and what the pentose phosphate pathway and gluconeogenesis do"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Getting glucose in: GLUT transporters",
+      "blocks": [
+        { "type": "text", "md": "Glucose cannot cross the cell membrane on its own. It is carried by **GLUT** proteins (encoded by the *SLC2* genes), which belong to the major facilitator superfamily. Humans express fourteen GLUTs; GLUTs 1–5 are the best studied. A typical GLUT is about 500 amino acids long, has **12 membrane-spanning segments** and carries a single N-linked glycan.", "cite": [3] },
+        { "type": "text", "md": "Different tissues use different GLUTs. **GLUT1** is most abundant in red blood cells and is the main glucose transporter at the blood–brain barrier. **GLUT2** is the major transporter in liver cells and pancreatic beta cells and has low glucose affinity (Km about 17 mM). **GLUT3** is the main route into neurons. **GLUT4**, in fat, skeletal muscle and heart, sits inside the cell until **insulin** moves it to the plasma membrane. **GLUT5** is highly specific for fructose.", "cite": [3] },
+        { "type": "keyfact", "md": "**GLUT4 is the insulin-responsive transporter**: insulin shifts it from internal stores to the cell surface in muscle and fat. Defective GLUT4 translocation contributes to type 2 diabetes.", "cite": [3] },
+        { "type": "pharma", "md": "**Why this matters for drugs and diagnostics:** GLUT1 is upregulated in many tumours, and tumours take up glucose avidly. PET imaging exploits this with the radiolabelled glucose analogue ¹⁸F-FDG to locate tumours by their increased glucose uptake.", "cite": [3, 1] },
+        { "type": "check", "question": { "type": "mcq", "q": "After a carbohydrate meal, insulin increases glucose uptake into skeletal muscle. Which transporter is mainly responsible?", "options": ["GLUT4", "GLUT2", "GLUT5", "GLUT3"], "answer": 0, "explanation": "Insulin triggers translocation of GLUT4 from intracellular compartments to the plasma membrane in muscle, heart and fat. GLUT2 serves liver and beta cells, GLUT3 neurons, GLUT5 fructose.", "cite": [3] } }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Ten steps from glucose to pyruvate",
+      "blocks": [
+        { "type": "text", "md": "**Glycolysis** splits one six-carbon glucose into two three-carbon **pyruvate** molecules in the cytosol. It has two halves. In the **investment phase** (reactions 1–5) the cell *spends* 2 ATP to phosphorylate the sugar and split it. In the **payoff phase** (reactions 6–10) it *makes* 4 ATP and reduces 2 NAD+ to NADH. Net result: **2 ATP and 2 NADH per glucose**.", "cite": [1] },
+        { "type": "visual", "visual": { "kind": "steps", "title": "Glycolysis step by step", "steps": [
+          { "label": "1. Hexokinase", "detail": "Glucose → glucose-6-phosphate. Uses 1 ATP. Irreversible." },
+          { "label": "2. Phosphoglucose isomerase", "detail": "Glucose-6-phosphate ⇌ fructose-6-phosphate." },
+          { "label": "3. Phosphofructokinase-1 (PFK-1)", "detail": "Fructose-6-phosphate → fructose-1,6-bisphosphate. Uses 1 ATP. Irreversible, committed step." },
+          { "label": "4. Aldolase", "detail": "Fructose-1,6-bisphosphate → dihydroxyacetone phosphate (DHAP) + glyceraldehyde-3-phosphate (G3P)." },
+          { "label": "5. Triose phosphate isomerase", "detail": "DHAP ⇌ G3P, so both halves continue as G3P." },
+          { "label": "6. G3P dehydrogenase", "detail": "G3P → 1,3-bisphosphoglycerate. Makes NADH (×2 per glucose)." },
+          { "label": "7. Phosphoglycerate kinase", "detail": "1,3-bisphosphoglycerate → 3-phosphoglycerate. Makes ATP (×2)." },
+          { "label": "8. Phosphoglycerate mutase", "detail": "3-phosphoglycerate ⇌ 2-phosphoglycerate." },
+          { "label": "9. Enolase", "detail": "2-phosphoglycerate ⇌ phosphoenolpyruvate (PEP) + H2O." },
+          { "label": "10. Pyruvate kinase", "detail": "PEP → pyruvate. Makes ATP (×2). Irreversible." }
+        ] }, "cite": [2, 1] },
+        { "type": "text", "md": "Three reactions have large negative ΔG and are effectively **irreversible**: reaction 1 (hexokinase), reaction 3 (phosphofructokinase-1, PFK-1) and reaction 10 (pyruvate kinase). These are the control points. Overall, glycolysis has a ΔG of about −96 kJ/mol in red blood cells, so it is strongly downhill.", "cite": [1] },
+        { "type": "keyfact", "md": "Glycolysis: invest 2 ATP, earn 4 ATP → **net 2 ATP + 2 NADH + 2 pyruvate** per glucose. Irreversible steps: **hexokinase, PFK-1, pyruvate kinase**.", "cite": [1] },
+        { "type": "check", "question": { "type": "order", "q": "Put these glycolytic enzymes in pathway order.", "items": ["Hexokinase", "Phosphofructokinase-1", "Aldolase", "Glyceraldehyde-3-phosphate dehydrogenase", "Pyruvate kinase"], "explanation": "Hexokinase (step 1) → PFK-1 (3) → aldolase (4) → G3P dehydrogenase (6) → pyruvate kinase (10).", "cite": [2] } }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Control points and PKM2",
+      "blocks": [
+        { "type": "text", "md": "**Hexokinases** I–III bind glucose tightly (Km below 0.5 mM) and are inhibited by their product, glucose-6-phosphate. The liver form, hexokinase IV (**glucokinase**), has a much higher Km (about 6 mM) and is not inhibited by glucose-6-phosphate, so it works in proportion to blood glucose (typically about 5 mM, rising to about 8 mM after meals).", "cite": [1] },
+        { "type": "text", "md": "**PFK-1** is inhibited by high ATP; AMP overcomes this inhibition. **Fructose-2,6-bisphosphate**, made by phosphofructokinase-2, strongly activates PFK-1 (and inhibits the opposing gluconeogenic enzyme). Citrate inhibits PFK-1 when the TCA cycle is saturated. **Pyruvate kinase** is inhibited by ATP and acetyl-CoA and is activated *feed-forward* by fructose-1,6-bisphosphate, the PFK-1 product.", "cite": [1] },
+        { "type": "text", "md": "Pyruvate kinase comes in splice isoforms. Tumour cells express the embryonic **M2 isoform (PKM2)**. Swapping PKM2 for the adult M1 isoform in cancer cells reduced lactate production, increased oxygen consumption and reduced tumour formation in mouse xenografts. PKM2 also binds tyrosine-phosphorylated proteins downstream of growth factors; this releases its activator fructose-1,6-bisphosphate and lowers its activity, diverting glucose metabolites toward building blocks.", "cite": [5, 6] },
+        { "type": "keyfact", "md": "Low PKM2 activity creates a 'traffic jam' above pyruvate kinase, so glycolytic intermediates can be diverted into biosynthesis instead of being burned for ATP.", "cite": [6] },
+        { "type": "check", "question": { "type": "mcq", "q": "Fructose-1,6-bisphosphate activates pyruvate kinase. This is an example of…", "options": ["Feed-forward activation", "Feedback inhibition", "Product inhibition", "Covalent modification"], "answer": 0, "explanation": "An earlier intermediate (the PFK-1 product) activates a later enzyme, so flux entering the lower pathway is matched by pyruvate kinase activity.", "cite": [1] } }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Lactate, the pentose phosphate pathway and gluconeogenesis",
+      "blocks": [
+        { "type": "text", "md": "Glycolysis consumes NAD+ at step 6. Without oxygen, the electron transport chain cannot regenerate NAD+, so glycolysis would stall. **Lactate dehydrogenase (LDH)** solves this: it reduces pyruvate to **lactate** while oxidising NADH back to NAD+. This is **lactate fermentation**. Otto Warburg observed that tumour slices take up glucose and secrete lactate faster than normal tissue *even when oxygen is present*, the **Warburg effect**; most cancer cells nevertheless have functional mitochondria.", "cite": [1] },
+        { "type": "visual", "visual": { "kind": "bespoke", "name": "warburg", "caption": "Normal differentiated cells versus proliferating cancer cells: where glucose carbon goes." } },
+        { "type": "text", "md": "The **pentose phosphate pathway (PPP)** branches off at glucose-6-phosphate. Its **oxidative branch** (rate-limited by G6PD) produces **NADPH** and ribulose-5-phosphate; its **non-oxidative branch**, using transketolase and transaldolase, makes **ribose-5-phosphate** for nucleotides and reversibly links back to glycolytic intermediates. G6PD is inhibited by NADPH and needs NADP+, so the pathway responds to NADPH demand.", "cite": [4, 8] },
+        { "type": "text", "md": "**Gluconeogenesis** runs roughly in reverse, making glucose from lactate, glycerol, alanine and glutamine, mainly in the liver (and to a lesser degree the kidney). It bypasses the three irreversible glycolytic steps with pyruvate carboxylase plus PEPCK, fructose-1,6-bisphosphatase and glucose-6-phosphatase. In the **Cori cycle**, lactate from muscle is turned back into glucose in the liver.", "cite": [7] },
+        { "type": "pharma", "md": "**Why this matters for drugs:** the diabetes drug metformin lowers blood glucose by reducing hepatic gluconeogenesis. In cancer, one proposed explanation for the Warburg effect is that it supports building biomass (nucleotides, amino acids, lipids) rather than maximising ATP, which is why many groups study metabolic enzymes as targets.", "cite": [7, 9] },
+        { "type": "check", "question": { "type": "tf", "q": "The main reason cells convert pyruvate to lactate is to regenerate NAD+ so that glycolysis can continue.", "answer": true, "explanation": "LDH oxidises NADH to NAD+ while reducing pyruvate to lactate, keeping glycolytic flux going when NAD+ cannot be regenerated by the electron transport chain.", "cite": [1] } }
+      ]
+    }
+  ],
+  "quiz": [
+    { "type": "mcq", "q": "A cell line has a mutation that stops LDH working. Under low oxygen, what would you expect first?", "options": ["Glycolysis slows because NAD+ is not regenerated", "ATP yield from glycolysis rises to 4 per glucose", "The pentose phosphate pathway stops making NADPH", "GLUT4 moves to the plasma membrane"], "answer": 0, "explanation": "Step 6 (G3P dehydrogenase) needs NAD+. Without LDH or a working electron transport chain, NADH accumulates and glycolysis stalls.", "cite": [1] },
+    { "type": "multi", "q": "Which enzymes catalyse irreversible, regulated steps of glycolysis? (Select all that apply.)", "options": ["Hexokinase", "Phosphofructokinase-1", "Pyruvate kinase", "Aldolase", "Enolase"], "answers": [0, 1, 2], "explanation": "Reactions 1, 3 and 10 (hexokinase, PFK-1, pyruvate kinase) are the irreversible control points.", "cite": [1] },
+    { "type": "cloze", "q": "The net ATP yield of glycolysis is ___ ATP per glucose.", "accept": ["2", "two"], "explanation": "2 ATP are invested and 4 are made, giving net 2 (plus 2 NADH).", "cite": [1] },
+    { "type": "match", "q": "Match each transporter to its key feature.", "pairs": [["GLUT1", "Red blood cells and blood–brain barrier"], ["GLUT2", "Liver and beta cells; low affinity (Km ~17 mM)"], ["GLUT3", "Main transporter into neurons"], ["GLUT4", "Insulin-stimulated translocation"], ["GLUT5", "Fructose-specific"]], "explanation": "Tissue-specific GLUTs match glucose handling to each tissue's role.", "cite": [3] },
+    { "type": "mcq", "q": "Why does the liver use glucokinase (hexokinase IV) rather than only hexokinase I?", "options": ["Its high Km and lack of product inhibition let it respond in proportion to blood glucose", "It produces two ATP instead of consuming one", "It is the only hexokinase that works without ATP", "It converts glucose directly to pyruvate"], "answer": 0, "explanation": "Glucokinase has Km ~6 mM, near blood glucose levels, and is not inhibited by glucose-6-phosphate, so the liver can take up more glucose when levels rise.", "cite": [1] },
+    { "type": "tf", "q": "Fructose-2,6-bisphosphate is an intermediate of glycolysis produced by aldolase.", "answer": false, "explanation": "Fructose-2,6-bisphosphate is made by phosphofructokinase-2 and is an allosteric activator of PFK-1, not a pathway intermediate. Aldolase splits fructose-1,6-bisphosphate.", "cite": [1] },
+    { "type": "mcq", "q": "In the Christofk et al. (2008) experiment, replacing PKM2 with PKM1 in cancer cells caused which result?", "options": ["Less lactate, more oxygen consumption and reduced xenograft tumour formation", "More lactate and faster tumour growth", "Complete loss of glycolysis and cell death", "No metabolic change"], "answer": 0, "explanation": "Switching to PKM1 reversed the Warburg phenotype and reduced tumorigenicity, showing PKM2 expression supports aerobic glycolysis.", "cite": [5] },
+    { "type": "multi", "q": "Which are products or functions of the pentose phosphate pathway? (Select all that apply.)", "options": ["NADPH", "Ribose-5-phosphate for nucleotides", "Net ATP production", "Linking back to glycolysis via transketolase and transaldolase"], "answers": [0, 1, 3], "explanation": "The PPP makes NADPH (oxidative branch) and ribose-5-phosphate, and its non-oxidative branch exchanges carbons with glycolytic intermediates. It is not an ATP-generating pathway.", "cite": [4] },
+    { "type": "order", "q": "Order these events when glucose enters a muscle cell and is fermented.", "items": ["Glucose enters via GLUT4", "Hexokinase makes glucose-6-phosphate", "PFK-1 makes fructose-1,6-bisphosphate", "Pyruvate kinase makes pyruvate", "LDH converts pyruvate to lactate"], "explanation": "Transport → step 1 → step 3 → step 10 → fermentation.", "cite": [3, 1, 2] },
+    { "type": "mcq", "q": "Gluconeogenesis cannot simply reverse glycolysis. Which enzyme pair bypasses the pyruvate kinase step?", "options": ["Pyruvate carboxylase and PEPCK", "Glucose-6-phosphatase and hexokinase", "Fructose-1,6-bisphosphatase and aldolase", "LDH and enolase"], "answer": 0, "explanation": "Pyruvate → oxaloacetate (pyruvate carboxylase) → PEP (PEPCK) bypasses irreversible pyruvate kinase.", "cite": [7] }
+  ],
+  "flashcards": [
+    { "front": "Net yield of glycolysis per glucose", "back": "2 ATP, 2 NADH, 2 pyruvate", "cite": [1] },
+    { "front": "Three irreversible glycolytic enzymes", "back": "Hexokinase, PFK-1, pyruvate kinase", "cite": [1] },
+    { "front": "Strongest allosteric activator of PFK-1", "back": "Fructose-2,6-bisphosphate (made by PFK-2)", "cite": [1] },
+    { "front": "Insulin-responsive glucose transporter", "back": "GLUT4 (muscle, fat, heart)", "cite": [3] },
+    { "front": "Why make lactate?", "back": "LDH regenerates NAD+ so glycolysis can continue", "cite": [1] },
+    { "front": "PKM2", "back": "Embryonic pyruvate kinase isoform expressed by tumour cells; supports aerobic glycolysis", "cite": [5] },
+    { "front": "Rate-limiting enzyme of the oxidative PPP", "back": "G6PD (glucose-6-phosphate dehydrogenase)", "cite": [4] },
+    { "front": "Cori cycle", "back": "Muscle lactate → liver → glucose (gluconeogenesis) → back to muscle", "cite": [7] },
+    { "front": "Warburg effect", "back": "High glucose uptake and lactate secretion by tumours even with oxygen present", "cite": [1, 9] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Chandel NS (2021). Glycolysis. Cold Spring Harbor Perspectives in Biology 13(5):a040535.", "url": "https://doi.org/10.1101/cshperspect.a040535", "doi": "10.1101/cshperspect.a040535", "pmid": "33941515", "type": "review" },
+    { "id": 2, "citation": "Jakubowski H, Flatt P (2018, updated). Fundamentals of Biochemistry, Section 'Glycolysis'. LibreTexts (open textbook).", "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(LibreTexts)/02%3A_Unit_II-_Bioenergetics_and_Metabolism/14%3A_Glycolysis_Gluconeogenesis_and_the_Pentose_Phosphate_Pathway/14.01%3A_Glycolysis", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 3, "citation": "Mueckler M, Thorens B (2013). The SLC2 (GLUT) family of membrane transporters. Molecular Aspects of Medicine 34(2-3):121-138.", "url": "https://doi.org/10.1016/j.mam.2012.07.001", "doi": "10.1016/j.mam.2012.07.001", "pmid": "23506862", "type": "review" },
+    { "id": 4, "citation": "Patra KC, Hay N (2014). The pentose phosphate pathway and cancer. Trends in Biochemical Sciences 39(8):347-354.", "url": "https://doi.org/10.1016/j.tibs.2014.06.005", "doi": "10.1016/j.tibs.2014.06.005", "pmid": "25037503", "type": "review" },
+    { "id": 5, "citation": "Christofk HR, Vander Heiden MG, Harris MH, et al. (2008). The M2 splice isoform of pyruvate kinase is important for cancer metabolism and tumour growth. Nature 452(7184):230-233.", "url": "https://doi.org/10.1038/nature06734", "doi": "10.1038/nature06734", "pmid": "18337823", "type": "primary" },
+    { "id": 6, "citation": "Christofk HR, Vander Heiden MG, Wu N, Asara JM, Cantley LC (2008). Pyruvate kinase M2 is a phosphotyrosine-binding protein. Nature 452(7184):181-186.", "url": "https://doi.org/10.1038/nature06667", "doi": "10.1038/nature06667", "pmid": "18337815", "type": "primary" },
+    { "id": 7, "citation": "Chandel NS (2021). Carbohydrate Metabolism. Cold Spring Harbor Perspectives in Biology 13(1):a040568.", "url": "https://doi.org/10.1101/cshperspect.a040568", "doi": "10.1101/cshperspect.a040568", "pmid": "33397651", "type": "review" },
+    { "id": 8, "citation": "Chandel NS (2021). NADPH—The Forgotten Reducing Equivalent. Cold Spring Harbor Perspectives in Biology 13(6):a040550.", "url": "https://doi.org/10.1101/cshperspect.a040550", "doi": "10.1101/cshperspect.a040550", "pmid": "34074675", "type": "review" },
+    { "id": 9, "citation": "Vander Heiden MG, Cantley LC, Thompson CB (2009). Understanding the Warburg effect: the metabolic requirements of cell proliferation. Science 324(5930):1029-1033.", "url": "https://doi.org/10.1126/science.1160809", "doi": "10.1126/science.1160809", "pmid": "19460998", "type": "review" }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "me4-biosynthesis",
+  "title": "Lipid, amino acid and nucleotide metabolism",
+  "summary": "How cells build fats, cholesterol, amino acids and DNA building blocks, how glutamine and folate feed growth, and how mTOR senses nutrients. This is the biochemistry behind statins, methotrexate and 5-fluorouracil.",
+  "objectives": [
+    "Outline fatty acid synthesis and β-oxidation and how they are kept apart",
+    "Explain the mevalonate pathway and why statins lower cholesterol",
+    "Describe glutamine and one-carbon (folate) metabolism and their roles in growth",
+    "Outline de novo purine and pyrimidine synthesis and link them to antimetabolite drugs",
+    "Explain how mTORC1 integrates nutrient and growth-factor signals"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Building and burning fats",
+      "blocks": [
+        { "type": "text", "md": "**Fatty acid synthesis** happens in the cytosol. Citrate leaves the mitochondrion and **ATP citrate lyase (ACL)** splits it into acetyl-CoA and oxaloacetate. **Acetyl-CoA carboxylase (ACC)** then makes **malonyl-CoA** in an irreversible, ATP-using step (citrate activates ACC; palmitoyl-CoA inhibits it). **Fatty acid synthase (FASN)** builds **palmitate**, a 16-carbon saturated fatty acid, consuming 14 NADPH per palmitate.", "cite": [1] },
+        { "type": "text", "md": "**β-oxidation** runs in the mitochondrial matrix. Fatty acids enter via the **carnitine shuttle** (CPT1 on the outer membrane, a translocase, then CPT2). Each cycle releases 1 acetyl-CoA, 1 NADH and 1 FADH2. Palmitoyl-CoA needs 7 cycles, giving 8 acetyl-CoA, and complete oxidation of palmitate yields a net of about 106 ATP.", "cite": [1] },
+        { "type": "text", "md": "The two directions are kept apart by a neat switch: **malonyl-CoA**, the first committed intermediate of synthesis, allosterically **inhibits CPT1**, so newly made fatty acids are not immediately imported and burned.", "cite": [1] },
+        { "type": "visual", "visual": { "kind": "steps", "title": "From glucose carbon to palmitate", "steps": [
+          { "label": "Citrate exported", "detail": "Citrate leaves the mitochondrion via the tricarboxylate transporter." },
+          { "label": "ATP citrate lyase", "detail": "Citrate → cytosolic acetyl-CoA + oxaloacetate." },
+          { "label": "Acetyl-CoA carboxylase", "detail": "Acetyl-CoA → malonyl-CoA. Irreversible, uses ATP; activated by citrate." },
+          { "label": "Fatty acid synthase", "detail": "Repeated two-carbon additions using NADPH → palmitate (C16)." },
+          { "label": "Malonyl-CoA blocks CPT1", "detail": "Prevents the new fatty acids entering mitochondria for β-oxidation." }
+        ] }, "cite": [1] },
+        { "type": "keyfact", "md": "Synthesis: cytosol, ACC → malonyl-CoA → FASN → palmitate (needs NADPH). Breakdown: mitochondria, CPT1 entry, β-oxidation. **Malonyl-CoA inhibits CPT1.**", "cite": [1] },
+        { "type": "check", "question": { "type": "mcq", "q": "After a meal, ACC is highly active. Why doesn't the cell waste energy by immediately oxidising the fatty acids it makes?", "options": ["Malonyl-CoA inhibits CPT1, blocking fatty acid entry into mitochondria", "Fatty acid synthase also catalyses β-oxidation in reverse", "β-oxidation needs NADPH which is used up", "Palmitate cannot be converted to an acyl-CoA"], "answer": 0, "explanation": "Malonyl-CoA, made by ACC, allosterically inhibits CPT1, the gatekeeper of fatty acid import into mitochondria.", "cite": [1] } }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Cholesterol and the mevalonate pathway",
+      "blocks": [
+        { "type": "text", "md": "Cholesterol is built from acetyl-CoA via the **mevalonate pathway**. The rate-limiting enzyme is **HMG-CoA reductase**, an ER-membrane protein that makes mevalonate (6 carbons). Mevalonate becomes isopentenyl pyrophosphate (5C), then farnesyl pyrophosphate (15C), squalene (30C) and finally cholesterol (27C).", "cite": [1] },
+        { "type": "text", "md": "The pathway also makes **isoprenoid** groups: farnesyl (C15) and geranylgeranyl (C20) chains are attached to proteins such as **Ras** (prenylation), anchoring them to membranes. Cells sense sterol levels through the **SREBP** transcription factors: when sterols are low, the escort protein SCAP carries SREBPs to the Golgi to be activated; when sterols are high, INSIG holds SCAP and SREBPs in the ER. SREBP2 mainly drives cholesterol genes; SREBP1c mainly fatty acid genes.", "cite": [1] },
+        { "type": "pharma", "md": "**Statins** inhibit HMG-CoA reductase and lower LDL cholesterol by 20–40%, largely by inducing LDL receptors. The approval timeline starts with lovastatin (1987), followed by simvastatin, pravastatin, fluvastatin, atorvastatin (1997) and rosuvastatin (2003). Because Ras must be farnesylated, farnesyl transferase inhibitors have also been developed to try to block oncogenic Ras.", "cite": [1] },
+        { "type": "keyfact", "md": "**HMG-CoA reductase** is the rate-limiting enzyme of cholesterol synthesis and the target of statins.", "cite": [1] },
+        { "type": "check", "question": { "type": "tf", "q": "When sterol levels are high, SCAP escorts SREBP to the Golgi to switch on cholesterol synthesis genes.", "answer": false, "explanation": "It is the reverse: low sterols allow SCAP to escort SREBP to the Golgi for activation. High sterols cause INSIG to retain SCAP–SREBP in the ER.", "cite": [1] } }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Glutamine, one-carbon metabolism and mTOR",
+      "blocks": [
+        { "type": "text", "md": "**Glutamine** is the most abundant amino acid in blood (about 500 μM). It donates **nitrogen** for purine and pyrimidine synthesis and **carbon** to the TCA cycle: glutaminase (GLS) converts glutamine to glutamate, which becomes α-ketoglutarate (**glutaminolysis**). Glutamine is not normally essential but becomes *conditionally essential* under catabolic stress such as surgery or sepsis.", "cite": [4, 3] },
+        { "type": "text", "md": "**One-carbon (1C) metabolism**, carried by the folate cofactor (tetrahydrofolate, THF), supports purine and thymidine synthesis, amino acid homeostasis (serine, glycine, methionine), epigenetic maintenance and redox defence. For example, SHMT (serine hydroxymethyltransferase) converts serine to glycine while loading a carbon onto THF as 5,10-methylene-THF. The methionine cycle makes **SAM** (S-adenosylmethionine), the universal methyl donor. 1C reactions are compartmentalised between cytosol and mitochondria.", "cite": [5, 3] },
+        { "type": "text", "md": "**mTOR** (mechanistic target of rapamycin) coordinates growth with nutrients. **mTORC1** (with Raptor) is recruited to the lysosome by Rag GTPases when amino acids are present, and activated by Rheb when growth factors signal through AKT and the TSC complex; low energy (via AMPK) inhibits it. Active mTORC1 drives protein synthesis (via S6K1 and 4E-BP), lipid synthesis (via SREBP) and nucleotide synthesis, and suppresses autophagy.", "cite": [6] },
+        { "type": "visual", "visual": { "kind": "flow", "title": "mTORC1 as a nutrient sensor", "nodes": [
+          { "id": "aa", "label": "Amino acids (e.g. leucine, arginine)", "detail": "Sensed via Sestrin2 and CASTOR1; activate Rag GTPases.", "group": "metabolite" },
+          { "id": "gf", "label": "Growth factors (insulin/IGF-1)", "detail": "Signal through PI3K–AKT.", "group": "ligand" },
+          { "id": "akt", "label": "AKT", "detail": "Phosphorylates TSC2, relieving inhibition of Rheb.", "group": "kinase" },
+          { "id": "ampk", "label": "AMPK (low energy)", "detail": "Inhibits mTORC1 via TSC2 and Raptor.", "group": "inhibitor" },
+          { "id": "rag", "label": "Rag GTPases (lysosome)", "detail": "Recruit mTORC1 to the lysosome.", "group": "receptor" },
+          { "id": "rheb", "label": "Rheb", "detail": "Small GTPase that activates mTORC1 at the lysosome.", "group": "receptor" },
+          { "id": "mtorc1", "label": "mTORC1", "detail": "mTOR + Raptor + mLST8. Inhibited by rapamycin–FKBP12.", "group": "kinase" },
+          { "id": "rapa", "label": "Rapalogs (everolimus, temsirolimus)", "detail": "Allosteric mTORC1 inhibitors approved for some cancers.", "group": "drug" },
+          { "id": "out", "label": "Protein, lipid and nucleotide synthesis", "detail": "Via S6K1, 4E-BP and SREBP.", "group": "outcome" },
+          { "id": "auto", "label": "Autophagy", "detail": "Suppressed by mTORC1 phosphorylation of ULK1.", "group": "process" }
+        ], "edges": [
+          { "from": "aa", "to": "rag", "type": "activates" },
+          { "from": "gf", "to": "akt", "type": "activates" },
+          { "from": "akt", "to": "rheb", "label": "via TSC2", "type": "activates" },
+          { "from": "rag", "to": "mtorc1", "label": "recruits", "type": "activates" },
+          { "from": "rheb", "to": "mtorc1", "type": "activates" },
+          { "from": "ampk", "to": "mtorc1", "type": "inhibits" },
+          { "from": "rapa", "to": "mtorc1", "type": "inhibits" },
+          { "from": "mtorc1", "to": "out", "type": "activates" },
+          { "from": "mtorc1", "to": "auto", "type": "inhibits" }
+        ] }, "cite": [6] },
+        { "type": "pharma", "md": "**Drugs:** the rapalogs temsirolimus (approved for advanced renal cell carcinoma in 2007) and everolimus (2009) inhibit mTORC1. They work less well than hoped, partly because blocking mTORC1 removes negative feedback on AKT and induces protective autophagy. The glutaminase inhibitor CB-839 had entered early clinical trials by 2016.", "cite": [6, 4] },
+        { "type": "check", "question": { "type": "multi", "q": "Which inputs are needed for full mTORC1 activation? (Select all that apply.)", "options": ["Amino acids acting through Rag GTPases", "Growth factor signalling through AKT–TSC–Rheb", "High AMPK activity", "Rapamycin bound to FKBP12"], "answers": [0, 1], "explanation": "Both Rags (amino acids) and Rheb (growth factors) must be active. AMPK and rapamycin–FKBP12 inhibit mTORC1.", "cite": [6] } }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Making nucleotides and the antimetabolite drugs",
+      "blocks": [
+        { "type": "text", "md": "**Purines** (A, G) are built *on* the sugar-phosphate donor **PRPP** (phosphoribosyl pyrophosphate). The committed, rate-limiting step is catalysed by PRPP amidotransferase, and from PRPP nine further reactions lead to **IMP**, which becomes AMP or GMP. Nitrogen comes from glutamine, aspartate and glycine; carbon units come from N10-formyl-THF (folate) and CO2.", "cite": [2] },
+        { "type": "text", "md": "**Pyrimidines** (C, T, U) are built as a ring *first*: carbamoyl phosphate (from glutamine, ATP and bicarbonate) plus aspartate gives orotate, which is attached to PRPP and converted to UMP, then UTP and CTP. **Ribonucleotide reductase** converts ribonucleotides into deoxyribonucleotides for DNA. **Thymidylate synthase** makes dTMP from dUMP using 5,10-methylene-THF, and **DHFR** (dihydrofolate reductase) regenerates THF using NADPH. **Salvage pathways** recycle free bases.", "cite": [2] },
+        { "type": "visual", "visual": { "kind": "compare", "title": "Antimetabolites and their targets", "columns": ["Drug", "Target", "Effect"], "rows": [
+          ["Methotrexate", "DHFR (dihydrofolate reductase)", "Folate analogue; blocks THF regeneration, starving purine and thymidylate synthesis"],
+          ["5-Fluorouracil (5-FU)", "Thymidylate synthase", "Its monophosphate form binds the enzyme irreversibly, blocking dTMP production"],
+          ["Statins", "HMG-CoA reductase", "Lower cholesterol synthesis"],
+          ["Allopurinol", "Xanthine oxidase", "Lowers uric acid (gout), purine breakdown"]
+        ] }, "cite": [2, 1] },
+        { "type": "pharma", "md": "**History:** in 1948 Sidney Farber reported that folic-acid antagonists including aminopterin produced temporary remissions in children with acute leukaemia, a landmark that launched modern chemotherapy. Today methotrexate (a DHFR inhibitor) and 5-FU (a thymidylate synthase inhibitor) remain widely used antimetabolites.", "cite": [7, 2] },
+        { "type": "keyfact", "md": "Rapidly dividing cells need nucleotides; **methotrexate → DHFR**, **5-FU → thymidylate synthase**. Both exploit folate-dependent nucleotide synthesis.", "cite": [2] },
+        { "type": "check", "question": { "type": "mcq", "q": "Methotrexate inhibits DHFR. Which process is most directly starved as a result?", "options": ["Regeneration of tetrahydrofolate needed for purine and thymidylate synthesis", "Glycolytic ATP production", "β-Oxidation of fatty acids", "Cholesterol synthesis"], "answer": 0, "explanation": "DHFR regenerates THF from DHF. Without THF, folate-dependent 1C transfers for purines and dTMP stall.", "cite": [2, 5] } }
+      ]
+    }
+  ],
+  "quiz": [
+    { "type": "match", "q": "Match each drug to its target enzyme.", "pairs": [["Methotrexate", "Dihydrofolate reductase"], ["5-Fluorouracil", "Thymidylate synthase"], ["Statins", "HMG-CoA reductase"], ["Everolimus", "mTORC1"]], "explanation": "Each drug blocks a key node in biosynthesis or growth signalling.", "cite": [1, 2, 6] },
+    { "type": "mcq", "q": "Which molecule provides the reducing power for fatty acid synthesis?", "options": ["NADPH", "NADH", "FADH2", "ATP"], "answer": 0, "explanation": "FASN consumes 14 NADPH per palmitate. NADH and FADH2 feed the ETC; ATP supplies energy, not electrons.", "cite": [1] },
+    { "type": "tf", "q": "Purines are synthesised by first building the ring and then attaching it to PRPP, like pyrimidines.", "answer": false, "explanation": "Purines are assembled on PRPP from the start (leading to IMP); pyrimidines are built as a free ring (orotate) and then attached to PRPP.", "cite": [2] },
+    { "type": "cloze", "q": "The rate-limiting enzyme of cholesterol synthesis is HMG-CoA ___.", "accept": ["reductase"], "explanation": "HMG-CoA reductase, the statin target, makes mevalonate.", "cite": [1] },
+    { "type": "multi", "q": "Which are roles of glutamine in proliferating cells? (Select all that apply.)", "options": ["Nitrogen donor for purine and pyrimidine synthesis", "Carbon source for the TCA cycle via α-ketoglutarate", "Supporting glutathione synthesis", "Direct substrate of fatty acid synthase"], "answers": [0, 1, 2], "explanation": "Glutamine supplies nitrogen for nucleotides, refills the TCA cycle via glutaminolysis and is rate-limiting for glutathione synthesis.", "cite": [4] },
+    { "type": "mcq", "q": "A cancer patient on a rapalog shows rising AKT activity in tumour biopsies. What is the likely explanation?", "options": ["mTORC1 inhibition relieves negative feedback on AKT", "Rapalogs directly activate AKT", "AMPK is inhibited by rapalogs", "Rapalogs block Rag GTPases"], "answer": 0, "explanation": "mTORC1 normally restrains upstream signalling; blocking it removes this feedback so AKT can rise, one reason rapalogs are mostly cytostatic.", "cite": [6] },
+    { "type": "order", "q": "Order the steps of fatty acid synthesis.", "items": ["Citrate exported from mitochondria", "ATP citrate lyase makes cytosolic acetyl-CoA", "Acetyl-CoA carboxylase makes malonyl-CoA", "Fatty acid synthase makes palmitate"], "explanation": "Citrate export → ACL → ACC → FASN.", "cite": [1] },
+    { "type": "mcq", "q": "SAM (S-adenosylmethionine) is best described as…", "options": ["The main methyl donor, produced in the methionine cycle", "A folate derivative that donates formyl groups to purines", "A product of β-oxidation", "An inhibitor of mTORC1"], "answer": 0, "explanation": "MAT makes SAM from methionine and ATP; methyltransferases use it as the methyl donor.", "cite": [3] },
+    { "type": "tf", "q": "Each round of β-oxidation releases one acetyl-CoA, one NADH and one FADH2.", "answer": true, "explanation": "Palmitoyl-CoA undergoes 7 rounds to give 8 acetyl-CoA, 7 NADH and 7 FADH2.", "cite": [1] },
+    { "type": "mcq", "q": "Why was Farber's 1948 aminopterin study so important?", "options": ["It showed folate antagonists could produce temporary remissions in childhood leukaemia, launching modern chemotherapy", "It was the first approval of a kinase inhibitor", "It proved leukaemia is caused by folate deficiency", "It produced permanent cures in all children treated"], "answer": 0, "explanation": "The remissions were temporary, but the study showed a rationally chosen antimetabolite could fight cancer.", "cite": [7] }
+  ],
+  "flashcards": [
+    { "front": "Committed enzyme of fatty acid synthesis", "back": "Acetyl-CoA carboxylase (makes malonyl-CoA)", "cite": [1] },
+    { "front": "What does malonyl-CoA inhibit?", "back": "CPT1, blocking fatty acid import for β-oxidation", "cite": [1] },
+    { "front": "Statin target", "back": "HMG-CoA reductase", "cite": [1] },
+    { "front": "Most abundant amino acid in blood", "back": "Glutamine (~500 μM)", "cite": [4] },
+    { "front": "Universal methyl donor", "back": "SAM (S-adenosylmethionine)", "cite": [3] },
+    { "front": "Methotrexate target", "back": "DHFR (dihydrofolate reductase)", "cite": [2] },
+    { "front": "5-FU target", "back": "Thymidylate synthase", "cite": [2] },
+    { "front": "Two inputs that must both be present to activate mTORC1", "back": "Amino acids (Rag GTPases) and growth factors (Rheb)", "cite": [6] },
+    { "front": "Enzyme making dNTPs from NTPs", "back": "Ribonucleotide reductase", "cite": [2] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Chandel NS (2021). Lipid Metabolism. Cold Spring Harbor Perspectives in Biology 13(9):a040576.", "url": "https://doi.org/10.1101/cshperspect.a040576", "doi": "10.1101/cshperspect.a040576", "pmid": "34470787", "type": "review" },
+    { "id": 2, "citation": "Chandel NS (2021). Nucleotide Metabolism. Cold Spring Harbor Perspectives in Biology 13(7):a040592.", "url": "https://doi.org/10.1101/cshperspect.a040592", "doi": "10.1101/cshperspect.a040592", "pmid": "34210662", "type": "review" },
+    { "id": 3, "citation": "Chandel NS (2021). Amino Acid Metabolism. Cold Spring Harbor Perspectives in Biology 13(4):a040584.", "url": "https://doi.org/10.1101/cshperspect.a040584", "doi": "10.1101/cshperspect.a040584", "pmid": "33795250", "type": "review" },
+    { "id": 4, "citation": "Altman BJ, Stine ZE, Dang CV (2016). From Krebs to clinic: glutamine metabolism to cancer therapy. Nature Reviews Cancer 16(10):619-634.", "url": "https://doi.org/10.1038/nrc.2016.71", "doi": "10.1038/nrc.2016.71", "pmid": "27492215", "type": "review" },
+    { "id": 5, "citation": "Ducker GS, Rabinowitz JD (2017). One-Carbon Metabolism in Health and Disease. Cell Metabolism 25(1):27-42.", "url": "https://doi.org/10.1016/j.cmet.2016.08.009", "doi": "10.1016/j.cmet.2016.08.009", "pmid": "27641100", "type": "review" },
+    { "id": 6, "citation": "Saxton RA, Sabatini DM (2017). mTOR Signaling in Growth, Metabolism, and Disease. Cell 168(6):960-976.", "url": "https://doi.org/10.1016/j.cell.2017.02.004", "doi": "10.1016/j.cell.2017.02.004", "pmid": "28283069", "type": "review" },
+    { "id": 7, "citation": "Miller DR (2006). A tribute to Sidney Farber—the father of modern chemotherapy. British Journal of Haematology 134(1):20-26.", "url": "https://doi.org/10.1111/j.1365-2141.2006.06119.x", "doi": "10.1111/j.1365-2141.2006.06119.x", "pmid": "16803563", "type": "review" }
+  ]
+}

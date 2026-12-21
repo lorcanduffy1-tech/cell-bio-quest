@@ -1,0 +1,307 @@
+{
+  "id": "zz-fixture-dependant",
+  "title": "[Fixture] Lorem dependant module",
+  "track": "foundations",
+  "tier": 1,
+  "prereqs": [
+    "zz-fixture-sample"
+  ],
+  "summary": "Lorem placeholder module that unlocks after the first fixture is passed.",
+  "objectives": [
+    "Lorem placeholder objective one",
+    "Lorem placeholder objective two"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Lorem: short lesson",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Lorem placeholder text with **bold**, *italic* and `code`.\nSecond line after a break.\n\n- Lorem list item one\n- Lorem list item two\n\n1. Numbered placeholder\n2. Another numbered",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Escaping test: <script>alert(1)</script> & \"quotes\" should render as plain text.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Lorem placeholder **key fact** worth memorising.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Lorem placeholder drug connection.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Lorem placeholder TF: this statement is true.",
+            "answer": true,
+            "explanation": "Lorem placeholder explanation (true).",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Lorem: second",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Lorem placeholder text with **bold**, *italic* and `code`.\nSecond line after a break.\n\n- Lorem list item one\n- Lorem list item two\n\n1. Numbered placeholder\n2. Another numbered",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Escaping test: <script>alert(1)</script> & \"quotes\" should render as plain text.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Lorem placeholder **key fact** worth memorising.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Lorem placeholder drug connection.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Lorem placeholder MCQ: which option is **alpha**?",
+            "options": [
+              "Alpha placeholder",
+              "Beta placeholder",
+              "Gamma placeholder",
+              "Delta placeholder"
+            ],
+            "answer": 0,
+            "explanation": "Lorem placeholder explanation for the *mcq* question.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "Lorem placeholder MCQ: which option is **alpha**?",
+      "options": [
+        "Alpha placeholder",
+        "Beta placeholder",
+        "Gamma placeholder",
+        "Delta placeholder"
+      ],
+      "answer": 0,
+      "explanation": "Lorem placeholder explanation for the *mcq* question.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Lorem placeholder MULTI: select the even placeholders.",
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answers": [
+        0,
+        2
+      ],
+      "explanation": "Lorem placeholder: two and four are even.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Lorem placeholder TF: this statement is true.",
+      "answer": true,
+      "explanation": "Lorem placeholder explanation (true).",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Lorem placeholder CLOZE: the answer is ___ here.",
+      "accept": [
+        "ipsum dolor",
+        "ipsum-dolor"
+      ],
+      "explanation": "Accepted: \"ipsum dolor\" (case/whitespace tolerant).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Lorem placeholder ORDER: put the steps in order.",
+      "items": [
+        "Step one",
+        "Step two",
+        "Step three",
+        "Step four"
+      ],
+      "explanation": "Lorem placeholder: one, two, three, four.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Lorem placeholder MATCH: pair each letter with its number.",
+      "pairs": [
+        [
+          "A",
+          "One"
+        ],
+        [
+          "B",
+          "Two"
+        ],
+        [
+          "C",
+          "Three"
+        ],
+        [
+          "D",
+          "Four"
+        ]
+      ],
+      "explanation": "Lorem placeholder: A-One, B-Two, C-Three, D-Four.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Lorem placeholder TF: this one is false.",
+      "answer": false,
+      "explanation": "Lorem placeholder explanation (true).",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Lorem placeholder MCQ: pick gamma.",
+      "options": [
+        "Alpha placeholder",
+        "Beta placeholder",
+        "Gamma placeholder",
+        "Delta placeholder"
+      ],
+      "answer": 2,
+      "explanation": "Lorem placeholder explanation for the *mcq* question.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Lorem placeholder front 1 (dependant)",
+      "back": "Ipsum placeholder back 1",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Lorem placeholder front 2 (dependant)",
+      "back": "Ipsum placeholder back 2",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Lorem placeholder front 3 (dependant)",
+      "back": "Ipsum placeholder back 3",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Lorem placeholder front 4 (dependant)",
+      "back": "Ipsum placeholder back 4",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Lorem placeholder front 5 (dependant)",
+      "back": "Ipsum placeholder back 5",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Lorem placeholder front 6 (dependant)",
+      "back": "Ipsum placeholder back 6",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Placeholder A. (2000). Lorem Ipsum Textbook. Placeholder Press.",
+      "url": "https://example.org/lorem-1",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Placeholder B, et al. (2010). Dolor sit amet. J Placeholder 1:1-2.",
+      "url": "https://example.org/lorem-2",
+      "doi": "10.0000/placeholder",
+      "pmid": null,
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Placeholder C. (2020). Consectetur. Placeholder Agency.",
+      "url": "https://example.org/lorem-3",
+      "doi": null,
+      "pmid": "00000000",
+      "type": "web"
+    }
+  ]
+}

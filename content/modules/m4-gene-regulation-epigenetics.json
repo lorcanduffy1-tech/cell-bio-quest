@@ -1,0 +1,120 @@
+{
+  "id": "m4-gene-regulation-epigenetics",
+  "title": "Gene regulation and epigenetics",
+  "summary": "Every cell has the same genome but uses it differently. Learn how transcription factors, chromatin, histone marks, DNA methylation and microRNAs decide which genes are on, how those states are remembered through division, and how 'epigenetic drugs' rewrite them in cancer.",
+  "objectives": [
+    "Explain how transcription factors and enhancers combine to control gene expression",
+    "Describe how chromatin remodelling and histone acetylation/methylation open or close chromatin, using the writer–reader–eraser framework",
+    "Explain DNA methylation at CpG islands and how it is copied through cell division",
+    "Describe genomic imprinting and X-chromosome inactivation as examples of epigenetic memory",
+    "Name approved epigenetic cancer drugs (azacitidine, vorinostat, tazemetostat) and what they target"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Same genome, different cells: transcription factors and chromatin",
+      "blocks": [
+        { "type": "text", "md": "A neuron and a liver cell carry the same DNA; they differ in **which genes are expressed**. The first layer of control is **transcription factors**: *general* factors bind the core promoter to help RNA polymerase bind, while *specific* factors bind other regions, such as **enhancers**, and boost or repress transcription. Enhancers can be thousands of nucleotides away; the DNA bends so that activators can contact the promoter machinery.", "cite": [2] },
+        { "type": "text", "md": "Genes are often controlled by several enhancers, and transcription factors work cooperatively. Integrating many inputs gives gene expression both **specificity** (only the right cells switch a gene on) and **robustness** (development proceeds reliably despite noise).", "cite": [3] },
+        { "type": "text", "md": "The second layer is **chromatin**. DNA is wrapped around histone proteins, and chromatin can be **open** (accessible, transcription allowed) or **closed** (tightly packed, transcription blocked). **Nucleosome remodelling** is one of the core epigenetic mechanisms, alongside DNA methylation and histone modification. The mammalian **SWI/SNF (BAF)** remodelling complex is the most frequently mutated chromatin regulator in human cancer: its subunits are mutated in **19.6%** of human tumours across 44 sequencing studies, a broad pattern the authors compare to TP53.", "cite": [1, 11, 12] },
+        { "type": "keyfact", "md": "Two layers of control: **transcription factors** (which genes are targeted) and **chromatin state** (whether the DNA is accessible). SWI/SNF remodeller subunits are mutated in ~20% of human tumours.", "cite": [1, 2, 11] },
+        { "type": "check", "question": { "type": "mcq", "q": "Which statement best describes a 'specific' transcription factor?", "options": ["It binds the core promoter of every gene to position RNA polymerase", "It binds regions such as enhancers and increases or represses transcription of particular genes", "It removes introns from pre-mRNA", "It adds methyl groups to cytosine"], "answer": 1, "explanation": "General (basal) factors work at the core promoter of all genes; specific factors bind regions outside the core promoter, including enhancers, to tune particular genes.", "cite": [2] } }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Histone marks: writers, readers and erasers",
+      "blocks": [
+        { "type": "text", "md": "Histone tails can be chemically decorated with **acetyl**, **methyl** and **phosphate** groups. These marks open some regions of chromatin and close others. DNA is negatively charged and unmodified histones are positively charged, so they cling together. Adding acetyl groups makes histones **less positive**, loosening their grip on DNA and favouring transcription. Conversely, DNA methylation combined with **deacetylated** histones produces tightly coiled, inactive chromatin.", "cite": [1] },
+        { "type": "text", "md": "In 2000, Strahl and Allis proposed the **histone code** hypothesis: distinct histone modifications, alone or in combination, form a code that is **read by other proteins** to bring about specific downstream events. Today the enzymes and proteins involved are grouped as **writers** (add marks to DNA or histones), **readers** (proteins with specialised domains that recognise marks) and **erasers** (enzymes that remove them).", "cite": [4, 5] },
+        { "type": "visual", "visual": { "kind": "compare", "title": "The writer–reader–eraser toolkit", "columns": ["Role", "What it does", "Examples (acetylation / methylation)"], "rows": [
+          ["Writer", "Adds a chemical mark", "Histone acetyltransferases (HATs); DNA and histone methyltransferases"],
+          ["Reader", "Recognises a mark via a specialised domain and recruits machinery", "Mark-binding domain proteins"],
+          ["Eraser", "Removes the mark", "Histone deacetylases (HDACs); histone demethylases"]
+        ] }, "cite": [5, 12] },
+        { "type": "text", "md": "Discovering these chromatin-modifying enzymes turned epigenetics from a set of curiosities into a mechanistic field. Misregulation of DNA methylation, histone modification, nucleosome remodelling and RNA-mediated targeting can all contribute to cancer, and drugs against chromatin regulators have shown clinical and preclinical promise.", "cite": [6, 12] },
+        { "type": "keyfact", "md": "Acetylation **opens** chromatin (neutralises histone positive charge). **Writers** add marks, **readers** interpret them, **erasers** remove them, and each class is a potential drug target.", "cite": [1, 5] },
+        { "type": "check", "question": { "type": "tf", "q": "A histone deacetylase (HDAC) is an example of an epigenetic 'eraser'.", "answer": true, "explanation": "HDACs remove acetyl marks, so they are erasers; histone acetyltransferases are the corresponding writers.", "cite": [5, 12] } }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "DNA methylation and epigenetic memory",
+      "blocks": [
+        { "type": "text", "md": "In mammals, DNA methylation is concentrated at **CpG** sites (a cytosine followed by a guanine). CG-rich stretches in gene promoters are called **CpG islands**. When the cytosines in a promoter's CpG island are methylated, the gene is usually **silenced**.", "cite": [1] },
+        { "type": "text", "md": "Epigenetic states are not permanent, but they often **persist through many cell divisions**. For DNA methylation, the pattern must be copied every time DNA replicates. After replication, each new double helix is **hemi-methylated** (only the old strand carries methyl groups). The protein **UHRF1** marks histone H3 with ubiquitin, which recruits the maintenance methyltransferase **DNMT1** to replication sites, where it converts hemi-methylated DNA back to fully methylated DNA.", "cite": [1, 7] },
+        { "type": "visual", "visual": { "kind": "steps", "title": "Copying a methylation pattern through S phase", "steps": [
+          { "label": "Fully methylated CpG", "detail": "Both strands carry methyl-C at a silenced promoter" },
+          { "label": "Replication", "detail": "The fork copies the DNA; the new strand is unmethylated" },
+          { "label": "Hemi-methylated DNA", "detail": "Old strand methylated, new strand not" },
+          { "label": "UHRF1 acts", "detail": "Ubiquitylates histone H3 (lysine 23) to recruit DNMT1" },
+          { "label": "DNMT1 restores", "detail": "Methylates the new strand: pattern (and silencing) inherited" }
+        ] }, "cite": [7] },
+        { "type": "text", "md": "**Genomic imprinting** is a striking example of epigenetic memory: for a subset of mammalian genes, only the copy inherited from one parent is expressed. Imprinted genes are marked in the gametes at imprinting control elements, at minimum by DNA methylation, and these imprints survive the extensive reprogramming after fertilisation. Their expression is then set by long non-coding RNAs, histone modifications, insulators and higher-order chromatin structure.", "cite": [1, 8] },
+        { "type": "text", "md": "**X-chromosome inactivation** compensates for dosage in female mammals by silencing one of the two X chromosomes. In 1991 a gene called **XIST** (Xi-specific transcripts) was found to be expressed only from the **inactive** X, making it a candidate regulator of the process.", "cite": [9] },
+        { "type": "keyfact", "md": "Methylated CpG islands silence promoters. **DNMT1** (recruited by UHRF1) copies methylation onto the new strand after replication, so silencing is inherited through division.", "cite": [1, 7] },
+        { "type": "check", "question": { "type": "order", "q": "Order the steps that keep a gene silenced through one round of DNA replication.", "items": ["Promoter CpG island is methylated on both strands", "Replication produces hemi-methylated DNA", "UHRF1 ubiquitylates histone H3", "DNMT1 is recruited and methylates the new strand"], "explanation": "Replication halves the methylation; UHRF1-dependent H3 ubiquitylation recruits DNMT1, which restores full methylation.", "cite": [7] } }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "microRNAs and epigenetic drugs",
+      "blocks": [
+        { "type": "text", "md": "Regulation continues after transcription. **MicroRNAs** are RNAs of about 22 nucleotides that direct post-transcriptional **repression** of target mRNAs. In humans and other mammals they help shape the expression of most mRNAs, and knockout studies show important biological functions for most broadly conserved mammalian miRNAs.", "cite": [10] },
+        { "type": "text", "md": "Because epigenetic marks are **reversible**, they are attractive drug targets. Cytosine analogues **azacitidine** and **decitabine** act as **DNA methyltransferase inhibitors** and can reactivate epigenetically silenced tumour-suppressor genes in vitro. In patients, their exact mode of action has been harder to pin down: clinical responses appear to involve both epigenetic changes and induction of apoptosis.", "cite": [13] },
+        { "type": "pharma", "md": "Why this matters for drugs: three landmark FDA approvals of epigenetic drugs. **Azacitidine (Vidaza)**, 19 May 2004, for all subtypes of myelodysplastic syndrome, the first FDA-approved MDS drug. **Vorinostat (Zolinza)**, a histone deacetylase (HDAC) inhibitor, 6 October 2006, for cutaneous T-cell lymphoma (30% objective response rate in the pivotal trial). **Tazemetostat (Tazverik)**, an oral selective **EZH2** inhibitor, accelerated approval on 23 January 2020 for advanced epithelioid sarcoma (response rate 15%).", "cite": [14, 15, 16, 17] },
+        { "type": "text", "md": "Tazemetostat illustrates a cancer **dependency** created by a chromatin defect: over 90% of epithelioid sarcomas have lost **INI1** (encoded by *SMARCB1*), leaving the tumours dependent on the transcriptional repressor **EZH2**. Inhibiting EZH2 exploits that dependence.", "cite": [16] },
+        { "type": "visual", "visual": { "kind": "timeline", "title": "Epigenetic drugs reach the clinic (FDA)", "events": [
+          { "year": "2004", "label": "Azacitidine (Vidaza)", "detail": "DNA methyltransferase inhibitor; all MDS subtypes" },
+          { "year": "2006", "label": "Vorinostat (Zolinza)", "detail": "HDAC inhibitor; cutaneous T-cell lymphoma" },
+          { "year": "2020", "label": "Tazemetostat (Tazverik)", "detail": "EZH2 inhibitor; epithelioid sarcoma (accelerated approval)" }
+        ] }, "cite": [13, 14, 15, 16, 17] },
+        { "type": "keyfact", "md": "Azacitidine (DNMT inhibitor, 2004, MDS) · Vorinostat (HDAC inhibitor, 2006, CTCL) · Tazemetostat (EZH2 inhibitor, 2020, epithelioid sarcoma with INI1 loss).", "cite": [14, 15, 16, 17] },
+        { "type": "check", "question": { "type": "match", "q": "Match each drug to its epigenetic target class.", "pairs": [["Azacitidine", "DNA methyltransferase inhibitor"], ["Vorinostat", "Histone deacetylase inhibitor"], ["Tazemetostat", "EZH2 inhibitor"]], "explanation": "Azacitidine is a cytosine analogue that inhibits DNMTs; vorinostat inhibits HDACs (erasers); tazemetostat inhibits the repressor EZH2.", "cite": [13, 15, 16] } }
+      ]
+    }
+  ],
+  "quiz": [
+    { "type": "mcq", "q": "Why does histone acetylation tend to activate transcription?", "options": ["It adds negative charge to DNA", "It makes histones less positively charged, loosening their binding to DNA", "It methylates CpG islands", "It cleaves histone tails"], "answer": 1, "explanation": "Acetyl groups reduce the positive charge of histones, weakening their attraction to negatively charged DNA and opening chromatin.", "cite": [1] },
+    { "type": "match", "q": "Match each term to its definition.", "pairs": [["Writer", "Adds chemical marks to DNA or histones"], ["Reader", "Protein domain that recognises a mark"], ["Eraser", "Enzyme that removes a mark"], ["CpG island", "CG-rich region in a promoter that can be methylated"]], "explanation": "Writers add, readers interpret, erasers remove; CpG islands are CG-rich promoter regions whose methylation usually silences genes.", "cite": [1, 5] },
+    { "type": "tf", "q": "DNA methylation patterns are erased at every cell division and must be re-established from scratch.", "answer": false, "explanation": "Patterns are faithfully propagated: after replication UHRF1 recruits DNMT1 to convert hemi-methylated DNA to fully methylated DNA.", "cite": [7] },
+    { "type": "mcq", "q": "In genomic imprinting, what is the minimal epigenetic mark that distinguishes the parental alleles at imprinting control elements?", "options": ["Histone phosphorylation", "DNA methylation", "Alternative splicing", "mRNA polyadenylation"], "answer": 1, "explanation": "Imprinted genes are marked in gametes at imprinting control elements through DNA methylation at the very least.", "cite": [8] },
+    { "type": "mcq", "q": "XIST was notable because its transcripts are found…", "options": ["Only from the active X chromosome", "Only from the inactive X chromosome", "Equally from both X chromosomes", "Only in male cells"], "answer": 1, "explanation": "Brown et al. (1991) detected XIST transcripts only from the inactive X (Xi), not the active X (Xa).", "cite": [9] },
+    { "type": "multi", "q": "Which statements about the SWI/SNF (BAF) complex are supported? Select all that apply.", "options": ["It is a chromatin regulatory (remodelling) complex", "Its subunits are mutated in about 19.6% of human tumours", "It is the most frequently mutated chromatin-regulatory complex in cancer", "It is a DNA polymerase"], "answers": [0, 1, 2], "explanation": "Kadoch et al. (2013) found mSWI/SNF subunits mutated in 19.6% of tumours, making it the most frequently mutated chromatin regulatory complex.", "cite": [11] },
+    { "type": "cloze", "q": "MicroRNAs are approximately ___ nucleotides long.", "accept": ["22", "~22", "twenty-two"], "explanation": "Metazoan miRNAs are ~22 nt RNAs that direct post-transcriptional repression.", "cite": [10] },
+    { "type": "mcq", "q": "A tumour has lost INI1 (SMARCB1). Which drug's rationale relies on this loss?", "options": ["Bortezomib", "Tazemetostat", "Imatinib", "Vorinostat"], "answer": 1, "explanation": "INI1 loss creates dependence on EZH2; tazemetostat is a selective EZH2 inhibitor approved for epithelioid sarcoma.", "cite": [16] },
+    { "type": "order", "q": "Put these FDA epigenetic-drug approvals in chronological order.", "items": ["Azacitidine for MDS", "Vorinostat for cutaneous T-cell lymphoma", "Tazemetostat for epithelioid sarcoma"], "explanation": "2004, 2006, 2020.", "cite": [14, 15, 17] },
+    { "type": "tf", "q": "Clinical responses to azacitidine and decitabine are thought to involve both epigenetic changes and apoptosis induction, and their precise mode of action in patients has been difficult to define.", "answer": true, "explanation": "Stresemann & Lyko (2008) note exactly this uncertainty.", "cite": [13] }
+  ],
+  "flashcards": [
+    { "front": "General vs specific transcription factors", "back": "General: core promoter, help RNA pol bind. Specific: enhancers etc., tune particular genes.", "cite": [2] },
+    { "front": "Histone acetylation", "back": "Reduces histone positive charge → loosens DNA → open, active chromatin.", "cite": [1] },
+    { "front": "Histone code hypothesis", "back": "Combinations of histone marks are read by other proteins to trigger specific outcomes (Strahl & Allis, 2000).", "cite": [4] },
+    { "front": "Writer / reader / eraser", "back": "Adds mark / recognises mark / removes mark.", "cite": [5] },
+    { "front": "CpG island methylation", "back": "Methylated promoter CpG islands usually silence the gene.", "cite": [1] },
+    { "front": "Maintenance methylation", "back": "UHRF1 recruits DNMT1 to hemi-methylated DNA after replication.", "cite": [7] },
+    { "front": "Genomic imprinting", "back": "Parent-of-origin, monoallelic expression set by gametic DNA methylation at imprinting control elements.", "cite": [8] },
+    { "front": "XIST", "back": "Gene expressed only from the inactive X chromosome (Brown et al., 1991).", "cite": [9] },
+    { "front": "Vorinostat", "back": "HDAC inhibitor; FDA 6 Oct 2006 for cutaneous T-cell lymphoma.", "cite": [15] },
+    { "front": "Tazemetostat", "back": "EZH2 inhibitor; FDA accelerated approval 23 Jan 2020, epithelioid sarcoma (INI1 loss).", "cite": [16, 17] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 16.3: Eukaryotic Epigenetic Gene Regulation.", "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 16.4: Eukaryotic Transcriptional Gene Regulation.", "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 3, "citation": "Spitz F, Furlong EEM. (2012). Transcription factors: from enhancer binding to developmental control. Nat Rev Genet 13(9):613–626.", "url": "https://doi.org/10.1038/nrg3207", "doi": "10.1038/nrg3207", "pmid": "22868264", "type": "review" },
+    { "id": 4, "citation": "Strahl BD, Allis CD. (2000). The language of covalent histone modifications. Nature 403(6765):41–45.", "url": "https://doi.org/10.1038/47412", "doi": "10.1038/47412", "pmid": "10638745", "type": "primary" },
+    { "id": 5, "citation": "Biswas S, Rao CM. (2018). Epigenetic tools (The Writers, The Readers and The Erasers) and their implications in cancer therapy. Eur J Pharmacol 837:8–24.", "url": "https://doi.org/10.1016/j.ejphar.2018.08.021", "doi": "10.1016/j.ejphar.2018.08.021", "pmid": "30125562", "type": "review" },
+    { "id": 6, "citation": "Allis CD, Jenuwein T. (2016). The molecular hallmarks of epigenetic control. Nat Rev Genet 17(8):487–500.", "url": "https://doi.org/10.1038/nrg.2016.59", "doi": "10.1038/nrg.2016.59", "pmid": "27346641", "type": "review" },
+    { "id": 7, "citation": "Nishiyama A, Yamaguchi L, Nakanishi M. (2016). Regulation of maintenance DNA methylation via histone ubiquitylation. J Biochem 159(1):9–15.", "url": "https://doi.org/10.1093/jb/mvv113", "doi": "10.1093/jb/mvv113", "pmid": "26590302", "type": "review" },
+    { "id": 8, "citation": "Barlow DP, Bartolomei MS. (2014). Genomic imprinting in mammals. Cold Spring Harb Perspect Biol 6(2):a018382.", "url": "https://doi.org/10.1101/cshperspect.a018382", "doi": "10.1101/cshperspect.a018382", "pmid": "24492710", "type": "review" },
+    { "id": 9, "citation": "Brown CJ, Ballabio A, Rupert JL, et al. (1991). A gene from the region of the human X inactivation centre is expressed exclusively from the inactive X chromosome. Nature 349(6304):38–44.", "url": "https://doi.org/10.1038/349038a0", "doi": "10.1038/349038a0", "pmid": "1985261", "type": "primary" },
+    { "id": 10, "citation": "Bartel DP. (2018). Metazoan microRNAs. Cell 173(1):20–51.", "url": "https://doi.org/10.1016/j.cell.2018.03.006", "doi": "10.1016/j.cell.2018.03.006", "pmid": "29570994", "type": "review" },
+    { "id": 11, "citation": "Kadoch C, Hargreaves DC, Hodges C, et al. (2013). Proteomic and bioinformatic analysis of mammalian SWI/SNF complexes identifies extensive roles in human malignancy. Nat Genet 45(6):592–601.", "url": "https://doi.org/10.1038/ng.2628", "doi": "10.1038/ng.2628", "pmid": "23644491", "type": "primary" },
+    { "id": 12, "citation": "Dawson MA, Kouzarides T. (2012). Cancer epigenetics: from mechanism to therapy. Cell 150(1):12–27.", "url": "https://doi.org/10.1016/j.cell.2012.06.013", "doi": "10.1016/j.cell.2012.06.013", "pmid": "22770212", "type": "review" },
+    { "id": 13, "citation": "Stresemann C, Lyko F. (2008). Modes of action of the DNA methyltransferase inhibitors azacytidine and decitabine. Int J Cancer 123(1):8–13.", "url": "https://doi.org/10.1002/ijc.23607", "doi": "10.1002/ijc.23607", "pmid": "18425818", "type": "review" },
+    { "id": 14, "citation": "Kaminskas E, Farrell AT, Wang YC, Sridhara R, Pazdur R. (2005). FDA drug approval summary: azacitidine (5-azacytidine, Vidaza) for injectable suspension. Oncologist 10(3):176–182.", "url": "https://doi.org/10.1634/theoncologist.10-3-176", "doi": "10.1634/theoncologist.10-3-176", "pmid": "15793220", "type": "regulatory" },
+    { "id": 15, "citation": "Mann BS, Johnson JR, Cohen MH, Justice R, Pazdur R. (2007). FDA approval summary: vorinostat for treatment of advanced primary cutaneous T-cell lymphoma. Oncologist 12(10):1247–1252.", "url": "https://doi.org/10.1634/theoncologist.12-10-1247", "doi": "10.1634/theoncologist.12-10-1247", "pmid": "17962618", "type": "regulatory" },
+    { "id": 16, "citation": "Gounder M, Schöffski P, Jones RL, et al. (2020). Tazemetostat in advanced epithelioid sarcoma with loss of INI1/SMARCB1: an international, open-label, phase 2 basket study. Lancet Oncol 21(11):1423–1432.", "url": "https://doi.org/10.1016/S1470-2045(20)30451-4", "doi": "10.1016/S1470-2045(20)30451-4", "pmid": "33035459", "type": "primary" },
+    { "id": 17, "citation": "US Food and Drug Administration. (2020). FDA approves tazemetostat for advanced epithelioid sarcoma.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-tazemetostat-advanced-epithelioid-sarcoma", "doi": null, "pmid": null, "type": "regulatory" }
+  ]
+}

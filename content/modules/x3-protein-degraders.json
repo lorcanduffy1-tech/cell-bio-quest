@@ -1,0 +1,699 @@
+{
+  "id": "x3-protein-degraders",
+  "title": "Targeted protein degradation",
+  "summary": "Instead of blocking a protein, destroy it: PROTACs and molecular glues hijack the cell's own ubiquitin–proteasome system, and in 2026 the first PROTAC, vepdegestrant, reached the market.",
+  "objectives": [
+    "Recap how E1, E2 and E3 enzymes tag proteins with ubiquitin for proteasomal destruction",
+    "Describe PROTAC architecture and the role of the ternary complex",
+    "Explain event-driven (catalytic) pharmacology and the hook effect",
+    "Explain how thalidomide-class drugs act as molecular glues via cereblon to degrade IKZF1/3",
+    "Summarise the clinical status of vepdegestrant and how LYTACs extend degradation to extracellular proteins"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "The cell's shredder: ubiquitin and the proteasome",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Cells control the levels of many proteins by **ubiquitin-dependent proteolysis**. Ubiquitin, a small protein, is attached to doomed proteins by an enzyme relay. The **E1** (ubiquitin-activating enzyme) forms a thioester bond with ubiquitin; it hands ubiquitin to an **E2** (ubiquitin-conjugating enzyme); and an **E3** (ubiquitin ligase) catalyses the final bond to the substrate. The E3 decides *which* protein gets tagged.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Repeated rounds build a **polyubiquitin chain**. Chains linked through lysine 48 (K48) of ubiquitin are the critical signal for degradation. The **proteasome**, made of a 19S regulatory particle and a 20S core particle, recognises the tagged protein, unfolds it and chops it into peptides.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "The human genome is estimated to encode **more than 600 E3 ligases**, the specificity layer of the ubiquitin system.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "order",
+            "q": "Put the ubiquitin–proteasome steps in order.",
+            "items": [
+              "E1 activates ubiquitin",
+              "Ubiquitin transferred to an E2",
+              "E3 ligase attaches ubiquitin to the substrate",
+              "K48-linked polyubiquitin chain builds up",
+              "Proteasome degrades the substrate"
+            ],
+            "explanation": "E1 → E2 → E3 is the conjugation relay; K48-linked chains then target the substrate to the proteasome.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "PROTACs: degraders by design",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **PROTAC** (proteolysis-targeting chimera) is a **heterobifunctional** molecule: one ligand binds the protein of interest (POI), a second ligand binds an **E3 ligase**, and a **linker** joins them. By bringing the two together into a **ternary complex** (POI–PROTAC–E3), the PROTAC makes the E3 ubiquitinate a protein it would normally ignore. Ternary complex formation is a necessary step.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The concept was reported in **2001** by Sakamoto, Crews, Deshaies and colleagues: Protac-1 joined ovalicin (which binds the enzyme MetAP-2) to a phosphopeptide recognised by the SCF ubiquitin ligase, and MetAP-2 was ubiquitinated and degraded in a Protac-1-dependent manner. Modern PROTACs are small molecules that mostly recruit **cereblon (CRBN)** or **von Hippel–Lindau (VHL)**, substrate receptors of the CRL4 and CRL2 ligase complexes.",
+          "cite": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "protac",
+            "caption": "Target ligand + linker + E3 ligand. The PROTAC forms a ternary complex, the target is ubiquitinated and destroyed, and the PROTAC is released to act again."
+          }
+        },
+        {
+          "type": "text",
+          "md": "Classic inhibitors are **occupancy-driven**: they work only while bound, so their effect tracks how much target they occupy. PROTACs are **event-driven** and **catalytic**: after one target is ubiquitinated, the same PROTAC molecule can go on to tag another, so it can work at sub-stoichiometric amounts. They can also remove scaffolding functions and resistance-mutant proteins that an inhibitor merely blocks.",
+          "cite": [
+            3,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "PROTACs show an unusual **hook effect**: above a certain concentration, degradation gets *worse*. The three-component binding model explains this: at high concentration, PROTAC molecules separately saturate the target and the E3 as two-component (binary) complexes, so fewer productive ternary complexes form. Because PROTACs are large, they also sit **beyond Lipinski's rule of 5** (higher molecular weight, more hydrogen-bond acceptors), making oral drug-like properties a design challenge.",
+          "cite": [
+            3,
+            6,
+            7
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "For dose-finding, the hook effect means 'more is not always better'. A bell-shaped degradation curve must be mapped carefully, unlike the simple sigmoid curve of a classic inhibitor.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Increasing a PROTAC's concentration tenfold makes target degradation *decrease*. What is the best explanation?",
+            "options": [
+              "The proteasome is saturated with substrate",
+              "Binary PROTAC–target and PROTAC–E3 complexes outcompete the productive ternary complex",
+              "The PROTAC has been covalently consumed",
+              "The E3 ligase is degraded by the PROTAC"
+            ],
+            "answer": 1,
+            "explanation": "This is the hook effect: at high concentrations, separate binary complexes form instead of the ternary complex needed for ubiquitination.",
+            "cite": [
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Molecular glues: thalidomide's second life",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Molecular glues** are smaller than PROTACs: instead of a linker joining two ligands, they promote ubiquitination by *enhancing a protein–protein interaction* between an E3 ligase and a target. The best-known glues are the immunomodulatory drugs (IMiDs) thalidomide, lenalidomide and pomalidomide.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Thalidomide was prescribed to pregnant women as a sedative half a century ago and caused severe birth defects; it is still used in leprosy and multiple myeloma. In **2010**, Ito and colleagues identified **cereblon (CRBN)** as a thalidomide-binding protein that forms an E3 ubiquitin ligase complex with DDB1 and Cul4A, and linked thalidomide binding to CRBN to its teratogenic effects.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In **2014**, Krönke and colleagues used quantitative proteomics to show that **lenalidomide** causes selective ubiquitination and degradation of two lymphoid transcription factors, **IKZF1 (Ikaros) and IKZF3 (Aiolos)**, by the CRBN-CRL4 ligase. These factors are essential in multiple myeloma, and a single amino-acid change in IKZF3 made cells resistant. Lenalidomide-induced interleukin-2 production in T cells was also due to IKZF1/3 depletion.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Lenalidomide as a molecular glue",
+            "nodes": [
+              {
+                "id": "len",
+                "label": "Lenalidomide",
+                "detail": "Binds cereblon and changes which proteins it recognises.",
+                "group": "drug"
+              },
+              {
+                "id": "crbn",
+                "label": "CRBN–CRL4 E3 ligase",
+                "detail": "Cereblon is the substrate receptor of a cullin-4 RING ligase (with DDB1).",
+                "group": "receptor"
+              },
+              {
+                "id": "ikzf",
+                "label": "IKZF1 / IKZF3",
+                "detail": "Lymphoid transcription factors essential for myeloma cells; recruited as neo-substrates.",
+                "group": "tf"
+              },
+              {
+                "id": "ub",
+                "label": "Ubiquitination",
+                "detail": "IKZF1/3 are tagged with ubiquitin.",
+                "group": "process"
+              },
+              {
+                "id": "prot",
+                "label": "Proteasomal degradation",
+                "detail": "IKZF1/3 are destroyed.",
+                "group": "process"
+              },
+              {
+                "id": "mm",
+                "label": "Myeloma growth inhibited",
+                "detail": "Loss of IKZF1/3 inhibits multiple myeloma cell growth.",
+                "group": "outcome"
+              },
+              {
+                "id": "il2",
+                "label": "IL-2 production in T cells",
+                "detail": "IKZF1/3 depletion also increases interleukin-2 production.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "len",
+                "to": "crbn",
+                "label": "binds",
+                "type": "activates"
+              },
+              {
+                "from": "crbn",
+                "to": "ikzf",
+                "label": "recruits",
+                "type": "leads"
+              },
+              {
+                "from": "ikzf",
+                "to": "ub",
+                "type": "leads"
+              },
+              {
+                "from": "ub",
+                "to": "prot",
+                "type": "leads"
+              },
+              {
+                "from": "prot",
+                "to": "mm",
+                "type": "leads"
+              },
+              {
+                "from": "prot",
+                "to": "il2",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            8,
+            9
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Lenalidomide does not inhibit a target; it **reprogrammes an E3 ligase (CRBN)** so that it degrades IKZF1 and IKZF3. This was a previously unknown mechanism of drug action.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "A molecular glue, like a PROTAC, needs two separate ligands joined by a linker.",
+            "answer": false,
+            "explanation": "Molecular glues work by enhancing a protein–protein interaction between an E3 and a target; heterobifunctional linker-joined molecules are PROTACs.",
+            "cite": [
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Degraders in the clinic and beyond the cell",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Clinical proof of concept for PROTACs came in **2020**, with early data from phase 1 trials of ARV-110 (targeting the androgen receptor) and ARV-471 (targeting the oestrogen receptor, ER). ARV-471 is **vepdegestrant**, an oral PROTAC that recruits CRBN to degrade ERα.",
+          "cite": [
+            3,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In the phase 3 **VERITAC-2** trial (624 patients with ER-positive, HER2-negative advanced breast cancer after a CDK4/6 inhibitor), vepdegestrant was compared with fulvestrant (an injected ER degrader). In the 270 patients with **ESR1 mutations**, median progression-free survival was 5.0 vs 2.1 months (hazard ratio 0.58). In all patients the difference was **not significant** (3.8 vs 3.6 months).",
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "On **1 May 2026**, the FDA approved vepdegestrant (Veppanu) for adults with ER-positive, HER2-negative, **ESR1-mutated** advanced or metastatic breast cancer after at least one line of endocrine therapy, with Guardant360 CDx approved as the companion diagnostic. It is the **first PROTAC approved** for any cancer indication.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "PROTACs and glues rely on intracellular machinery, so they need a target with a cytosolic domain. Yet extracellular and membrane-associated proteins are products of about **40%** of protein-coding genes. **LYTACs** (lysosome-targeting chimeras, Banik and Bertozzi, 2020) fuse an antibody or small molecule to glycopeptide ligands for the **cation-independent mannose-6-phosphate receptor**, which shuttles the bound target to the **lysosome**. LYTACs degraded EGFR, CD71 and PD-L1 in cells.",
+          "cite": [
+            14
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "timeline",
+            "title": "Milestones in targeted protein degradation",
+            "events": [
+              {
+                "year": "2001",
+                "label": "First PROTAC",
+                "detail": "Protac-1 degrades MetAP-2 via the SCF ligase (Sakamoto et al.)."
+              },
+              {
+                "year": "2010",
+                "label": "Cereblon identified",
+                "detail": "CRBN found to be the thalidomide-binding E3 ligase component."
+              },
+              {
+                "year": "2014",
+                "label": "IKZF1/3 degradation",
+                "detail": "Lenalidomide shown to degrade IKZF1 and IKZF3 via CRBN-CRL4."
+              },
+              {
+                "year": "2020",
+                "label": "Clinical proof of concept",
+                "detail": "Phase 1 data for ARV-110 (AR) and ARV-471 (ER)."
+              },
+              {
+                "year": "2020",
+                "label": "LYTACs",
+                "detail": "Lysosome-targeting chimeras degrade extracellular and membrane proteins."
+              },
+              {
+                "year": "2025",
+                "label": "VERITAC-2 published",
+                "detail": "Vepdegestrant beats fulvestrant in ESR1-mutated breast cancer."
+              },
+              {
+                "year": "2026",
+                "label": "First PROTAC approval",
+                "detail": "FDA approves vepdegestrant (1 May 2026)."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            3,
+            8,
+            9,
+            11,
+            12,
+            14
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "VERITAC-2 shows a recurring theme in precision oncology: a new drug class may win only in a **biomarker-defined subgroup** (here ESR1-mutated tumours), and approval follows that subgroup together with a companion diagnostic.",
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which statement about VERITAC-2 is correct?",
+            "options": [
+              "Vepdegestrant improved PFS in all randomised patients",
+              "Vepdegestrant improved PFS in ESR1-mutated patients but not significantly in the overall population",
+              "Vepdegestrant was compared with placebo",
+              "The primary endpoint was overall survival"
+            ],
+            "answer": 1,
+            "explanation": "In ESR1-mutated patients PFS was 5.0 vs 2.1 months (HR 0.58, P<0.001); in all patients 3.8 vs 3.6 months (P=0.07). The comparator was fulvestrant and the primary endpoint was PFS.",
+            "cite": [
+              11
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "match",
+      "q": "Match each component to its role.",
+      "pairs": [
+        [
+          "E1",
+          "Activates ubiquitin (thioester bond)"
+        ],
+        [
+          "E2",
+          "Ubiquitin-conjugating enzyme"
+        ],
+        [
+          "E3",
+          "Ligase that chooses the substrate"
+        ],
+        [
+          "Proteasome",
+          "Degrades polyubiquitinated proteins"
+        ]
+      ],
+      "explanation": "E3 ligases supply specificity; PROTACs and glues work by redirecting E3s.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why can a PROTAC act at sub-stoichiometric concentrations, unlike a classic inhibitor?",
+      "options": [
+        "It binds covalently and irreversibly",
+        "It is catalytic: after the target is ubiquitinated, the PROTAC is released to act on another target molecule",
+        "It inhibits the proteasome",
+        "It increases transcription of the E3 ligase"
+      ],
+      "answer": 1,
+      "explanation": "PROTACs use event-driven, catalytic pharmacology; one molecule can act iteratively.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are typical features of PROTACs? Select all that apply.",
+      "options": [
+        "Heterobifunctional: target ligand + linker + E3 ligand",
+        "Often recruit CRBN or VHL",
+        "Usually small and fully within Lipinski's rule of 5",
+        "Can show a hook effect at high concentrations"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "PROTACs typically fall beyond the rule of 5 (higher molecular weight, more H-bond acceptors).",
+      "cite": [
+        3,
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Lenalidomide kills myeloma cells mainly by:",
+      "options": [
+        "Inhibiting the proteasome",
+        "Blocking cereblon's ligase activity entirely",
+        "Inducing CRBN-CRL4-mediated degradation of IKZF1 and IKZF3",
+        "Binding DNA"
+      ],
+      "answer": 2,
+      "explanation": "Lenalidomide changes CRBN's substrate selection so IKZF1/IKZF3, essential myeloma transcription factors, are degraded.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The thalidomide-binding protein that forms an E3 ligase complex with DDB1 and Cul4A is ___.",
+      "accept": [
+        "cereblon",
+        "CRBN"
+      ],
+      "explanation": "Ito et al. (2010) identified cereblon as the primary target of thalidomide.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A standard PROTAC could readily degrade a secreted protein that has no intracellular domain.",
+      "answer": false,
+      "explanation": "PROTACs rely on intracellular ubiquitin machinery and need a cytosolic domain; LYTACs were developed for extracellular and membrane proteins.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "LYTACs send their targets to the lysosome by engaging which receptor?",
+      "options": [
+        "Cereblon",
+        "VHL",
+        "Cation-independent mannose-6-phosphate receptor",
+        "CD3"
+      ],
+      "answer": 2,
+      "explanation": "LYTACs carry glycopeptide ligands that are agonists of the CI-M6PR, a lysosome-shuttling receptor.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put these milestones in chronological order.",
+      "items": [
+        "First PROTAC (Protac-1)",
+        "Cereblon identified as thalidomide target",
+        "Lenalidomide shown to degrade IKZF1/3",
+        "VERITAC-2 phase 3 published",
+        "FDA approval of vepdegestrant"
+      ],
+      "explanation": "2001 → 2010 → 2014 → 2025 → May 2026.",
+      "cite": [
+        1,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient has ER-positive, HER2-negative metastatic breast cancer that progressed on endocrine therapy, with no ESR1 mutation detected. Based on the 2026 FDA label indication, is vepdegestrant indicated?",
+      "options": [
+        "Yes, it is approved for all ER-positive breast cancers",
+        "No, the approval is restricted to ESR1-mutated disease",
+        "Yes, but only with fulvestrant",
+        "No, it is only approved for prostate cancer"
+      ],
+      "answer": 1,
+      "explanation": "The FDA approval covers ER-positive, HER2-negative, ESR1-mutated disease, identified with a companion diagnostic, reflecting the VERITAC-2 subgroup result.",
+      "cite": [
+        11,
+        12
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PROTAC",
+      "back": "Proteolysis-targeting chimera: target ligand + linker + E3 ligase ligand; forms a ternary complex leading to target ubiquitination and degradation.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Event-driven pharmacology",
+      "back": "Drug effect comes from a catalytic event (tagging for degradation), not continuous occupancy; one PROTAC can act repeatedly.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Hook effect",
+      "back": "Loss of degradation at high PROTAC concentration as binary complexes outcompete the ternary complex.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "front": "Most-used E3 ligases for PROTACs",
+      "back": "Cereblon (CRBN) and von Hippel–Lindau (VHL).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Molecular glue",
+      "back": "Small molecule that enhances an E3–target protein–protein interaction (e.g. lenalidomide with CRBN).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Lenalidomide neo-substrates",
+      "back": "IKZF1 (Ikaros) and IKZF3 (Aiolos), degraded via CRBN-CRL4.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "Vepdegestrant",
+      "back": "Oral CRBN-recruiting ER PROTAC; FDA approved 1 May 2026 for ESR1-mutated ER+/HER2− advanced breast cancer; first approved PROTAC.",
+      "cite": [
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "front": "LYTAC",
+      "back": "Lysosome-targeting chimera: binds an extracellular target and the CI-M6PR to route it to lysosomes.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "front": "Signal for proteasomal degradation",
+      "back": "Lys48 (K48)-linked polyubiquitin chain.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Sakamoto KM, Kim KB, Kumagai A, Mercurio F, Crews CM, Deshaies RJ. (2001). Protacs: chimeric molecules that target proteins to the Skp1-Cullin-F box complex for ubiquitination and degradation. PNAS 98(15):8554-8559.",
+      "url": "https://doi.org/10.1073/pnas.141230798",
+      "doi": "10.1073/pnas.141230798",
+      "pmid": "11438690",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Finley D, Ulrich HD, Sommer T, Kaiser P. (2012). The ubiquitin-proteasome system of Saccharomyces cerevisiae. Genetics 192(2):319-360.",
+      "url": "https://doi.org/10.1534/genetics.112.140467",
+      "doi": "10.1534/genetics.112.140467",
+      "pmid": "23028185",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Békés M, Langley DR, Crews CM. (2022). PROTAC targeted protein degraders: the past is prologue. Nature Reviews Drug Discovery 21(3):181-200.",
+      "url": "https://doi.org/10.1038/s41573-021-00371-6",
+      "doi": "10.1038/s41573-021-00371-6",
+      "pmid": "35042991",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Lin X, Xiang H, Luo G. (2026). The PROTAC milestone: FDA approval of vepdegestrant (ARV-471) for ESR1-mutated breast cancer. Drug Discovery Today 31(5):104772.",
+      "url": "https://doi.org/10.1016/j.drudis.2026.104772",
+      "doi": "10.1016/j.drudis.2026.104772",
+      "pmid": "42603649",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Gui W, Giardina SF, Balzarini M, Barany F, Kodadek T. (2023). Reversible Assembly of Proteolysis Targeting Chimeras. ACS Chemical Biology 18(7):1582-1593.",
+      "url": "https://doi.org/10.1021/acschembio.3c00199",
+      "doi": "10.1021/acschembio.3c00199",
+      "pmid": "37422908",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Casement R, Bond A, Craigon C, Ciulli A. (2021). Mechanistic and Structural Features of PROTAC Ternary Complexes. Methods in Molecular Biology 2365:79-113.",
+      "url": "https://doi.org/10.1007/978-1-0716-1665-9_5",
+      "doi": "10.1007/978-1-0716-1665-9_5",
+      "pmid": "34432240",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Ito T, Ando H, Suzuki T, et al. (2010). Identification of a primary target of thalidomide teratogenicity. Science 327(5971):1345-1350.",
+      "url": "https://doi.org/10.1126/science.1177319",
+      "doi": "10.1126/science.1177319",
+      "pmid": "20223979",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Krönke J, Udeshi ND, Narla A, et al. (2014). Lenalidomide causes selective degradation of IKZF1 and IKZF3 in multiple myeloma cells. Science 343(6168):301-305.",
+      "url": "https://doi.org/10.1126/science.1244851",
+      "doi": "10.1126/science.1244851",
+      "pmid": "24292625",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Campone M, De Laurentiis M, Jhaveri K, et al. (2025). Vepdegestrant, a PROTAC Estrogen Receptor Degrader, in Advanced Breast Cancer (VERITAC-2). New England Journal of Medicine 393(6):556-568.",
+      "url": "https://doi.org/10.1056/NEJMoa2505725",
+      "doi": "10.1056/NEJMoa2505725",
+      "pmid": "40454645",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "U.S. Food and Drug Administration. (2026). FDA approves vepdegestrant for ER-positive, HER2-negative, ESR1-mutated advanced or metastatic breast cancer (1 May 2026).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vepdegestrant-er-positive-her2-negative-esr1-mutated-advanced-or-metastatic-breast",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 13,
+      "citation": "American Association for Cancer Research. (2026). First-in-class Protein Degrader Approved for ESR1-mutated Breast Cancer.",
+      "url": "https://www.aacr.org/patients-caregivers/progress-against-cancer/first-in-class-protein-degrader-approved-for-esr1-mutated-breast-cancer/",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 14,
+      "citation": "Banik SM, Pedram K, Wisnovsky S, Ahn G, Riley NM, Bertozzi CR. (2020). Lysosome-targeting chimaeras for degradation of extracellular proteins. Nature 584(7820):291-297.",
+      "url": "https://doi.org/10.1038/s41586-020-2545-9",
+      "doi": "10.1038/s41586-020-2545-9",
+      "pmid": "32728216",
+      "type": "primary"
+    }
+  ]
+}

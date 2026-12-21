@@ -1,0 +1,925 @@
+{
+  "id": "x5-metabolic-glyco-therapies",
+  "title": "Targeting metabolism and glycans therapeutically",
+  "summary": "From Farber's antifolates to IDH inhibitors that switch off an 'oncometabolite', and from asparaginase to enzymes that strip sugar 'shields' off tumours: how cancer metabolism and glycosylation become drug targets, including some instructive failures.",
+  "objectives": [
+    "Explain how antimetabolites and asparaginase exploit cancer cells' metabolic needs",
+    "Describe how mutant IDH1/2 produces 2-hydroxyglutarate and how ivosidenib, enasidenib and vorasidenib act",
+    "Use the glutaminase inhibitor telaglenastat as a case study in why metabolic drugs can fail",
+    "Explain the sialoglycan–Siglec 'glyco-immune checkpoint' and the sialidase and Siglec-7/9 strategies against it",
+    "Describe glycan-directed therapies: anti-GD2 antibodies and Tn-MUC1 CAR-T cells",
+    "Explain how FDG-PET and newer tracers image tumour metabolism"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "The first metabolic drugs: antimetabolites and asparaginase",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Targeting metabolism is the oldest idea in chemotherapy. Sidney Farber noticed that folic acid (a vitamin cells need to make DNA building blocks) seemed to speed up leukaemia. He reasoned that **folic acid antagonists** might slow it down. His landmark 1948 study showed that folate antagonists, including **aminopterin**, produced temporary remissions in children with acute leukaemia.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "These drugs are **antimetabolites**: look-alikes of normal metabolites that jam an enzyme. For over 60 years, drugs that target **thymidylate synthase (TS)** and thymidylate biosynthesis have been among the most successful cancer drugs. Fluoropyrimidines (5-fluorouracil, capecitabine) and antifolates (methotrexate, pemetrexed) starve cells of thymidylate and unbalance the nucleotide pool, which impairs DNA replication and repair.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Asparaginase** takes a different route: it destroys a nutrient in the blood. The enzyme breaks down the amino acid asparagine into aspartic acid and ammonia. Leukaemic lymphoblasts in acute lymphoblastic leukaemia (ALL) express little **asparagine synthetase (ASNS)**, so they depend on asparagine from outside the cell and die when it is removed. Combined with other chemotherapy, event-free survival in childhood ALL is about 90%.",
+          "cite": [
+            11,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The textbook story is not the whole story. More than 40 years after asparaginase entered the clinic, a 2017 review concluded that its mechanism of action is still not fully understood: studies of ASNS as a resistance biomarker are contradictory, and the role of the enzyme's side activity on glutamine is still debated. Because the enzymes come from bacteria, immune reactions are a practical problem. Even with *Erwinia* or PEGylated forms, allergic reactions occur in 3–33% of patients.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Asparaginase works because ALL blasts lack enough **asparagine synthetase**: removing blood asparagine starves them while normal cells can make their own.",
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "What do 5-fluorouracil and methotrexate have in common?",
+            "options": [
+              "Both cause thymidylate deficiency, impairing DNA replication and repair",
+              "Both break down asparagine in the blood",
+              "Both inhibit mutant IDH1",
+              "Both are antibodies against a glycolipid"
+            ],
+            "answer": 0,
+            "explanation": "Fluoropyrimidines and antifolates both cause thymidylate deficiency and nucleotide imbalance, which damages DNA replication and repair.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Oncometabolites and IDH inhibitors, plus a cautionary tale",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Isocitrate dehydrogenase (IDH)** normally converts isocitrate to α-ketoglutarate in central metabolism. Cancer mutations hit a single active-site residue (e.g. arginine 132 in IDH1), and only one copy of the gene is mutated. In 2009, Dang and colleagues showed why: the mutant enzyme gains a **new function**. It reduces α-ketoglutarate to **R(−)-2-hydroxyglutarate (2-HG)**, which builds up to very high levels in gliomas. 2-HG is called an **oncometabolite**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "How mutant IDH drives cancer, and where the drugs act",
+            "nodes": [
+              {
+                "id": "iso",
+                "label": "Isocitrate",
+                "detail": "Substrate of normal IDH.",
+                "group": "metabolite"
+              },
+              {
+                "id": "akg",
+                "label": "α-Ketoglutarate",
+                "detail": "Normal IDH product; a cofactor for many enzymes.",
+                "group": "metabolite"
+              },
+              {
+                "id": "mut",
+                "label": "Mutant IDH1/IDH2",
+                "detail": "Gains a neomorphic NADPH-dependent activity.",
+                "group": "kinase"
+              },
+              {
+                "id": "hg",
+                "label": "2-HG (oncometabolite)",
+                "detail": "Accumulates to high levels in IDH-mutant tumours.",
+                "group": "metabolite"
+              },
+              {
+                "id": "meth",
+                "label": "DNA & histone hypermethylation",
+                "detail": "Reported downstream effect of 2-HG in IDH2-mutant AML.",
+                "group": "process"
+              },
+              {
+                "id": "block",
+                "label": "Blocked differentiation",
+                "detail": "Immature cells keep dividing.",
+                "group": "outcome"
+              },
+              {
+                "id": "drug",
+                "label": "Ivosidenib / enasidenib / vorasidenib",
+                "detail": "Selective inhibitors of the mutant enzymes.",
+                "group": "drug"
+              }
+            ],
+            "edges": [
+              {
+                "from": "iso",
+                "to": "akg",
+                "label": "normal IDH",
+                "type": "converts"
+              },
+              {
+                "from": "akg",
+                "to": "hg",
+                "label": "mutant IDH (NADPH)",
+                "type": "converts"
+              },
+              {
+                "from": "mut",
+                "to": "hg",
+                "label": "produces",
+                "type": "leads"
+              },
+              {
+                "from": "hg",
+                "to": "meth",
+                "label": "causes",
+                "type": "leads"
+              },
+              {
+                "from": "meth",
+                "to": "block",
+                "label": "causes",
+                "type": "leads"
+              },
+              {
+                "from": "drug",
+                "to": "mut",
+                "label": "inhibits",
+                "type": "inhibits"
+              }
+            ]
+          },
+          "cite": [
+            3,
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In acute myeloid leukaemia (AML), 2-HG from mutant IDH2 causes DNA and histone hypermethylation that **blocks differentiation** (maturation of blood cells). **Enasidenib** (Idhifa, mutant-IDH2 inhibitor) was approved by the FDA on **1 August 2017** for relapsed or refractory IDH2-mutant AML. **Ivosidenib** (Tibsovo, mutant-IDH1 inhibitor) followed in **July 2018**, together with a companion test. For enasidenib, responses came with differentiation and maturation of blasts, typically without aplasia, which suggests it works by forcing maturation rather than by direct killing.",
+          "cite": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "IDH inhibitors also reached brain tumours. In the phase 3 **INDIGO** trial (331 patients with grade 2 IDH-mutant glioma after surgery only), the brain-penetrant IDH1/2 inhibitor **vorasidenib** extended median progression-free survival to **27.7 vs 11.1 months** (HR 0.39) versus placebo. The FDA approved it (Voranigo) on **6 August 2024**, calling it the first systemic therapy approved for this population.",
+          "cite": [
+            8,
+            9
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: a gain-of-function enzyme mutation that makes a measurable metabolite is close to an ideal target. It gives a **selective target** (only the mutant enzyme makes 2-HG), a **companion diagnostic** (the mutation test) and a built-in **pharmacodynamic biomarker** (2-HG levels). The main class toxicity, **differentiation syndrome**, comes directly from the mechanism and carries a boxed warning.",
+          "cite": [
+            3,
+            6,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Not every metabolic target pays off. **Glutaminase** converts glutamine to glutamate, and many tumours use glutamine heavily. The first-in-class glutaminase inhibitor **telaglenastat** worked well with cabozantinib in preclinical kidney cancer models. In the randomised CANTATA trial (444 patients with metastatic renal cell carcinoma), however, median progression-free survival was 9.2 vs 9.3 months (HR 0.94). Telaglenastat did not improve on cabozantinib alone.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Mutant IDH1/2 is a **neomorphic** enzyme: instead of making α-ketoglutarate it turns it into the oncometabolite **2-hydroxyglutarate**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each drug to its target and setting.",
+            "pairs": [
+              [
+                "Enasidenib",
+                "Mutant IDH2, relapsed/refractory AML (FDA 2017)"
+              ],
+              [
+                "Ivosidenib",
+                "Mutant IDH1, relapsed/refractory AML (FDA 2018)"
+              ],
+              [
+                "Vorasidenib",
+                "Mutant IDH1/2, grade 2 glioma (FDA 2024)"
+              ],
+              [
+                "Telaglenastat",
+                "Glutaminase, failed phase 3 CANTATA in kidney cancer"
+              ]
+            ],
+            "explanation": "Enasidenib (IDH2) and ivosidenib (IDH1) are AML drugs; vorasidenib is brain-penetrant and approved in grade 2 glioma; telaglenastat did not add benefit to cabozantinib.",
+            "cite": [
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "The glyco-immune checkpoint: stripping the sugar shield",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Many tumours overload their surface glycans with **sialic acid** (hypersialylation). Immune cells carry **Siglecs** (sialic acid-binding immunoglobulin-like lectins), and most Siglecs are inhibitory: when they bind sialoglycans they recruit the phosphatases SHP-1 and SHP-2 and dampen the immune cell, much as PD-1 does. Tumour sialoglycans can therefore suppress NK cells and T cells and push macrophages towards a tumour-promoting state. This is the **sialoglycan–Siglec glyco-immune checkpoint**.",
+          "cite": [
+            14,
+            26
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Glycans are hard to block with conventional drugs, so Bertozzi's group took a different approach and removed them. They fused a **sialidase** (an enzyme that cuts off sialic acid) to an anti-HER2 antibody. The **antibody–sialidase conjugate** stripped sialoglycans from breast cancer cells, increased immune cell infiltration and activation, and prolonged survival in mice. The effect depended on Siglec-E, the mouse counterpart of the receptor on tumour myeloid cells. A follow-up study found that desialylation repolarised tumour-associated macrophages and improved immune checkpoint blockade.",
+          "cite": [
+            15,
+            16
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**E-602**, a bi-sialidase fusion protein from Palleon, was tested with the anti-PD-1 antibody cemiplimab in the phase 1/2 **GLIMMER-01** trial (NCT05259696, now listed as completed). Results in 21 patients with PD-(L)1-resistant tumours (reported November 2024) showed tumour desialylation in paired biopsies, but it lasted only 2–3 days with weekly dosing. One patient with melanoma had a partial response, there were no dose-limiting toxicities, and the company said it would move cancer work to longer-lived, tumour-targeted next-generation molecules.",
+          "cite": [
+            17,
+            24
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The other approach is to block the receptors. **Siglec-7** and **Siglec-9** are human inhibitory Siglecs on NK cells, T cells and myeloid cells. Blocking their interaction with sialic acids slowed prostate cancer xenograft growth in humanised mice. In a 2026 study, blocking Siglec-7 and Siglec-9 together boosted NK-cell killing more than blocking either alone. As of a 2025 review, the first early-phase clinical trials targeting sialoglycan–Siglec interactions were under way.",
+          "cite": [
+            18,
+            19,
+            27
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Biology can still surprise. A 2026 CRISPR screen in AML found that sialylation and O-glycosylation strongly blocked macrophage phagocytosis, but the main effector, the mucin-like protein **CD43**, worked **independently of SIGLEC-1, -7 and -9**. Its effect depended on the length of its extracellular domain. Sugar 'shields' can suppress immunity through physical bulk as well as receptor signalling, which is still an active area of research.",
+          "cite": [
+            20
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Two ways to release the glyco-immune checkpoint: **remove the ligand** (tumour-targeted sialidases) or **block the receptor** (anti-Siglec-7/9).",
+          "cite": [
+            15,
+            19
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "In GLIMMER-01, tumour desialylation by E-602 persisted for the whole week between doses.",
+            "answer": false,
+            "explanation": "Paired biopsies showed desialylation, but it lasted only 2–3 days with weekly dosing. This prompted next-generation molecules with longer half-life and tumour targeting.",
+            "cite": [
+              17
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Glycans as targets and metabolism as an image",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Some tumour glycans are targets in their own right. **GD2** is a disialoganglioside, a glycolipid made of lipid and carbohydrate, found on neuroblastoma cells. In a randomised trial of 226 children with high-risk neuroblastoma, the anti-GD2 antibody ch14.18 (dinutuximab) with GM-CSF and interleukin-2, added to isotretinoin, improved 2-year event-free survival (66% vs 46%) and overall survival (86% vs 75%).",
+          "cite": [
+            21
+          ]
+        },
+        {
+          "type": "text",
+          "md": "On that basis the FDA approved dinutuximab (**Unituxin**) in 2015 for high-risk neuroblastoma. The antibody binds GD2 and triggers an immune attack on the cells. Toxicity is significant: 52% of patients in the trial had grade 3 or higher pain. The label carries a boxed warning for infusion reactions and neuropathy.",
+          "cite": [
+            21,
+            22
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Glycans can also help CAR-T cells (patients' T cells engineered with a chimeric antigen receptor) tell tumour from normal tissue. Many adenocarcinomas display truncated O-glycans: a single N-acetylgalactosamine, the **Tn antigen**. **Tn-MUC1** is the mucin MUC1 carrying Tn. In 2016, CAR-T cells against Tn-MUC1 controlled leukaemia and pancreatic cancer xenografts. The first-in-human CART-TnMUC1 phase 1 trial (NCT04025216) enrolled 16 patients and is listed as **terminated**, with no reason given on the record consulted (2026).",
+          "cite": [
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Glyco-targeted therapies at a glance",
+            "columns": [
+              "",
+              "Anti-GD2 antibody",
+              "Sialidase conjugates",
+              "Siglec-7/9 blockade",
+              "Tn-MUC1 CAR-T"
+            ],
+            "rows": [
+              [
+                "Glycan target",
+                "GD2 glycolipid",
+                "Sialic acids on tumour glycans",
+                "Siglec receptors on immune cells",
+                "Tn O-glycan on MUC1"
+              ],
+              [
+                "Mechanism",
+                "Antibody-directed immune killing",
+                "Removes inhibitory Siglec ligands",
+                "Blocks inhibitory receptor signalling",
+                "Engineered T cells kill Tn-MUC1+ cells"
+              ],
+              [
+                "Example",
+                "Dinutuximab",
+                "E-602 (bi-sialidase)",
+                "Preclinical antibodies",
+                "CART-TnMUC1"
+              ],
+              [
+                "Status (source date)",
+                "FDA-approved 2015",
+                "Phase 1/2 completed; short-lived effect (2024)",
+                "Early trials beginning (2025 review)",
+                "Phase 1 terminated (record 2026)"
+              ]
+            ]
+          },
+          "cite": [
+            17,
+            19,
+            22,
+            25,
+            27
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cancer metabolism is also used for **imaging**. Many tumours take up much more glucose than normal tissue (the Warburg effect). This is the basis of **¹⁸F-FDG PET**: a radioactive glucose analogue gathers in glucose-hungry tumours and lights up on the scan. Newer tracers image other fuels. For example, ¹⁸F-(2S,4R)4-fluoroglutamine gave glioma contrast different from FDG and has been proposed as a way to guide glutamine-targeted therapies.",
+          "cite": [
+            28,
+            29
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: metabolic imaging can show whether a tumour uses the pathway a drug blocks, which is a possible way to select patients. Note that FDG-PET is not useful everywhere. For example, it has limited value for initial staging of prostate cancer.",
+          "cite": [
+            28,
+            29
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why is GD2 described as a glycolipid target?",
+            "options": [
+              "It is a ganglioside made of lipid and carbohydrate on the tumour cell surface",
+              "It is an intracellular enzyme in glycolysis",
+              "It is a sugar found only in the blood",
+              "It is a protein kinase with a sugar-binding pocket"
+            ],
+            "answer": 0,
+            "explanation": "GD2 is a disialoganglioside, a glycolipid made of lipid and carbohydrate on neuroblastoma cells. Dinutuximab binds it.",
+            "cite": [
+              21,
+              22
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "What new activity do cancer-associated IDH1 R132 mutations give the enzyme?",
+      "options": [
+        "NADPH-dependent reduction of α-ketoglutarate to 2-hydroxyglutarate",
+        "Faster conversion of isocitrate to α-ketoglutarate",
+        "Hydrolysis of asparagine to aspartate",
+        "Removal of sialic acid from glycans"
+      ],
+      "answer": 0,
+      "explanation": "Dang et al. (2009) showed that mutant IDH1 gains the ability to make R(−)-2-HG from α-ketoglutarate.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Enasidenib's clinical effect in AML seems to come mainly from inducing differentiation of myeloblasts rather than from direct cytotoxicity.",
+      "answer": true,
+      "explanation": "Responses came with cellular differentiation and maturation, typically without aplasia, which points to differentiation rather than cytotoxicity.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In INDIGO, what did vorasidenib achieve versus placebo in grade 2 IDH-mutant glioma?",
+      "options": [
+        "Median PFS 27.7 vs 11.1 months (HR 0.39)",
+        "Median overall survival 13.2 vs 6.6 months",
+        "No difference in progression-free survival",
+        "Complete responses in most patients"
+      ],
+      "answer": 0,
+      "explanation": "Vorasidenib significantly improved imaging-based progression-free survival and delayed the next intervention.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about asparaginase are supported by the sources? (Select all that apply.)",
+      "options": [
+        "It hydrolyses asparagine into aspartic acid and ammonia",
+        "ALL lymphoblasts lack sufficient asparagine synthetase expression",
+        "Its mechanism of action is still not fully understood",
+        "It is a small-molecule inhibitor of IDH2",
+        "Allergic reactions never occur with Erwinia-derived enzyme"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Asparaginase is a bacterial enzyme; ALL blasts depend on outside asparagine; reviews note open questions about its mechanism. Allergic reactions occur in 3–33% even with Erwinia or PEG forms.",
+      "cite": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the main lesson of the CANTATA trial?",
+      "options": [
+        "Strong preclinical synergy with glutaminase inhibition did not translate into clinical benefit (PFS 9.2 vs 9.3 months)",
+        "Glutaminase inhibitors cure kidney cancer",
+        "Telaglenastat was too toxic to give",
+        "Cabozantinib does not work in kidney cancer"
+      ],
+      "answer": 0,
+      "explanation": "Telaglenastat plus cabozantinib was well tolerated but did not improve efficacy over cabozantinib plus placebo.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Most Siglecs are inhibitory receptors that bind glycans ending in ___ acid.",
+      "accept": [
+        "sialic"
+      ],
+      "explanation": "Siglecs are sialic acid-binding immunoglobulin-like lectins; most recruit SHP-1/SHP-2 to dampen immune cells.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put these milestones in chronological order.",
+      "items": [
+        "Farber's folate antagonists produce remissions in childhood leukaemia",
+        "IDH1 mutations shown to produce 2-hydroxyglutarate",
+        "Dinutuximab approved for high-risk neuroblastoma",
+        "Enasidenib approved for IDH2-mutant AML",
+        "Vorasidenib approved for grade 2 IDH-mutant glioma"
+      ],
+      "explanation": "1948 → 2009 → 2015 → 2017 → 2024.",
+      "cite": [
+        1,
+        3,
+        7,
+        9,
+        22
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each glyco-targeted approach to its mechanism.",
+      "pairs": [
+        [
+          "Antibody–sialidase conjugate",
+          "Strips sialic acids from tumour cells"
+        ],
+        [
+          "Anti-Siglec-7/9",
+          "Blocks inhibitory receptors on NK and myeloid cells"
+        ],
+        [
+          "Dinutuximab",
+          "Antibody against the GD2 glycolipid"
+        ],
+        [
+          "Tn-MUC1 CAR-T",
+          "Engineered T cells recognising a truncated O-glycoform of MUC1"
+        ]
+      ],
+      "explanation": "The first two release the glyco-immune checkpoint; the last two use tumour glycans as targets for immune killing.",
+      "cite": [
+        15,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A 2026 study found that the mucin CD43 inhibits macrophage phagocytosis of AML cells entirely through SIGLEC-7 and SIGLEC-9.",
+      "answer": false,
+      "explanation": "CD43's inhibition depended on the length of its ectodomain and was independent of SIGLEC-1, -7 and -9.",
+      "cite": [
+        20
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does an ¹⁸F-FDG PET scan actually exploit?",
+      "options": [
+        "Increased glucose uptake by many tumours (the Warburg effect)",
+        "Tumour production of 2-hydroxyglutarate",
+        "Loss of asparagine synthetase",
+        "Sialic acid on tumour glycans"
+      ],
+      "answer": 0,
+      "explanation": "FDG is a radiolabelled glucose analogue that accumulates in tissues with high glucose uptake, which is the basis of FDG-PET.",
+      "cite": [
+        28,
+        29
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Farber 1948",
+      "back": "Folate antagonists (e.g. aminopterin) gave temporary remissions in childhood acute leukaemia.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "How do 5-FU and methotrexate kill cells?",
+      "back": "They cause thymidylate deficiency and nucleotide imbalance, which impairs DNA replication/repair.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Asparaginase mechanism",
+      "back": "Hydrolyses blood asparagine; ALL blasts lack ASNS so they starve.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "Oncometabolite of mutant IDH",
+      "back": "R(−)-2-hydroxyglutarate (2-HG).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Enasidenib / ivosidenib",
+      "back": "Mutant IDH2 / IDH1 inhibitors for relapsed or refractory AML (FDA 2017 / 2018); boxed warning: differentiation syndrome.",
+      "cite": [
+        5,
+        7
+      ]
+    },
+    {
+      "front": "Vorasidenib",
+      "back": "Brain-penetrant IDH1/2 inhibitor; INDIGO PFS 27.7 vs 11.1 mo; FDA 6 Aug 2024 for grade 2 glioma.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "front": "CANTATA",
+      "back": "Telaglenastat (glutaminase inhibitor) + cabozantinib: no PFS gain in RCC (HR 0.94).",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "Glyco-immune checkpoint",
+      "back": "Tumour sialoglycans engage inhibitory Siglecs (e.g. Siglec-7/9) on immune cells.",
+      "cite": [
+        14,
+        18
+      ]
+    },
+    {
+      "front": "E-602 (GLIMMER-01)",
+      "back": "Bi-sialidase + cemiplimab; tumour desialylation lasted only 2–3 days; 1 PR in 21 patients (2024).",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "front": "Dinutuximab",
+      "back": "Anti-GD2 (glycolipid) antibody; FDA 2015 for high-risk neuroblastoma.",
+      "cite": [
+        21,
+        22
+      ]
+    },
+    {
+      "front": "Tn antigen",
+      "back": "A single GalNAc on Ser/Thr: a truncated O-glycan common in adenocarcinomas; Tn-MUC1 is a CAR-T target.",
+      "cite": [
+        23,
+        30
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Miller DR. (2006). A tribute to Sidney Farber, the father of modern chemotherapy. British Journal of Haematology 134(1):20-26.",
+      "url": "https://doi.org/10.1111/j.1365-2141.2006.06119.x",
+      "doi": "10.1111/j.1365-2141.2006.06119.x",
+      "pmid": "16803563",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Wilson PM, Danenberg PV, Johnston PG, Lenz HJ, Ladner RD. (2014). Standing the test of time: targeting thymidylate biosynthesis in cancer therapy. Nature Reviews Clinical Oncology 11(5):282-298.",
+      "url": "https://doi.org/10.1038/nrclinonc.2014.51",
+      "doi": "10.1038/nrclinonc.2014.51",
+      "pmid": "24732946",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Dang L, White DW, Gross S, et al. (2009). Cancer-associated IDH1 mutations produce 2-hydroxyglutarate. Nature 462(7274):739-744.",
+      "url": "https://doi.org/10.1038/nature08617",
+      "doi": "10.1038/nature08617",
+      "pmid": "19935646",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "DiNardo CD, Stein EM, de Botton S, et al. (2018). Durable Remissions with Ivosidenib in IDH1-Mutated Relapsed or Refractory AML. New England Journal of Medicine 378(25):2386-2398.",
+      "url": "https://doi.org/10.1056/NEJMoa1716984",
+      "doi": "10.1056/NEJMoa1716984",
+      "pmid": "29860938",
+      "type": "primary"
+    },
+    {
+      "id": 5,
+      "citation": "U.S. Food and Drug Administration. FDA D.I.S.C.O.: New drug approval for IDH1-positive relapsed or refractory acute myeloid leukemia (ivosidenib, July 2018).",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-disco-new-drug-approval-idh1-positive-relapsed-or-refractory-acute-myeloid-leukemia",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 6,
+      "citation": "Stein EM, DiNardo CD, Pollyea DA, et al. (2017). Enasidenib in mutant IDH2 relapsed or refractory acute myeloid leukemia. Blood 130(6):722-731.",
+      "url": "https://doi.org/10.1182/blood-2017-04-779405",
+      "doi": "10.1182/blood-2017-04-779405",
+      "pmid": "28588020",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "U.S. Food and Drug Administration. (2017, August 1). FDA approves new targeted treatment for relapsed or refractory acute myeloid leukemia (enasidenib) [press announcement].",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-new-targeted-treatment-relapsed-or-refractory-acute-myeloid-leukemia",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 8,
+      "citation": "Mellinghoff IK, van den Bent MJ, Blumenthal DT, et al. (2023). Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma. New England Journal of Medicine 389(7):589-601.",
+      "url": "https://doi.org/10.1056/NEJMoa2304194",
+      "doi": "10.1056/NEJMoa2304194",
+      "pmid": "37272516",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "U.S. Food and Drug Administration. (2024). FDA approves vorasidenib for Grade 2 astrocytoma or oligodendroglioma with a susceptible IDH1 or IDH2 mutation.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-vorasidenib-grade-2-astrocytoma-or-oligodendroglioma-susceptible-idh1-or-idh2-mutation",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 10,
+      "citation": "Tannir NM, Agarwal N, Porta C, et al. (2022). Efficacy and Safety of Telaglenastat Plus Cabozantinib vs Placebo Plus Cabozantinib in Patients With Advanced Renal Cell Carcinoma: The CANTATA Randomized Clinical Trial. JAMA Oncology 8(10):1411-1418.",
+      "url": "https://doi.org/10.1001/jamaoncol.2022.3511",
+      "doi": "10.1001/jamaoncol.2022.3511",
+      "pmid": "36048457",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Van Trimpont M, Peeters E, De Visser Y, et al. (2022). Novel Insights on the Use of L-Asparaginase as an Efficient and Safe Anti-Cancer Therapy. Cancers 14(4):902.",
+      "url": "https://doi.org/10.3390/cancers14040902",
+      "doi": "10.3390/cancers14040902",
+      "pmid": "35205650",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Lanvers-Kaminsky C. (2017). Asparaginase pharmacology: challenges still to be faced. Cancer Chemotherapy and Pharmacology 79(3):439-450.",
+      "url": "https://doi.org/10.1007/s00280-016-3236-y",
+      "doi": "10.1007/s00280-016-3236-y",
+      "pmid": "28197753",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Zhou R, Liang T, Li T, Huang J, Chen C. (2023). Possible mechanism of metabolic and drug resistance with L-asparaginase therapy in childhood leukaemia. Frontiers in Oncology 13:1070069.",
+      "url": "https://doi.org/10.3389/fonc.2023.1070069",
+      "doi": "10.3389/fonc.2023.1070069",
+      "pmid": "36816964",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Bärenwaldt A, Läubli H. (2019). The sialoglycan-Siglec glyco-immune checkpoint: a target for improving innate and adaptive anti-cancer immunity. Expert Opinion on Therapeutic Targets 23(10):839-853.",
+      "url": "https://doi.org/10.1080/14728222.2019.1667977",
+      "doi": "10.1080/14728222.2019.1667977",
+      "pmid": "31524529",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Gray MA, Stanczak MA, Mantuano NR, et al. (2020). Targeted glycan degradation potentiates the anticancer immune response in vivo. Nature Chemical Biology 16(12):1376-1384.",
+      "url": "https://doi.org/10.1038/s41589-020-0622-x",
+      "doi": "10.1038/s41589-020-0622-x",
+      "pmid": "32807964",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Stanczak MA, Rodrigues Mantuano N, Kirchhammer N, et al. (2022). Targeting cancer glycosylation repolarizes tumor-associated macrophages allowing effective immune checkpoint blockade. Science Translational Medicine 14(669):eabj1270.",
+      "url": "https://doi.org/10.1126/scitranslmed.abj1270",
+      "doi": "10.1126/scitranslmed.abj1270",
+      "pmid": "36322632",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "Palleon Pharmaceuticals. (2024, November 8). Palleon Pharmaceuticals presents results from the Phase 1/2 GLIMMER-01 trial of E-602 in combination with cemiplimab in patients with solid tumors at SITC [press release, via Drugs.com].",
+      "url": "https://www.drugs.com/clinical_trials/palleon-pharmaceuticals-presents-results-phase-1-2-glimmer-01-trial-e-602-combination-cemiplimab-21753.html",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 18,
+      "citation": "Wen RM, Stark JC, Marti GEW, et al. (2024). Sialylated glycoproteins suppress immune cell killing by binding to Siglec-7 and Siglec-9 in prostate cancer. Journal of Clinical Investigation 134(24).",
+      "url": "https://doi.org/10.1172/JCI180282",
+      "doi": "10.1172/JCI180282",
+      "pmid": "39436703",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "van Eck van der Sluijs J, Valk AHC, van Houtum EJH, et al. (2026). Sialic acid cis-ligand dynamics modulate Siglec-7 and -9 function and affect Siglec-7/9 co-blockade to potentiate natural killer cell anti-tumor activity. OncoImmunology 15(1):2649988.",
+      "url": "https://doi.org/10.1080/2162402X.2026.2649988",
+      "doi": "10.1080/2162402X.2026.2649988",
+      "pmid": "41928453",
+      "type": "primary"
+    },
+    {
+      "id": 20,
+      "citation": "Chung J, Vallurupalli M, Noel S, et al. (2026). Sialylated CD43 forms a glyco-immune barrier that restrains antileukemic immunity. Science 392(6794):eady5196.",
+      "url": "https://doi.org/10.1126/science.ady5196",
+      "doi": "10.1126/science.ady5196",
+      "pmid": "41955354",
+      "type": "primary"
+    },
+    {
+      "id": 21,
+      "citation": "Yu AL, Gilman AL, Ozkaynak MF, et al.; Children's Oncology Group. (2010). Anti-GD2 antibody with GM-CSF, interleukin-2, and isotretinoin for neuroblastoma. New England Journal of Medicine 363(14):1324-1334.",
+      "url": "https://doi.org/10.1056/NEJMoa0911123",
+      "doi": "10.1056/NEJMoa0911123",
+      "pmid": "20879881",
+      "type": "primary"
+    },
+    {
+      "id": 22,
+      "citation": "National Cancer Institute. (2015, March 27). Dinutuximab approved for children with neuroblastoma. Cancer Currents Blog.",
+      "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2015/dinutuximab-neuroblastoma",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 23,
+      "citation": "Posey AD, Schwab RD, Boesteanu AC, et al. (2016). Engineered CAR T Cells Targeting the Cancer-Associated Tn-Glycoform of the Membrane Mucin MUC1 Control Adenocarcinoma. Immunity 44(6):1444-1454.",
+      "url": "https://doi.org/10.1016/j.immuni.2016.05.014",
+      "doi": "10.1016/j.immuni.2016.05.014",
+      "pmid": "27332733",
+      "type": "primary"
+    },
+    {
+      "id": 24,
+      "citation": "Trial record: Glycan Mediated Immune Regulation With a Bi-Sialidase Fusion Protein (GLIMMER-01), NCT05259696. Veeva Clinical Trial Viewer (sourced from ClinicalTrials.gov), accessed December 2026.",
+      "url": "https://ctv.veeva.com/study/glycan-mediated-immune-regulation-with-a-bi-sialidase-fusion-protein-glimmer01",
+      "doi": null,
+      "pmid": null,
+      "type": "database"
+    },
+    {
+      "id": 25,
+      "citation": "Trial record: A Study of CART-TnMUC1 in Patients With TnMUC1-Positive Advanced Cancers, NCT04025216. Veeva Clinical Trial Viewer (sourced from ClinicalTrials.gov), accessed December 2026.",
+      "url": "https://ctv.veeva.com/study/a-study-of-cart-tnmuc1-in-patients-with-tnmuc1-positive-advanced-cancers",
+      "doi": null,
+      "pmid": null,
+      "type": "database"
+    },
+    {
+      "id": 26,
+      "citation": "Valk AHC, Boros MGM, Schuurmans F, Adema GJ, Cornelissen LAM. (2026). Sialic acid cis-ligands as modulators of Siglec function in cancer immunity. OncoImmunology 15(1):2752647.",
+      "url": "https://doi.org/10.1080/2162402X.2026.2752647",
+      "doi": "10.1080/2162402X.2026.2752647",
+      "pmid": "42954918",
+      "type": "review"
+    },
+    {
+      "id": 27,
+      "citation": "Läubli H, Varki A. (2025). Disrupting Siglec-mediated interactions to develop immunotherapies for cancer treatment. Expert Opinion on Therapeutic Targets 29(9):613-619.",
+      "url": "https://doi.org/10.1080/14728222.2025.2557281",
+      "doi": "10.1080/14728222.2025.2557281",
+      "pmid": "40899789",
+      "type": "review"
+    },
+    {
+      "id": 28,
+      "citation": "Zhu L, Ploessl K, Zhou R, Mankoff D, Kung HF. (2017). Metabolic Imaging of Glutamine in Cancer. Journal of Nuclear Medicine 58(4):533-537.",
+      "url": "https://doi.org/10.2967/jnumed.116.182345",
+      "doi": "10.2967/jnumed.116.182345",
+      "pmid": "28232608",
+      "type": "review"
+    },
+    {
+      "id": 29,
+      "citation": "Jadvar H. (2016). PET of Glucose Metabolism and Cellular Proliferation in Prostate Cancer. Journal of Nuclear Medicine 57(Suppl 3):25S-29S.",
+      "url": "https://doi.org/10.2967/jnumed.115.170704",
+      "doi": "10.2967/jnumed.115.170704",
+      "pmid": "27694167",
+      "type": "review"
+    },
+    {
+      "id": 30,
+      "citation": "Park S, Ho CE, Darnell EP, et al. (2025). Tuning CAR-T cells by targeting cancer-associated glycan in pancreatic cancer. Nature Communications 16(1):11246.",
+      "url": "https://doi.org/10.1038/s41467-025-66102-2",
+      "doi": "10.1038/s41467-025-66102-2",
+      "pmid": "41372740",
+      "type": "primary"
+    }
+  ]
+}

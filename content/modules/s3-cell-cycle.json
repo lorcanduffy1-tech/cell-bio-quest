@@ -1,0 +1,779 @@
+{
+ "id": "s3-cell-cycle",
+ "title": "The cell cycle and its checkpoints",
+ "summary": "How cells decide to divide: the phases G1, S, G2 and M, the cyclin–CDK engine, the RB–E2F restriction point, the checkpoints that guard each step, and the stages of mitosis, with CDK4/6 inhibitors as the drug story.",
+ "objectives": [
+  "Describe the phases of the cell cycle, G0 and the stages of mitosis",
+  "Explain how cyclins, CDKs and CDK inhibitors (p16, p21) control progression",
+  "Explain how growth factors drive cyclin D and how RB–E2F forms the restriction point",
+  "Describe the G1, intra-S, G2/M and spindle assembly checkpoints and how CDK4/6 inhibitors work"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "The phases of the cell cycle",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The **cell cycle** is the ordered series of events by which a cell grows, copies its DNA and divides into two. Most of it is **interphase**, made of three stages. In **G1** (first gap) the cell grows and builds up the components and energy it will need. In **S phase** (synthesis) the DNA is replicated, producing two identical **sister chromatids** per chromosome, and the centrosome is duplicated. In **G2** the cell prepares for division, making the proteins needed to move chromosomes.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Then comes the **mitotic (M) phase**: **mitosis** (division of the nucleus, also called karyokinesis) followed by **cytokinesis** (division of the cytoplasm). Cells that are not dividing can leave the cycle into a resting state called **G0**. Some cells enter G0 temporarily, for example when nutrients are scarce; others, such as mature heart muscle cells and nerve cells, stay there permanently.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "bespoke",
+      "name": "cell-cycle",
+      "caption": "G1 → S → G2 → M, with the restriction point in late G1 and checkpoints guarding each transition."
+     }
+    },
+    {
+     "type": "keyfact",
+     "md": "Interphase = **G1 + S + G2**; M phase = **mitosis + cytokinesis**; **G0** = out of the cycle (quiescent).",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Why care? Cancer is a group of diseases in which cells divide continuously and excessively. Cancer-associated mutations allow continuous division mainly by compromising the cell's ability to **exit** the cell cycle. Continuous division in turn makes cancer cells more dependent on the remaining control mechanisms, which creates therapeutic opportunities.",
+     "cite": [
+      10
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "A mature neuron no longer divides. Which state is it in?",
+      "options": [
+       "G0",
+       "G2",
+       "S phase",
+       "Metaphase"
+      ],
+      "answer": 0,
+      "explanation": "Mature nerve and cardiac muscle cells exit the cycle permanently into G0.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Cyclins, CDKs and the restriction point",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "The cycle is driven by **cyclin-dependent kinases (CDKs)**. A CDK is active only when bound to a **cyclin**, and the complex must also be phosphorylated at specific sites. CDK levels stay fairly constant, whereas cyclin levels rise and fall, so the timing of cyclin production decides when each CDK switches on.",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Different pairs work at different times. In G1, **CDK4 and CDK6** are activated by **D-type cyclins**, which are made in response to extracellular signals such as growth factors (mitogens). Later, **CDK2** (with cyclins E and A) and **CDK1** (with cyclins A and B) respond to periodic oscillations of their cyclins to coordinate DNA replication with mitosis. Genetic studies in mice showed that CDK1 is required for the cell cycle, whereas the interphase CDKs are essential only for the proliferation of specialised cells.",
+     "cite": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The key G1 brake is the tumour suppressor **RB** (retinoblastoma protein). Active, unphosphorylated RB binds **E2F** transcription factors and represses genes needed for S phase, such as cyclin A, DNA polymerase α and other replication factors. When mitogens induce cyclin D, cyclin D–CDK4/6 begins phosphorylating RB in mid-G1; cyclin E–CDK2 then adds more phosphates. Phosphorylated RB releases E2F, which switches on S-phase genes. This is the **restriction point**, where the cell irreversibly commits to dividing.",
+     "cite": [
+      4,
+      3,
+      2
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "flow",
+      "title": "From growth factor to S phase: the RB–E2F switch",
+      "nodes": [
+       {
+        "id": "gf",
+        "label": "Growth factor",
+        "group": "ligand",
+        "detail": "Mitogenic signals (via RTK pathways) induce D-type cyclins."
+       },
+       {
+        "id": "cycd",
+        "label": "Cyclin D–CDK4/6",
+        "group": "kinase",
+        "detail": "Starts RB phosphorylation in mid-G1."
+       },
+       {
+        "id": "p16",
+        "label": "p16INK4a",
+        "group": "inhibitor",
+        "detail": "Specific inhibitor of cyclin D–CDK4; encoded by CDKN2A."
+       },
+       {
+        "id": "palbo",
+        "label": "Palbociclib",
+        "group": "drug",
+        "detail": "Selective CDK4/6 inhibitor; FDA approval 2015 with letrozole for ER+/HER2− breast cancer."
+       },
+       {
+        "id": "cyce",
+        "label": "Cyclin E–CDK2",
+        "group": "kinase",
+        "detail": "Completes RB phosphorylation near G1/S."
+       },
+       {
+        "id": "p21",
+        "label": "p21 (CDKN1A)",
+        "group": "inhibitor",
+        "detail": "CDK inhibitor induced by p53."
+       },
+       {
+        "id": "rb",
+        "label": "RB",
+        "group": "tf",
+        "detail": "When unphosphorylated, binds and represses E2F."
+       },
+       {
+        "id": "e2f",
+        "label": "E2F",
+        "group": "tf",
+        "detail": "Transcription factor for S-phase genes."
+       },
+       {
+        "id": "s",
+        "label": "S-phase entry",
+        "group": "outcome",
+        "detail": "DNA replication begins."
+       }
+      ],
+      "edges": [
+       {
+        "from": "gf",
+        "to": "cycd",
+        "type": "activates"
+       },
+       {
+        "from": "p16",
+        "to": "cycd",
+        "type": "inhibits"
+       },
+       {
+        "from": "palbo",
+        "to": "cycd",
+        "type": "inhibits"
+       },
+       {
+        "from": "cycd",
+        "to": "rb",
+        "type": "inhibits",
+        "label": "phosphorylates"
+       },
+       {
+        "from": "cyce",
+        "to": "rb",
+        "type": "inhibits",
+        "label": "phosphorylates"
+       },
+       {
+        "from": "p21",
+        "to": "cyce",
+        "type": "inhibits"
+       },
+       {
+        "from": "rb",
+        "to": "e2f",
+        "type": "inhibits"
+       },
+       {
+        "from": "e2f",
+        "to": "s",
+        "type": "leads"
+       }
+      ]
+     },
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "text",
+     "md": "CDKs are restrained by **CDK inhibitors**. **p16INK4a**, encoded by the *CDKN2A* gene, binds and potently inhibits cyclin D–CDK4, blocks RB phosphorylation and arrests cells in G1. **p21** (encoded by *CDKN1A*) inhibits Cdk/cyclin complexes; it is switched on by p53 after DNA damage, which keeps RB–E2F in its repressive state and stops the cycle.",
+     "cite": [
+      3,
+      4,
+      2
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Growth factors → **cyclin D–CDK4/6** → phosphorylate **RB** → release **E2F** → S phase. Brakes: **p16** (CDK4/6) and **p21** (induced by p53).",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "**Why this matters for drugs:** **palbociclib**, an oral, selective CDK4/6 inhibitor, was approved by the FDA in early 2015 with the aromatase inhibitor letrozole for ER-positive/HER2-negative breast cancer. In the phase 3 PALOMA-2 trial (666 patients), median progression-free survival was **24.8 months** with palbociclib + letrozole versus 14.5 months with letrozole alone; the main toxicity was neutropenia. **Ribociclib** and **abemaciclib** are related CDK4/6 inhibitors. Because they work through RB, loss of RB confers profound resistance.",
+     "cite": [
+      3,
+      9,
+      4
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "A breast tumour has lost RB entirely. Why would a CDK4/6 inhibitor be expected to fail?",
+      "options": [
+       "The drug works by keeping RB unphosphorylated, so without RB there is nothing to restore the E2F brake",
+       "Without RB, CDK4/6 cannot bind the drug",
+       "RB loss makes cells stop dividing",
+       "RB is the drug's metabolising enzyme"
+      ],
+      "answer": 0,
+      "explanation": "CDK4/6 inhibitors arrest cells by preventing RB phosphorylation, so RB keeps E2F repressed. If RB is absent, E2F is free regardless, and RB inactivation confers profound resistance.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Checkpoints: quality control before each step",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**Checkpoints** are surveillance points that can delay the cycle or, if damage is beyond repair, push the cell out of the cycle or into death. The **G1 checkpoint** checks whether conditions favour division and whether DNA is damaged. If damage is found, **p53** halts the cycle (largely by inducing p21) and recruits repair enzymes; if repair fails, p53 can trigger apoptosis.",
+     "cite": [
+      2,
+      10
+     ]
+    },
+    {
+     "type": "text",
+     "md": "During S phase, the **intra-S checkpoint** responds to replication stress. Stalled forks expose single-stranded DNA, which is coated by the protein RPA; this recruits the kinase **ATR**. ATR and its effector kinase **CHK1** arrest the cell cycle, suppress the firing of new replication origins, and stabilise and restart stalled forks. CHK1 phosphorylates and inactivates the **CDC25** phosphatases. The related kinase **ATM** responds mainly to DNA double-strand breaks.",
+     "cite": [
+      6
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The **G2 checkpoint** mainly ensures that all chromosomes have been replicated and that DNA is undamaged before mitosis. The **spindle assembly checkpoint (SAC)**, or M checkpoint, acts near the end of metaphase: the cell will not proceed to anaphase until the kinetochores of every pair of sister chromatids are attached to spindle fibres from opposite poles. This prevents mitotic exit with unattached chromosomes, avoiding whole-chromosome gains or losses.",
+     "cite": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "compare",
+      "title": "Cell-cycle checkpoints",
+      "columns": [
+       "Checkpoint",
+       "When",
+       "What it checks",
+       "Key players"
+      ],
+      "rows": [
+       [
+        "G1 / restriction point",
+        "Late G1",
+        "Favourable conditions; DNA damage",
+        "RB–E2F, p53, p21"
+       ],
+       [
+        "Intra-S",
+        "During S",
+        "Replication stress, stalled forks",
+        "ATR, CHK1"
+       ],
+       [
+        "G2/M",
+        "End of G2",
+        "Complete, undamaged replication",
+        "ATR/CHK1, ATM"
+       ],
+       [
+        "Spindle assembly (M)",
+        "Metaphase → anaphase",
+        "Every kinetochore attached to opposite poles",
+        "SAC proteins"
+       ]
+      ]
+     },
+     "cite": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Four checkpoints: **G1** (restriction point/p53), **intra-S** (ATR–CHK1), **G2/M** (complete replication) and **spindle assembly** (all kinetochores attached).",
+     "cite": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "**Why this matters for drugs:** how cells respond to DNA damage helps decide both cancer risk and how tumours respond to therapy, since most conventional cancer treatments target DNA. Continuous rounds of division make cancer cells more reliant on their remaining checkpoint mechanisms to avoid catastrophic damage, a dependency researchers aim to exploit in treatment.",
+     "cite": [
+      8,
+      10
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "match",
+      "q": "Match each checkpoint to what it monitors.",
+      "pairs": [
+       [
+        "G1 checkpoint",
+        "Whether conditions favour division and DNA is intact"
+       ],
+       [
+        "Intra-S checkpoint",
+        "Stalled replication forks (replication stress)"
+       ],
+       [
+        "G2 checkpoint",
+        "Whether all chromosomes have been replicated"
+       ],
+       [
+        "Spindle assembly checkpoint",
+        "Whether all kinetochores are attached to the spindle"
+       ]
+      ],
+      "explanation": "Each checkpoint guards a transition so that errors are not passed to daughter cells.",
+      "cite": [
+       2,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Mitosis and cytokinesis",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Mitosis splits the duplicated chromosomes equally. In **prophase** chromosomes condense, the nuclear envelope breaks down and spindle fibres grow from the centrosomes as they move to opposite poles. In **prometaphase** protein structures called **kinetochores** form at the centromeres and spindle microtubules attach to them. In **metaphase** chromosomes line up at the metaphase plate, sister chromatids still held together by **cohesin**.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "In **anaphase** cohesin is broken down and the separated sister chromatids, now individual chromosomes, move to opposite poles. In **telophase** chromosomes decondense and the nuclear envelope re-forms. **Cytokinesis** then divides the cytoplasm: in animal cells a contractile ring of actin filaments pulls the membrane inward to form a **cleavage furrow**; in plant cells vesicles build a **cell plate** that becomes a new wall.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "steps",
+      "title": "Mitosis step by step",
+      "steps": [
+       {
+        "label": "Prophase",
+        "detail": "Chromosomes condense; nuclear envelope breaks down; spindle forms from centrosomes."
+       },
+       {
+        "label": "Prometaphase",
+        "detail": "Kinetochores form at centromeres; microtubules attach."
+       },
+       {
+        "label": "Metaphase",
+        "detail": "Chromosomes align at the metaphase plate; cohesin holds sisters together. Spindle checkpoint checks attachment."
+       },
+       {
+        "label": "Anaphase",
+        "detail": "Cohesin is broken down; sister chromatids move to opposite poles."
+       },
+       {
+        "label": "Telophase",
+        "detail": "Chromosomes decondense; nuclear envelopes re-form."
+       },
+       {
+        "label": "Cytokinesis",
+        "detail": "Actin contractile ring forms a cleavage furrow (animal cells) and the cell splits in two."
+       }
+      ]
+     },
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Errors in mitosis matter for cancer. Misregulated CDKs drive unscheduled proliferation and also **genomic and chromosomal instability**. The spindle assembly checkpoint exists precisely to stop cells from leaving mitosis with unattached or wrongly attached chromosomes, which would otherwise produce daughter cells with too many or too few chromosomes.",
+     "cite": [
+      5,
+      7
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Mitosis order: **prophase → prometaphase → metaphase → anaphase → telophase**, then **cytokinesis**. Anaphase begins when cohesin is removed.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "order",
+      "q": "Put the stages of mitosis in order.",
+      "items": [
+       "Prophase",
+       "Prometaphase",
+       "Metaphase",
+       "Anaphase",
+       "Telophase"
+      ],
+      "explanation": "Condense and break the envelope → attach kinetochores → align → separate sisters → re-form nuclei.",
+      "cite": [
+       1
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Which cyclin–CDK pair first phosphorylates RB in mid-G1 after growth factor stimulation?",
+   "options": [
+    "Cyclin D–CDK4/6",
+    "Cyclin B–CDK1",
+    "Cyclin A–CDK1",
+    "Cyclin E–CDK1"
+   ],
+   "answer": 0,
+   "explanation": "Mitogens induce D-type cyclins; cyclin D–CDK4/6 phosphorylates RB in mid-G1, before cyclin E/A–CDK2 is activated.",
+   "cite": [
+    3
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "CDK protein levels oscillate dramatically through the cell cycle, while cyclin levels stay constant.",
+   "answer": false,
+   "explanation": "It is the other way round: CDK levels are relatively stable and cyclin levels rise and fall.",
+   "cite": [
+    2
+   ]
+  },
+  {
+   "type": "multi",
+   "q": "Which of these act as brakes (negative regulators) on cell-cycle progression?",
+   "options": [
+    "RB",
+    "p53",
+    "p21",
+    "p16INK4a",
+    "Cyclin D"
+   ],
+   "answers": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "RB, p53, p21 and p16 are tumour suppressors that halt the cycle. Cyclin D is a positive regulator (activates CDK4/6).",
+   "cite": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "type": "cloze",
+   "q": "Phosphorylated RB releases the transcription factor ___, which activates S-phase genes.",
+   "accept": [
+    "E2F",
+    "E2F1"
+   ],
+   "explanation": "Unphosphorylated RB binds and represses E2F; phosphorylation releases it.",
+   "cite": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "DNA damage activates p53. How does this stop the cell cycle?",
+   "options": [
+    "p53 induces p21, which inhibits CDK–cyclin complexes and keeps RB–E2F repressive",
+    "p53 directly degrades cyclin D",
+    "p53 phosphorylates RB",
+    "p53 activates CDK1"
+   ],
+   "answer": 0,
+   "explanation": "p53 transcriptionally activates CDKN1A (p21); p21 inhibits CDKs so RB stays unphosphorylated and bound to E2F.",
+   "cite": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "A drug prevents kinetochores from attaching to microtubules. At which point will cells most likely arrest?",
+   "options": [
+    "Metaphase, held by the spindle assembly checkpoint",
+    "G1",
+    "S phase",
+    "Cytokinesis"
+   ],
+   "answer": 0,
+   "explanation": "The spindle assembly checkpoint blocks progression to anaphase until all kinetochores are attached to opposite poles.",
+   "cite": [
+    2,
+    7
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match the kinase to its main role.",
+   "pairs": [
+    [
+     "CDK4/6",
+     "Phosphorylates RB in G1 with cyclin D"
+    ],
+    [
+     "ATR",
+     "Senses replication stress (RPA-coated single-stranded DNA)"
+    ],
+    [
+     "CHK1",
+     "ATR effector; inactivates CDC25 phosphatases"
+    ],
+    [
+     "ATM",
+     "Responds mainly to DNA double-strand breaks"
+    ]
+   ],
+   "explanation": "CDK4/6 drives G1 progression; ATR, CHK1 and ATM are checkpoint kinases.",
+   "cite": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "In PALOMA-2, what was the median progression-free survival with palbociclib plus letrozole?",
+   "options": [
+    "24.8 months",
+    "14.5 months",
+    "6.8 months",
+    "48 months"
+   ],
+   "answer": 0,
+   "explanation": "24.8 months versus 14.5 months for placebo plus letrozole (hazard ratio 0.58).",
+   "cite": [
+    9
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "Cancer-associated mutations mostly drive continuous division by compromising the cell's ability to exit the cell cycle.",
+   "answer": true,
+   "explanation": "This is the central argument of Matthews et al. (2022).",
+   "cite": [
+    10
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Order these events in a cycling cell starting from G1.",
+   "items": [
+    "Cyclin D–CDK4/6 phosphorylates RB",
+    "E2F activates S-phase genes",
+    "DNA replication (S phase)",
+    "G2 checkpoint confirms replication",
+    "Mitosis"
+   ],
+   "explanation": "G1 commitment → E2F transcription → S phase → G2 check → M phase.",
+   "cite": [
+    3,
+    4,
+    2
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Phases of the cell cycle",
+   "back": "G1 → S → G2 → M (mitosis + cytokinesis); G0 = quiescent.",
+   "cite": [
+    1
+   ]
+  },
+  {
+   "front": "Restriction point",
+   "back": "Late-G1 point where the cell irreversibly commits to divide; controlled by RB–E2F.",
+   "cite": [
+    2
+   ]
+  },
+  {
+   "front": "What RB does",
+   "back": "Unphosphorylated RB binds and represses E2F; CDK phosphorylation releases it.",
+   "cite": [
+    4
+   ]
+  },
+  {
+   "front": "p16INK4a",
+   "back": "CDKN2A product; specifically inhibits cyclin D–CDK4/6 → G1 arrest.",
+   "cite": [
+    3
+   ]
+  },
+  {
+   "front": "p21",
+   "back": "CDKN1A product; p53-induced CDK inhibitor that enforces arrest.",
+   "cite": [
+    4,
+    2
+   ]
+  },
+  {
+   "front": "Spindle assembly checkpoint",
+   "back": "Blocks anaphase until all kinetochores attach to opposite poles.",
+   "cite": [
+    2,
+    7
+   ]
+  },
+  {
+   "front": "ATR–CHK1",
+   "back": "Replication-stress checkpoint: arrests the cycle, suppresses origin firing, stabilises forks.",
+   "cite": [
+    6
+   ]
+  },
+  {
+   "front": "Palbociclib",
+   "back": "Selective CDK4/6 inhibitor; FDA 2015 with letrozole, ER+/HER2− breast cancer.",
+   "cite": [
+    3
+   ]
+  },
+  {
+   "front": "Cohesin",
+   "back": "Holds sister chromatids together until anaphase.",
+   "cite": [
+    1
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": 1,
+   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 10.2: The Cell Cycle.",
+   "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle",
+   "doi": null,
+   "pmid": null,
+   "type": "textbook"
+  },
+  {
+   "id": 2,
+   "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 10.3: Control of the Cell Cycle.",
+   "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle",
+   "doi": null,
+   "pmid": null,
+   "type": "textbook"
+  },
+  {
+   "id": 3,
+   "citation": "Sherr CJ, Beach D, Shapiro GI (2016). Targeting CDK4 and CDK6: from discovery to therapy. Cancer Discovery 6(4):353-367.",
+   "url": "https://doi.org/10.1158/2159-8290.CD-15-0894",
+   "doi": "10.1158/2159-8290.CD-15-0894",
+   "pmid": "26658964",
+   "type": "review"
+  },
+  {
+   "id": 4,
+   "citation": "Engeland K (2022). Cell cycle regulation: p53-p21-RB signaling. Cell Death and Differentiation 29(5):946-960.",
+   "url": "https://doi.org/10.1038/s41418-022-00988-z",
+   "doi": "10.1038/s41418-022-00988-z",
+   "pmid": "35361964",
+   "type": "review"
+  },
+  {
+   "id": 5,
+   "citation": "Malumbres M, Barbacid M (2009). Cell cycle, CDKs and cancer: a changing paradigm. Nature Reviews Cancer 9(3):153-166.",
+   "url": "https://doi.org/10.1038/nrc2602",
+   "doi": "10.1038/nrc2602",
+   "pmid": "19238148",
+   "type": "review"
+  },
+  {
+   "id": 6,
+   "citation": "Saldivar JC, Cortez D, Cimprich KA (2017). The essential kinase ATR: ensuring faithful duplication of a challenging genome. Nature Reviews Molecular Cell Biology 18(10):622-636.",
+   "url": "https://doi.org/10.1038/nrm.2017.67",
+   "doi": "10.1038/nrm.2017.67",
+   "pmid": "28811666",
+   "type": "review"
+  },
+  {
+   "id": 7,
+   "citation": "Musacchio A (2015). The molecular biology of spindle assembly checkpoint signaling dynamics. Current Biology 25(20):R1002-R1018.",
+   "url": "https://doi.org/10.1016/j.cub.2015.08.051",
+   "doi": "10.1016/j.cub.2015.08.051",
+   "pmid": "26485365",
+   "type": "review"
+  },
+  {
+   "id": 8,
+   "citation": "Kastan MB, Bartek J (2004). Cell-cycle checkpoints and cancer. Nature 432(7015):316-323.",
+   "url": "https://doi.org/10.1038/nature03097",
+   "doi": "10.1038/nature03097",
+   "pmid": "15549093",
+   "type": "review"
+  },
+  {
+   "id": 9,
+   "citation": "Finn RS, Martin M, Rugo HS, et al. (2016). Palbociclib and letrozole in advanced breast cancer. New England Journal of Medicine 375(20):1925-1936.",
+   "url": "https://doi.org/10.1056/NEJMoa1607303",
+   "doi": "10.1056/NEJMoa1607303",
+   "pmid": "27959613",
+   "type": "primary"
+  },
+  {
+   "id": 10,
+   "citation": "Matthews HK, Bertoli C, de Bruin RAM (2022). Cell cycle control in cancer. Nature Reviews Molecular Cell Biology 23(1):74-88.",
+   "url": "https://doi.org/10.1038/s41580-021-00404-3",
+   "doi": "10.1038/s41580-021-00404-3",
+   "pmid": "34508254",
+   "type": "review"
+  }
+ ]
+}

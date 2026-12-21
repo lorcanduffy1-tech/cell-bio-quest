@@ -1,0 +1,859 @@
+{
+ "id": "d6-synthetic-lethality",
+ "title": "Synthetic lethality and DNA damage response drugs",
+ "summary": "Kill the cancer by hitting the backup it can't live without. Learn how PARP inhibitors exploit BRCA loss, how tumours escape, and the next wave of synthetic lethal drugs (POLθ, PRMT5, MAT2A, WRN).",
+ "objectives": [
+  "Define synthetic lethality and explain why it gives tumour selectivity",
+  "Explain how PARP inhibition kills BRCA-deficient cells, including PARP trapping",
+  "Recall the first approvals of olaparib, niraparib and talazoparib and the role of BRCA/HRD testing",
+  "Describe BRCA reversion as a resistance mechanism",
+  "Outline emerging synthetic lethal targets: ATR/WEE1, POLθ, PRMT5/MAT2A in MTAP-deleted cancers, and WRN in MSI cancers"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Two hits to kill: the idea of synthetic lethality",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Two genes are **synthetic lethal** if a cell can survive losing either one alone, but dies when it loses both. Kaelin pointed out why this matters for cancer: if a tumour has already lost gene A (say, through a mutation), a drug that blocks gene B should kill the tumour cells while sparing normal cells, which still have gene A as a backup.",
+     "cite": [
+      2
+     ]
+    },
+    {
+     "type": "text",
+     "md": "The idea comes from genetics in model organisms. In 1997 Hartwell and colleagues argued that yeast genetics could be used to find drugs that **selectively kill cells with a particular molecular context** matching that of tumours, and to find new targets whose loss is lethal only in that context.",
+     "cite": [
+      1
+     ]
+    },
+    {
+     "type": "text",
+     "md": "For a long time the concept was hard to exploit because there was no robust way to find synthetic lethal partners in human cells. Kaelin noted in 2005 that this was changing as chemical and genetic tools for switching off genes in human cells became widely available. Later, large CRISPR and RNA interference screens did exactly this (you will meet one, for WRN, in lesson 4).",
+     "cite": [
+      2,
+      20
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Synthetic lethality turns a *loss* in a cancer cell (a tumour suppressor or repair gene that cannot itself be drugged back on) into a target: hit the partner the cancer now depends on.",
+     "cite": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "bespoke",
+      "name": "synthetic-lethality",
+      "caption": "A normal cell has two routes to repair DNA damage; losing either one is survivable. A BRCA-deficient cancer cell has already lost one, so blocking PARP removes its last option and only the cancer cell dies."
+     }
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "Gene A is mutated in a tumour but not in normal tissue. Genes A and B are synthetic lethal. What should a drug that inhibits B do?",
+      "options": [
+       "Kill both tumour and normal cells equally",
+       "Kill tumour cells but largely spare normal cells, which still have working A",
+       "Restore the function of gene A in the tumour",
+       "Have no effect, because B is not mutated"
+      ],
+      "answer": 1,
+      "explanation": "Loss of either gene alone is tolerated, so normal cells (with A intact) survive B inhibition. Tumour cells, already lacking A, die when B is also lost. This is the selectivity Kaelin described.",
+      "cite": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "PARP inhibitors and BRCA: the first clinical proof",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "**PARP1** (poly(ADP-ribose) polymerase 1) binds DNA breaks and recruits repair proteins, especially for **single-strand breaks**. Yet mice lacking PARP1 are viable. In 2005 two papers in the same issue of *Nature* showed that cells lacking **BRCA1** or **BRCA2**, which are needed for **homologous recombination (HR)** repair of double-strand breaks, are acutely sensitive to PARP inhibitors.",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Bryant and colleagues proposed the mechanism: without PARP activity, unrepaired single-strand breaks collapse replication forks, and the resulting damage needs HR to fix it. BRCA2-deficient cells cannot do this. Farmer and colleagues found that PARP inhibition in BRCA-deficient cells caused chromosomal instability, cell-cycle arrest and then apoptosis.",
+     "cite": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Why is this selective in patients? People who inherit one faulty BRCA copy (carriers) have one working copy in normal cells, so those cells can still do HR. Only the tumour, which has lost the second copy, lacks HR. As Bryant noted, killing a tumour with an inhibitor of a DNA repair enzyme alone, without any DNA-damaging drug, was a new concept in cancer treatment.",
+     "cite": [
+      3
+     ]
+    },
+    {
+     "type": "text",
+     "md": "A later twist: PARP inhibitors do more than block the enzyme. Murai and colleagues showed they **trap** PARP1 and PARP2 on damaged DNA, and the trapped PARP-DNA complexes are more toxic than simply unrepaired breaks. Trapping strength differed widely (niraparib > olaparib >> veliparib) and did not track with how well each drug blocked catalytic activity.",
+     "cite": [
+      5
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "flow",
+      "title": "Why PARP inhibitors kill BRCA-deficient cells",
+      "nodes": [
+       {
+        "id": "ssb",
+        "label": "Single-strand break",
+        "detail": "Arises spontaneously; normally repaired with help from PARP1.",
+        "group": "process"
+       },
+       {
+        "id": "parpi",
+        "label": "PARP inhibitor",
+        "detail": "Blocks PARP activity and traps PARP on DNA.",
+        "group": "drug"
+       },
+       {
+        "id": "fork",
+        "label": "Replication fork collapse",
+        "detail": "Unrepaired single-strand breaks (and trapped PARP) collapse forks during DNA replication.",
+        "group": "process"
+       },
+       {
+        "id": "hr",
+        "label": "Homologous recombination",
+        "detail": "BRCA1/BRCA2-dependent repair of the resulting damage; works in normal cells.",
+        "group": "process"
+       },
+       {
+        "id": "live",
+        "label": "Normal cell survives",
+        "detail": "HR intact (one working BRCA copy is enough).",
+        "group": "outcome"
+       },
+       {
+        "id": "die",
+        "label": "BRCA-null tumour cell dies",
+        "detail": "No HR: chromosomal instability, arrest and apoptosis.",
+        "group": "outcome"
+       }
+      ],
+      "edges": [
+       {
+        "from": "parpi",
+        "to": "ssb",
+        "label": "blocks repair",
+        "type": "inhibits"
+       },
+       {
+        "from": "ssb",
+        "to": "fork",
+        "label": "persists",
+        "type": "leads"
+       },
+       {
+        "from": "fork",
+        "to": "hr",
+        "label": "needs",
+        "type": "leads"
+       },
+       {
+        "from": "hr",
+        "to": "live",
+        "label": "if BRCA works",
+        "type": "leads"
+       },
+       {
+        "from": "fork",
+        "to": "die",
+        "label": "if BRCA lost",
+        "type": "leads"
+       }
+      ]
+     },
+     "cite": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "PARP inhibitors act partly as **poisons**: trapped PARP-DNA complexes are more cytotoxic than the absence of PARP activity, and trapping potency differs between drugs.",
+     "cite": [
+      5
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "tf",
+      "q": "In BRCA mutation carriers, normal cells are as sensitive to PARP inhibitors as the tumour, because both carry the inherited BRCA mutation.",
+      "answer": false,
+      "explanation": "False. Normal cells in a carrier keep one working BRCA copy and can still repair by homologous recombination. Only the tumour, which has lost the second copy, is HR-defective, which is why PARP inhibition can be tumour-specific.",
+      "cite": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "From trial to approval: olaparib, niraparib, talazoparib and HRD",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "In the first-in-human trial of **olaparib** (Fong, 2009), 60 patients were treated, 22 of them BRCA1/2 carriers. Olaparib had few of the side effects of conventional chemotherapy, and objective tumour responses were seen **only in mutation carriers**, all with ovarian, breast or prostate cancer.",
+     "cite": [
+      7
+     ]
+    },
+    {
+     "type": "text",
+     "md": "On **19 December 2014** the FDA approved olaparib capsules for germline BRCA-mutated (gBRCAm) advanced ovarian cancer after three or more prior lines of chemotherapy. A companion test, **BRACAnalysis CDx**, was approved at the same time. In the 137-patient single-arm trial, the objective response rate was 34% with median response duration of 7.9 months; myelodysplastic syndrome or acute myeloid leukaemia occurred in 2%.",
+     "cite": [
+      8
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Approvals then widened. **Niraparib** (27 March 2017) became the first PARP inhibitor approved as **maintenance** for recurrent ovarian cancer responding to platinum, regardless of germline BRCA status: in NOVA, median progression-free survival (PFS) was 21 vs 5.5 months in gBRCAm patients and 9.3 vs 3.9 months in others. **Talazoparib** (16 October 2018) was approved for gBRCAm, HER2-negative advanced breast cancer (EMBRACA: median PFS 8.6 vs 5.6 months vs chemotherapy).",
+     "cite": [
+      9,
+      10
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Moving earlier helps most. In SOLO1, maintenance olaparib after first-line chemotherapy in BRCA-mutated ovarian cancer gave 60% vs 27% freedom from progression or death at 3 years (hazard ratio 0.30). PAOLA-1 showed benefit extends beyond BRCA to tumours that test **HRD-positive** (homologous-recombination deficient): hazard ratio 0.43 in HRD-positive tumours without BRCA mutations.",
+     "cite": [
+      11,
+      12
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "timeline",
+      "title": "PARP inhibitors: from bench to clinic",
+      "events": [
+       {
+        "year": "1997",
+        "label": "Hartwell proposes genetic route",
+        "detail": "Use model-organism genetics to find drugs that kill cells in tumour-like molecular contexts."
+       },
+       {
+        "year": "2005",
+        "label": "BRCA-PARP synthetic lethality",
+        "detail": "Bryant et al. and Farmer et al. publish back-to-back in Nature."
+       },
+       {
+        "year": "2009",
+        "label": "Olaparib phase 1",
+        "detail": "Responses only in BRCA mutation carriers."
+       },
+       {
+        "year": "2012",
+        "label": "PARP trapping",
+        "detail": "Murai et al.: inhibitors trap PARP1/2 on DNA."
+       },
+       {
+        "year": "2014",
+        "label": "First FDA approval",
+        "detail": "Olaparib for gBRCAm ovarian cancer (19 December), with BRACAnalysis CDx."
+       },
+       {
+        "year": "2017",
+        "label": "Niraparib maintenance",
+        "detail": "Approved 27 March regardless of gBRCA status."
+       },
+       {
+        "year": "2018",
+        "label": "Talazoparib in breast cancer",
+        "detail": "Approved 16 October for gBRCAm HER2-negative disease."
+       }
+      ]
+     },
+     "cite": [
+      1,
+      3,
+      4,
+      7,
+      5,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "type": "pharma",
+     "md": "Why this matters for drugs: PARP inhibitors are the first approved drugs designed to exploit synthetic lethality. Their success depended on a biomarker test (BRCA, later HRD) to pick patients; patients whose tumours are HR-proficient derive minimal benefit.",
+     "cite": [
+      6,
+      8,
+      22
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "PAOLA-1 reported a hazard ratio of 0.43 for olaparib (plus bevacizumab) in which group?",
+      "options": [
+       "All patients regardless of biomarker",
+       "HRD-positive tumours without a BRCA mutation",
+       "HR-proficient tumours",
+       "Patients with germline BRCA mutations only"
+      ],
+      "answer": 1,
+      "explanation": "PAOLA-1 found HR 0.43 (median PFS 28.1 vs 16.6 months) in HRD-positive tumours without BRCA mutations, showing the synthetic lethal logic extends to other causes of HR deficiency. The overall HR was 0.59 and HRD-positive including BRCA was 0.33.",
+      "cite": [
+       12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Resistance and the next wave of synthetic lethal drugs",
+   "blocks": [
+    {
+     "type": "text",
+     "md": "Tumours can escape by **restoring HR**. Edwards and colleagues grew PARP-inhibitor-resistant clones from CAPAN1 pancreatic cancer cells, which carry the truncating BRCA2 mutation c.6174delT. The resistant cells had a new **intragenic deletion** that removed the mutation and restored the reading frame (a **reversion**), bringing back a working BRCA2. Similar reversions were found in carboplatin-resistant ovarian tumours from carriers.",
+     "cite": [
+      13
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Next-generation DNA damage response drugs target the stress of copying damaged DNA. Inhibitors of the checkpoint kinases **ATR**, **CHK1**, **WEE1** and **MYT1** are in clinical evaluation, alone or combined with chemotherapy, PARP inhibitors or immunotherapy (as of a 2023 review). **POLθ** (polymerase theta) is synthetic lethal with HR deficiency; the antibiotic novobiocin inhibits it and killed HR-deficient tumours, including PARP-inhibitor-resistant ones, in preclinical models.",
+     "cite": [
+      14,
+      15
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Synthetic lethality also works with **passenger** deletions. The metabolic gene **MTAP** sits next to the tumour suppressor CDKN2A and is often deleted with it. MTAP loss makes its substrate **MTA** build up, and MTA partly inhibits the enzyme **PRMT5**, so these cells become extra-dependent on PRMT5 and on **MAT2A**, which makes PRMT5's substrate SAM.",
+     "cite": [
+      16,
+      17
+     ]
+    },
+    {
+     "type": "text",
+     "md": "Earlier PRMT5 inhibitors hit normal blood cells too, causing dose-limiting toxicity. **MTA-cooperative** PRMT5 inhibitors such as MRTX1719 (BMS-986504) bind PRMT5 only when MTA is present, giving more than 70-fold selectivity for MTAP-deleted cells and early responses in a phase I/II trial. MTAP homozygous deletion occurs in about 10% of patients with cancer. A second approach starves PRMT5 of SAM using MAT2A inhibitors such as IDE397.",
+     "cite": [
+      18,
+      19
+     ]
+    },
+    {
+     "type": "text",
+     "md": "In **microsatellite-unstable (MSI)** cancers, which have defective DNA mismatch repair, CRISPR and RNA interference screens showed that the **WRN** helicase is essential, while microsatellite-stable cells do not need it. The helicase activity, not the exonuclease, is required. The allosteric WRN inhibitor HRO761 selectively killed MSI cells in preclinical models and entered a clinical trial (NCT05838768, ongoing as of 2024).",
+     "cite": [
+      20,
+      21
+     ]
+    },
+    {
+     "type": "visual",
+     "visual": {
+      "kind": "compare",
+      "title": "Synthetic lethal pairs in the clinic and pipeline",
+      "columns": [
+       "Cancer defect",
+       "Drug target",
+       "Example agent",
+       "Status (as of source)"
+      ],
+      "rows": [
+       [
+        "BRCA1/2 loss or HRD",
+        "PARP1/2",
+        "Olaparib, niraparib, talazoparib",
+        "FDA approved (2014-2018)"
+       ],
+       [
+        "HR deficiency (incl. PARPi-resistant)",
+        "POLθ",
+        "Novobiocin",
+        "Preclinical (2021)"
+       ],
+       [
+        "MTAP deletion",
+        "PRMT5 (MTA-bound)",
+        "MRTX1719 / BMS-986504, AMG 193",
+        "Phase I/II (2023)"
+       ],
+       [
+        "MTAP deletion",
+        "MAT2A",
+        "IDE397",
+        "In development (2026 review)"
+       ],
+       [
+        "Microsatellite instability",
+        "WRN helicase",
+        "HRO761",
+        "Clinical trial ongoing (2024)"
+       ]
+      ]
+     },
+     "cite": [
+      8,
+      9,
+      10,
+      15,
+      18,
+      19,
+      21
+     ]
+    },
+    {
+     "type": "keyfact",
+     "md": "Reversion mutations that restore the BRCA2 reading frame are a direct, clinically observed route to PARP-inhibitor and platinum resistance.",
+     "cite": [
+      13
+     ]
+    },
+    {
+     "type": "check",
+     "question": {
+      "type": "mcq",
+      "q": "Why are MTAP-deleted cancer cells more vulnerable to PRMT5 inhibition?",
+      "options": [
+       "MTAP deletion activates PRMT5",
+       "Accumulated MTA already partially inhibits PRMT5, so further inhibition tips the cells over",
+       "MTAP is the target of PRMT5 inhibitors",
+       "MTAP deletion makes cells unable to divide"
+      ],
+      "answer": 1,
+      "explanation": "Without MTAP, methylthioadenosine (MTA) accumulates and selectively inhibits PRMT5, lowering its activity and making the cells hypersensitive to further PRMT5 (or MAT2A) inhibition. MTA-cooperative inhibitors exploit the PRMT5-MTA complex directly.",
+      "cite": [
+       16,
+       17,
+       18
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "q": "Which statement best captures why PARP1 knockout mice being viable was important to the PARP-BRCA story?",
+   "options": [
+    "It showed PARP is not involved in DNA repair",
+    "It suggested that losing PARP alone is tolerated, so its toxicity depends on a second defect such as HR loss",
+    "It proved PARP inhibitors cause cancer",
+    "It showed BRCA2 is not needed for HR"
+   ],
+   "answer": 1,
+   "explanation": "Synthetic lethality requires that loss of either partner alone is survivable. PARP1-/- mice are viable, yet BRCA2-deficient (HR-defective) cells are acutely sensitive to PARP inhibitors.",
+   "cite": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "multi",
+   "q": "Which findings did Murai and colleagues (2012) report about PARP inhibitors? Select all that apply.",
+   "options": [
+    "They trap PARP1 and PARP2 on damaged DNA",
+    "Trapped PARP-DNA complexes are more cytotoxic than unrepaired single-strand breaks",
+    "Trapping potency ranked niraparib > olaparib >> veliparib",
+    "Trapping potency matched each drug's catalytic inhibitory potency exactly"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "All but the last are correct. The trapping pattern was explicitly *not* correlated with catalytic inhibition, which is why drugs that block PARP similarly can differ in potency and toxicity.",
+   "cite": [
+    5
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Put these PARP inhibitor milestones in chronological order.",
+   "items": [
+    "Hartwell proposes using yeast genetics for tumour-selective drug discovery",
+    "BRCA-PARP synthetic lethality reported in Nature",
+    "Olaparib phase 1 trial shows responses only in BRCA carriers",
+    "First FDA approval of olaparib for gBRCAm ovarian cancer",
+    "Niraparib approved as maintenance regardless of gBRCA status"
+   ],
+   "explanation": "1997 Hartwell; 2005 Bryant/Farmer; 2009 Fong; 19 December 2014 olaparib; 27 March 2017 niraparib.",
+   "cite": [
+    1,
+    3,
+    4,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Match each PARP inhibitor to its first FDA approval context.",
+   "pairs": [
+    [
+     "Olaparib (2014)",
+     "gBRCAm advanced ovarian cancer after 3+ lines of chemotherapy"
+    ],
+    [
+     "Niraparib (2017)",
+     "Maintenance in recurrent ovarian cancer responding to platinum"
+    ],
+    [
+     "Talazoparib (2018)",
+     "gBRCAm HER2-negative advanced breast cancer"
+    ]
+   ],
+   "explanation": "From the FDA approval summaries and notice: olaparib 19 Dec 2014; niraparib 27 Mar 2017; talazoparib 16 Oct 2018.",
+   "cite": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "A patient's BRCA2-mutant ovarian cancer responded to olaparib, then progressed. Biopsy shows a new deletion in BRCA2 that restores the open reading frame. What is the most likely explanation?",
+   "options": [
+    "Increased PARP1 expression",
+    "A reversion mutation restoring homologous recombination",
+    "Loss of the second BRCA2 allele",
+    "Upregulation of MTAP"
+   ],
+   "answer": 1,
+   "explanation": "Edwards and colleagues showed that intragenic deletions removing the c.6174delT mutation restore the BRCA2 reading frame and HR, rescuing cells from PARP inhibitors; similar reversions occurred in platinum-resistant tumours.",
+   "cite": [
+    13
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "In the NOVA trial, niraparib improved progression-free survival only in patients with germline BRCA mutations.",
+   "answer": false,
+   "explanation": "False. Median PFS was 21 vs 5.5 months in the gBRCAm cohort and 9.3 vs 3.9 months in the non-gBRCAm cohort, which is why niraparib was approved regardless of gBRCA status.",
+   "cite": [
+    9
+   ]
+  },
+  {
+   "type": "cloze",
+   "q": "The FDA approved olaparib in 2014 together with a companion diagnostic called ___ CDx.",
+   "accept": [
+    "BRACAnalysis",
+    "BRAC Analysis",
+    "BRACAnalysis CDx"
+   ],
+   "explanation": "BRACAnalysis CDx (Myriad Genetic Laboratories) was approved concurrently to identify gBRCAm patients; the same test selects patients for talazoparib.",
+   "cite": [
+    8,
+    10
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "What makes MRTX1719 different from earlier PRMT5 inhibitors?",
+   "options": [
+    "It degrades PRMT5",
+    "It binds PRMT5 preferentially when MTA is bound, so it targets MTAP-deleted cells",
+    "It inhibits MTAP directly",
+    "It is an antibody"
+   ],
+   "answer": 1,
+   "explanation": "MRTX1719 is MTA-cooperative: it inhibits PRMT5 in the presence of MTA, which is elevated in MTAP-deleted cancers, giving >70-fold selectivity and sparing normal blood cells that limited earlier PRMT5 inhibitors.",
+   "cite": [
+    18,
+    19
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "Which DNA repair defect creates dependence on the WRN helicase?",
+   "options": [
+    "Homologous recombination deficiency",
+    "Mismatch repair deficiency (microsatellite instability)",
+    "Nucleotide excision repair deficiency",
+    "MTAP deletion"
+   ],
+   "answer": 1,
+   "explanation": "Chan and colleagues found WRN selectively essential in MSI models (deficient mismatch repair) but dispensable in microsatellite-stable models.",
+   "cite": [
+    20
+   ]
+  },
+  {
+   "type": "tf",
+   "q": "Novobiocin, a POLθ inhibitor, killed BRCA-deficient cells that had acquired resistance to PARP inhibitors in preclinical models.",
+   "answer": true,
+   "explanation": "True. Zhou and colleagues showed BRCA-deficient cells with acquired PARPi resistance were sensitive to novobiocin in vitro and in vivo. This is preclinical evidence, not an approved use.",
+   "cite": [
+    15
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Synthetic lethality",
+   "back": "Loss of either of two genes is survivable, but loss of both kills the cell.",
+   "cite": [
+    2
+   ]
+  },
+  {
+   "front": "Why do PARP inhibitors spare normal cells in BRCA carriers?",
+   "back": "Normal cells keep one working BRCA copy and can still do homologous recombination; only the tumour has lost both.",
+   "cite": [
+    3
+   ]
+  },
+  {
+   "front": "PARP trapping",
+   "back": "PARP inhibitors lock PARP1/2 onto DNA; the trapped complexes are more toxic than simple loss of PARP activity.",
+   "cite": [
+    5
+   ]
+  },
+  {
+   "front": "First FDA PARP inhibitor approval",
+   "back": "Olaparib, 19 December 2014, gBRCAm advanced ovarian cancer after 3+ chemo lines.",
+   "cite": [
+    8
+   ]
+  },
+  {
+   "front": "SOLO1 headline",
+   "back": "Maintenance olaparib in newly diagnosed BRCA-mutated ovarian cancer: HR 0.30 for progression or death.",
+   "cite": [
+    11
+   ]
+  },
+  {
+   "front": "BRCA reversion",
+   "back": "A secondary mutation restoring the BRCA reading frame and HR, causing PARPi/platinum resistance.",
+   "cite": [
+    13
+   ]
+  },
+  {
+   "front": "MTAP-deleted cancers depend on…",
+   "back": "PRMT5 (partly inhibited by accumulated MTA) and MAT2A (makes SAM).",
+   "cite": [
+    16,
+    17
+   ]
+  },
+  {
+   "front": "WRN is synthetic lethal with…",
+   "back": "Microsatellite instability (mismatch-repair deficiency).",
+   "cite": [
+    20
+   ]
+  },
+  {
+   "front": "HRD",
+   "back": "Homologous-recombination deficiency; HRD-positive tumours without BRCA mutations still benefited from olaparib in PAOLA-1.",
+   "cite": [
+    12
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": 1,
+   "citation": "Hartwell LH, Szankasi P, Roberts CJ, Murray AW, Friend SH. (1997). Integrating genetic approaches into the discovery of anticancer drugs. Science 278(5340):1064-1068.",
+   "url": "https://doi.org/10.1126/science.278.5340.1064",
+   "doi": "10.1126/science.278.5340.1064",
+   "pmid": "9353181",
+   "type": "review"
+  },
+  {
+   "id": 2,
+   "citation": "Kaelin WG Jr. (2005). The concept of synthetic lethality in the context of anticancer therapy. Nature Reviews Cancer 5(9):689-698.",
+   "url": "https://doi.org/10.1038/nrc1691",
+   "doi": "10.1038/nrc1691",
+   "pmid": "16110319",
+   "type": "review"
+  },
+  {
+   "id": 3,
+   "citation": "Bryant HE, et al. (2005). Specific killing of BRCA2-deficient tumours with inhibitors of poly(ADP-ribose) polymerase. Nature 434(7035):913-917. (Correction published 2007.)",
+   "url": "https://doi.org/10.1038/nature03443",
+   "doi": "10.1038/nature03443",
+   "pmid": "15829966",
+   "type": "primary"
+  },
+  {
+   "id": 4,
+   "citation": "Farmer H, et al. (2005). Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy. Nature 434(7035):917-921.",
+   "url": "https://doi.org/10.1038/nature03445",
+   "doi": "10.1038/nature03445",
+   "pmid": "15829967",
+   "type": "primary"
+  },
+  {
+   "id": 5,
+   "citation": "Murai J, et al. (2012). Trapping of PARP1 and PARP2 by clinical PARP inhibitors. Cancer Research 72(21):5588-5599.",
+   "url": "https://doi.org/10.1158/0008-5472.CAN-12-2753",
+   "doi": "10.1158/0008-5472.CAN-12-2753",
+   "pmid": "23118055",
+   "type": "primary"
+  },
+  {
+   "id": 6,
+   "citation": "Lord CJ, Ashworth A. (2017). PARP inhibitors: synthetic lethality in the clinic. Science 355(6330):1152-1158.",
+   "url": "https://doi.org/10.1126/science.aam7344",
+   "doi": "10.1126/science.aam7344",
+   "pmid": "28302823",
+   "type": "review"
+  },
+  {
+   "id": 7,
+   "citation": "Fong PC, et al. (2009). Inhibition of poly(ADP-ribose) polymerase in tumors from BRCA mutation carriers. New England Journal of Medicine 361(2):123-134.",
+   "url": "https://doi.org/10.1056/NEJMoa0900212",
+   "doi": "10.1056/NEJMoa0900212",
+   "pmid": "19553641",
+   "type": "primary"
+  },
+  {
+   "id": 8,
+   "citation": "Kim G, et al. (2015). FDA approval summary: olaparib monotherapy in patients with deleterious germline BRCA-mutated advanced ovarian cancer treated with three or more lines of chemotherapy. Clinical Cancer Research 21(19):4257-4261.",
+   "url": "https://doi.org/10.1158/1078-0432.CCR-15-0887",
+   "doi": "10.1158/1078-0432.CCR-15-0887",
+   "pmid": "26187614",
+   "type": "regulatory"
+  },
+  {
+   "id": 9,
+   "citation": "Ison G, et al. (2018). FDA approval summary: niraparib for the maintenance treatment of patients with recurrent ovarian cancer in response to platinum-based chemotherapy. Clinical Cancer Research 24(17):4066-4071.",
+   "url": "https://doi.org/10.1158/1078-0432.CCR-18-0042",
+   "doi": "10.1158/1078-0432.CCR-18-0042",
+   "pmid": "29650751",
+   "type": "regulatory"
+  },
+  {
+   "id": 10,
+   "citation": "US Food and Drug Administration. (2018). FDA approves talazoparib for gBRCAm HER2-negative locally advanced or metastatic breast cancer (16 October 2018).",
+   "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/fda-approves-talazoparib-gbrcam-her2-negative-locally-advanced-or-metastatic-breast-cancer",
+   "doi": null,
+   "pmid": null,
+   "type": "regulatory"
+  },
+  {
+   "id": 11,
+   "citation": "Moore K, et al. (2018). Maintenance olaparib in patients with newly diagnosed advanced ovarian cancer (SOLO1). New England Journal of Medicine 379(26):2495-2505.",
+   "url": "https://doi.org/10.1056/NEJMoa1810858",
+   "doi": "10.1056/NEJMoa1810858",
+   "pmid": "30345884",
+   "type": "primary"
+  },
+  {
+   "id": 12,
+   "citation": "Ray-Coquard I, et al. (2019). Olaparib plus bevacizumab as first-line maintenance in ovarian cancer (PAOLA-1). New England Journal of Medicine 381(25):2416-2428.",
+   "url": "https://doi.org/10.1056/NEJMoa1911361",
+   "doi": "10.1056/NEJMoa1911361",
+   "pmid": "31851799",
+   "type": "primary"
+  },
+  {
+   "id": 13,
+   "citation": "Edwards SL, et al. (2008). Resistance to therapy caused by intragenic deletion in BRCA2. Nature 451(7182):1111-1115.",
+   "url": "https://doi.org/10.1038/nature06548",
+   "doi": "10.1038/nature06548",
+   "pmid": "18264088",
+   "type": "primary"
+  },
+  {
+   "id": 14,
+   "citation": "da Costa AABA, Chowdhury D, Shapiro GI, D'Andrea AD, Konstantinopoulos PA. (2023). Targeting replication stress in cancer therapy. Nature Reviews Drug Discovery 22(1):38-58.",
+   "url": "https://doi.org/10.1038/s41573-022-00558-5",
+   "doi": "10.1038/s41573-022-00558-5",
+   "pmid": "36202931",
+   "type": "review"
+  },
+  {
+   "id": 15,
+   "citation": "Zhou J, et al. (2021). A first-in-class polymerase theta inhibitor selectively targets homologous-recombination-deficient tumors. Nature Cancer 2(6):598-610.",
+   "url": "https://doi.org/10.1038/s43018-021-00203-x",
+   "doi": "10.1038/s43018-021-00203-x",
+   "pmid": "34179826",
+   "type": "primary"
+  },
+  {
+   "id": 16,
+   "citation": "Kryukov GV, et al. (2016). MTAP deletion confers enhanced dependency on the PRMT5 arginine methyltransferase in cancer cells. Science 351(6278):1214-1218.",
+   "url": "https://doi.org/10.1126/science.aad5214",
+   "doi": "10.1126/science.aad5214",
+   "pmid": "26912360",
+   "type": "primary"
+  },
+  {
+   "id": 17,
+   "citation": "Marjon K, et al. (2016). MTAP deletions in cancer create vulnerability to targeting of the MAT2A/PRMT5/RIOK1 axis. Cell Reports 15(3):574-587.",
+   "url": "https://doi.org/10.1016/j.celrep.2016.03.043",
+   "doi": "10.1016/j.celrep.2016.03.043",
+   "pmid": "27068473",
+   "type": "primary"
+  },
+  {
+   "id": 18,
+   "citation": "Engstrom LD, et al. (2023). MRTX1719 is an MTA-cooperative PRMT5 inhibitor that exhibits synthetic lethality in preclinical models and patients with MTAP-deleted cancer. Cancer Discovery 13(11):2412-2431.",
+   "url": "https://doi.org/10.1158/2159-8290.CD-23-0669",
+   "doi": "10.1158/2159-8290.CD-23-0669",
+   "pmid": "37552839",
+   "type": "primary"
+  },
+  {
+   "id": 19,
+   "citation": "Rodon J, et al. (2026). MTAP deletion in oncogenesis: a synthetic lethality scenario. Cancer Research 86(7):1558-1569.",
+   "url": "https://doi.org/10.1158/0008-5472.CAN-25-2126",
+   "doi": "10.1158/0008-5472.CAN-25-2126",
+   "pmid": "41512197",
+   "type": "review"
+  },
+  {
+   "id": 20,
+   "citation": "Chan EM, et al. (2019). WRN helicase is a synthetic lethal target in microsatellite unstable cancers. Nature 568(7753):551-556.",
+   "url": "https://doi.org/10.1038/s41586-019-1102-x",
+   "doi": "10.1038/s41586-019-1102-x",
+   "pmid": "30971823",
+   "type": "primary"
+  },
+  {
+   "id": 21,
+   "citation": "Ferretti S, et al. (2024). Discovery of WRN inhibitor HRO761 with synthetic lethality in MSI cancers. Nature 629(8011):443-449. (Correction published 2026.)",
+   "url": "https://doi.org/10.1038/s41586-024-07350-y",
+   "doi": "10.1038/s41586-024-07350-y",
+   "pmid": "38658754",
+   "type": "primary"
+  },
+  {
+   "id": 22,
+   "citation": "Zielli T, et al. (2023). The clinical challenges of homologous recombination proficiency in ovarian cancer: from intrinsic resistance to new treatment opportunities. Cancer Drug Resistance 6(3):499-516.",
+   "url": "https://doi.org/10.20517/cdr.2023.08",
+   "doi": "10.20517/cdr.2023.08",
+   "pmid": "37842243",
+   "type": "review"
+  }
+ ]
+}

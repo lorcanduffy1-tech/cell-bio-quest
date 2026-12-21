@@ -1,0 +1,128 @@
+{
+  "id": "m3-translation-trafficking",
+  "title": "Translation, folding and protein trafficking",
+  "summary": "From mRNA to a working, correctly placed protein: the genetic code, the ribosome, signal peptides and the ER, chaperones and the unfolded protein response, and the two disposal systems (ubiquitin–proteasome and autophagy) that drug hunters now exploit.",
+  "objectives": [
+    "Read the genetic code: codons, start and stop signals, degeneracy and reading frame",
+    "Describe initiation, elongation and termination on the ribosome, including the A, P and E sites",
+    "Explain how signal peptides and the signal recognition particle (SRP) send proteins into the ER and on through the Golgi",
+    "Explain the role of chaperones and the unfolded protein response (UPR)",
+    "Describe the E1–E2–E3 ubiquitin cascade, the proteasome and autophagy, and why proteasome inhibitors treat myeloma"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "The genetic code and the ribosome",
+      "blocks": [
+        { "type": "text", "md": "**Translation** turns an mRNA sequence into a chain of amino acids. The mRNA is read in **codons**, three nucleotides at a time. There are **64** possible codons: **61** specify amino acids and **3** are **stop codons** (UAA, UAG, UGA). **AUG** codes for methionine and is also the **start codon**, which sets the **reading frame**. Because several codons can encode the same amino acid, the code is called **degenerate**; it is also nearly universal across species.", "cite": [1, 2] },
+        { "type": "text", "md": "Amino acids are carried by **transfer RNAs (tRNAs)**. Each tRNA carries one amino acid and has an **anticodon** that base-pairs with a codon on the mRNA. Enzymes called **aminoacyl-tRNA synthetases** (at least one for each of the 20 amino acids) attach the correct amino acid to each tRNA, using ATP. Cells typically have about 40–60 kinds of cytoplasmic tRNA, so some tRNAs read more than one codon.", "cite": [2] },
+        { "type": "text", "md": "The **ribosome** is the protein factory, built from ribosomal RNAs (rRNAs) and many proteins. Bacterial ribosomes are **70S** (30S + 50S subunits); eukaryotic ribosomes are **80S** (40S + 60S). The bond-forming activity, **peptidyl transferase**, is catalysed by RNA, so the ribosome is a **ribozyme**. Each ribosome has three tRNA sites: **A** (incoming aminoacyl-tRNA), **P** (holds the growing chain) and **E** (exit).", "cite": [2] },
+        { "type": "keyfact", "md": "64 codons = 61 sense + 3 stop (UAA, UAG, UGA). **AUG** = methionine + start. Eukaryotic ribosome = **80S** (40S + 60S); peptide bonds are made by rRNA (a ribozyme).", "cite": [1, 2] },
+        { "type": "check", "question": { "type": "cloze", "q": "Of the 64 codons, ___ specify amino acids.", "accept": ["61", "sixty-one", "sixty one"], "explanation": "61 codons encode amino acids and 3 are stop codons.", "cite": [1] } }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Making the chain: initiation, elongation, termination",
+      "blocks": [
+        { "type": "text", "md": "**Initiation (eukaryotes):** the small 40S subunit binds the mRNA's **5′ 7-methylguanosine cap** and scans 5′→3′ until it finds the AUG start codon, carrying the initiator methionyl-tRNA. Start codons in a good context (the **Kozak** consensus, gccRccAUGG) are used more efficiently. The large 60S subunit then joins. Bacteria instead position the ribosome using a **Shine–Dalgarno** sequence upstream of the AUG.", "cite": [2] },
+        { "type": "text", "md": "**Elongation:** each new aminoacyl-tRNA enters the A site, peptidyl transferase joins its amino acid to the growing chain, and the ribosome moves one codon along. **Elongation factors** hydrolyse GTP to power tRNA binding and translocation. In *E. coli* each amino acid takes about 0.05 seconds, so a 200-amino-acid protein takes about 10 seconds. Many ribosomes can read one mRNA at the same time, forming a **polysome**.", "cite": [2] },
+        { "type": "text", "md": "**Termination:** when a stop codon reaches the A site, **release factors** bind instead of a tRNA, water is added and the finished polypeptide is released; the subunits then separate, using GTP. Proteins are always made from the **N-terminus to the C-terminus** as the ribosome moves 5′→3′ along the mRNA.", "cite": [2] },
+        { "type": "visual", "visual": { "kind": "steps", "title": "Eukaryotic translation in six steps", "steps": [
+          { "label": "Charge tRNAs", "detail": "Aminoacyl-tRNA synthetases attach amino acids using ATP" },
+          { "label": "Cap binding and scanning", "detail": "40S subunit binds the 5′ cap and scans for AUG" },
+          { "label": "60S joins", "detail": "80S ribosome forms with Met-tRNAi in the P site" },
+          { "label": "Elongation", "detail": "Aminoacyl-tRNA enters A site; peptidyl transferase forms the peptide bond; GTP-driven translocation" },
+          { "label": "Stop codon", "detail": "UAA, UAG or UGA enters the A site; release factor binds" },
+          { "label": "Release", "detail": "Polypeptide released; subunits dissociate" }
+        ] }, "cite": [2] },
+        { "type": "keyfact", "md": "A site = **A**rriving aminoacyl-tRNA; P site = **P**eptidyl-tRNA; E site = **E**xit. GTP powers initiation, elongation and termination steps.", "cite": [2] },
+        { "type": "check", "question": { "type": "mcq", "q": "A mutation changes a codon in the middle of a gene from UGG (tryptophan) to UGA. What is the most likely result?", "options": ["A protein with one different amino acid", "A truncated protein, because UGA is a stop codon", "No effect, because the code is degenerate", "A longer protein"], "answer": 1, "explanation": "UGA is one of the three stop codons; a release factor binds and the chain is released early (a nonsense mutation).", "cite": [1, 2] } }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Addressing proteins: the ER, folding and the UPR",
+      "blocks": [
+        { "type": "text", "md": "Proteins destined for secretion or membranes carry an N-terminal **signal peptide**. Günter Blobel's **signal hypothesis** (developed with Bernhard Dobberstein, 1975) came from finding that immunoglobulin light chains are made on **membrane-bound ribosomes** as a larger precursor whose extra segment is clipped off by the ER membrane **before the chain is finished**. The **signal recognition particle (SRP)** and its receptor, a universally conserved machine powered by a GTPase cycle, couple synthesis of these nascent proteins to their delivery to the membrane.", "cite": [4, 5] },
+        { "type": "text", "md": "Inside the **rough ER**, proteins fold and are modified, for example by attaching carbohydrates (glycosylation). They leave in **transport vesicles** that fuse with the **cis face of the Golgi**, are further modified (often with short sugar chains), sorted and tagged as they move through it, and leave from the **trans face** in vesicles bound for other organelles or for secretion at the plasma membrane. **Lysosomes** are the cell's digestive and recycling compartment.", "cite": [3] },
+        { "type": "text", "md": "Folding is risky: newly made proteins can misfold and aggregate into toxic species. Cells invest in a network of **molecular chaperones** that prevent aggregation and promote folding, keeping **protein homeostasis (proteostasis)**. An age-related decline in proteostasis capacity is thought to contribute to aggregation diseases such as Alzheimer's and Parkinson's disease.", "cite": [6] },
+        { "type": "text", "md": "Most secreted and surface proteins fold in the ER. When unfolded proteins pile up (**ER stress**), the cell activates the **unfolded protein response (UPR)**, run by at least three branches; reviews describe these as being sensed by **IRE1, PERK and ATF6**. The UPR first acts adaptively, raising folding capacity and adjusting the secretory pathway, but if stress is not resolved it triggers **apoptosis** (programmed cell death). This cell-fate switch matters in diabetes, neurodegeneration and cancer.", "cite": [7, 8] },
+        { "type": "visual", "visual": { "kind": "flow", "title": "The secretory pathway", "nodes": [
+          { "id": "sig", "label": "Signal peptide emerges", "detail": "N-terminal targeting sequence on the nascent chain", "group": "process" },
+          { "id": "srp", "label": "SRP + SRP receptor", "detail": "Couples translation to ER membrane targeting (GTPase cycle)", "group": "process" },
+          { "id": "er", "label": "Rough ER lumen", "detail": "Folding (chaperones), glycosylation; signal peptide removed", "group": "process" },
+          { "id": "upr", "label": "UPR (IRE1, PERK, ATF6)", "detail": "Activated by unfolded proteins: adaptive, or apoptosis if unresolved", "group": "outcome" },
+          { "id": "golgi", "label": "Golgi (cis → trans)", "detail": "Further modification, sorting, tagging", "group": "process" },
+          { "id": "dest", "label": "Plasma membrane / secretion / lysosome", "detail": "Vesicles bud from the trans face", "group": "outcome" }
+        ], "edges": [
+          { "from": "sig", "to": "srp", "label": "recognised by", "type": "leads" },
+          { "from": "srp", "to": "er", "label": "targets to", "type": "leads" },
+          { "from": "er", "to": "upr", "label": "ER stress", "type": "activates" },
+          { "from": "er", "to": "golgi", "label": "transport vesicles", "type": "leads" },
+          { "from": "golgi", "to": "dest", "label": "secretory vesicles", "type": "leads" }
+        ] }, "cite": [3, 4, 5, 7, 8] },
+        { "type": "keyfact", "md": "Signal peptide → SRP → ER → Golgi (cis to trans) → destination. Unfolded proteins in the ER trigger the **UPR**: adaptive at first, apoptotic if stress persists.", "cite": [3, 5, 7] },
+        { "type": "check", "question": { "type": "tf", "q": "Blobel and Dobberstein found that the extra segment of the immunoglobulin light-chain precursor is removed only after the chain is completely synthesised.", "answer": false, "explanation": "Their results established that processing in vivo takes place before completion of the nascent chain, consistent with the signal hypothesis.", "cite": [4] } }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Taking out the trash: ubiquitin, proteasome and autophagy",
+      "blocks": [
+        { "type": "text", "md": "Many short-lived regulatory proteins are destroyed by the **ubiquitin system**. Target proteins are tagged by covalent attachment of **ubiquitin**, a small, highly conserved protein, which marks them for degradation by the **proteasome**. This controls cell-cycle progression, signalling, transcription, receptor down-regulation and cell death, and its abnormalities can drive malignant transformation.", "cite": [9] },
+        { "type": "text", "md": "Tagging is a three-enzyme cascade: a ubiquitin-**activating** enzyme (**E1**), a ubiquitin-**conjugating** enzyme (**E2**) and a ubiquitin **ligase** (**E3**), which transfers ubiquitin from the E2 to a specific substrate. Selectivity is set mainly at the ligation step, and humans have an estimated **600–700 E3 ligase genes** (about 5% of the genome). The two classic E3 types are **RING** and **HECT** ligases.", "cite": [9, 10, 11] },
+        { "type": "visual", "visual": { "kind": "steps", "title": "The ubiquitin–proteasome pathway", "steps": [
+          { "label": "E1 activates", "detail": "Ubiquitin-activating enzyme" },
+          { "label": "E2 carries", "detail": "Ubiquitin-conjugating enzyme accepts ubiquitin" },
+          { "label": "E3 selects", "detail": "Ligase (RING or HECT type) recognises a degron on the substrate and transfers ubiquitin from E2" },
+          { "label": "Tagged substrate", "detail": "Ubiquitin attached covalently" },
+          { "label": "Proteasome", "detail": "Degrades the tagged protein" }
+        ] }, "cite": [9, 10, 11] },
+        { "type": "text", "md": "The second disposal route is **autophagy** (\"self-eating\"), which degrades proteins and whole organelles by delivering them to lysosomes. Autophagy is mainly protective, but it can also contribute to cell death, and its dysfunction is linked to cancer, neurodegeneration, infection and ageing.", "cite": [12] },
+        { "type": "pharma", "md": "Why this matters for drugs: **bortezomib (Velcade)**, a proteasome inhibitor, received FDA accelerated approval in **May 2003** for multiple myeloma and regular approval on **25 March 2005**. In the phase 3 APEX trial (669 patients with relapsed myeloma), bortezomib beat high-dose dexamethasone: response rate **38% vs 18%**, median time to progression **6.22 vs 3.49 months**. E3 ligases are also drug targets: understanding them underpins E3-targeting therapeutics (see the protein degraders module).", "cite": [10, 13, 14] },
+        { "type": "keyfact", "md": "Ubiquitin cascade: **E1** activates → **E2** conjugates → **E3** (~600–700 in humans) picks the substrate → **proteasome** degrades. Bortezomib (proteasome inhibitor) was first FDA-approved in 2003 for myeloma.", "cite": [11, 14] },
+        { "type": "check", "question": { "type": "mcq", "q": "Which enzyme in the ubiquitin cascade mainly determines WHICH protein gets degraded?", "options": ["E1 activating enzyme", "E2 conjugating enzyme", "E3 ubiquitin ligase", "The proteasome"], "answer": 2, "explanation": "Selectivity is determined mainly at the ligation step: E3 ligases recognise specific substrates (degrons). That is why there are hundreds of E3s but few E1s.", "cite": [9, 10] } }
+      ]
+    }
+  ],
+  "quiz": [
+    { "type": "match", "q": "Match each ribosome site or factor to its role.", "pairs": [["A site", "Accepts the incoming aminoacyl-tRNA"], ["P site", "Holds the tRNA carrying the growing chain"], ["E site", "Exit for the empty tRNA"], ["Release factor", "Recognises a stop codon"]], "explanation": "A = aminoacyl, P = peptidyl, E = exit; release factors bind stop codons in the A site.", "cite": [2] },
+    { "type": "mcq", "q": "What does the eukaryotic 40S subunit use to find the start codon?", "options": ["It binds the 5′ cap and scans 5′→3′ for AUG", "It binds a Shine–Dalgarno sequence", "It binds the poly(A) tail and scans 3′→5′", "It binds the signal peptide"], "answer": 0, "explanation": "Eukaryotic 40S subunits bind the 7-methylguanosine cap and scan; the Shine–Dalgarno mechanism is bacterial.", "cite": [2] },
+    { "type": "tf", "q": "The peptidyl transferase activity of the ribosome is catalysed by ribosomal RNA, making the ribosome a ribozyme.", "answer": true, "explanation": "OpenStax describes peptidyl transferase as an RNA-based enzyme (ribozyme) in the large subunit.", "cite": [2] },
+    { "type": "order", "q": "Put the secretory pathway in order.", "items": ["Signal peptide emerges from the ribosome", "SRP targets the ribosome–nascent chain to the ER", "Protein folds and is glycosylated in the rough ER", "Transport vesicle fuses with the cis Golgi", "Secretory vesicle leaves the trans Golgi and fuses with the plasma membrane"], "explanation": "Targeting (signal peptide → SRP) precedes ER entry and folding, then cis-to-trans Golgi transit and secretion.", "cite": [3, 4, 5] },
+    { "type": "multi", "q": "Which statements about the unfolded protein response are correct? Select all that apply.", "options": ["It is triggered by unfolded proteins accumulating in the ER", "It has at least three mechanistically distinct branches", "It can induce apoptosis if ER stress is not resolved", "It operates only in bacteria"], "answers": [0, 1, 2], "explanation": "The UPR responds to ER stress through at least three branches, acting adaptively or triggering apoptosis; it is a eukaryotic ER pathway.", "cite": [7, 8] },
+    { "type": "mcq", "q": "Approximately how many E3 ubiquitin ligase genes are estimated in the human genome?", "options": ["About 6", "About 60", "About 600–700", "About 6,000"], "answer": 2, "explanation": "An estimated 600–700 E3 ligase genes, ~5% of the genome, which explains how the system can be highly selective.", "cite": [11] },
+    { "type": "mcq", "q": "In the APEX trial, how did bortezomib compare with high-dose dexamethasone in relapsed myeloma?", "options": ["Lower response rate but longer survival", "Higher response rate (38% vs 18%) and longer time to progression", "No difference", "Only better in newly diagnosed patients"], "answer": 1, "explanation": "Bortezomib gave 38% vs 18% responses, median time to progression 6.22 vs 3.49 months, and better 1-year survival (80% vs 66%).", "cite": [13] },
+    { "type": "cloze", "q": "The universal start codon, which also encodes methionine, is ___.", "accept": ["AUG"], "explanation": "AUG specifies methionine and initiates translation, setting the reading frame.", "cite": [1] },
+    { "type": "tf", "q": "Autophagy is purely a cell-death mechanism with no protective role.", "answer": false, "explanation": "Autophagy is primarily protective (self-digestion of proteins and organelles), although it can paradoxically contribute to cell death.", "cite": [12] },
+    { "type": "mcq", "q": "A researcher deletes the signal peptide from a normally secreted protein. Where will the protein most likely end up?", "options": ["Secreted normally", "In the cytosol", "In the Golgi lumen", "Inserted into the plasma membrane"], "answer": 1, "explanation": "Without a signal peptide, SRP cannot target the nascent chain to the ER, so the protein is completed on free ribosomes and stays in the cytosol.", "cite": [4, 5] }
+  ],
+  "flashcards": [
+    { "front": "Stop codons", "back": "UAA, UAG, UGA", "cite": [1] },
+    { "front": "Degenerate genetic code", "back": "More than one codon can specify the same amino acid.", "cite": [1] },
+    { "front": "Eukaryotic vs bacterial ribosome", "back": "80S (40S + 60S) vs 70S (30S + 50S).", "cite": [2] },
+    { "front": "Kozak consensus", "back": "gccRccAUGG: a good context for the start codon raises translation efficiency.", "cite": [2] },
+    { "front": "Signal hypothesis", "back": "An N-terminal signal sequence directs nascent secretory proteins to the ER and is removed co-translationally (Blobel & Dobberstein, 1975).", "cite": [4] },
+    { "front": "SRP", "back": "Signal recognition particle: with its receptor, couples translation to ER membrane targeting via a GTPase cycle.", "cite": [5] },
+    { "front": "UPR sensors", "back": "IRE1, PERK, ATF6: adaptive response to ER stress; apoptosis if unresolved.", "cite": [7, 8] },
+    { "front": "E1 / E2 / E3", "back": "Ubiquitin-activating / -conjugating enzyme / ligase (E3 picks the substrate).", "cite": [10, 11] },
+    { "front": "Bortezomib", "back": "Proteasome inhibitor; FDA accelerated approval May 2003, regular approval March 2005 (multiple myeloma).", "cite": [14] }
+  ],
+  "sources": [
+    { "id": 1, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.1: The Genetic Code.", "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 2, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 15.5: Ribosomes and Protein Synthesis.", "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 3, "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 4.4: The Endomembrane System and Proteins.", "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins", "doi": null, "pmid": null, "type": "textbook" },
+    { "id": 4, "citation": "Blobel G, Dobberstein B. (1975). Transfer of proteins across membranes. I. Presence of proteolytically processed and unprocessed nascent immunoglobulin light chains on membrane-bound ribosomes of murine myeloma. J Cell Biol 67(3):835–851.", "url": "https://doi.org/10.1083/jcb.67.3.835", "doi": "10.1083/jcb.67.3.835", "pmid": "811671", "type": "primary" },
+    { "id": 5, "citation": "Akopian D, Shen K, Zhang X, Shan SO. (2013). Signal recognition particle: an essential protein-targeting machine. Annu Rev Biochem 82:693–721.", "url": "https://doi.org/10.1146/annurev-biochem-072711-164732", "doi": "10.1146/annurev-biochem-072711-164732", "pmid": "23414305", "type": "review" },
+    { "id": 6, "citation": "Hartl FU, Bracher A, Hayer-Hartl M. (2011). Molecular chaperones in protein folding and proteostasis. Nature 475(7356):324–332.", "url": "https://doi.org/10.1038/nature10317", "doi": "10.1038/nature10317", "pmid": "21776078", "type": "review" },
+    { "id": 7, "citation": "Walter P, Ron D. (2011). The unfolded protein response: from stress pathway to homeostatic regulation. Science 334(6059):1081–1086.", "url": "https://doi.org/10.1126/science.1209038", "doi": "10.1126/science.1209038", "pmid": "22116877", "type": "review" },
+    { "id": 8, "citation": "Hetz C, Papa FR. (2018). The unfolded protein response and cell fate control. Mol Cell 69(2):169–181.", "url": "https://doi.org/10.1016/j.molcel.2017.06.017", "doi": "10.1016/j.molcel.2017.06.017", "pmid": "29107536", "type": "review" },
+    { "id": 9, "citation": "Hershko A, Ciechanover A. (1998). The ubiquitin system. Annu Rev Biochem 67:425–479.", "url": "https://doi.org/10.1146/annurev.biochem.67.1.425", "doi": "10.1146/annurev.biochem.67.1.425", "pmid": "9759494", "type": "review" },
+    { "id": 10, "citation": "Zheng N, Shabek N. (2017). Ubiquitin ligases: structure, function, and regulation. Annu Rev Biochem 86:129–157.", "url": "https://doi.org/10.1146/annurev-biochem-060815-014922", "doi": "10.1146/annurev-biochem-060815-014922", "pmid": "28375744", "type": "review" },
+    { "id": 11, "citation": "George AJ, Hoffiz YC, Charles AJ, Zhu Y, Mabb AM. (2018). A comprehensive atlas of E3 ubiquitin ligase mutations in neurological disorders. Front Genet 9:29.", "url": "https://doi.org/10.3389/fgene.2018.00029", "doi": "10.3389/fgene.2018.00029", "pmid": "29491882", "type": "review" },
+    { "id": 12, "citation": "Mizushima N, Levine B, Cuervo AM, Klionsky DJ. (2008). Autophagy fights disease through cellular self-digestion. Nature 451(7182):1069–1075.", "url": "https://doi.org/10.1038/nature06639", "doi": "10.1038/nature06639", "pmid": "18305538", "type": "review" },
+    { "id": 13, "citation": "Richardson PG, Sonneveld P, Schuster MW, et al. (2005). Bortezomib or high-dose dexamethasone for relapsed multiple myeloma. N Engl J Med 352(24):2487–2498.", "url": "https://doi.org/10.1056/NEJMoa043445", "doi": "10.1056/NEJMoa043445", "pmid": "15958804", "type": "primary" },
+    { "id": 14, "citation": "Kane RC, Farrell AT, Sridhara R, Pazdur R. (2006). United States Food and Drug Administration approval summary: bortezomib for the treatment of progressive multiple myeloma after one prior therapy. Clin Cancer Res 12(10):2955–2960.", "url": "https://doi.org/10.1158/1078-0432.CCR-06-0170", "doi": "10.1158/1078-0432.CCR-06-0170", "pmid": "16707588", "type": "regulatory" }
+  ]
+}

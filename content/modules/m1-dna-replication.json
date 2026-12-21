@@ -1,0 +1,831 @@
+{
+  "id": "m1-dna-replication",
+  "title": "DNA replication",
+  "summary": "How a cell copies 6 billion base pairs accurately once per cycle: semi-conservative copying, licensed origins, the replication fork machinery, proofreading, and the telomere 'end problem' that cancer cells solve with telomerase.",
+  "objectives": [
+    "Explain how the Meselson–Stahl experiment showed that replication is semi-conservative",
+    "Describe how origins are licensed in G1 (ORC, CDC6, CDT1, MCM) and why this limits replication to once per cell cycle",
+    "Assign roles to helicase, primase, DNA polymerases α, δ and ε, PCNA, RNase H/FEN and ligase at the replication fork",
+    "Explain leading versus lagging strand synthesis, Okazaki fragments and proofreading",
+    "Explain the end-replication problem, how telomerase solves it, and why telomerase is a cancer drug target"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Copying the code: semi-conservative replication",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Before a cell divides it must copy its whole genome. Because the two strands of DNA are complementary, each strand can act as a **template** for a new partner strand. In the 1950s three models were on the table: **conservative** (the old double helix stays intact and a wholly new one is made), **semi-conservative** (each daughter helix keeps one old strand and gains one new strand) and **dispersive** (old and new segments are mixed within both strands).",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In 1958 Matthew Meselson and Franklin Stahl grew *E. coli* for several generations in heavy nitrogen (**¹⁵N**), then moved the cells to normal nitrogen (**¹⁴N**). They separated DNA by density in a caesium chloride gradient spun in an ultracentrifuge. After one generation there was a single band **halfway** between heavy and light; after two generations there were two bands, one intermediate and one light. Only the semi-conservative model predicts this pattern.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "The Meselson–Stahl experiment",
+            "steps": [
+              {
+                "label": "Label",
+                "detail": "Grow E. coli in ¹⁵N medium for several generations: all DNA is heavy."
+              },
+              {
+                "label": "Shift",
+                "detail": "Move cells to ¹⁴N medium and sample DNA every generation."
+              },
+              {
+                "label": "Spin",
+                "detail": "Caesium chloride density-gradient ultracentrifugation separates DNA by buoyant density."
+              },
+              {
+                "label": "Generation 1",
+                "detail": "One band at intermediate density: rules out the conservative model."
+              },
+              {
+                "label": "Generation 2",
+                "detail": "One intermediate band plus one light band: rules out the dispersive model."
+              },
+              {
+                "label": "Conclusion",
+                "detail": "Replication is semi-conservative: each daughter helix has one old and one new strand."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The scale is daunting. The human genome is about 3 billion base pairs per haploid set, so a cell copies about **6 billion base pairs** in S phase (the DNA synthesis phase of the cell cycle). Eukaryotic replication forks move at roughly 50–100 nucleotides per second, far slower than bacterial forks (about 1000 per second), so a human cell uses many starting points: up to about **100,000 origins of replication**.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Replication is **semi-conservative**: each new double helix contains one parental strand and one newly made strand (Meselson & Stahl, 1958).",
+          "cite": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "If replication were **conservative**, what would Meselson and Stahl have seen after ONE generation in ¹⁴N?",
+            "options": [
+              "One band at intermediate density",
+              "One heavy band and one light band",
+              "One band at light density only",
+              "A smear of densities"
+            ],
+            "answer": 1,
+            "explanation": "Under conservative replication the original heavy helix stays intact and a wholly new light helix is made, giving two bands (heavy and light). They actually saw a single intermediate band, which ruled out the conservative model.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Starting right: origins and licensing",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Replication begins at **origins of replication**. Eukaryotic cells build protein complexes at origins in an ordered series of steps, and the identity and order of these replication factors is highly conserved from yeast to humans, even though origin DNA sequences differ.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In late mitosis and G1 (the gap phase before S phase), origins are **licensed**: the **origin recognition complex (ORC)** works with **CDC6** and **CDT1** to load the **MCM2–7** complex (six related subunits, Mcm2–7) onto DNA. Two MCM rings are loaded as a **double hexamer**, and the assembled structure is called the **pre-replication complex (pre-RC)**. MCM2–7 forms the catalytic core of the replicative **helicase**, the motor that will unwind DNA once S phase begins.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Why does licensing matter? Every stretch of DNA must be copied **exactly once** per cycle. Licensing is allowed only in late mitosis and G1 and is blocked during S and G2. In animal cells CDT1 is the key control point: it is destroyed by ubiquitin-dependent proteolysis after S phase starts and inhibited by a protein called **geminin**. When both brakes are removed in experiments, origins re-license and DNA **re-replicates**.",
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Origin licensing and the once-per-cycle rule",
+            "nodes": [
+              {
+                "id": "orc",
+                "label": "ORC",
+                "detail": "Origin recognition complex binds origins",
+                "group": "process"
+              },
+              {
+                "id": "cdc6",
+                "label": "CDC6",
+                "detail": "Helps ORC load MCM",
+                "group": "process"
+              },
+              {
+                "id": "cdt1",
+                "label": "CDT1",
+                "detail": "Escorts MCM2–7 for loading; the key regulated licensing factor in animal cells",
+                "group": "process"
+              },
+              {
+                "id": "mcm",
+                "label": "MCM2–7 double hexamer (pre-RC)",
+                "detail": "Loaded in late M/G1; core of the replicative helicase",
+                "group": "process"
+              },
+              {
+                "id": "sphase",
+                "label": "Origin firing in S phase",
+                "detail": "Helicase activated; replication forks start",
+                "group": "outcome"
+              },
+              {
+                "id": "geminin",
+                "label": "Geminin",
+                "detail": "Binds and inhibits CDT1 outside G1",
+                "group": "inhibitor"
+              },
+              {
+                "id": "prot",
+                "label": "CDT1 proteolysis",
+                "detail": "Ubiquitin-dependent destruction of CDT1 in S phase",
+                "group": "inhibitor"
+              }
+            ],
+            "edges": [
+              {
+                "from": "orc",
+                "to": "mcm",
+                "label": "loads",
+                "type": "leads"
+              },
+              {
+                "from": "cdc6",
+                "to": "mcm",
+                "label": "loads",
+                "type": "leads"
+              },
+              {
+                "from": "cdt1",
+                "to": "mcm",
+                "label": "loads",
+                "type": "leads"
+              },
+              {
+                "from": "mcm",
+                "to": "sphase",
+                "label": "licensed origin",
+                "type": "leads"
+              },
+              {
+                "from": "geminin",
+                "to": "cdt1",
+                "label": "inhibits",
+                "type": "inhibits"
+              },
+              {
+                "from": "prot",
+                "to": "cdt1",
+                "label": "destroys",
+                "type": "inhibits"
+              }
+            ]
+          },
+          "cite": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Licensing** = loading MCM2–7 helicase onto origins by ORC, CDC6 and CDT1 in late M/G1. Blocking re-licensing after S phase begins (CDT1 destruction + geminin) ensures each origin fires only **once per cell cycle**.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Origins can be freshly licensed during G2, which is how cells fill in any gaps left after S phase.",
+            "answer": false,
+            "explanation": "Licensing is blocked during S and G2. Allowing MCM loading in G2 (e.g. after geminin loss) causes harmful re-replication.",
+            "cite": [
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "The replication fork",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Synthesis happens at a Y-shaped **replication fork**. A **helicase** uses ATP to unwind the helix; **single-strand binding proteins** coat the exposed strands without covering the bases and stop them forming hairpins. Unwinding over-twists the DNA ahead of the fork, which **topoisomerases** relieve: topoisomerase I makes a transient single-strand nick, topoisomerase II a transient double-strand break.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "DNA polymerases have two strict rules: they can only add nucleotides to the **3′ end** of an existing chain (so synthesis runs **5′→3′**), and they cannot start a chain from scratch. **Primase** therefore lays down short RNA **primers** (about 10 nucleotides in eukaryotes). Because the two template strands are antiparallel, one new strand (the **leading strand**) can be made continuously toward the fork, while the other (the **lagging strand**) is made backwards in short pieces called **Okazaki fragments**, first described by Reiji Okazaki's group in 1968.",
+          "cite": [
+            4,
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Eukaryotes divide the labour among three main replicative polymerases. **Pol α** (with primase) starts each primer and adds a short stretch of DNA. The best-supported model is that **Pol ε** makes most of the leading strand and **Pol δ** elongates and matures Okazaki fragments on the lagging strand. A ring-shaped **sliding clamp, PCNA** (proliferating cell nuclear antigen), holds the polymerase on the template.",
+          "cite": [
+            3,
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Finishing the lagging strand: the RNA primers are removed (OpenStax describes this enzyme as RNase H, also called flap endonuclease) and the gaps filled with DNA. **DNA ligase** then seals the remaining nicks by forming phosphodiester bonds, using ATP. Okazaki fragments are about 100–200 nucleotides long in eukaryotes versus 1000–2000 in bacteria.",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "replication-fork",
+            "caption": "At the fork, helicase unwinds DNA; the leading strand is made continuously, while the lagging strand is built from primed Okazaki fragments that are later joined by ligase."
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Who does what at the eukaryotic fork",
+            "columns": [
+              "Enzyme",
+              "Job"
+            ],
+            "rows": [
+              [
+                "MCM2–7 helicase",
+                "Unwinds the double helix (catalytic core of the replicative helicase)"
+              ],
+              [
+                "Primase + Pol α",
+                "Makes the RNA primer and a short DNA extension"
+              ],
+              [
+                "Pol ε",
+                "Bulk of leading-strand synthesis (best-supported model)"
+              ],
+              [
+                "Pol δ",
+                "Elongates and matures Okazaki fragments (lagging strand)"
+              ],
+              [
+                "PCNA",
+                "Sliding clamp that keeps the polymerase on DNA"
+              ],
+              [
+                "Topoisomerase I / II",
+                "Relieve supercoiling via single- / double-strand breaks"
+              ],
+              [
+                "DNA ligase",
+                "Seals nicks between fragments"
+              ]
+            ]
+          },
+          "cite": [
+            3,
+            4,
+            6,
+            9
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Polymerases only extend 3′ ends (5′→3′ synthesis) and need a primer. Leading strand = continuous (mainly **Pol ε**); lagging strand = Okazaki fragments (**Pol α** primes, **Pol δ** extends), joined by **ligase**.",
+          "cite": [
+            4,
+            9
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "order",
+            "q": "Put the events on the lagging strand in order.",
+            "items": [
+              "Helicase unwinds the template",
+              "Primase lays down an RNA primer",
+              "Pol α then Pol δ extend the Okazaki fragment",
+              "The RNA primer is removed and replaced with DNA",
+              "DNA ligase seals the nick"
+            ],
+            "explanation": "Unwinding exposes template; primase makes the primer because polymerases can't start from scratch; Pol α/δ extend; the primer is removed and replaced; ligase joins the fragments.",
+            "cite": [
+              3,
+              4,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Accuracy, telomeres and telomerase",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Replication is extraordinarily accurate: about **1 mistake per 10⁹ nucleotides** copied, compared with roughly 1 in 10⁴ for RNA synthesis and translation. Part of this comes from **proofreading**: a 3′→5′ exonuclease in the polymerase removes a wrongly paired nucleotide at the growing end before synthesis continues. Errors that escape proofreading are caught by **strand-directed mismatch repair**, which lowers the error rate by a further ~100-fold.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Linear chromosomes have an **end-replication problem**: at the very end of the lagging strand, the last RNA primer cannot be replaced with DNA, so chromosome ends would shorten every division. The ends are capped by **telomeres**, which in humans are the sequence **TTAGGG** repeated 100 to 1000 times; they encode no genes and act as a buffer.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In 1985 Carol Greider and Elizabeth Blackburn found an enzyme in *Tetrahymena* extracts that adds telomeric repeats to the ends of DNA: **telomerase**. It carries its own **RNA template** and a catalytic protein (in humans, TERT, telomerase reverse transcriptase) and extends the 3′ end of the chromosome. Telomerase is typically active in germ cells and adult stem cells but not in most adult somatic cells, whose telomeres shorten as they divide.",
+          "cite": [
+            3,
+            11,
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Cancer cells must keep dividing, so they need a way around telomere shortening. In a landmark 1994 study, telomerase activity was found in **98 of 100** immortal cell populations and **90 of 101** tumour biopsies, but in none of 50 normal somatic tissues. One common route to switching telomerase back on was found in 2013: mutations in the **TERT promoter** in 71% (50 of 70) of melanomas examined, creating new binding sites for ETS transcription factors.",
+          "cite": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: on 6 June 2024 the FDA approved **imetelstat (Rytelo)**, an oligonucleotide **telomerase inhibitor**, for adults with lower-risk (low to intermediate-1) myelodysplastic syndromes with transfusion-dependent anaemia who have not responded to, have lost response to, or are ineligible for erythropoiesis-stimulating agents. In the phase 3 IMerge trial, 40% of patients on imetelstat versus 15% on placebo became free of red-cell transfusions for at least 8 weeks; grade 3–4 neutropenia and thrombocytopenia were common.",
+          "cite": [
+            14,
+            15
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Telomerase = RNA template + reverse transcriptase (TERT) that adds TTAGGG repeats. It is reactivated in most cancers (90/101 tumours in Kim et al. 1994); imetelstat (FDA 2024) is the first approved telomerase inhibitor.",
+          "cite": [
+            12,
+            15
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why does telomerase need its own RNA component?",
+            "options": [
+              "To act as a primer for Pol α",
+              "To serve as the template for the repeat sequence it adds",
+              "To degrade the old telomere",
+              "To recruit ligase"
+            ],
+            "answer": 1,
+            "explanation": "Telomerase has a built-in RNA template; its reverse-transcriptase activity copies that RNA into telomeric DNA repeats on the chromosome's 3′ end.",
+            "cite": [
+              3,
+              11
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "In the Meselson–Stahl experiment, what result after TWO generations in ¹⁴N ruled out the dispersive model?",
+      "options": [
+        "A single intermediate band",
+        "One intermediate band and one light band",
+        "A single heavy band",
+        "One heavy and one light band"
+      ],
+      "answer": 1,
+      "explanation": "Dispersive replication would give a single band that gets progressively lighter. Two distinct bands (intermediate + light) fit only semi-conservative replication.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each protein to its job.",
+      "pairs": [
+        [
+          "Primase",
+          "Makes RNA primers"
+        ],
+        [
+          "PCNA",
+          "Sliding clamp holding the polymerase on DNA"
+        ],
+        [
+          "DNA ligase",
+          "Seals nicks between Okazaki fragments"
+        ],
+        [
+          "Topoisomerase II",
+          "Passes one helix through another via a transient double-strand break"
+        ],
+        [
+          "Geminin",
+          "Inhibits CDT1 to prevent re-licensing"
+        ]
+      ],
+      "explanation": "Primase primes; PCNA clamps; ligase seals; topo II untangles via double-strand breaks; geminin blocks CDT1 outside G1.",
+      "cite": [
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which factors are required to license an origin (load MCM2–7)? Select all that apply.",
+      "options": [
+        "ORC",
+        "CDC6",
+        "CDT1",
+        "Telomerase",
+        "DNA ligase"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "ORC, CDC6 and CDT1 load the MCM2–7 double hexamer to form the pre-replication complex. Telomerase and ligase act elsewhere.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "The best-supported model is that DNA polymerase ε carries out most leading-strand synthesis, while polymerase δ elongates and matures Okazaki fragments.",
+      "answer": true,
+      "explanation": "Burgers & Kunkel (2017) conclude that the preponderance of evidence supports Pol ε on the leading strand and Pols α and δ initiating and elongating/maturing Okazaki fragments, while noting alternative proposals.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "DNA polymerases can only add nucleotides to the ___ end of a growing strand.",
+      "accept": [
+        "3'",
+        "3′",
+        "3 prime",
+        "three prime",
+        "3"
+      ],
+      "explanation": "Polymerases extend the 3′-OH end, so synthesis runs 5′→3′; no 3′→5′ DNA polymerase has been found.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug-discovery team stabilises CDT1 throughout S and G2 phase in cancer cells. What is the most likely direct consequence?",
+      "options": [
+        "Cells stop replicating entirely",
+        "Origins re-license and some DNA is re-replicated",
+        "Telomeres lengthen",
+        "Okazaki fragments are no longer made"
+      ],
+      "answer": 1,
+      "explanation": "CDT1 destruction and geminin inhibition prevent re-licensing. If CDT1 is stabilised (e.g. by overexpression or the neddylation inhibitor MLN4924), re-replication can occur.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "About how accurate is DNA replication after proofreading and mismatch repair?",
+      "options": [
+        "1 error per 10⁴ nucleotides",
+        "1 error per 10⁶ nucleotides",
+        "1 error per 10⁹ nucleotides",
+        "Error-free"
+      ],
+      "answer": 2,
+      "explanation": "Alberts gives about 1 mistake per 10⁹ nucleotides copied; RNA synthesis and translation are around 1 in 10⁴.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order these replication events from earliest to latest in the cell cycle.",
+      "items": [
+        "ORC, CDC6 and CDT1 load MCM2–7 in late M/G1",
+        "Origins fire at the start of S phase",
+        "Leading and lagging strands are synthesised",
+        "CDT1 is destroyed and inhibited by geminin to prevent re-licensing in S/G2"
+      ],
+      "explanation": "Licensing happens in late M/G1; origins fire in S phase; synthesis proceeds; meanwhile licensing is blocked through S and G2.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "In Kim et al. (1994), telomerase activity was detected in most normal somatic tissues as well as tumours.",
+      "answer": false,
+      "explanation": "None of 50 normal somatic tissues were positive (normal ovary and testis were), while 90 of 101 tumour biopsies were positive.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Highly recurrent TERT promoter mutations in melanoma increase telomerase expression mainly by…",
+      "options": [
+        "Deleting the TERT gene's stop codon",
+        "Creating new binding motifs for ETS transcription factors",
+        "Amplifying chromosome ends",
+        "Inactivating geminin"
+      ],
+      "answer": 1,
+      "explanation": "Huang et al. (2013) found the two mutations generate de novo ETS-binding motifs and raise TERT promoter activity two- to fourfold in reporter assays.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about imetelstat are correct? Select all that apply.",
+      "options": [
+        "It is an oligonucleotide telomerase inhibitor",
+        "It was FDA-approved in 2024 for lower-risk myelodysplastic syndromes with transfusion-dependent anaemia",
+        "Its phase 3 trial was called IMerge",
+        "It works by trapping topoisomerase II"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Imetelstat (Rytelo) is an oligonucleotide telomerase inhibitor approved on 6 June 2024 based on the IMerge trial. It does not target topoisomerase.",
+      "cite": [
+        14,
+        15
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Semi-conservative replication",
+      "back": "Each daughter helix = one parental + one new strand (Meselson & Stahl, 1958).",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "front": "Origin licensing",
+      "back": "ORC + CDC6 + CDT1 load the MCM2–7 double hexamer (pre-RC) in late M/G1.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "front": "How is re-replication prevented in animal cells?",
+      "back": "CDT1 is degraded after S phase starts and inhibited by geminin, so origins can't re-license.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "front": "Leading-strand polymerase (best-supported model)",
+      "back": "Pol ε",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "Okazaki fragment polymerases",
+      "back": "Pol α (with primase) initiates; Pol δ elongates and matures.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "PCNA",
+      "back": "Proliferating cell nuclear antigen: the sliding clamp that keeps polymerase on DNA.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Okazaki fragment length",
+      "back": "~100–200 nt in eukaryotes; ~1000–2000 nt in bacteria.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "Replication error rate",
+      "back": "~1 in 10⁹ nucleotides (proofreading + mismatch repair).",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "front": "Human telomere repeat",
+      "back": "TTAGGG, repeated 100–1000 times.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Telomerase",
+      "back": "Reverse transcriptase (TERT) with its own RNA template; adds telomeric repeats to 3′ ends. Discovered 1985 (Greider & Blackburn).",
+      "cite": [
+        3,
+        11
+      ]
+    },
+    {
+      "front": "First approved telomerase inhibitor",
+      "back": "Imetelstat (Rytelo), FDA 6 June 2024, lower-risk MDS.",
+      "cite": [
+        15
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Meselson M, Stahl FW. (1958). The replication of DNA in Escherichia coli. Proc Natl Acad Sci USA 44(7):671–682.",
+      "url": "https://doi.org/10.1073/pnas.44.7.671",
+      "doi": "10.1073/pnas.44.7.671",
+      "pmid": "16590258",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 14.3: Basics of DNA Replication.",
+      "url": "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 14.5: DNA Replication in Eukaryotes.",
+      "url": "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Alberts B, Johnson A, Lewis J, et al. (2002). Molecular Biology of the Cell, 4th ed. Garland Science. Chapter 5: DNA Replication Mechanisms.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26850/",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 5,
+      "citation": "Bell SP, Dutta A. (2002). DNA replication in eukaryotic cells. Annu Rev Biochem 71:333–374.",
+      "url": "https://doi.org/10.1146/annurev.biochem.71.110601.135425",
+      "doi": "10.1146/annurev.biochem.71.110601.135425",
+      "pmid": "12045100",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Zhai Y, Li N, Jiang H, Huang X, Gao N, Tye BK. (2017). Unique roles of the non-identical MCM subunits in DNA replication licensing. Mol Cell 67(2):168–179.",
+      "url": "https://doi.org/10.1016/j.molcel.2017.06.016",
+      "doi": "10.1016/j.molcel.2017.06.016",
+      "pmid": "28732205",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Li A, Blow JJ. (2005). Cdt1 downregulation by proteolysis and geminin inhibition prevents DNA re-replication in Xenopus. EMBO J 24(2):395–404.",
+      "url": "https://doi.org/10.1038/sj.emboj.7600520",
+      "doi": "10.1038/sj.emboj.7600520",
+      "pmid": "15616577",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Klotz-Noack K, McIntosh D, Schurch N, Pratt N, Blow JJ. (2012). Re-replication induced by geminin depletion occurs from G2 and is enhanced by checkpoint activation. J Cell Sci 125(10):2436–2445.",
+      "url": "https://doi.org/10.1242/jcs.100883",
+      "doi": "10.1242/jcs.100883",
+      "pmid": "22366459",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Burgers PMJ, Kunkel TA. (2017). Eukaryotic DNA replication fork. Annu Rev Biochem 86:417–438.",
+      "url": "https://doi.org/10.1146/annurev-biochem-061516-044709",
+      "doi": "10.1146/annurev-biochem-061516-044709",
+      "pmid": "28301743",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Okazaki R, Okazaki T, Sakabe K, Sugimoto K, Sugino A. (1968). Mechanism of DNA chain growth. I. Possible discontinuity and unusual secondary structure of newly synthesized chains. Proc Natl Acad Sci USA 59(2):598–605.",
+      "url": "https://doi.org/10.1073/pnas.59.2.598",
+      "doi": "10.1073/pnas.59.2.598",
+      "pmid": "4967086",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Greider CW, Blackburn EH. (1985). Identification of a specific telomere terminal transferase activity in Tetrahymena extracts. Cell 43(2 Pt 1):405–413.",
+      "url": "https://doi.org/10.1016/0092-8674(85)90170-9",
+      "doi": "10.1016/0092-8674(85)90170-9",
+      "pmid": "3907856",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Kim NW, Piatyszek MA, Prowse KR, et al. (1994). Specific association of human telomerase activity with immortal cells and cancer. Science 266(5193):2011–2015.",
+      "url": "https://doi.org/10.1126/science.7605428",
+      "doi": "10.1126/science.7605428",
+      "pmid": "7605428",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Huang FW, Hodis E, Xu MJ, Kryukov GV, Chin L, Garraway LA. (2013). Highly recurrent TERT promoter mutations in human melanoma. Science 339(6122):957–959.",
+      "url": "https://doi.org/10.1126/science.1229259",
+      "doi": "10.1126/science.1229259",
+      "pmid": "23348506",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Platzbecker U, Santini V, Fenaux P, et al. (2024). Imetelstat in patients with lower-risk myelodysplastic syndromes who have relapsed or are refractory to erythropoiesis-stimulating agents (IMerge): a multinational, randomised, double-blind, placebo-controlled, phase 3 trial. Lancet 403(10423):249–260.",
+      "url": "https://doi.org/10.1016/S0140-6736(23)01724-5",
+      "doi": "10.1016/S0140-6736(23)01724-5",
+      "pmid": "38048786",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "US Food and Drug Administration. (2024). FDA approves imetelstat for low- to intermediate-1 risk myelodysplastic syndromes with transfusion-dependent anemia.",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-imetelstat-low-intermediate-1-risk-myelodysplastic-syndromes-transfusion-dependent",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    }
+  ]
+}
