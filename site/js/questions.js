@@ -9,7 +9,10 @@
   const TYPE_LABEL = { mcq: 'Choose one', multi: 'Select all that apply', tf: 'True or false?', cloze: 'Fill in the blank', order: 'Put in order', match: 'Match the pairs' };
 
   // opts: { sources, onResult(result, response), compact }
-  function renderQuestion(q, opts) {
+  function renderQuestion(q0, opts) {
+    // Present answer options in a fresh random order each time, so the position of the
+    // right answer (e.g. always 'B') can't be learned instead of the content.
+    const q = L.permuteOptions(q0);
     const o = opts || {};
     const id = 'q' + ++uid;
     const root = h('div', { class: 'question q-' + q.type });
