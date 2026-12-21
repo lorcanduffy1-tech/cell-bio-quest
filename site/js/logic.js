@@ -433,13 +433,27 @@
     }).map((t) => t.id);
   }
 
+  // Return a copy of an mcq/multi question with its options in a new order and the answer
+  // indices remapped. Options that refer to their neighbours ("all of the above") stay put.
+  const POSITIONAL = /\b(above|below|both|none of|all of|neither)\b/i;
+  function permuteOptions(q, rnd) {
+    if (!q || (q.type !== 'mcq' && q.type !== 'multi') || !Array.isArray(q.options)) return q;
+    if (q.options.some((o) => POSITIONAL.test(String(o)))) return q;
+    const perm = shuffle(q.options.map((_, i) => i), rnd); // perm[newIndex] = oldIndex
+    const newOf = {}; perm.forEach((oldI, newI) => { newOf[oldI] = newI; });
+    const out = Object.assign({}, q, { options: perm.map((i) => q.options[i]) });
+    if (q.type === 'mcq') out.answer = newOf[q.answer];
+    else out.answers = q.answers.map((a) => newOf[a]).sort((a, b) => a - b);
+    return out;
+  }
+
   /* ---------- math helpers for bespoke diagrams ---------- */
   const michaelisMenten = (S, Vmax, Km, I, Ki) => (Vmax * S) / (Km * (1 + (I || 0) / (Ki || 1)) + S);
   const hill = (C, EC50, Emax, n, E0) => (E0 || 0) + (Emax * Math.pow(C, n)) / (Math.pow(EC50, n) + Math.pow(C, n));
 
   return {
     PASS_MARK, MATURE_DAYS, dayNumber, hash, itemId, questionKey, normalize, clozeMatches, checkAnswer, correctAnswerText,
-    shuffle, shuffledIndices, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
+    shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
     levelFromXp, updateStreak, currentStreak, treeLayout, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
   };

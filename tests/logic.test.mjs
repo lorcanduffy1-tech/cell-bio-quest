@@ -265,3 +265,18 @@ test('treeLayout pushes a module below a same-tier prerequisite', () => {
   assert.deepEqual(['p', 'q', 'r', 's'].map((id) => lay.pos[id].row), [0, 1, 2, 3]);
   assert.deepEqual(lay.tiers, [{ tier: 0, y: 0 }, { tier: 1, y: 300 }]);
 });
+
+/* ---------------- quiz option permutation ---------------- */
+test('permuteOptions keeps the correct answer attached to the same option text', () => {
+  const q = { type: 'mcq', q: 'x', options: ['a', 'b', 'c', 'd'], answer: 2 };
+  for (let k = 0; k < 20; k++) {
+    const p = L.permuteOptions(q);
+    assert.equal(p.options[p.answer], 'c');
+    assert.deepEqual([...p.options].sort(), ['a', 'b', 'c', 'd']);
+  }
+  const m = { type: 'multi', q: 'x', options: ['a', 'b', 'c', 'd'], answers: [0, 3] };
+  const pm = L.permuteOptions(m);
+  assert.deepEqual(pm.answers.map((i) => pm.options[i]).sort(), ['a', 'd']);
+  const pos = { type: 'mcq', q: 'x', options: ['a', 'b', 'All of the above'], answer: 2 };
+  assert.equal(L.permuteOptions(pos), pos);
+});

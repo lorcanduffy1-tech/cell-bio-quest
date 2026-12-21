@@ -380,9 +380,10 @@
         },
         {
           "type": "text",
-          "md": "Linear chromosomes have an **end-replication problem**: at the very end of the lagging strand, the last RNA primer cannot be replaced with DNA, so chromosome ends would shorten every division. The ends are capped by **telomeres**, which in humans are the sequence **TTAGGG** repeated 100 to 1000 times; they encode no genes and act as a buffer.",
+          "md": "Linear chromosomes have an **end-replication problem**: at the very end of the lagging strand, the last RNA primer cannot be replaced with DNA, so chromosome ends would shorten every division. The ends are capped by **telomeres**, which in humans are the sequence **TTAGGG** repeated in long tandem arrays; they encode no genes and act as a buffer.",
           "cite": [
-            3
+            3,
+            18
           ]
         },
         {
@@ -844,6 +845,14 @@
       "doi": "10.1080/10409230390259382",
       "pmid": "14693726",
       "type": "review"
+    },
+    {
+      "id": 18,
+      "citation": "Moyzis RK, Buckingham JM, Cram LS, et al. (1988). A highly conserved repetitive DNA sequence, (TTAGGG)n, present at the telomeres of human chromosomes. PNAS, 85(18), 6622-6626.",
+      "url": "https://doi.org/10.1073/pnas.85.18.6622",
+      "doi": "10.1073/pnas.85.18.6622",
+      "pmid": "3413114",
+      "type": "primary"
     }
   ]
 }

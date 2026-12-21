@@ -345,7 +345,7 @@
       });
       card.classList.add(CBQ.reducedMotion() ? 'no-anim' : 'slide-in');
       card.setAttribute('tabindex', '-1');
-      sh.stage.append(i === 0 ? title : null, card);
+      sh.stage.append(title, card);
       const needs = b.type === 'check' && !answered.has(i);
       next.disabled = needs;
       hint.textContent = needs ? 'Answer the question to continue' : '';
@@ -383,7 +383,10 @@
   function viewQuiz(id) {
     const mod = MODS[id];
     if (!mod || !mod.quiz.length) return viewModule(id);
-    const qs = L.shuffle(mod.quiz);
+    // Each attempt draws a fresh sample from the quiz plus the lesson checks, with answer options
+    // reshuffled, so a retry tests understanding rather than memory of the previous attempt.
+    const pool = mod.quiz.concat(mod.lessons.flatMap((l) => l.blocks.filter((b) => b.type === 'check').map((b) => b.question)));
+    const qs = L.shuffle(pool).slice(0, Math.min(mod.quiz.length, pool.length)).map((q) => L.permuteOptions(q));
     const results = [];
     const sh = playerShell('#/module/' + id, `${mod.title}: boss quiz`);
     let i = 0;
