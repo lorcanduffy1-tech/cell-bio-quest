@@ -11,3 +11,8 @@ Builders read the latest tester reports before starting. Testers read the latest
 Areas scored: Learning (progression, explanations, active recall), Interactive diagrams, UI & ease of use, Overall.
 Hard rules: every factual claim stays cited to a source actually retrieved; never weaken accuracy for polish;
 `node scripts/validate.mjs`, `node --test tests/` and `node scripts/build.mjs` must pass.
+
+## Direction from Lorcan (round 4 onwards)
+This is mainly a learning tool for personal interest and a future pharma career, not a game. Do not add more game
+mechanics (hearts, combos, extra animations). Judge and build for learning value, clarity, accuracy, diagrams and ease of use.
+"Game feel" is no longer a scored area; light progress tracking (prerequisites, mastery, review) stays.
