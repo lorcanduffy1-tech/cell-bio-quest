@@ -133,7 +133,7 @@
     add(lyso, 'Lysosomes', 'Acidic, membrane-bound compartments filled with hydrolytic enzymes that break down proteins, lipids, nucleic acids and carbohydrates delivered by endocytosis and autophagy.');
     const perox = s('g', { class: 'c-perox' }, s('circle', { cx: 120, cy: 260, r: 15 }), s('rect', { x: 114, y: 254, width: 12, height: 12, class: 'c-perox-core' }));
     add(perox, 'Peroxisome', 'A small membrane-bound organelle that carries out oxidation reactions, including breakdown of very-long-chain fatty acids, and destroys the hydrogen peroxide these reactions produce using the enzyme catalase.');
-    const cent = s('g', { class: 'c-centro' }, s('rect', { x: 390, y: 160, width: 22, height: 8, rx: 2 }), s('rect', { x: 412, y: 150, width: 8, height: 22, rx: 2 }));
+    const cent = s('g', { class: 'c-centro' }, s('rect', { x: 430, y: 185, width: 22, height: 8, rx: 2 }), s('rect', { x: 452, y: 175, width: 8, height: 22, rx: 2 }));
     add(cent, 'Centrosome', 'The main microtubule-organising centre in animal cells, containing a pair of centrioles. It duplicates once per cell cycle, and the two centrosomes form the poles of the mitotic spindle.');
     const free = s('g', { class: 'c-free-ribo' });
     [[420, 240], [430, 252], [440, 238], [180, 380 - 20], [200, 365], [550, 300], [540, 312], [90, 200], [100, 190]].forEach(([x, y]) => free.appendChild(s('circle', { cx: x, cy: y, r: 3 })));
@@ -141,8 +141,8 @@
     // labels
     const lab = s('g', { class: 'c-labels', 'aria-hidden': 'true' },
       txt(255, 145, 'Nucleus', 't small'), txt(270, 204, 'Nucleolus', 't-dark xsmall'), txt(495, 95, 'Golgi', 't small'), txt(470, 335, 'Mitochondrion', 't small'),
-      txt(560, 250, 'Lysosome', 't xsmall'), txt(120, 290, 'Peroxisome', 't xsmall'), txt(410, 195, 'Centrosome', 't xsmall'), txt(150, 375, 'Smooth ER', 't xsmall'),
-      txt(395, 120, 'Rough ER', 't xsmall'), txt(320, 410, 'Plasma membrane', 't xsmall'));
+      txt(560, 250, 'Lysosome', 't xsmall'), txt(120, 290, 'Peroxisome', 't xsmall'), txt(428, 213, 'Centrosome', 't xsmall', 'start'), txt(150, 375, 'Smooth ER', 't xsmall'),
+      txt(395, 120, 'Rough ER', 't xsmall'), txt(634, 58, 'Plasma membrane', 't xsmall', 'end'));
     svg.appendChild(lab);
     // vesicle animation: Golgi -> plasma membrane
     if (!reducedMotion()) {
@@ -257,7 +257,7 @@
     const ssb = g('rf-ssb'); [300, 330, 360].forEach((x, i) => ssb.appendChild(s('circle', { cx: x + 40, cy: 214 + i * 2 - 8 + (x - 300) / 6, r: 6 })));
     const labels = s('g', { 'aria-hidden': 'true' },
       txt(30, 60, "3′", 't xsmall'), txt(30, 105, "5′", 't xsmall'), txt(26, 275, "5′", 't xsmall'), txt(30, 236, "3′", 't xsmall'),
-      txt(150, 80, 'Leading strand (continuous) →', 't small'), txt(180, 300, '← Lagging strand: Okazaki fragments', 't small'),
+      txt(190, 48, 'Leading strand (continuous) →', 't small'), txt(180, 300, '← Lagging strand: Okazaki fragments', 't small'),
       txt(560, 135, 'Parental DNA', 'tm xsmall'), txt(560, 210, 'Fork moves this way →', 'tm xsmall'));
     svg.append(defs, parental, tops, bots, leading, lagging, primers, ssb, topo, helicase, polLead, polLag, primase, ligase, labels,
       s('g', { transform: 'translate(20,315)', 'aria-hidden': 'true' }, s('line', { x1: 0, y1: 0, x2: 20, y2: 0, class: 'strand-old' }), txt(26, 4, 'template (parental)', 'tm xsmall', 'start'),
@@ -551,15 +551,16 @@
     // checkpoints
     const cps = [
       { a: phases[0].a1, label: 'G1/S', title: 'G1/S checkpoint (restriction point)', body: ['Once past this point the cell is committed to divide. Cyclin D–CDK4/6 and then cyclin E–CDK2 phosphorylate RB, releasing E2F transcription factors that switch on S-phase genes.', 'DNA damage can halt the cycle here via p53 and its target p21. This checkpoint is disrupted in most cancers.'] },
-      { a: phases[2].a1, label: 'G2/M', title: 'G2/M checkpoint', body: 'Mitosis is blocked until DNA replication is complete and DNA damage is repaired; the checkpoint kinases ATR–CHK1 and ATM–CHK2 restrain cyclin B–CDK1 activation.' },
-      { a: phases[3].a0 + phases[3].frac * Math.PI, label: 'SAC', title: 'Spindle assembly checkpoint (metaphase → anaphase)', body: 'Anaphase is delayed until every chromosome is properly attached to spindle microtubules, protecting against chromosome mis-segregation (aneuploidy).' },
+      { a: phases[2].a1, label: 'G2/M', anchor: 'end', dx: -4, title: 'G2/M checkpoint', body: 'Mitosis is blocked until DNA replication is complete and DNA damage is repaired; the checkpoint kinases ATR–CHK1 and ATM–CHK2 restrain cyclin B–CDK1 activation.' },
+      { a: phases[3].a0 + phases[3].frac * Math.PI, label: 'SAC', anchor: 'start', dx: 6, title: 'Spindle assembly checkpoint (metaphase → anaphase)', body: 'Anaphase is delayed until every chromosome is properly attached to spindle microtubules, protecting against chromosome mis-segregation (aneuploidy).' },
     ];
     cps.forEach((c) => {
       const [x, y] = pt(c.a, R + 18), [lx, ly] = pt(c.a, R + 46);
-      const g = s('g', { class: 'cp' }, s('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 3, transform: `rotate(45 ${x} ${y})` }), txt(lx, ly + 4, c.label, 't small'));
+      const g = s('g', { class: 'cp' }, s('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 3, transform: `rotate(45 ${x} ${y})` }), txt(lx + (c.dx || 0), ly + 4, c.label, 't small', c.anchor));
       svg.appendChild(hot(g, panel, c.title, c.body, grp));
     });
-    const needle = s('line', { x1: cx, y1: cy, x2: cx, y2: cy - r0 + 6, class: 'cc-needle' });
+    // progress marker travelling round the inner edge of the ring (keeps the hub text clear)
+    const needle = s('circle', { cx, cy: cy - r0 + 3, r: 6, class: 'cc-marker' });
     svg.append(s('circle', { cx, cy, r: r0 - 6, class: 'cc-hub' }), txt(cx, cy - 4, 'Interphase = G1 + S + G2', 'tm xsmall'), txt(cx, cy + 12, '◆ = checkpoint', 'tm xsmall'), needle);
     if (!reducedMotion()) CBQ.animate(svg, (t) => { const a = ((t / 16) % 1) * 360; needle.setAttribute('transform', `rotate(${a} ${cx} ${cy})`); });
     return wrap(svg, panel);
@@ -570,30 +571,30 @@
    * ===================================================================== */
   T.apoptosis = 'Apoptosis: extrinsic and intrinsic pathways';
   B.apoptosis = function () {
-    const svg = svgBox(660, 470, 'Apoptosis pathways');
+    const svg = svgBox(720, 470, 'Apoptosis pathways');
     const panel = info('Toggle the triggers and drugs, or tap a node.');
     const N = {
       lig: [120, 40, 'Death ligand', 'e.g. FasL, TRAIL', 'Death ligands such as Fas ligand (FasL) and TRAIL are made by other cells (e.g. immune cells) and bind death receptors on the target cell.'],
       rec: [120, 110, 'Death receptor', 'e.g. Fas, TRAIL-R', 'Members of the TNF receptor family with a cytoplasmic death domain. Ligand binding clusters the receptors.'],
       disc: [120, 180, 'DISC', 'FADD + pro-caspase-8', 'The death-inducing signalling complex: the adaptor FADD recruits pro-caspase-8, which becomes activated by induced proximity.'],
       c8: [120, 255, 'Caspase-8', 'initiator', 'An initiator caspase. It directly activates executioner caspases, and can cleave BID to tBID, which engages the intrinsic (mitochondrial) pathway.'],
-      stress: [470, 40, 'Cell stress', 'DNA damage, growth-factor loss…', 'Internal damage signals such as DNA damage, oncogene stress or loss of survival signals activate the intrinsic pathway (often via p53).'],
-      bh3: [470, 110, 'BH3-only proteins', 'e.g. BIM, PUMA, NOXA, BID', 'Pro-apoptotic sensors of stress. They activate BAX/BAK and/or neutralise the anti-apoptotic BCL-2 family proteins.'],
-      bax: [470, 180, 'BAX / BAK', 'pore formers', 'Effector proteins that oligomerise in the outer mitochondrial membrane, causing mitochondrial outer membrane permeabilisation (MOMP).'],
-      cytc: [470, 255, 'Cytochrome c release', 'MOMP', 'Cytochrome c leaves the mitochondrial intermembrane space and enters the cytosol. MOMP is usually regarded as a point of no return.'],
-      apop: [470, 325, 'Apoptosome', 'Apaf-1 + caspase-9', 'Cytochrome c binds Apaf-1, which assembles into the apoptosome and activates the initiator caspase-9.'],
+      stress: [450, 40, 'Cell stress', 'e.g. DNA damage', 'Internal damage signals such as DNA damage, oncogene stress or loss of survival signals activate the intrinsic pathway (often via p53).'],
+      bh3: [450, 110, 'BH3-only proteins', 'e.g. BIM, PUMA, NOXA, BID', 'Pro-apoptotic sensors of stress. They activate BAX/BAK and/or neutralise the anti-apoptotic BCL-2 family proteins.'],
+      bax: [450, 180, 'BAX / BAK', 'pore formers', 'Effector proteins that oligomerise in the outer mitochondrial membrane, causing mitochondrial outer membrane permeabilisation (MOMP).'],
+      cytc: [450, 255, 'Cytochrome c release', 'MOMP', 'Cytochrome c leaves the mitochondrial intermembrane space and enters the cytosol. MOMP is usually regarded as a point of no return.'],
+      apop: [450, 325, 'Apoptosome', 'Apaf-1 + caspase-9', 'Cytochrome c binds Apaf-1, which assembles into the apoptosome and activates the initiator caspase-9.'],
       bcl2: [640 - 85, 180, 'BCL-2, BCL-xL, MCL-1', 'anti-apoptotic', 'Anti-apoptotic BCL-2 family proteins bind and restrain BAX/BAK and BH3-only proteins. Many cancers over-express them to evade apoptosis (e.g. BCL-2 in chronic lymphocytic leukaemia).'],
-      exec: [290, 395, 'Caspase-3 / -7', 'executioners', 'Executioner caspases cleave hundreds of cellular proteins, dismantling the cell in an orderly way.'],
+      exec: [285, 395, 'Caspase-3 / -7', 'executioners', 'Executioner caspases cleave hundreds of cellular proteins, dismantling the cell in an orderly way.'],
     };
     // nudge BCL-2 box to the right column
-    N.bcl2[0] = 600; N.bcl2[1] = 110;
+    N.bcl2[0] = 632; N.bcl2[1] = 180;
     const E = [['lig', 'rec'], ['rec', 'disc'], ['disc', 'c8'], ['c8', 'exec'], ['stress', 'bh3'], ['bh3', 'bax'], ['bax', 'cytc'], ['cytc', 'apop'], ['apop', 'exec'], ['c8', 'bh3', 'tBID']];
     const defs = s('defs', null,
       s('marker', { id: 'ap-arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' })),
       s('marker', { id: 'ap-bar', viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 10, markerHeight: 10, orient: 'auto' }, s('path', { d: 'M5,0 L5,10', class: 'mk-bar' })));
     svg.appendChild(defs);
     const edgeEls = {};
-    const BW = 150, BH = 46;
+    const BW = 160, BH = 46;
     E.forEach(([a, b, lab]) => {
       const [x1, y1] = N[a], [x2, y2] = N[b];
       let d;
@@ -602,25 +603,25 @@
       else d = `M${x1},${y1 + BH / 2} L${x2},${y2 - BH / 2 - 3}`;
       const p = s('path', { d, class: 'ap-edge' + (lab ? ' dashed' : ''), 'marker-end': 'url(#ap-arr)' });
       svg.appendChild(p);
-      if (lab) svg.appendChild(txt(300, 170, 'cleaves BID → tBID', 'tm xsmall'));
+      if (lab) svg.appendChild(txt(285, 166, 'cleaves BID → tBID', 'tm xsmall'));
       edgeEls[a + '>' + b] = p;
     });
-    const inh = s('path', { d: `M${N.bcl2[0] - 60},${N.bcl2[1] + BH / 2} C${N.bcl2[0] - 60},${N.bax[1]} ${N.bax[0] + 120},${N.bax[1]} ${N.bax[0] + BW / 2 + 4},${N.bax[1]}`, class: 'ap-edge inhib', 'marker-end': 'url(#ap-bar)' });
+    const inh = s('path', { d: `M${N.bcl2[0] - 72},${N.bcl2[1]} L${N.bax[0] + BW / 2 + 6},${N.bax[1]}`, class: 'ap-edge inhib', 'marker-end': 'url(#ap-bar)' });
     svg.appendChild(inh);
     const nodeEls = {};
     const grp = [];
     Object.entries(N).forEach(([id, [x, y, l1, l2, body]]) => {
-      const w = id === 'bcl2' ? 120 : BW;
+      const w = id === 'bcl2' ? 140 : BW;
       const g = s('g', { class: 'ap-node n-' + id, transform: `translate(${x - w / 2},${y - BH / 2})` }, s('rect', { width: w, height: BH, rx: 10 }), txt(w / 2, 19, l1, 't-dark small'), txt(w / 2, 35, l2, 't-dark xsmall'));
       svg.appendChild(hot(g, panel, l1, body, grp));
       nodeEls[id] = g;
     });
-    const ven = s('g', { class: 'drug-badge', transform: `translate(${N.bcl2[0] - 50},${N.bcl2[1] + 28})` }, s('rect', { width: 100, height: 22, rx: 11 }), txt(50, 15, 'venetoclax', 't-dark xsmall'));
+    const ven = s('g', { class: 'drug-badge', transform: `translate(${N.bcl2[0] - 50},${N.bcl2[1] + 30})` }, s('rect', { width: 100, height: 22, rx: 11 }), txt(50, 15, 'venetoclax', 't-dark xsmall'));
     svg.appendChild(ven);
-    const outcome = s('g', { transform: 'translate(290,450)' }, s('text', { class: 't small', 'text-anchor': 'middle' }));
+    const outcome = s('g', { transform: 'translate(360,452)' }, s('text', { class: 't small', 'text-anchor': 'middle' }));
     svg.appendChild(outcome);
     svg.appendChild(txt(120, 15, 'Extrinsic (death receptor)', 't small'));
-    svg.appendChild(txt(470, 15, 'Intrinsic (mitochondrial)', 't small'));
+    svg.appendChild(txt(450, 15, 'Intrinsic (mitochondrial)', 't small'));
     const st = { ext: false, intr: true, bcl2hi: false, ven: false };
     const update = () => {
       const extOn = st.ext;

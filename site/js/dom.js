@@ -11,7 +11,7 @@
       if (v == null || v === false) continue;
       if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
       else if (k === 'class') isSvg ? el.setAttribute('class', v) : (el.className = v);
-      else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+      else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) { if (sv == null) continue; if (sk.startsWith('--')) el.style.setProperty(sk, sv); else el.style[sk] = sv; } }
       else if (k === 'dataset') Object.assign(el.dataset, v);
       else if (k === 'text') el.textContent = v;
       else if (!isSvg && (k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden')) el[k] = v;
@@ -179,6 +179,7 @@
     if (!host) { host = h('div', { id: 'toasts', 'aria-live': 'polite' }); document.body.appendChild(host); }
     const t = h('div', { class: 'toast' }, icon ? h('span', { class: 'toast-icon', 'aria-hidden': 'true' }, icon) : null, h('span', null, msg));
     host.appendChild(t);
+    while (host.children.length > 3) host.firstChild.remove();
     setTimeout(() => t.classList.add('out'), 3200);
     setTimeout(() => t.remove(), 3700);
   }

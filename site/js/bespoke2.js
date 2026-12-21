@@ -11,11 +11,13 @@
   const nid = (p) => p + '-' + ++uid;
 
   function arrowDefs(prefix) {
-    const a = nid(prefix + 'a'), b = nid(prefix + 'b');
+    const a = nid(prefix + 'a'), b = nid(prefix + 'b'), w = nid(prefix + 'w');
     const defs = s('defs', null,
       s('marker', { id: a, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' })),
+      // for thick strokes: marker size scales with stroke width, so use a smaller multiplier
+      s('marker', { id: w, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 2.4, markerHeight: 2.4, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' })),
       s('marker', { id: b, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 10, markerHeight: 10, orient: 'auto' }, s('path', { d: 'M5,0 L5,10', class: 'mk-bar' })));
-    return { defs, arrow: `url(#${a})`, bar: `url(#${b})` };
+    return { defs, arrow: `url(#${a})`, arrowWide: `url(#${w})`, bar: `url(#${b})` };
   }
   // Rounded box with one or two text lines.
   function box(x, y, w, hgt, l1, l2, cls) {
@@ -50,7 +52,7 @@
    * ===================================================================== */
   T['rtk-cascade'] = 'Receptor tyrosine kinase signalling: the RAS–MAPK cascade';
   B['rtk-cascade'] = function () {
-    const W = 640, H = 500, X = 210;
+    const W = 640, H = 520, X = 210;
     const svg = svgBox(W, H, 'Growth factor receptor signalling cascade from receptor to nucleus');
     const panel = info('Toggle the growth factor, a RAS mutation or a drug, or tap a component.');
     const D = arrowDefs('rtk');
@@ -89,7 +91,7 @@
     const drug = (y, label) => { const g = s('g', { class: 'drug-badge', transform: `translate(${X + 85},${y - 11})` }, s('rect', { width: 140, height: 22, rx: 11 }), txt(70, 15, label, 't-dark xsmall')); svg.appendChild(g); return g; };
     const tkiB = drug(nodes.rec.y, 'EGFR kinase inhibitor');
     const mekB = drug(nodes.mek.y, 'MEK inhibitor');
-    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 230},${nodes.ras.y - 11})` }, s('rect', { width: 140, height: 22, rx: 11 }), txt(70, 15, 'oncogenic mutation', 't-dark xsmall'));
+    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 205},${nodes.ras.y - 11})` }, s('rect', { width: 126, height: 22, rx: 11 }), txt(63, 15, 'oncogenic mutation', 't-dark xsmall'));
     svg.appendChild(mutB);
     const outcome = txt(W / 2, H - 12, '', 't small');
     svg.appendChild(outcome);
@@ -147,16 +149,16 @@
     const flowsAll = [];
     cells.forEach((c) => {
       const g = s('g', { class: 'wb-cell wb-' + c.key });
-      g.append(s('rect', { x: c.x - 145, y: 50, width: 290, height: 300, rx: 40, class: 'wb-outline' }), txt(c.x, 38, c.name, 't small strong'));
+      g.append(s('rect', { x: c.x - 145, y: 50, width: 290, height: 300, rx: 40, class: 'wb-outline' }), txt(c.x, 22, c.name, 't small strong'));
       svg.appendChild(g);
       const glut = s('g', { class: 'nb wb-glut' }, s('rect', { x: c.x - 14, y: 40, width: 28, height: 22, rx: 6 }), txt(c.x + 22, 72, 'GLUT', 'tm xsmall', 'start'));
-      const glc = s('path', { d: `M${c.x},8 L${c.x},96`, class: 'wb-flow', 'marker-end': D.arrow });
+      const glc = s('path', { d: `M${c.x},30 L${c.x},96`, class: 'wb-flow', 'marker-end': D.arrow });
       const gly = box(c.x, 120, 170, 44, 'Glycolysis', 'glucose → 2 pyruvate (net 2 ATP)', 'wb-gly');
       const toMito = s('path', { d: `M${c.x - 30},142 C${c.x - 50},180 ${c.x - 70},200 ${c.x - 75},236`, class: 'wb-flow', 'marker-end': D.arrow });
       const toLac = s('path', { d: `M${c.x + 30},142 C${c.x + 50},180 ${c.x + 70},200 ${c.x + 75},236`, class: 'wb-flow', 'marker-end': D.arrow });
       const mito = s('g', { class: 'nb wb-mito' }, s('rect', { x: c.x - 135, y: 240, width: 120, height: 56, rx: 26 }), txt(c.x - 75, 263, 'Mitochondrion', 't-dark xsmall'), txt(c.x - 75, 280, 'TCA + OXPHOS', 't-dark xsmall'));
       const lac = s('g', { class: 'nb wb-lac' }, s('rect', { x: c.x + 20, y: 240, width: 110, height: 56, rx: 12 }), txt(c.x + 75, 263, 'Lactate', 't-dark small'), txt(c.x + 75, 280, '(exported)', 't-dark xsmall'));
-      const atp = txt(c.x, 330, '', 'tm xsmall');
+      const atp = s('g', null, txt(c.x, 322, '', 'tm xsmall'), txt(c.x, 337, '', 'tm xsmall'));
       svg.append(glc, toMito, toLac);
       [glut, gly, mito, lac].forEach((e) => svg.appendChild(e));
       svg.appendChild(atp);
@@ -177,17 +179,19 @@
         const glcN = tumour ? 6 : 2;
         const mitoW = tumour ? (st.o2 ? 1 : 0) : (st.o2 ? 2 : 0);
         const lacW = tumour ? 5 : (st.o2 ? 0 : 2);
-        f.glc.style.strokeWidth = tumour ? 8 : 3;
-        f.toMito.style.strokeWidth = mitoW ? mitoW * 2 + 1 : 1.5;
-        f.toLac.style.strokeWidth = lacW ? lacW * 1.6 + 1 : 1.5;
+        const setW = (p, w) => { p.style.strokeWidth = w; p.setAttribute('marker-end', w > 4 ? D.arrowWide : D.arrow); };
+        setW(f.glc, tumour ? 8 : 3);
+        setW(f.toMito, mitoW ? mitoW * 2 + 1 : 1.5);
+        setW(f.toLac, lacW ? lacW * 1.6 + 1 : 1.5);
         f.toMito.classList.toggle('faint', !mitoW); f.toLac.classList.toggle('faint', !lacW);
         f.mito.classList.toggle('dim', !mitoW); f.lac.classList.toggle('dim', !lacW);
         flows.push({ path: f.glc, n: glcN, cls: 'wb-dot glc' });
         if (mitoW) flows.push({ path: f.toMito, n: mitoW, cls: 'wb-dot' });
         if (lacW) flows.push({ path: f.toLac, n: lacW, cls: 'wb-dot lac' });
-        f.atp.textContent = tumour
-          ? 'High glucose uptake; most pyruvate → lactate, even with O₂'
-          : st.o2 ? 'Most pyruvate oxidised in mitochondria (≈30 ATP/glucose)' : 'No O₂: pyruvate → lactate (2 ATP/glucose)';
+        const lines = tumour
+          ? ['High glucose uptake; most pyruvate', '→ lactate, even with O₂']
+          : st.o2 ? ['Most pyruvate oxidised in mitochondria', '(≈30 ATP per glucose)'] : ['No O₂: pyruvate → lactate', '(2 ATP per glucose)'];
+        f.atp.childNodes.forEach((t, k) => { t.textContent = lines[k]; });
       });
       rebuild(flows);
     };
@@ -263,7 +267,7 @@
         if (parent != null) {
           const [px, py] = pos[parent];
           g.appendChild(s('line', { x1: px, y1: py, x2: x, y2: y, class: 'gly-bond' }));
-          g.appendChild(txt((px + x) / 2 + (x === px ? 18 : x < px ? -14 : 14), (py + y) / 2 + 4, link, 'tm xxsmall'));
+          g.appendChild(y === py ? txt((px + x) / 2, y - 8, link, 'tm xxsmall') : txt((px + x) / 2 + (x === px ? 18 : x < px ? -14 : 14), (py + y) / 2 + 4, link, 'tm xxsmall'));
         }
       });
       S.res.forEach(([type, x, y, , link], i) => {
@@ -297,8 +301,8 @@
     const arm = (sgn, part) => {
       const g = s('g', { transform: `translate(${cx + sgn * 28},${py}) rotate(${sgn * 36})` });
       // heavy (inner) at x -18..18 ; light (outer) offset by sgn*40
-      if (part === 'c') g.append(dom(-18, -100, 36, 46, 'hc', 'CH1'), dom(sgn * 40 - 18, -100, 36, 46, 'lc', 'CL'));
-      else g.append(dom(-18, -152, 36, 46, 'hc v', 'VH'), dom(sgn * 40 - 18, -152, 36, 46, 'lc v', 'VL'));
+      if (part === 'c') g.append(s('line', { x1: 0, y1: -14, x2: 0, y2: 0, class: 'ab-line' }), dom(-18, -60, 36, 46, 'hc', 'CH1'), dom(sgn * 40 - 18, -60, 36, 46, 'lc', 'CL'));
+      else g.append(dom(-18, -112, 36, 46, 'hc v', 'VH'), dom(sgn * 40 - 18, -112, 36, 46, 'lc v', 'VL'));
       return g;
     };
     // hinge
@@ -323,7 +327,7 @@
     hot(fc, panel, 'Fc (fragment, crystallisable)', ['The stem, made of the CH2 and CH3 domains of both heavy chains. It does not bind antigen; instead it engages immune effector systems: Fcγ receptors on immune cells (driving ADCC and phagocytosis) and complement (CDC).', 'Binding to the neonatal Fc receptor (FcRn) recycles IgG away from degradation, giving it a long half-life of around three weeks.'], grp);
     hot(glyc, panel, 'Fc N-glycan at Asn297 (N297)', ['Each heavy chain carries a conserved N-linked glycan at asparagine 297 in the CH2 domain. It helps hold the Fc in a shape that Fcγ receptors can bind.', 'Its composition matters for drugs: antibodies lacking core fucose bind FcγRIIIa more strongly and mediate stronger ADCC, which has been exploited by glyco-engineering.'], grp);
     svg.append(
-      txt(cx - 175, 60, 'Fab', 't strong'), txt(cx + 175, 60, 'Fab', 't strong'), txt(cx - 95, py + 100, 'Fc', 't strong'),
+      txt(cx - 165, 95, 'Fab', 't strong'), txt(cx + 165, 95, 'Fab', 't strong'), txt(cx - 95, py + 100, 'Fc', 't strong'),
       txt(cx - 120, py + 25, 'Hinge', 'tm xsmall'), s('line', { x1: cx - 100, y1: py + 21, x2: cx - 30, y2: py + 18, class: 'leader' }),
       s('g', { transform: `translate(${W / 2 - 150},${H - 22})`, 'aria-hidden': 'true' },
         s('rect', { x: 0, y: -10, width: 14, height: 12, rx: 3, class: 'sw-hc' }), txt(20, 0, 'Heavy chain (×2)', 'tm xsmall', 'start'),
@@ -491,13 +495,13 @@
     const svg = svgBox(W, H, 'Chimeric antigen receptor structure and CAR T-cell therapy steps');
     const panel = info('Tap a part of the CAR, or step through the therapy.');
     const grp = [];
-    const x = 120;
-    svg.append(s('rect', { x: 20, y: 150, width: 200, height: 26, class: 'mem-band' }), txt(24, 144, 'Outside', 'tm xsmall', 'start'), txt(24, 192, 'Inside the T cell', 'tm xsmall', 'start'),
+    const x = 150;
+    svg.append(s('rect', { x: 20, y: 150, width: 200, height: 26, class: 'mem-band' }), txt(24, 144, 'Outside', 'tm xsmall', 'start'), txt(24, 192, 'Inside', 'tm xsmall', 'start'),
       txt(x, 20, 'A chimeric antigen receptor (CAR)', 't small strong'));
     const scfv = s('g', { class: 'car-part car-scfv' }, s('ellipse', { cx: x - 16, cy: 60, rx: 15, ry: 22 }), s('ellipse', { cx: x + 16, cy: 60, rx: 15, ry: 22 }), txt(x + 58, 64, 'scFv', 't xsmall', 'start'));
     const hingeP = s('g', { class: 'car-part car-hinge' }, s('line', { x1: x, y1: 84, x2: x, y2: 150, class: 'car-stalk' }), txt(x + 16, 120, 'hinge', 't xsmall', 'start'));
     const tm = s('g', { class: 'car-part car-tm' }, s('rect', { x: x - 6, y: 148, width: 12, height: 30, rx: 3 }), txt(x + 16, 168, 'TM', 't xsmall', 'start'));
-    const cos = s('g', { class: 'car-part car-cos' }, s('rect', { x: x - 30, y: 184, width: 60, height: 34, rx: 8 }), txt(x, 205, 'CD28 or 4-1BB', 't-dark xxsmall'));
+    const cos = s('g', { class: 'car-part car-cos' }, s('rect', { x: x - 46, y: 184, width: 92, height: 34, rx: 8 }), txt(x, 205, 'CD28 or 4-1BB', 't-dark xxsmall'));
     const z = s('g', { class: 'car-part car-z' }, s('rect', { x: x - 30, y: 224, width: 60, height: 70, rx: 8 }), txt(x, 262, 'CD3ζ', 't-dark small'),
       ...[236, 252, 270, 284].map((y) => s('line', { x1: x + 22, y1: y, x2: x + 28, y2: y, class: 'itam' })));
     svg.append(scfv, hingeP, tm, cos, z);
@@ -509,9 +513,9 @@
     // pipeline
     const labels = ['Collect T cells', 'Engineer CAR', 'Expand', 'Infuse', 'Recognise & kill'];
     const icons = labels.map((l, k) => {
-      const px = 300 + k * 88, pyy = 80;
+      const px = 290 + k * 84, pyy = 80;
       const g = s('g', { class: 'car-step' }, s('circle', { cx: px, cy: pyy, r: 26 }), txt(px, pyy + 5, String(k + 1), 't-dark big'), txt(px, pyy + 46, l, 't xsmall'));
-      if (k < 4) svg.appendChild(s('line', { x1: px + 28, y1: pyy, x2: px + 60, y2: pyy, class: 'car-conn' }));
+      if (k < 4) svg.appendChild(s('line', { x1: px + 28, y1: pyy, x2: px + 56, y2: pyy, class: 'car-conn' }));
       svg.appendChild(g);
       return g;
     });

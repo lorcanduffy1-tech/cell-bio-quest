@@ -1,0 +1,881 @@
+{
+  "id": "g2-glycosylation-pathways",
+  "title": "N- and O-linked glycosylation",
+  "summary": "Follow a glycoprotein through the factory: the dolichol-linked precursor and OST in the ER, the calnexin folding check, Golgi remodelling into high-mannose, hybrid and complex N-glycans, mucin-type and O-GlcNAc glycosylation, and what this means for rare diseases and antibody drugs.",
+  "objectives": [
+    "Describe how the Glc3Man9GlcNAc2 precursor is built on dolichol and transferred by oligosaccharyltransferase to N-X-S/T sequons",
+    "Explain how glucose trimming and the calnexin/calreticulin cycle act as a folding quality-control system",
+    "Explain how Golgi processing produces high-mannose, hybrid and complex N-glycans, and why Endo H resistance marks Golgi passage",
+    "Contrast mucin-type O-GalNAc glycosylation with O-GlcNAc nutrient sensing via the hexosamine pathway",
+    "Explain how congenital disorders of glycosylation arise and how the Fc N297 glycan (especially core fucose) controls antibody effector function"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Building and transferring the N-glycan in the ER",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "N-glycosylation in the **endoplasmic reticulum (ER)** happens in two phases. First, an oligosaccharide is assembled on a lipid carrier, **dolichyl pyrophosphate**, embedded in the ER membrane. Then the whole block is transferred to selected **asparagine (Asn)** residues of proteins that have entered the ER lumen. The lipid-linked oligosaccharide (**LLO**) is started on the **cytoplasmic side** of the ER membrane and finished on the **lumenal side**.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The finished precursor is **Glc₃Man₉GlcNAc₂** — three glucose, nine mannose and two GlcNAc residues. Building and transferring it is a highly conserved process that involves **over a dozen membrane proteins**; for example, three mannosyltransferases (ALG3, ALG9 and ALG12) carry out four consecutive steps that convert GlcNAc₂Man₅ into GlcNAc₂Man₉. Defects in these proteins are linked to **congenital disorders of glycosylation (CDGs)**.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The transfer is done by **oligosaccharyltransferase (OST)**, a multi-subunit enzyme on the lumenal face of the ER membrane. OST picks out **sequons**: the tripeptide **Asn-X-Ser/Thr** (N-X-S/T), where **X can be any amino acid except proline**. It forms an **N-glycosidic bond** between the side-chain amide of Asn and the oligosaccharide. So unlike most glycans, the *site* of N-glycosylation is partly readable from the protein sequence.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "From dolichol to glycoprotein",
+            "steps": [
+              {
+                "label": "Start on the cytoplasmic face",
+                "detail": "Sugars are added to dolichyl pyrophosphate, starting on the cytoplasmic side of the ER membrane."
+              },
+              {
+                "label": "Move to the lumen",
+                "detail": "Assembly continues on the lumenal side of the membrane."
+              },
+              {
+                "label": "Finish the precursor",
+                "detail": "Mannosyltransferases such as ALG3, ALG9 and ALG12 extend GlcNAc₂Man₅ to GlcNAc₂Man₉; with three glucoses added, the finished precursor is Glc₃Man₉GlcNAc₂."
+              },
+              {
+                "label": "OST scans the new protein",
+                "detail": "Oligosaccharyltransferase selects Asn-X-Ser/Thr sequons (X ≠ Pro) on polypeptides entering the ER lumen."
+              },
+              {
+                "label": "En bloc transfer",
+                "detail": "The whole 14-sugar block is attached to Asn by an N-glycosidic bond."
+              }
+            ]
+          },
+          "cite": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "N-glycans start as a **Glc₃Man₉GlcNAc₂** block built on **dolichol**, transferred by **OST** to **Asn-X-Ser/Thr** sequons (X ≠ proline).",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which of these peptide sequences could be N-glycosylated by OST?",
+            "options": [
+              "Asn-Pro-Ser",
+              "Asn-Gly-Thr",
+              "Gln-Ala-Ser",
+              "Ser-Asn-Ala"
+            ],
+            "answer": 1,
+            "explanation": "The sequon is Asn-X-Ser/Thr where X is any amino acid except proline. Asn-Gly-Thr fits; Asn-Pro-Ser has proline at X; the others lack the Asn…Ser/Thr spacing.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Folding check in the ER, remodelling in the Golgi",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The glucoses on the precursor act as a **folding tag**. Right after transfer, **α-glucosidase I** starts trimming; once two glucoses are removed, the resulting **GlcMan₉GlcNAc₂** glycan is bound by the lectin chaperones **calnexin** (membrane-bound) and **calreticulin** (soluble), which hold the protein in the ER while it folds. **Glucosidase II** removes the last glucose. If the protein is still misfolded, **UGGT1** (UDP-glucose:glycoprotein glucosyltransferase) adds a glucose back, sending it round the cycle again.",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "cycle",
+            "title": "The calnexin/calreticulin cycle",
+            "stages": [
+              {
+                "label": "Transfer",
+                "detail": "OST attaches Glc₃Man₉GlcNAc₂ to the new protein."
+              },
+              {
+                "label": "Trim two glucoses",
+                "detail": "Glucosidases remove two glucoses, leaving monoglucosylated GlcMan₉GlcNAc₂."
+              },
+              {
+                "label": "Lectin chaperone binding",
+                "detail": "Calnexin/calreticulin bind the monoglucosylated glycan and hold the protein in the ER to fold."
+              },
+              {
+                "label": "Remove last glucose",
+                "detail": "Glucosidase II trims the final glucose and the protein is released."
+              },
+              {
+                "label": "Fold check",
+                "detail": "Folded proteins move on; misfolded ones are re-glucosylated by UGGT1 and rebind the chaperones."
+              }
+            ]
+          },
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Proteins that fold too slowly are not kept forever. **Mannose-trimming enzymes** remove mannoses from their glycans, and the trimmed glycan is recognised by an **ER-associated degradation (ERAD)** lectin such as Yos9, which routes the protein for destruction. One way to picture it: the glycan works like a timer, and mannose trimming marks a protein that has spent too long failing to fold.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Proteins that pass the check move to the **Golgi**, whose membranes are lined with glycosyltransferases, glycosidases and nucleotide-sugar transporters arranged roughly in order from **cis** to **trans**. Trimming produces **Man₅GlcNAc₂**, the substrate for **GlcNAc transferase I (GlcNAcT-I)** in the medial Golgi. Adding that GlcNAc **commits** the glycan to becoming **hybrid or complex**; GlcNAcT-I works with **α-mannosidase II**, which removes two more mannoses.",
+          "cite": [
+            5,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "n-glycan",
+            "caption": "Every N-glycan keeps the Man3GlcNAc2 core. High-mannose glycans keep extra mannoses; hybrid glycans keep five mannoses and extend one arm; complex glycans lose two of those mannoses, gain a second GlcNAc and are capped with Gal, Fuc and sialic acid."
+          },
+          "cite": [
+            5,
+            2,
+            6
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three families of N-glycan",
+            "columns": [
+              "",
+              "High-mannose (oligomannose)",
+              "Hybrid",
+              "Complex"
+            ],
+            "rows": [
+              [
+                "Processing",
+                "Minimal mannosidase trimming; may pass through the Golgi unchanged",
+                "GlcNAc added to the α3 arm of a five-mannose glycan",
+                "Loses two of the five mannoses and gains a second GlcNAc"
+              ],
+              [
+                "Needs GlcNAcT-I?",
+                "No",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "Typical decoration",
+                "Mannose only",
+                "One arm extended with Gal and sialic acid",
+                "Gal, GalNAc, Fuc and sialic acid; can be further branched"
+              ],
+              [
+                "Endo H",
+                "Sensitive",
+                "Sensitive",
+                "Resistant"
+              ]
+            ]
+          },
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two lab tools follow from this. Cells that lack GlcNAcT-I (the **Lec1** Chinese hamster ovary (CHO) mutant) **never make hybrid or complex N-glycans**. And the enzyme **endoglycosidase H (Endo H)** cuts high-mannose and hybrid glycans but not complex ones, so **only Endo H resistance** can be taken as evidence that a glycoprotein has passed through the Golgi.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Calnexin/calreticulin bind **monoglucosylated** N-glycans to hold proteins in the ER while they fold; in the Golgi, **GlcNAcT-I** acting on **Man₅GlcNAc₂** commits glycans to hybrid/complex forms.",
+          "cite": [
+            2,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A secreted glycoprotein's N-glycans are fully cleaved by Endo H. What is the most reasonable conclusion?",
+            "options": [
+              "It has acquired complex N-glycans in the trans-Golgi",
+              "It has not been shown to have passed through the medial Golgi; it may be retained in the ER",
+              "It has no N-glycans",
+              "It carries only O-GalNAc glycans"
+            ],
+            "answer": 1,
+            "explanation": "Endo H cleaves high-mannose (and hybrid) N-glycans. Only Endo H resistance is evidence of Golgi passage, so full sensitivity is consistent with ER retention (for example, a misfolded protein in the calnexin cycle).",
+            "cite": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "O-glycans: mucins and the O-GlcNAc nutrient sensor",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Mucin-type O-glycosylation** attaches **GalNAc** to serine or threonine and is one of the most abundant forms of protein glycosylation in animals. Unlike N-glycosylation, it begins in the **Golgi**, after most folding has happened. It is started not by one enzyme but by a family of **20 human polypeptide GalNAc-transferases (GalNAc-Ts, encoded by GALNT genes)**, the largest glycosyltransferase family for a single linkage — which gives cells great scope to regulate which sites get glycosylated.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "There is **no simple sequon** for O-GalNAc sites; GalNAc-T isoforms show preferences (such as a nearby proline) rather than a strict motif, which makes sites hard to predict. Mucin **tandem repeat** sequences contain many acceptor sites close together. Extending the first GalNAc needs the enzyme **T-synthase**, which must be made together with its chaperone **COSMC** to acquire activity — what happens when COSMC is lost is a key story in the cancer glycosylation module.",
+          "cite": [
+            7,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**O-GlcNAc** is very different: a **single GlcNAc** that is added to and removed from serine/threonine residues on **cytoplasmic, nuclear and mitochondrial proteins**. One pair of enzymes controls it: **O-GlcNAc transferase (OGT)** adds it and **O-GlcNAcase (OGA)** removes it, cycling it in a **nutrient- and stress-responsive** way. It can occur reciprocally or sequentially with **phosphorylation** on the same or neighbouring residues.",
+          "cite": [
+            8,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "OGT's donor, **UDP-GlcNAc**, comes from the **hexosamine biosynthetic pathway (HBP)**, which takes an estimated **2–5% of glucose**. Making UDP-GlcNAc needs **glucose, glutamine, acetyl-CoA and UTP**, so it integrates sugar, amino-acid, fatty-acid and nucleotide metabolism. The rate-limiting enzyme is **glutamine:fructose-6-phosphate amidotransferase (GFAT)**. That is why O-GlcNAc is described as being especially poised to act as a **nutrient sensor**.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Hexosamine pathway to O-GlcNAc",
+            "nodes": [
+              {
+                "id": "glc",
+                "label": "Glucose (~2–5%)",
+                "detail": "An estimated 2–5% of glucose enters the hexosamine pathway.",
+                "group": "metabolite"
+              },
+              {
+                "id": "gln",
+                "label": "Glutamine",
+                "detail": "Amino-acid input.",
+                "group": "metabolite"
+              },
+              {
+                "id": "acoa",
+                "label": "Acetyl-CoA",
+                "detail": "Fatty-acid/carbon metabolism input.",
+                "group": "metabolite"
+              },
+              {
+                "id": "utp",
+                "label": "UTP",
+                "detail": "Nucleotide input.",
+                "group": "metabolite"
+              },
+              {
+                "id": "gfat",
+                "label": "GFAT",
+                "detail": "Glutamine:fructose-6-phosphate amidotransferase, the rate-limiting HBP enzyme.",
+                "group": "kinase"
+              },
+              {
+                "id": "udp",
+                "label": "UDP-GlcNAc",
+                "detail": "The sugar donor used by OGT (and by many glycosyltransferases).",
+                "group": "metabolite"
+              },
+              {
+                "id": "ogt",
+                "label": "OGT",
+                "detail": "Adds O-GlcNAc to Ser/Thr of nuclear, cytoplasmic and mitochondrial proteins.",
+                "group": "kinase"
+              },
+              {
+                "id": "prot",
+                "label": "O-GlcNAcylated proteins",
+                "detail": "Modification can interplay with phosphorylation on the same or nearby sites.",
+                "group": "outcome"
+              },
+              {
+                "id": "oga",
+                "label": "OGA",
+                "detail": "O-GlcNAcase removes O-GlcNAc, making the modification dynamic.",
+                "group": "inhibitor"
+              }
+            ],
+            "edges": [
+              {
+                "from": "glc",
+                "to": "gfat",
+                "type": "converts"
+              },
+              {
+                "from": "gln",
+                "to": "gfat",
+                "type": "converts"
+              },
+              {
+                "from": "gfat",
+                "to": "udp",
+                "label": "HBP",
+                "type": "converts"
+              },
+              {
+                "from": "acoa",
+                "to": "udp",
+                "type": "converts"
+              },
+              {
+                "from": "utp",
+                "to": "udp",
+                "type": "converts"
+              },
+              {
+                "from": "udp",
+                "to": "ogt",
+                "label": "donor",
+                "type": "activates"
+              },
+              {
+                "from": "ogt",
+                "to": "prot",
+                "label": "adds",
+                "type": "leads"
+              },
+              {
+                "from": "oga",
+                "to": "prot",
+                "label": "removes",
+                "type": "inhibits"
+              }
+            ]
+          },
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Mucin-type **O-GalNAc** glycosylation starts in the Golgi via **20 GalNAc-Ts** with no simple sequon; **O-GlcNAc** is a dynamic single sugar on intracellular proteins, controlled by **OGT/OGA** and fed by the **hexosamine pathway**.",
+          "cite": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which statements correctly contrast O-GlcNAc with mucin-type O-GalNAc glycosylation? Select all that apply.",
+            "options": [
+              "O-GlcNAc is found on cytoplasmic, nuclear and mitochondrial proteins",
+              "O-GlcNAc is controlled by one pair of enzymes, OGT and OGA",
+              "Mucin-type O-glycosylation is initiated by a family of 20 human GalNAc-Ts",
+              "Both are initiated in the ER lumen before protein folding"
+            ],
+            "answers": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "O-GlcNAc cycles on intracellular proteins under OGT/OGA control (Yang & Qian 2017). Mucin-type O-GalNAc is started in the Golgi, after most folding, by 20 GalNAc-Ts (Bennett et al. 2012) — not in the ER.",
+            "cite": [
+              7,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "When glycosylation breaks — and when we engineer it",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Congenital disorders of glycosylation (CDGs)** are a group of **more than 160** rare genetic defects in protein and lipid glycosylation. The first was described by Jaak Jaeken in **1980**; it is now called **PMM2-CDG** and is the most common CDG. PMM2 (phosphomannomutase 2) variants reduce conversion of mannose-6-phosphate to mannose-1-phosphate, a step on the route to **GDP-mannose**, which plays an essential role in N-glycan biosynthesis. Presentation ranges from severe antenatal multisystem disease to mild adult neurological symptoms.",
+          "cite": [
+            9,
+            10
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Serum **transferrin isoelectric focusing** is still the method of choice for screening N-glycosylation disorders, with genetic testing giving the definitive diagnosis. A few CDGs are treatable: when a newly identified **MPI-CDG** patient was given **oral mannose** in 1998, the clinical symptoms disappeared and the transferrin glycoprofile normalised. For PMM2-CDG, the repurposed drug **epalrestat** (used for diabetic neuropathy in Japan) was in a **phase 3 trial (NCT04925960)** as of the 2023 source.",
+          "cite": [
+            10
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "antibody",
+            "caption": "An IgG antibody. Each heavy chain carries one N-glycan at Asn297 in its CH2 domain, tucked between the two CH2 domains of the Fc."
+          },
+          "cite": [
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Every IgG antibody carries an N-glycan at **Asn297 (N297)** in the Fc region, sitting in the space between the two CH2 domains. It is a **complex biantennary** glycan built on a core heptasaccharide, with variable **core fucose, bisecting GlcNAc, galactose and sialic acid**. Remove it and binding to Fcγ receptors is abolished or severely compromised, even though antigen binding, stability and pharmacokinetics stay nearly the same.",
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **core fucose** matters most for cancer antibodies. Shields et al. (2002) made IgG1 in fucose-deficient **Lec13** CHO cells: binding to **FcγRIIIA** improved **up to 50-fold** and **antibody-dependent cellular cytotoxicity (ADCC)** by natural killer cells and monocytes increased, with no change in binding to FcγRI, C1q or the neonatal Fc receptor. This drove **glycoengineered** antibodies with little or no core fucose.",
+          "cite": [
+            13,
+            11
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Two approved examples: **mogamulizumab** (anti-CCR4), made in **FUT8 (α1-6 fucosyltransferase)-deficient CHO cells**, approved in Japan in **2012**; and **obinutuzumab** (anti-CD20), made in CHO cells engineered to overexpress **GnT-III and Golgi mannosidase II** so its Fc glycans are low in fucose, approved in the US in **2013**. Because glycoforms change function, Fc glycan profiles are treated as **critical quality attributes (CQAs)** in antibody manufacturing.",
+          "cite": [
+            11,
+            14
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "The **Fc N297 glycan** is required for Fcγ receptor binding; removing its **core fucose** raises FcγRIIIA binding up to **50-fold** and boosts **ADCC** — the basis of glycoengineered antibodies such as mogamulizumab and obinutuzumab.",
+          "cite": [
+            13,
+            11
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Your team wants an anti-tumour IgG1 with stronger natural killer cell ADCC. Which glycan change is best supported?",
+            "options": [
+              "Mutate N297 so the Fc is aglycosylated",
+              "Produce it in FUT8-deficient cells so it lacks core fucose",
+              "Add extra Asn-Pro-Ser sequons to the Fab",
+              "Express it in Lec1 cells to keep only high-mannose glycans for higher FcγRIIIA binding"
+            ],
+            "answer": 1,
+            "explanation": "Afucosylated IgG1 binds FcγRIIIA up to 50-fold better and gives stronger ADCC (Shields 2002); mogamulizumab is made in FUT8-deficient CHO cells (Mimura 2018). Aglycosylated IgG loses FcγR binding.",
+            "cite": [
+              13,
+              11,
+              12
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "order",
+      "q": "Put the steps of N-glycan biosynthesis in order.",
+      "items": [
+        "Assembly begins on dolichyl pyrophosphate on the cytoplasmic face of the ER",
+        "Glc₃Man₉GlcNAc₂ is completed on the lumenal side",
+        "OST transfers the glycan to an Asn-X-Ser/Thr sequon",
+        "Glucose trimming and calnexin/calreticulin binding during folding",
+        "Golgi trimming to Man₅GlcNAc₂ and GlcNAcT-I action",
+        "Capping with galactose and sialic acid in trans compartments"
+      ],
+      "explanation": "LLO synthesis starts cytoplasmically and finishes in the lumen; OST transfers it en bloc; glucose trimming drives the calnexin cycle; Golgi processing via GlcNAcT-I creates hybrid/complex glycans that are capped in trans compartments.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The lectin chaperones calnexin and calreticulin bind N-glycans carrying a single ___ residue.",
+      "accept": [
+        "glucose",
+        "glc"
+      ],
+      "explanation": "Trimming two of the three glucoses leaves GlcMan₉GlcNAc₂, the monoglucosylated glycan bound by calnexin and calreticulin.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Glycoproteins made in Lec1 CHO cells, which lack GlcNAcT-I, carry complex N-glycans.",
+      "answer": false,
+      "explanation": "GlcNAcT-I initiates hybrid and complex N-glycans, so glycoproteins made in Lec1 cells never acquire them.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each enzyme or protein to its job.",
+      "pairs": [
+        [
+          "Oligosaccharyltransferase (OST)",
+          "Transfers the precursor glycan to Asn-X-Ser/Thr"
+        ],
+        [
+          "UGGT1",
+          "Re-adds glucose to misfolded glycoproteins"
+        ],
+        [
+          "GlcNAcT-I",
+          "Acts on Man₅GlcNAc₂ to start hybrid/complex glycans"
+        ],
+        [
+          "GalNAc-Ts",
+          "Initiate mucin-type O-glycans in the Golgi"
+        ],
+        [
+          "OGT",
+          "Adds O-GlcNAc to intracellular proteins"
+        ],
+        [
+          "FUT8",
+          "Adds core α1-6 fucose; its loss gives afucosylated antibodies"
+        ]
+      ],
+      "explanation": "Aebi 2013; Moremen et al. 2012; Stanley 2011; Bennett et al. 2012; Yang & Qian 2017; Mimura et al. 2018.",
+      "cite": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is O-GlcNAc considered a nutrient sensor?",
+      "options": [
+        "It is added only in the Golgi after feeding",
+        "Its donor UDP-GlcNAc is made by the hexosamine pathway from glucose, glutamine, acetyl-CoA and UTP",
+        "It is a permanent mark that records lifetime calorie intake",
+        "OGA is activated directly by insulin binding"
+      ],
+      "answer": 1,
+      "explanation": "UDP-GlcNAc synthesis integrates glucose, amino-acid, fatty-acid and nucleotide metabolism through the HBP (rate-limiting enzyme GFAT), so O-GlcNAc levels reflect nutrient status.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A child has developmental delay and an abnormal serum transferrin isoelectric focusing pattern. Which is the most likely category of diagnosis to pursue?",
+      "options": [
+        "A congenital disorder of N-glycosylation, such as PMM2-CDG",
+        "Paroxysmal nocturnal haemoglobinuria",
+        "An OGA gain-of-function cancer",
+        "A mucin tandem-repeat expansion"
+      ],
+      "answer": 0,
+      "explanation": "Transferrin IEF is the screening method of choice for N-glycosylation disorders; PMM2-CDG is the most common CDG. Genetic testing confirms the diagnosis.",
+      "cite": [
+        10,
+        9
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which of these are true of the IgG Fc N297 glycan? Select all that apply.",
+      "options": [
+        "It is a complex biantennary N-glycan with variable fucose, bisecting GlcNAc, galactose and sialic acid",
+        "Removing it abolishes or severely compromises Fcγ receptor binding",
+        "Removing it destroys antigen binding",
+        "Its profile is treated as a critical quality attribute"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Mimura et al. 2018 describe the biantennary glycan and CQA status; aglycosylated IgG loses FcγR binding but antigen binding, stability and PK stay nearly the same (Ju & Jung 2014).",
+      "cite": [
+        11,
+        12
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Like N-glycosylation, mucin-type O-glycosylation sites can be reliably predicted from a simple consensus sequon.",
+      "answer": false,
+      "explanation": "GalNAc-Ts lack general and isoform-specific sequence motifs that predict O-glycosylation sites; there are only preferences, such as a nearby proline.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Lack of core fucose on IgG1 had which effect in Shields et al. (2002)?",
+      "options": [
+        "Abolished binding to the neonatal Fc receptor",
+        "Improved FcγRIIIA binding up to 50-fold and enhanced ADCC",
+        "Improved C1q binding and complement killing 50-fold",
+        "No measurable effect on any Fc receptor"
+      ],
+      "answer": 1,
+      "explanation": "Fucose-deficient IgG1 from Lec13 cells bound FcγRIIIA up to 50-fold better and increased ADCC; binding to FcγRI, C1q and FcRn was unchanged.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Only resistance to the enzyme ___ can be interpreted as evidence that a glycoprotein has passed through the Golgi.",
+      "accept": [
+        "Endo H",
+        "endoH",
+        "endoglycosidase H",
+        "endo-H"
+      ],
+      "explanation": "Endo H cleaves high-mannose and hybrid N-glycans; complex glycans made in the medial/trans Golgi resist it.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "N-glycan precursor",
+      "back": "Glc₃Man₉GlcNAc₂ on dolichyl pyrophosphate in the ER membrane.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "front": "N-glycosylation sequon",
+      "back": "Asn-X-Ser/Thr, where X is any amino acid except proline.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Calnexin/calreticulin bind…",
+      "back": "Monoglucosylated N-glycans (GlcMan₉GlcNAc₂), holding proteins in the ER to fold.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "UGGT1",
+      "back": "ER folding sensor that re-glucosylates misfolded glycoproteins so they rebind calnexin/calreticulin.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "GlcNAcT-I",
+      "back": "Medial-Golgi enzyme acting on Man₅GlcNAc₂; commits N-glycans to hybrid/complex. Absent in Lec1 CHO cells.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Endo H resistance means…",
+      "back": "The glycoprotein has passed through the Golgi (complex N-glycans).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "How many human GalNAc-Ts?",
+      "back": "20 (GALNT genes); they initiate mucin-type O-glycans in the Golgi.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "O-GlcNAc writer/eraser",
+      "back": "OGT adds, OGA removes; fed by UDP-GlcNAc from the hexosamine pathway (GFAT rate-limiting).",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Most common CDG",
+      "back": "PMM2-CDG (phosphomannomutase 2), first described 1980.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "front": "Afucosylated IgG1",
+      "back": "Up to 50-fold better FcγRIIIA binding and stronger ADCC (Shields 2002).",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "front": "Mogamulizumab",
+      "back": "Anti-CCR4 antibody made in FUT8-deficient CHO cells (no core fucose); approved in Japan 2012.",
+      "cite": [
+        11
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Aebi M. (2013). N-linked protein glycosylation in the ER. Biochim Biophys Acta 1833(11):2430-2437.",
+      "url": "https://doi.org/10.1016/j.bbamcr.2013.04.001",
+      "doi": "10.1016/j.bbamcr.2013.04.001",
+      "pmid": "23583305",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Moremen KW, Tiemeyer M, Nairn AV. (2012). Vertebrate protein glycosylation: diversity, synthesis and function. Nat Rev Mol Cell Biol 13(7):448-462.",
+      "url": "https://doi.org/10.1038/nrm3383",
+      "doi": "10.1038/nrm3383",
+      "pmid": "22722607",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Alexander JAN, Chen SY, Mukherjee S, et al. (2026). Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core. Nat Chem Biol 22(9):1501-1513.",
+      "url": "https://doi.org/10.1038/s41589-026-02164-7",
+      "doi": "10.1038/s41589-026-02164-7",
+      "pmid": "41807832",
+      "type": "primary"
+    },
+    {
+      "id": 4,
+      "citation": "Taylor ME, Drickamer K. (2019). Mammalian sugar-binding receptors: known functions and unexplored roles. FEBS J 286(10):1800-1814.",
+      "url": "https://doi.org/10.1111/febs.14759",
+      "doi": "10.1111/febs.14759",
+      "pmid": "30657247",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Stanley P. (2011). Golgi glycosylation. Cold Spring Harb Perspect Biol 3(4):a005199.",
+      "url": "https://doi.org/10.1101/cshperspect.a005199",
+      "doi": "10.1101/cshperspect.a005199",
+      "pmid": "21441588",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Barry CS, Cocinero EJ, Carçabal P, et al. (2013). 'Naked' and hydrated conformers of the conserved core pentasaccharide of N-linked glycoproteins and its building blocks. J Am Chem Soc 135(45):16895-16903.",
+      "url": "https://doi.org/10.1021/ja4056678",
+      "doi": "10.1021/ja4056678",
+      "pmid": "24127839",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "Bennett EP, Mandel U, Clausen H, Gerken TA, Fritz TA, Tabak LA. (2012). Control of mucin-type O-glycosylation: a classification of the polypeptide GalNAc-transferase gene family. Glycobiology 22(6):736-756.",
+      "url": "https://doi.org/10.1093/glycob/cwr182",
+      "doi": "10.1093/glycob/cwr182",
+      "pmid": "22183981",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Yang X, Qian K. (2017). Protein O-GlcNAcylation: emerging mechanisms and functions. Nat Rev Mol Cell Biol 18(7):452-465.",
+      "url": "https://doi.org/10.1038/nrm.2017.22",
+      "doi": "10.1038/nrm.2017.22",
+      "pmid": "28488703",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Altassan R, Péanne R, Jaeken J, et al. (2019). International clinical guidelines for the management of phosphomannomutase 2-congenital disorders of glycosylation: Diagnosis, treatment and follow up. J Inherit Metab Dis 42(1):5-28.",
+      "url": "https://doi.org/10.1002/jimd.12024",
+      "doi": "10.1002/jimd.12024",
+      "pmid": "30740725",
+      "type": "guideline"
+    },
+    {
+      "id": 10,
+      "citation": "Monticelli M, D'Onofrio T, Jaeken J, Morava E, Andreotti G, Cubellis MV. (2023). Congenital disorders of glycosylation: narration of a story through its patents. Orphanet J Rare Dis 18(1):247.",
+      "url": "https://doi.org/10.1186/s13023-023-02852-w",
+      "doi": "10.1186/s13023-023-02852-w",
+      "pmid": "37644541",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Mimura Y, Katoh T, Saldova R, et al. (2018). Glycosylation engineering of therapeutic IgG antibodies: challenges for the safety, functionality and efficacy. Protein Cell 9(1):47-62.",
+      "url": "https://doi.org/10.1007/s13238-017-0433-3",
+      "doi": "10.1007/s13238-017-0433-3",
+      "pmid": "28597152",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Ju MS, Jung ST. (2014). Aglycosylated full-length IgG antibodies: steps toward next-generation immunotherapeutics. Curr Opin Biotechnol 30:128-139.",
+      "url": "https://doi.org/10.1016/j.copbio.2014.06.013",
+      "doi": "10.1016/j.copbio.2014.06.013",
+      "pmid": "25035939",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Shields RL, Lai J, Keck R, et al. (2002). Lack of fucose on human IgG1 N-linked oligosaccharide improves binding to human FcγRIII and antibody-dependent cellular toxicity. J Biol Chem 277(30):26733-26740.",
+      "url": "https://doi.org/10.1074/jbc.M202069200",
+      "doi": "10.1074/jbc.M202069200",
+      "pmid": "11986321",
+      "type": "primary"
+    },
+    {
+      "id": 14,
+      "citation": "Mimura Y, Saldova R, Mimura-Kimura Y, Rudd PM, Jefferis R. (2021). Importance and Monitoring of Therapeutic Immunoglobulin G Glycosylation. Exp Suppl 112:481-517.",
+      "url": "https://doi.org/10.1007/978-3-030-76912-3_15",
+      "doi": "10.1007/978-3-030-76912-3_15",
+      "pmid": "34687020",
+      "type": "review"
+    }
+  ]
+}

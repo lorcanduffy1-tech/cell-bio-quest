@@ -207,25 +207,47 @@
   }
 
   /* ---------- skill-tree layout ---------- */
-  // Rows = tiers; within a tier, order by barycentre of prerequisites (fewer crossings), then track order.
+  // Rows follow tiers; a module whose prerequisite sits in the same tier is pushed down to a later
+  // row so every prerequisite line points downwards. Within a row, order by barycentre of
+  // prerequisites (fewer crossings), then track order. `tiers` gives the y of each tier's first row.
   function treeLayout(curriculum, opts) {
     const o = Object.assign({ colW: 150, rowH: 170, padX: 90, padY: 70 }, opts);
     const trackOrder = new Map(curriculum.tracks.map((t, i) => [t.id, i]));
-    const tiers = new Map();
-    curriculum.modules.forEach((m, i) => {
-      const t = m.tier || 0;
-      if (!tiers.has(t)) tiers.set(t, []);
-      tiers.get(t).push({ m, i });
-    });
-    const tierKeys = [...tiers.keys()].sort((a, b) => a - b);
-    const maxCount = Math.max(...[...tiers.values()].map((v) => v.length));
+    const byId = new Map(curriculum.modules.map((m) => [m.id, m]));
+    const tierKeys = [...new Set(curriculum.modules.map((m) => m.tier || 0))].sort((a, b) => a - b);
+    const rowOf = new Map();
+    const tierStart = new Map();
+    let next = 0;
+    for (const t of tierKeys) {
+      tierStart.set(t, next);
+      const ms = curriculum.modules.filter((m) => (m.tier || 0) === t);
+      let maxRow = next;
+      // relax until stable (prereqs inside the same tier push a module down); bounded for safety
+      for (let pass = 0; pass <= ms.length; pass++) {
+        let changed = false;
+        for (const m of ms) {
+          let r = next;
+          for (const pid of m.prereqs || []) {
+            if (!byId.has(pid) || pid === m.id) continue;
+            if (rowOf.has(pid)) r = Math.max(r, rowOf.get(pid) + 1);
+          }
+          if (rowOf.get(m.id) !== r) { rowOf.set(m.id, r); changed = true; }
+          maxRow = Math.max(maxRow, r);
+        }
+        if (!changed) break;
+      }
+      next = maxRow + 1;
+    }
+    const rows = [];
+    curriculum.modules.forEach((m, i) => { const r = rowOf.get(m.id); (rows[r] = rows[r] || []).push({ m, i }); });
+    const maxCount = Math.max(1, ...rows.filter(Boolean).map((v) => v.length));
     const width = o.padX * 2 + (maxCount - 1) * o.colW;
     const pos = {};
-    tierKeys.forEach((t, row) => {
-      const items = tiers.get(t);
+    rows.forEach((items, row) => {
+      if (!items) return;
       items.forEach((it) => {
         const ps = (it.m.prereqs || []).map((p) => pos[p]).filter(Boolean);
-        it.bary = ps.length ? ps.reduce((s, p) => s + p.x, 0) / ps.length : null;
+        it.bary = ps.length ? ps.reduce((sum, p) => sum + p.x, 0) / ps.length : null;
         it.track = trackOrder.has(it.m.track) ? trackOrder.get(it.m.track) : 99;
       });
       items.sort((a, b) => {
@@ -235,11 +257,12 @@
       });
       const rowW = (items.length - 1) * o.colW;
       const x0 = width / 2 - rowW / 2;
-      items.forEach((it, k) => { pos[it.m.id] = { x: x0 + k * o.colW, y: o.padY + row * o.rowH, tier: t, row }; });
+      items.forEach((it, k) => { pos[it.m.id] = { x: x0 + k * o.colW, y: o.padY + row * o.rowH, tier: it.m.tier || 0, row }; });
     });
     const edges = [];
     curriculum.modules.forEach((m) => (m.prereqs || []).forEach((p) => { if (pos[p]) edges.push({ from: p, to: m.id }); }));
-    return { pos, edges, width, height: o.padY * 2 + (tierKeys.length - 1) * o.rowH, tiers: tierKeys.map((t, row) => ({ tier: t, y: o.padY + row * o.rowH })) };
+    return { pos, edges, width, height: o.padY * 2 + Math.max(0, next - 1) * o.rowH, rows: next,
+      tiers: tierKeys.map((t) => ({ tier: t, y: o.padY + tierStart.get(t) * o.rowH })) };
   }
 
   /* ---------- flow (DAG) layout: longest-path layering ---------- */

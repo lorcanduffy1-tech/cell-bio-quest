@@ -1,0 +1,822 @@
+{
+  "id": "d1-pharmacology-basics",
+  "title": "Pharmacology fundamentals",
+  "summary": "The language of drugs: what they bind, how strongly and how well they act (pharmacodynamics), and what the body does to them (pharmacokinetics). Every later drug module builds on these terms.",
+  "objectives": [
+    "Name the main families of drug targets and give their rough share of approved drugs",
+    "Distinguish affinity, efficacy and potency, and agonists from antagonists",
+    "Read a dose-response curve: EC50, Emax, and the effect of competitive vs non-competitive antagonists",
+    "Explain Michaelis-Menten kinetics, IC50 and how competitive and non-competitive enzyme inhibitors differ",
+    "Define bioavailability, volume of distribution, clearance and half-life, and explain why CYP450 enzymes matter",
+    "Explain the therapeutic index, the rule of five, and how small molecules differ from biologics"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Drug targets: what drugs actually bind",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Most drugs work by binding a specific molecule in the body, its **target**, usually a protein. In 2017 Santos and colleagues mapped the targets of **1,578** US Food and Drug Administration (FDA)-approved drugs and found they act through **893** biomolecules, of which **667** are human proteins. A small number of protein families dominate this list.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Four 'privileged' families account for the therapeutic effect of about **70% of small-molecule drugs**: **G-protein-coupled receptors** (GPCRs, cell-surface receptors; 33% of drugs), **ion channels** (pores that let ions cross membranes; 18%), **nuclear receptors** (hormone-activated transcription factors; 16%) and **kinases** (3%). Most remaining human targets are enzymes of many unrelated kinds. Kinase drugs are almost all anticancer or immune-modulating agents, and many of them have been approved only recently.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Privileged target families (Santos et al., 2017)",
+            "columns": [
+              "Family",
+              "What it is",
+              "Share of human protein targets",
+              "Share of small-molecule drugs"
+            ],
+            "rows": [
+              [
+                "GPCRs",
+                "Cell-surface receptors that signal via G proteins",
+                "12%",
+                "33%"
+              ],
+              [
+                "Ion channels",
+                "Membrane pores for ions",
+                "19%",
+                "18%"
+              ],
+              [
+                "Nuclear receptors",
+                "Hormone-activated transcription factors",
+                "3%",
+                "16%"
+              ],
+              [
+                "Kinases",
+                "Enzymes that add phosphate groups to proteins",
+                "10%",
+                "3%"
+              ]
+            ]
+          },
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Binding is only step one. **Affinity** describes how tightly a drug binds; it depends on both how fast the drug associates with and how fast it dissociates from its target. **Efficacy** is the extent to which a drug, once bound, produces a response. An **agonist** activates a receptor; a **partial agonist** at the same receptor has lower efficacy than a full agonist. An **antagonist** blocks the effect of an agonist.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Affinity = how well a drug binds. Efficacy = how much response it produces once bound. A drug can have high affinity and zero efficacy: that is an antagonist.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: oncology is where kinase drugs live. Santos and colleagues note that kinase-modulating drugs are almost all antineoplastic or immunomodulating agents, and that 20 protein kinase inhibitors were approved from 2011 onwards (28% of all kinase-modulating drugs at the time).",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which target family accounts for the largest share of approved small-molecule drugs in the Santos 2017 map?",
+            "options": [
+              "Kinases",
+              "G-protein-coupled receptors",
+              "Nuclear receptors",
+              "Ion channels"
+            ],
+            "answer": 1,
+            "explanation": "GPCRs account for about 33% of small-molecule drugs, ahead of ion channels (18%), nuclear receptors (16%) and kinases (3%).",
+            "cite": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Dose-response curves and enzyme inhibitors",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "A **dose-response curve** plots drug dose (or concentration) against effect. The top of the curve is the **Emax**, the maximum response. The dose or concentration giving half that response (Emax/2) is the **ED50** (dose) or **EC50** (concentration). For example, if a drug's maximum effect is a 40% drop in heart rate, its EC50 is the concentration that gives a 20% drop.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two words are often confused. **Potency** describes the *amount* of drug needed for a given response: a more potent drug has a lower EC50 and its curve sits further left. **Efficacy** describes the *size* of the response the drug can produce: a higher-efficacy drug reaches a higher Emax. A drug can be very potent but have low efficacy, or the reverse.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "dose-response",
+            "caption": "Move the EC50 slider to change potency (curve shifts left or right) and the Emax slider to change efficacy (curve height). A competitive antagonist shifts the agonist curve right; a non-competitive antagonist also lowers Emax."
+          },
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Antagonists change the agonist's curve in tell-tale ways. A **reversible competitive antagonist** competes for the same binding site, so its effect can always be overcome by more agonist: the agonist curve **shifts right** but reaches the same Emax. A **non-competitive antagonist** inhibits the agonist in ways other than direct competition; it shifts the curve right **and lowers Emax**. Irreversible antagonists behave as a particular form of non-competitive antagonist.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Competitive antagonist: curve moves right, same ceiling (surmountable). Non-competitive antagonist: curve moves right and the ceiling drops.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Many cancer drugs are **enzyme inhibitors**, with kinase inhibitors the standout example. Enzyme rates follow the **Michaelis-Menten equation** (from Michaelis and Menten's 1913 work on invertase): v = Vmax[S]/(Km + [S]). **Vmax** is the maximal rate, reached when substrate [S] is in large excess. **Km** is the substrate concentration at which the rate is half of Vmax. The plot is a hyperbola.",
+          "cite": [
+            16,
+            10,
+            11
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "enzyme-kinetics",
+            "caption": "Interactive Michaelis-Menten plot. Raise Km and the curve rises more slowly but still reaches the same Vmax (as with a competitive inhibitor); lower Vmax and the ceiling falls (as with a non-competitive inhibitor)."
+          },
+          "cite": [
+            11,
+            12
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **competitive inhibitor** competes with substrate for the free enzyme: **Vmax is unchanged** but the apparent Km rises. A classic **non-competitive inhibitor** binds enzyme and enzyme-substrate complex equally: **Km is unchanged** but **Vmax falls**. Inhibitor strength is usually reported as the **IC50**, the concentration causing 50% inhibition; Cheng and Prusoff (1973) related it mathematically to the inhibition constant **Ki**.",
+          "cite": [
+            12,
+            15
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Competitive enzyme inhibitor: Vmax same, apparent Km up. Non-competitive inhibitor: Km same, Vmax down. It mirrors receptor antagonists exactly.",
+          "cite": [
+            12,
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "Drug A has an EC50 of 1 nM and drug B an EC50 of 100 nM at the same receptor. Drug A must therefore produce a bigger maximum response than drug B.",
+            "answer": false,
+            "explanation": "False. A lower EC50 means higher **potency** (less drug needed). The maximum response (Emax) reflects **efficacy**, which is a separate property.",
+            "cite": [
+              3
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "An inhibitor's effect disappears when you add a large excess of substrate. Which kinetic signature fits?",
+            "options": [
+              "Vmax decreases, Km unchanged",
+              "Vmax unchanged, apparent Km increases",
+              "Both Vmax and Km unchanged",
+              "Vmax increases"
+            ],
+            "answer": 1,
+            "explanation": "This is competitive inhibition: substrate out-competes the inhibitor at high concentration, so Vmax is still reachable, but more substrate is needed to reach half of it (apparent Km rises).",
+            "cite": [
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Pharmacokinetics: what the body does to the drug",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Pharmacokinetics** (PK) follows a drug through **absorption, distribution, metabolism and excretion (ADME)**. **Bioavailability** is the fraction of a dose that reaches the systemic circulation. An intravenous dose is the reference (100%). Oral drugs are often partly broken down by the gut wall and liver before reaching the circulation, the **first-pass effect**, which lowers bioavailability.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Volume of distribution** (Vd) is the amount of drug in the body divided by its plasma concentration; it tells you how widely the drug spreads into tissues. Only **free** (unbound) drug can act at its target, so binding to plasma proteins matters. **Clearance** is the rate of elimination divided by plasma concentration. **Half-life** is the time for the concentration to fall by 50%; it rises with Vd and falls with clearance.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "ADME: a drug's journey",
+            "steps": [
+              {
+                "label": "Absorption",
+                "detail": "The drug enters the blood. IV gives 100% bioavailability; oral doses lose some to first-pass metabolism in gut wall and liver."
+              },
+              {
+                "label": "Distribution",
+                "detail": "Drug spreads into tissues, shaped by diffusion, convection and protein binding. Measured by volume of distribution (Vd)."
+              },
+              {
+                "label": "Metabolism",
+                "detail": "Mostly in the liver. Phase I (CYP450) reactions generally oxidise the drug to more polar metabolites; phase II (e.g. UGT) adds conjugates."
+              },
+              {
+                "label": "Excretion",
+                "detail": "Mostly via the kidneys; some drugs leave via lungs, skin or gut."
+              },
+              {
+                "label": "Steady state",
+                "detail": "With continuous dosing, steady state is reached after about four to five half-lives; after stopping, a drug is essentially gone after four to five half-lives (about 94-97% eliminated)."
+              }
+            ]
+          },
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Metabolism is dominated by **cytochrome P450 (CYP)** enzymes. Of 57 putatively functional human CYPs, only about a dozen, in the CYP1, 2 and 3 families, metabolise **70-80% of all drugs in clinical use**. The most abundant in liver include **CYP3A4**, 2C9, 2C8, 2E1 and 1A2. Inherited variants, especially in CYP2D6, 2C19 and 2C9, create **poor, intermediate, extensive and ultrarapid metabolisers**.",
+          "cite": [
+            8,
+            1
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Most drugs follow first-order kinetics: a constant fraction is removed per unit time, so half-life is constant. In zero-order kinetics (e.g. alcohol, phenytoin) a constant *amount* is removed per unit time.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Why this matters for drugs: because CYP expression is shaped by genetic polymorphisms, induction by other chemicals, disease state, sex and age, the same dose can give very different exposure in different patients. CYPs are a major source of variability in drug PK and response, and of drug interactions.",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "The fraction of an administered dose that reaches the systemic circulation is called its ___.",
+            "accept": [
+              "bioavailability",
+              "oral bioavailability",
+              "F"
+            ],
+            "explanation": "Bioavailability is the fraction of drug reaching systemic circulation; IV dosing defines 100%.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Safety margins and molecule types",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "The **therapeutic index (TI)** compares the dose that harms with the dose that helps. A classic definition is **TI = TD50/ED50**, where TD50 is the dose toxic in 50% of the population and ED50 the dose effective in 50%. (LD50, the dose lethal to 50%, is used mainly in animal studies.) Drugs with a narrow TI, such as **warfarin, lithium and theophylline**, need close monitoring.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In drug development, Muller and Milton describe the TI more practically as the ratio of the **highest exposure giving no toxicity** to the **exposure giving the desired efficacy**. It is estimated early from in vitro, animal and human data, for both small molecules and biotherapeutics.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Drugs come in two broad sizes. Traditional **small molecules** typically weigh under 500 daltons (Da) and can be taken by mouth. **Biologics** such as therapeutic proteins and antibodies are typically over 5,000 Da, are not orally bioavailable and must be injected. Proteins tend to be more specific because they make many contacts with their target, but they permeate membranes poorly.",
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Their PK differs too. Small molecules are commonly taken orally, spread into tissues and are eliminated mainly by **liver metabolism**. Antibodies are injected (subcutaneous injection is their common route outside a vein), distribute partly via the lymphatic system, and are eliminated by **catabolism** (protein breakdown) and **target-mediated drug disposition**, where binding to the target itself helps clear the drug.",
+          "cite": [
+            14
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Lipinski's **rule of five** (Ro5) flags small molecules likely to be poorly absorbed: more than 5 hydrogen-bond donors, more than 10 hydrogen-bond acceptors, molecular weight over 500, or calculated logP (a lipophilicity measure) over 5. It is a guideline, not a law: Doak and colleagues found many oral drugs far 'beyond the rule of 5', helped by macrocycles, internal hydrogen bonds and formulation.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Small molecules vs biologics",
+            "columns": [
+              "",
+              "Small molecule",
+              "Biologic (e.g. antibody)"
+            ],
+            "rows": [
+              [
+                "Typical size",
+                "< 500 Da",
+                "> 5,000 Da"
+              ],
+              [
+                "Usual route",
+                "Oral",
+                "Injection"
+              ],
+              [
+                "Main elimination",
+                "Liver metabolism",
+                "Catabolism and target-mediated disposition"
+              ],
+              [
+                "Specificity",
+                "Can be less selective, causing side effects",
+                "Often exquisitely specific"
+              ],
+              [
+                "Membrane permeability",
+                "Generally good",
+                "Poor"
+              ]
+            ]
+          },
+          "cite": [
+            13,
+            14
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Rule of five: poor absorption is more likely with >5 H-bond donors, >10 H-bond acceptors, MW >500 or cLogP >5.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which statements about the therapeutic index are correct? (Select all that apply.)",
+            "options": [
+              "TI can be defined as TD50/ED50",
+              "A larger TI means a wider safety margin",
+              "Warfarin is an example of a narrow-TI drug",
+              "TI only applies to small molecules, not biologics"
+            ],
+            "answers": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "TI = TD50/ED50, so a bigger ratio means the toxic dose is further from the effective dose. Warfarin, lithium and theophylline are narrow-TI drugs. Muller and Milton discuss TI determination for both small molecules and biotherapeutics.",
+            "cite": [
+              2,
+              9
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "match",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Affinity",
+          "How tightly a drug binds its target"
+        ],
+        [
+          "Efficacy",
+          "How large a response a bound drug can produce"
+        ],
+        [
+          "Potency",
+          "How much drug is needed for a given response"
+        ],
+        [
+          "Emax",
+          "The maximum response on a dose-response curve"
+        ],
+        [
+          "EC50",
+          "Concentration giving half the maximum response"
+        ]
+      ],
+      "explanation": "These definitions follow the Pharmacology Education Project: affinity reflects association and dissociation rates; efficacy the extent of response; potency the amount needed; EC50 the concentration giving Emax/2.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the presence of a fixed concentration of drug X, an agonist's dose-response curve shifts to the right and its maximum response falls. Drug X is most likely:",
+      "options": [
+        "A full agonist",
+        "A reversible competitive antagonist",
+        "A non-competitive antagonist",
+        "A drug with no affinity for the receptor"
+      ],
+      "answer": 2,
+      "explanation": "A non-competitive antagonist shifts the agonist curve right **and** decreases Emax. A reversible competitive antagonist only shifts it right, because enough agonist can always overcome it.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A partial agonist has lower efficacy than a full agonist acting at the same receptor.",
+      "answer": true,
+      "explanation": "True: by definition a partial agonist at the same receptor has lower efficacy, so its maximum response is smaller.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "An enzyme has Km = 10 µM. At a substrate concentration of 10 µM, the reaction rate (with no inhibitor) is:",
+      "options": [
+        "Equal to Vmax",
+        "Half of Vmax",
+        "One quarter of Vmax",
+        "Zero"
+      ],
+      "answer": 1,
+      "explanation": "Km is defined operationally as the substrate concentration at which the initial rate is half of Vmax. Plugging [S] = Km into v = Vmax[S]/(Km+[S]) gives Vmax/2.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each inhibitor type to its effect on enzyme kinetics.",
+      "pairs": [
+        [
+          "Competitive inhibitor",
+          "Vmax unchanged, apparent Km increases"
+        ],
+        [
+          "Non-competitive inhibitor",
+          "Km unchanged, Vmax decreases"
+        ],
+        [
+          "Irreversible inhibitor",
+          "Permanently disables the enzyme molecules it hits"
+        ]
+      ],
+      "explanation": "Competitive inhibitors can be out-competed by substrate, so Vmax is still reached; a classic non-competitive inhibitor binds E and ES equally, lowering Vmax without changing Km. Irreversible inhibitors permanently inactivate enzyme.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put the stages of pharmacokinetics (ADME) in order as an oral drug moves through the body.",
+      "items": [
+        "Absorption",
+        "Distribution",
+        "Metabolism",
+        "Excretion"
+      ],
+      "explanation": "ADME stands for absorption, distribution, metabolism and excretion: the drug enters the blood, spreads into tissues, is chemically modified (mostly in the liver) and is removed (mostly by the kidneys).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Two drugs have the same clearance, but drug B has a much larger volume of distribution than drug A. What do you expect for drug B's half-life?",
+      "options": [
+        "Shorter than A's",
+        "Longer than A's",
+        "The same as A's",
+        "Cannot be related to Vd at all"
+      ],
+      "answer": 1,
+      "explanation": "Half-life is directly proportional to volume of distribution and inversely proportional to clearance, so at equal clearance the larger Vd gives the longer half-life.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "With continuous dosing, a drug reaches steady state after about four to five ___.",
+      "accept": [
+        "half-lives",
+        "half lives",
+        "halflives",
+        "half-life",
+        "t1/2"
+      ],
+      "explanation": "StatPearls notes that steady state is reached after four to five half-lives, and that a drug is essentially eliminated four to five half-lives after stopping.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about cytochrome P450 enzymes are supported by Zanger and Schwab (2013)? (Select all that apply.)",
+      "options": [
+        "About a dozen CYPs in families 1, 2 and 3 metabolise 70-80% of clinically used drugs",
+        "CYP3A4 is among the most highly expressed CYPs in liver",
+        "Genetic polymorphisms can make patients poor or ultrarapid metabolisers",
+        "All 57 human CYPs contribute equally to drug metabolism"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Only about a dozen of 57 putatively functional CYPs do most drug metabolism; CYP3A4 is among the most abundant hepatic forms; polymorphisms (notably CYP2D6, 2C19, 2C9) create poor to ultrarapid metaboliser phenotypes.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A candidate has molecular weight 650 Da, 3 H-bond donors, 8 H-bond acceptors and cLogP 3. Which statement is best?",
+      "options": [
+        "It passes every rule-of-five criterion",
+        "It breaks one rule-of-five criterion (MW > 500), which flags higher risk of poor absorption but does not rule out an oral drug",
+        "It breaks the rule of five and therefore cannot be an oral drug",
+        "The rule of five only applies to antibodies"
+      ],
+      "answer": 1,
+      "explanation": "Only molecular weight exceeds a Ro5 limit. Lipinski's rule predicts poor absorption is *more likely*, and Doak and colleagues show many oral drugs lie beyond the rule of 5.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Therapeutic antibodies are eliminated mainly by liver CYP450 metabolism, just like most small-molecule drugs.",
+      "answer": false,
+      "explanation": "False. Antibodies are eliminated through catabolism and target-mediated drug disposition; small molecules are eliminated primarily by liver metabolism.",
+      "cite": [
+        14
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Affinity vs efficacy",
+      "back": "Affinity: how tightly a drug binds. Efficacy: how big a response it produces once bound.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Potency",
+      "back": "The amount of drug needed for a given response; lower EC50 = more potent.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "EC50",
+      "back": "Concentration producing half the maximum response (Emax/2).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Competitive antagonist on a dose-response curve",
+      "back": "Shifts the agonist curve right; Emax unchanged (surmountable).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "Km",
+      "back": "Substrate concentration at which an enzyme's rate is half of Vmax.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "IC50",
+      "back": "Inhibitor concentration causing 50% inhibition; related to Ki by Cheng and Prusoff (1973).",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "front": "Bioavailability",
+      "back": "Fraction of a dose reaching systemic circulation (IV = 100%).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Half-life depends on…",
+      "back": "Directly on volume of distribution, inversely on clearance.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Share of drugs metabolised by CYP1/2/3 families",
+      "back": "70-80% of clinically used drugs (about a dozen CYPs).",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Therapeutic index",
+      "back": "TD50/ED50; narrow-TI examples: warfarin, lithium, theophylline.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Rule of five limits",
+      "back": "≤5 H-bond donors, ≤10 acceptors, MW ≤500, cLogP ≤5.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Small molecule vs biologic size",
+      "back": "Typically <500 Da (oral) vs >5,000 Da (injected).",
+      "cite": [
+        13
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Grogan S, Preuss CV. Pharmacokinetics. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025 Jan-.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 2,
+      "citation": "Kenny B, Preuss CV, McPhee A. ED50. In: StatPearls. Treasure Island (FL): StatPearls Publishing; last updated 9 January 2024.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 3,
+      "citation": "Pharmacology Education Project (University of Edinburgh). Pharmacodynamics.",
+      "url": "https://pharmacologyeducation.ed.ac.uk/pharmacology/pharmacodynamics",
+      "doi": null,
+      "pmid": null,
+      "type": "web"
+    },
+    {
+      "id": 5,
+      "citation": "Santos R, Ursu O, Gaulton A, et al. (2017). A comprehensive map of molecular drug targets. Nature Reviews Drug Discovery 16(1):19-34.",
+      "url": "https://doi.org/10.1038/nrd.2016.230",
+      "doi": "10.1038/nrd.2016.230",
+      "pmid": "27910877",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. (2001). Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Advanced Drug Delivery Reviews 46(1-3):3-26.",
+      "url": "https://doi.org/10.1016/s0169-409x(00)00129-0",
+      "doi": "10.1016/s0169-409x(00)00129-0",
+      "pmid": "11259830",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Doak BC, Over B, Giordanetto F, Kihlberg J. (2014). Oral druggable space beyond the rule of 5: insights from drugs and clinical candidates. Chemistry & Biology 21(9):1115-1142.",
+      "url": "https://doi.org/10.1016/j.chembiol.2014.08.013",
+      "doi": "10.1016/j.chembiol.2014.08.013",
+      "pmid": "25237858",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Zanger UM, Schwab M. (2013). Cytochrome P450 enzymes in drug metabolism: regulation of gene expression, enzyme activities, and impact of genetic variation. Pharmacology & Therapeutics 138(1):103-141.",
+      "url": "https://doi.org/10.1016/j.pharmthera.2012.12.007",
+      "doi": "10.1016/j.pharmthera.2012.12.007",
+      "pmid": "23333322",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Muller PY, Milton MN. (2012). The determination and interpretation of the therapeutic index in drug development. Nature Reviews Drug Discovery 11(10):751-761.",
+      "url": "https://doi.org/10.1038/nrd3801",
+      "doi": "10.1038/nrd3801",
+      "pmid": "22935759",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Johnson KA, Goody RS. (2011). The original Michaelis constant: translation of the 1913 Michaelis-Menten paper. Biochemistry 50(39):8264-8269.",
+      "url": "https://doi.org/10.1021/bi201284u",
+      "doi": "10.1021/bi201284u",
+      "pmid": "21888353",
+      "type": "primary"
+    },
+    {
+      "id": 11,
+      "citation": "Jakubowski H, Flatt P. Fundamentals of Biochemistry, section 6.3: Kinetics with Enzymes. LibreTexts Biology.",
+      "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.03%3A_Kinetics_with_Enzymes",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 12,
+      "citation": "Mechanisms of Enzyme Inhibition (section 2.3.3), adapted from Jakubowski H, Flatt P, Fundamentals of Biochemistry. LibreTexts Biology (Roosevelt University BCHM 355/455).",
+      "url": "https://bio.libretexts.org/Courses/Roosevelt_University/BCHM_355_455_Biochemistry_(Roosevelt_University)/02%3A_Unit_2_-_Enzymes/2.03%3A_Enzyme_Inhibition/2.3.03%3A_Mechanisms_of_Enzyme_Inhibition",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 13,
+      "citation": "Craik DJ, Fairlie DP, Liras S, Price D. (2013). The future of peptide-based drugs. Chemical Biology & Drug Design 81(1):136-147.",
+      "url": "https://doi.org/10.1111/cbdd.12055",
+      "doi": "10.1111/cbdd.12055",
+      "pmid": "23253135",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Ferl GZ, Theil FP, Wong H. (2016). Physiologically based pharmacokinetic models of small molecules and therapeutic antibodies: a mini-review on fundamental concepts and applications. Biopharmaceutics & Drug Disposition 37(2):75-92.",
+      "url": "https://doi.org/10.1002/bdd.1994",
+      "doi": "10.1002/bdd.1994",
+      "pmid": "26461173",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Cheng Y, Prusoff WH. (1973). Relationship between the inhibition constant (K1) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction. Biochemical Pharmacology 22(23):3099-3108.",
+      "url": "https://doi.org/10.1016/0006-2952(73)90196-2",
+      "doi": "10.1016/0006-2952(73)90196-2",
+      "pmid": "4202581",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Holdgate GA, Meek TD, Grimley RL. (2018). Mechanistic enzymology in drug discovery: a fresh perspective. Nature Reviews Drug Discovery 17(2):115-132.",
+      "url": "https://doi.org/10.1038/nrd.2017.219",
+      "doi": "10.1038/nrd.2017.219",
+      "pmid": "29192286",
+      "type": "review"
+    }
+  ]
+}

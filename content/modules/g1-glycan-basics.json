@@ -1,0 +1,902 @@
+{
+  "id": "g1-glycan-basics",
+  "title": "Glycobiology basics: sugars and glycans",
+  "summary": "Meet the sugar alphabet of the cell: ten monosaccharides, the glycosidic bonds that join them, the main glycan classes, the sugar coat on every cell and the proteins that read it.",
+  "objectives": [
+    "Name the key monosaccharides of vertebrate glycans (glucose, galactose, mannose, fucose, GlcNAc, GalNAc, sialic acid) and draw them in SNFG symbols",
+    "Explain what a glycosidic bond is and why α versus β linkages matter",
+    "Explain why glycans are not directly encoded by a template, unlike DNA and proteins",
+    "Distinguish N-glycans, O-glycans, glycolipids, proteoglycans/GAGs and GPI anchors",
+    "Describe the glycocalyx and how lectins (glycan-binding proteins) read it, with a drug-delivery example"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "The sugar alphabet",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Carbohydrates are built from **monosaccharides** (simple sugars), with the general formula **(CH₂O)ₙ**. The most common is **glucose**, C₆H₁₂O₆. Glucose and galactose have the same formula but different structures, so they are **isomers**; both are six-carbon sugars, or **hexoses**. Monosaccharides can exist as a linear chain or a ring, and in water they are usually rings, and the hydroxyl (–OH) group on carbon 1 can point below the ring (**α**) or above it (**β**).",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Two sugars are joined by a **dehydration reaction** (a water molecule is released) that forms a **glycosidic bond**. The bond is named by its orientation and the carbons it links. Starch uses **α1-4** bonds (with **α1-6** bonds at branch points), whereas cellulose uses **β1-4** bonds. Same building block (glucose), different linkage, completely different material: we digest starch but not cellulose.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The chains of sugars attached to proteins and lipids are called **glycans**. In vertebrates they are assembled from only **ten monosaccharides**: fucose (**Fuc**), galactose (**Gal**), glucose (**Glc**), N-acetylgalactosamine (**GalNAc**), N-acetylglucosamine (**GlcNAc**), glucuronic acid (**GlcA**), iduronic acid (**IdoA**), mannose (**Man**), **sialic acid** and xylose (**Xyl**). Because glycans can branch and each link can be α or β, they show far more structural diversity than linear DNA or protein chains.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A few families are worth knowing. **Glc, Gal and Man** are hexoses. **GlcNAc and GalNAc** are **N-acetylhexosamines** (hexoses carrying an acetylated amino group). **Fucose** is a **deoxyhexose**. **Sialic acids** are **nine-carbon sugars with a carboxylic acid**, a glycerol side-chain and an N-acyl group; they usually sit at the **outermost ends** of glycans, so they are often the first thing another cell or a microbe meets.",
+          "cite": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Vertebrate glycans are built from just **ten monosaccharides**, but branching and **α/β linkage** choices make them more structurally diverse than DNA or protein chains.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Starch and cellulose are both polymers of glucose. Why are they so different?",
+            "options": [
+              "Cellulose contains galactose instead of glucose",
+              "Their glucose units are joined by α versus β glycosidic linkages",
+              "Starch is attached to protein and cellulose is not",
+              "Cellulose glucose units are joined by peptide bonds"
+            ],
+            "answer": 1,
+            "explanation": "Starch uses α1-4 (and α1-6 branch) glycosidic bonds, whereas cellulose uses β1-4 bonds. The linkage, not the sugar, makes the difference — the same idea that makes glycan structures so diverse.",
+            "cite": [
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Reading glycans: SNFG symbols and non-templated synthesis",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Writing glycans out in full chemical structures is unwieldy, so the field uses the **Symbol Nomenclature for Glycans (SNFG)**, agreed by a large group of glycobiologists and database curators in 2015 and maintained on an NCBI web page (version 2.0.4 is dated 26 February 2024). Each monosaccharide gets a coloured shape. Filled **circles are hexoses** and filled **squares are N-acetylhexosamines**; for these classes the **colour tells you the stereochemistry**, so glucose-type sugars are blue, mannose-type green and galactose-type yellow.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "The SNFG symbols you will see most often",
+            "columns": [
+              "Sugar",
+              "Abbreviation",
+              "SNFG symbol",
+              "Family"
+            ],
+            "rows": [
+              [
+                "Glucose",
+                "Glc",
+                "Blue filled circle",
+                "Hexose"
+              ],
+              [
+                "Mannose",
+                "Man",
+                "Green filled circle",
+                "Hexose"
+              ],
+              [
+                "Galactose",
+                "Gal",
+                "Yellow filled circle",
+                "Hexose"
+              ],
+              [
+                "N-acetylglucosamine",
+                "GlcNAc",
+                "Blue filled square",
+                "N-acetylhexosamine"
+              ],
+              [
+                "N-acetylgalactosamine",
+                "GalNAc",
+                "Yellow filled square",
+                "N-acetylhexosamine"
+              ],
+              [
+                "Fucose",
+                "Fuc",
+                "Red filled triangle",
+                "Deoxyhexose"
+              ],
+              [
+                "N-acetylneuraminic acid (a sialic acid)",
+                "Neu5Ac",
+                "Purple filled diamond",
+                "Nonulosonic acid"
+              ],
+              [
+                "Xylose",
+                "Xyl",
+                "Orange filled star",
+                "Pentose"
+              ],
+              [
+                "Glucuronic acid",
+                "GlcA",
+                "Blue divided diamond",
+                "Hexuronic acid"
+              ]
+            ]
+          },
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "DNA is copied from a DNA template and proteins are translated from an mRNA template, so their sequences are written directly in the genome. **Glycans are different: there is no template.** Their structures are built step by step by enzymes. Roughly **700 proteins** are estimated to be needed to make the full range of mammalian glycans, about **200 of them glycosyltransferases** (enzymes that add one sugar from an activated donor to a growing glycan).",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "So which glycans a cell makes depends on **which enzymes it expresses, where they sit in the cell, how substrates move through the secretory pathway and how much sugar donor is available**. Enzymes with overlapping preferences compete for the same acceptors. One review describes glycan synthesis as a uniquely **combinatorial** process carried out by interdependent enzymes with seemingly broad specificities. The result is **heterogeneity**: copies of the same protein can carry different glycans.",
+          "cite": [
+            1,
+            12,
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Glycans are **not template-encoded**: their structures emerge from the expression, location and competition of ~200 glycosyltransferases plus other enzymes, transporters and sugar donors.",
+          "cite": [
+            1,
+            12
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Because glycans are not template-encoded, a therapeutic glycoprotein's sugars depend on the **cells that make it** (which enzymes they express and how) and not just on its gene. Golgi glycosylation knowledge has been used for **glycosylation engineering of recombinant glycoproteins**, and changing glycans can **optimise the performance of therapeutic antibodies** (you will meet the antibody Fc glycan in the next module).",
+          "cite": [
+            1,
+            13,
+            16
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "If you know the full DNA sequence of a glycoprotein's gene, you can predict exactly which glycan sits on each of its glycosylation sites.",
+            "answer": false,
+            "explanation": "The gene encodes the protein, not the glycan. The glycans depend on which glycosylation enzymes the cell expresses, where they are located, substrate trafficking and sugar donor availability, so the same protein can carry different glycans.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "The main classes of glycans",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Glycans are classified mainly by **what they are attached to and how**. **N-glycans** are attached through the amide nitrogen of an **asparagine (Asn)** side chain. **O-glycans** are attached through the oxygen of a **serine or threonine (Ser/Thr)**; adding GalNAc to Ser/Thr starts **mucin-type O-glycans**. It has been estimated that **about half of all human proteins are glycoproteins**, most of them carrying N-glycans.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "n-glycan",
+            "caption": "An N-glycan: a branched sugar tree attached to asparagine. The pentasaccharide Man3GlcNAc2 (three mannose, two GlcNAc) lies at the core of all N-glycans; the outer branches vary."
+          },
+          "cite": [
+            1,
+            14
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Other O-linked types include **O-GlcNAc**, a single GlcNAc found on many **cytosolic and nuclear proteins** (and on some extracellular domains), which can compete with Ser/Thr phosphorylation; **O-mannose** glycans; and O-fucose and O-glucose glycans on specific cysteine-rich protein domains. **Glycosphingolipids** are glycans linked to the lipid **ceramide**; those that carry sialic acid are called **gangliosides**.",
+          "cite": [
+            1,
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Glycosaminoglycans (GAGs)** are long, linear chains of **repeating disaccharide units**, often heavily sulfated and so strongly negatively charged. They are O-linked to protein through a conserved **tetrasaccharide** linker, forming **proteoglycans** such as heparan sulfate and chondroitin/dermatan sulfate proteoglycans. A 2015 nomenclature groups 43 proteoglycan genes into four classes: intracellular, cell-surface, pericellular and extracellular.",
+          "cite": [
+            1,
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Glycosylphosphatidylinositol (GPI) anchors** tie proteins to the membrane without a transmembrane segment. The GPI (a core glycan plus the lipid phosphatidylinositol) is assembled in the **endoplasmic reticulum (ER)** and swapped onto the protein's C-terminus by a **transamidase**, leaving the protein on the **outer leaflet** of the plasma membrane. At least **150 human proteins** are GPI-anchored, including the complement regulators **CD55 and CD59**; somatic **PIGA** mutations in blood stem cells cause the disease paroxysmal nocturnal haemoglobinuria (PNH).",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Glycan classes at a glance",
+            "columns": [
+              "Class",
+              "Attached to",
+              "Example / note"
+            ],
+            "rows": [
+              [
+                "N-glycan",
+                "Asn side chain (amide N)",
+                "Most glycoproteins; shared mannose core"
+              ],
+              [
+                "Mucin-type O-glycan",
+                "Ser/Thr via GalNAc",
+                "Mucins; eight different core structures"
+              ],
+              [
+                "O-GlcNAc",
+                "Ser/Thr of cytosolic & nuclear proteins",
+                "Single sugar; competes with phosphorylation"
+              ],
+              [
+                "Glycosphingolipid",
+                "Ceramide (lipid)",
+                "Gangliosides carry sialic acid"
+              ],
+              [
+                "GAG / proteoglycan",
+                "Protein (O-linked) via a conserved tetrasaccharide linker",
+                "Heparan sulfate, chondroitin sulfate"
+              ],
+              [
+                "GPI anchor",
+                "Protein C-terminus, links to membrane",
+                "CD55, CD59; ≥150 human GPI proteins"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**N-glycans** are attached to **Asn**, **O-glycans** to **Ser/Thr**; GAGs, glycosphingolipids and GPI anchors are the other major glycan classes.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each glycan class to how it is attached.",
+            "pairs": [
+              [
+                "N-glycan",
+                "Amide nitrogen of asparagine"
+              ],
+              [
+                "Mucin-type O-glycan",
+                "GalNAc on serine/threonine"
+              ],
+              [
+                "Glycosphingolipid",
+                "The lipid ceramide"
+              ],
+              [
+                "GPI anchor",
+                "Protein C-terminus, anchoring it to the outer membrane leaflet"
+              ],
+              [
+                "Proteoglycan",
+                "GAG chains via a conserved tetrasaccharide linker"
+              ]
+            ],
+            "explanation": "See Moremen et al. (2012) Box 1 for N-, O-, glycolipid and GAG classes and Kinoshita (2020) for GPI anchoring.",
+            "cite": [
+              1,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "The glycocalyx and the proteins that read it",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Every cell in nature carries a rich surface coat of glycans called the **glycocalyx**, its interface with the environment. In animals it is made of **glycolipids, glycoproteins and proteoglycans**, and its make-up differs between tissues and cell types. Super-resolution microscopy has shown that the glycocalyx has **nanoscale organisation**, and that its height increased in cells undergoing **epithelial-to-mesenchymal transition** or with **oncogenic KRAS** activation (traced in the KRAS case to the enzyme GALNT7).",
+          "cite": [
+            6,
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Glycans carry information only if something reads them. **Glycan-binding receptors**, often called **lectins**, bind glycans on our own glycoproteins and glycolipids and on microbes. Roughly **100** are known in humans. They guide glycoproteins in and out of cells, mediate cell–cell adhesion and signalling, and let the innate immune system recognise pathogens. Microbes read our glycans too: influenza **haemagglutinin** binds sialic acid during infection.",
+          "cite": [
+            9,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Lectins fall into structural families. **C-type lectins** bind sugars through a **calcium ion**; this family includes the **selectins**, which bind **sialyl-Lewis X** to give the weak adhesion that lets white blood cells roll along blood vessel walls. **Siglecs** (sialic acid-binding immunoglobulin-type lectins) use an immunoglobulin fold, and **galectins** use a β-sandwich fold. Many lectins have **several binding sites**, which strengthens binding to clusters of glycans (multivalency).",
+          "cite": [
+            9,
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "Who reads the glycocalyx?",
+            "nodes": [
+              {
+                "id": "gly",
+                "label": "Cell-surface glycans",
+                "detail": "Glycoproteins, glycolipids and proteoglycans forming the glycocalyx.",
+                "group": "metabolite"
+              },
+              {
+                "id": "sel",
+                "label": "Selectins",
+                "detail": "C-type lectins that bind sialyl-Lewis X, letting leukocytes roll on endothelium.",
+                "group": "receptor"
+              },
+              {
+                "id": "sig",
+                "label": "Siglecs",
+                "detail": "Immunoglobulin-type lectins that bind sialic acids.",
+                "group": "receptor"
+              },
+              {
+                "id": "gal",
+                "label": "Galectins",
+                "detail": "β-sandwich lectins; typically at least bivalent.",
+                "group": "receptor"
+              },
+              {
+                "id": "asgpr",
+                "label": "Asialoglycoprotein receptor",
+                "detail": "Liver C-type lectin that binds galactose-terminated glycoproteins.",
+                "group": "receptor"
+              },
+              {
+                "id": "flu",
+                "label": "Influenza haemagglutinin",
+                "detail": "Viral protein that binds sialic acid during infection.",
+                "group": "ligand"
+              },
+              {
+                "id": "out",
+                "label": "Adhesion, signalling, clearance, infection",
+                "detail": "Outcomes of glycan reading.",
+                "group": "outcome"
+              }
+            ],
+            "edges": [
+              {
+                "from": "gly",
+                "to": "sel",
+                "label": "sLeX",
+                "type": "activates"
+              },
+              {
+                "from": "gly",
+                "to": "sig",
+                "label": "sialic acid",
+                "type": "activates"
+              },
+              {
+                "from": "gly",
+                "to": "gal",
+                "label": "binds",
+                "type": "activates"
+              },
+              {
+                "from": "gly",
+                "to": "asgpr",
+                "label": "Gal/GalNAc",
+                "type": "activates"
+              },
+              {
+                "from": "gly",
+                "to": "flu",
+                "label": "sialic acid",
+                "type": "activates"
+              },
+              {
+                "from": "sel",
+                "to": "out",
+                "type": "leads"
+              },
+              {
+                "from": "sig",
+                "to": "out",
+                "type": "leads"
+              },
+              {
+                "from": "gal",
+                "to": "out",
+                "type": "leads"
+              },
+              {
+                "from": "asgpr",
+                "to": "out",
+                "type": "leads"
+              },
+              {
+                "from": "flu",
+                "to": "out",
+                "type": "leads"
+              }
+            ]
+          },
+          "cite": [
+            9,
+            2
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "Drug makers exploit lectins directly. The liver's **asialoglycoprotein receptor (ASGPR)** binds glycoproteins whose terminal galactose is exposed. Attaching a multivalent **GalNAc** ligand to a small interfering RNA (**siRNA**) targets it to **hepatocytes**: Nair et al. (2014) showed robust liver gene silencing after subcutaneous dosing, and **tris-GalNAc** conjugates became the leading delivery platform for RNA interference (RNAi) drugs aimed at the liver.",
+          "cite": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "The **glycocalyx** coats every cell; **lectins** (≈100 known in humans) read it. Multivalent GalNAc binding to the liver's **ASGPR** is used to deliver siRNA drugs to hepatocytes.",
+          "cite": [
+            6,
+            9,
+            10
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "A company wants to deliver an siRNA specifically to liver cells. Which glycan-based strategy from this lesson fits best?",
+            "options": [
+              "Attach sialyl-Lewis X so selectins carry it into hepatocytes",
+              "Attach a multivalent GalNAc ligand that binds the asialoglycoprotein receptor",
+              "Attach a GPI anchor so it inserts into the liver cell membrane",
+              "Attach heparan sulfate so it binds the glycocalyx of every cell"
+            ],
+            "answer": 1,
+            "explanation": "Hepatocytes express the asialoglycoprotein receptor, which binds GalNAc; tris-GalNAc conjugates cause rapid endocytosis into hepatocytes (Nair 2014; Springer & Dowdy 2018).",
+            "cite": [
+              10,
+              11
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "multi",
+      "q": "Which of these are among the ten monosaccharides used to build vertebrate glycans? Select all that apply.",
+      "options": [
+        "Fucose",
+        "Sialic acid",
+        "Fructose",
+        "N-acetylglucosamine",
+        "Ribose",
+        "Mannose"
+      ],
+      "answers": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "explanation": "The ten are Fuc, Gal, Glc, GalNAc, GlcNAc, GlcA, IdoA, Man, sialic acid and Xyl. Fructose and ribose are not on the list.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In an SNFG drawing you see a yellow filled square. What is it?",
+      "options": [
+        "Galactose",
+        "GalNAc",
+        "GlcNAc",
+        "Fucose"
+      ],
+      "answer": 1,
+      "explanation": "Squares are N-acetylhexosamines; yellow is the galactose-type colour. So a yellow square is GalNAc. Galactose is a yellow circle, GlcNAc a blue square and fucose a red triangle.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Two monosaccharides are joined by a dehydration reaction that forms a ___ bond.",
+      "accept": [
+        "glycosidic",
+        "glycosidic bond",
+        "glycoside"
+      ],
+      "explanation": "Disaccharides form when two monosaccharides undergo a dehydration reaction, creating a glycosidic bond.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "About 200 glycosyltransferases are thought to contribute to mammalian glycan synthesis, out of roughly 700 proteins needed overall.",
+      "answer": true,
+      "explanation": "Moremen et al. (2012) estimate ~700 proteins are required to generate the full diversity of mammalian glycans, of which ~200 are glycosyltransferases.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Two batches of the same therapeutic glycoprotein are made in two different cell lines. Why might their glycans differ even though the gene is identical?",
+      "options": [
+        "Glycans are encoded in introns that differ between cell lines",
+        "Glycan structures depend on the glycosylation enzymes, their localisation and sugar donor supply in each cell",
+        "Glycans are copied from a glycan template that each cell line inherits",
+        "Glycans never differ; only protein sequences can"
+      ],
+      "answer": 1,
+      "explanation": "Glycans are not template-encoded. The biosynthetic potential of a cell depends on enzyme abundance and localisation, substrate trafficking and sugar donor availability.",
+      "cite": [
+        1,
+        12
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each glycan-binding protein to what it recognises or does.",
+      "pairs": [
+        [
+          "Selectins",
+          "Sialyl-Lewis X, for leukocyte rolling"
+        ],
+        [
+          "Asialoglycoprotein receptor",
+          "Galactose/GalNAc-terminated glycoproteins on liver cells"
+        ],
+        [
+          "Influenza haemagglutinin",
+          "Sialic acid during infection"
+        ],
+        [
+          "Calnexin/calreticulin",
+          "Hold glycoproteins in the ER while they fold"
+        ]
+      ],
+      "explanation": "Taylor & Drickamer (2019) describe selectin–sLeX binding, the ASGPR, and the ER lectin chaperones; Varki (2017) describes influenza haemagglutinin.",
+      "cite": [
+        9,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A protein has no transmembrane segment but stays on the outer surface of the plasma membrane. Biochemists find that a phosphatidylinositol-containing glycan is attached to its C-terminus. What is it?",
+      "options": [
+        "A proteoglycan",
+        "A GPI-anchored protein",
+        "A ganglioside",
+        "A mucin"
+      ],
+      "answer": 1,
+      "explanation": "GPI-anchored proteins have GPI attached to their C-terminus and are anchored to the outer leaflet via the fatty chains of phosphatidylinositol.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order these from smallest to largest unit.",
+      "items": [
+        "Monosaccharide (e.g. glucose)",
+        "Disaccharide joined by one glycosidic bond",
+        "Glycan chain on a protein",
+        "Glycocalyx coating the cell"
+      ],
+      "explanation": "Monosaccharides join by glycosidic bonds; chains of them form glycans; glycoproteins, glycolipids and proteoglycans together form the glycocalyx.",
+      "cite": [
+        3,
+        1,
+        6
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about sialic acids are correct? Select all that apply.",
+      "options": [
+        "They are nine-carbon sugars with a carboxylic acid",
+        "They typically sit at the outermost ends of glycans",
+        "They are drawn as blue circles in SNFG",
+        "Influenza haemagglutinin binds them"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Sialic acids are nine-carbon acidic sugars displayed at the outer ends of glycans (Schnaar 2014) and bound by influenza haemagglutinin (Varki 2017). Neu5Ac is a purple diamond; blue circles are glucose.",
+      "cite": [
+        6,
+        2,
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Glycosaminoglycans are short, highly branched glycans attached to asparagine.",
+      "answer": false,
+      "explanation": "GAGs are long linear chains of repeating disaccharides, attached (in proteoglycans) through a conserved tetrasaccharide linker. Branched glycans on asparagine are N-glycans.",
+      "cite": [
+        1,
+        7
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Glycosidic bond",
+      "back": "The bond joining two sugars, formed by dehydration; named by α/β orientation and carbons linked (e.g. α1-4).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "front": "How many monosaccharides build vertebrate glycans?",
+      "back": "Ten: Fuc, Gal, Glc, GalNAc, GlcNAc, GlcA, IdoA, Man, sialic acid, Xyl.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "SNFG: blue square / yellow square / green circle",
+      "back": "GlcNAc / GalNAc / mannose.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "SNFG: red triangle / purple diamond",
+      "back": "Fucose / Neu5Ac (sialic acid).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "Why are glycans 'non-templated'?",
+      "back": "No template encodes them; structures depend on enzyme expression, localisation, competition and sugar-donor supply.",
+      "cite": [
+        1,
+        12
+      ]
+    },
+    {
+      "front": "N-glycan vs O-glycan",
+      "back": "N: attached to asparagine (Asn). O: attached to serine/threonine (Ser/Thr).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "GPI anchor",
+      "back": "Glycolipid added in the ER to a protein's C-terminus, holding it on the outer membrane leaflet.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "front": "Glycocalyx",
+      "back": "The glycan coat (glycoproteins, glycolipids, proteoglycans) on the surface of every cell.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Lectin",
+      "back": "A glycan-binding protein; ~100 glycan-binding receptors are known in humans.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "front": "GalNAc–siRNA conjugates target which receptor?",
+      "back": "The asialoglycoprotein receptor (ASGPR) on hepatocytes.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "front": "Core shared by all N-glycans",
+      "back": "The pentasaccharide Man3GlcNAc2 (three mannose + two GlcNAc) attached to Asn.",
+      "cite": [
+        14
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Moremen KW, Tiemeyer M, Nairn AV. (2012). Vertebrate protein glycosylation: diversity, synthesis and function. Nat Rev Mol Cell Biol 13(7):448-462.",
+      "url": "https://doi.org/10.1038/nrm3383",
+      "doi": "10.1038/nrm3383",
+      "pmid": "22722607",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Varki A. (2017). Biological roles of glycans. Glycobiology 27(1):3-49.",
+      "url": "https://doi.org/10.1093/glycob/cww086",
+      "doi": "10.1093/glycob/cww086",
+      "pmid": "27558841",
+      "type": "review"
+    },
+    {
+      "id": 3,
+      "citation": "Clark MA, Douglas M, Choi J. Biology 2e. OpenStax (Rice University). Section 3.2: Carbohydrates.",
+      "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates",
+      "doi": null,
+      "pmid": null,
+      "type": "textbook"
+    },
+    {
+      "id": 4,
+      "citation": "Varki A, Cummings RD, Aebi M, et al. (2015). Symbol Nomenclature for Graphical Representations of Glycans. Glycobiology 25(12):1323-1324.",
+      "url": "https://doi.org/10.1093/glycob/cwv091",
+      "doi": "10.1093/glycob/cwv091",
+      "pmid": "26543186",
+      "type": "guideline"
+    },
+    {
+      "id": 5,
+      "citation": "NCBI. Symbol Nomenclature for Glycans (SNFG), version 2.0.4 (26 Feb 2024). Accessed December 2026.",
+      "url": "https://www.ncbi.nlm.nih.gov/glycans/snfg.html",
+      "doi": null,
+      "pmid": null,
+      "type": "database"
+    },
+    {
+      "id": 6,
+      "citation": "Schnaar RL, Gerardy-Schahn R, Hildebrandt H. (2014). Sialic acids in the brain: gangliosides and polysialic acid in nervous system development, stability, disease, and regeneration. Physiol Rev 94(2):461-518.",
+      "url": "https://doi.org/10.1152/physrev.00033.2013",
+      "doi": "10.1152/physrev.00033.2013",
+      "pmid": "24692354",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Iozzo RV, Schaefer L. (2015). Proteoglycan form and function: A comprehensive nomenclature of proteoglycans. Matrix Biol 42:11-55.",
+      "url": "https://doi.org/10.1016/j.matbio.2015.02.003",
+      "doi": "10.1016/j.matbio.2015.02.003",
+      "pmid": "25701227",
+      "type": "review"
+    },
+    {
+      "id": 8,
+      "citation": "Kinoshita T. (2020). Biosynthesis and biology of mammalian GPI-anchored proteins. Open Biol 10(3):190290.",
+      "url": "https://doi.org/10.1098/rsob.190290",
+      "doi": "10.1098/rsob.190290",
+      "pmid": "32156170",
+      "type": "review"
+    },
+    {
+      "id": 9,
+      "citation": "Taylor ME, Drickamer K. (2019). Mammalian sugar-binding receptors: known functions and unexplored roles. FEBS J 286(10):1800-1814.",
+      "url": "https://doi.org/10.1111/febs.14759",
+      "doi": "10.1111/febs.14759",
+      "pmid": "30657247",
+      "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Springer AD, Dowdy SF. (2018). GalNAc-siRNA Conjugates: Leading the Way for Delivery of RNAi Therapeutics. Nucleic Acid Ther 28(3):109-118.",
+      "url": "https://doi.org/10.1089/nat.2018.0736",
+      "doi": "10.1089/nat.2018.0736",
+      "pmid": "29792572",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Nair JK, Willoughby JLS, Chan A, et al. (2014). Multivalent N-acetylgalactosamine-conjugated siRNA localizes in hepatocytes and elicits robust RNAi-mediated gene silencing. J Am Chem Soc 136(49):16958-16961.",
+      "url": "https://doi.org/10.1021/ja505986a",
+      "doi": "10.1021/ja505986a",
+      "pmid": "25434769",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Almahayni K, Spiekermann M, Fiore A, Yu G, Pedram K, Möckl L. (2022). Small molecule inhibitors of mammalian glycosylation. Matrix Biol Plus 16:100108.",
+      "url": "https://doi.org/10.1016/j.mbplus.2022.100108",
+      "doi": "10.1016/j.mbplus.2022.100108",
+      "pmid": "36467541",
+      "type": "review"
+    },
+    {
+      "id": 13,
+      "citation": "Reily C, Stewart TJ, Renfrow MB, Novak J. (2019). Glycosylation in health and disease. Nat Rev Nephrol 15(6):346-366.",
+      "url": "https://doi.org/10.1038/s41581-019-0129-4",
+      "doi": "10.1038/s41581-019-0129-4",
+      "pmid": "30858582",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Barry CS, Cocinero EJ, Carçabal P, et al. (2013). 'Naked' and hydrated conformers of the conserved core pentasaccharide of N-linked glycoproteins and its building blocks. J Am Chem Soc 135(45):16895-16903.",
+      "url": "https://doi.org/10.1021/ja4056678",
+      "doi": "10.1021/ja4056678",
+      "pmid": "24127839",
+      "type": "primary"
+    },
+    {
+      "id": 15,
+      "citation": "Möckl L, Pedram K, Roy AR, et al. (2019). Quantitative Super-Resolution Microscopy of the Mammalian Glycocalyx. Dev Cell 50(1):57-72.e6.",
+      "url": "https://doi.org/10.1016/j.devcel.2019.04.035",
+      "doi": "10.1016/j.devcel.2019.04.035",
+      "pmid": "31105009",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Stanley P. (2011). Golgi glycosylation. Cold Spring Harb Perspect Biol 3(4):a005199.",
+      "url": "https://doi.org/10.1101/cshperspect.a005199",
+      "doi": "10.1101/cshperspect.a005199",
+      "pmid": "21441588",
+      "type": "review"
+    }
+  ]
+}
