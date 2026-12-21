@@ -234,24 +234,31 @@
       return h('li', { class: 'rs st-' + st + (id === nx.id ? ' cur' : '') }, link('#/module/' + id, { 'aria-current': id === nx.id ? 'step' : null, title: `${titleOf(id)} (${STATE_LABEL[st]})` },
         h('span', { class: 'rs-n', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : String(i + 1)), h('span', { class: 'rs-t' }, `${code(id)} ${titleOf(id)}`), h('span', { class: 'sr-only' }, `, ${STATE_LABEL[st]}`)));
     }));
-    return h('section', { class: 'route-panel on', 'aria-label': 'Learning route' }, head,
-      h('p', { class: 'small route-prog' }, `${nx.done} of ${nx.total} passed`), next,
-      route.description ? routeDesc(route.description) : null,
-      // In the list view the checklist below is the full order; in the tree view the chips give it.
-      // Long routes fold away on phones; on wider screens (or short routes) the whole order is shown.
-      mode === 'list' ? null : h('details', { class: 'route-all', open: route.modules.length <= 12 || window.innerWidth >= 720 ? '' : null },
-        h('summary', null, `All ${route.modules.length} modules in order`), steps));
+    head.append(h('p', { class: 'small route-prog' }, `${nx.done} of ${nx.total} passed`));
+    return h('section', { class: 'route-panel on', 'aria-label': 'Learning route' }, head, next,
+      // Description (clamped, with More), and in the tree view the folded step list, share one row.
+      h('div', { class: 'route-foot' }, route.description ? routeDesc(route.description) : null,
+      // In the list view the checklist below is the full order. In the tree view the numbered path
+      // already shows it, so the step chips stay folded (progress + next step above are the summary).
+      mode === 'list' ? null : routeAll(route, steps)));
   }
-  // Route description: clamped to two lines on phones, with a More/Less toggle when it overflows.
+  function routeAll(route, steps) {
+    const n = route.modules.length;
+    const sum = h('summary', null, `Show all ${n} steps`);
+    const d = h('details', { class: 'route-all' }, sum, steps);
+    d.addEventListener('toggle', () => { sum.textContent = d.open ? `Hide the ${n} steps` : `Show all ${n} steps`; });
+    return d;
+  }
+  // Route description: clamped (two lines on phones, one on wider screens) so the tree stays in view,
+  // with a More/Less toggle when it overflows.
   function routeDesc(text) {
     const id = 'route-desc-' + Math.random().toString(36).slice(2, 8);
     const p = h('p', { class: 'muted small route-desc', id }, text);
-    if (window.innerWidth >= 720) return p;
     p.classList.add('clamp');
     const btn = h('button', { type: 'button', class: 'route-more', 'aria-expanded': 'false', 'aria-controls': id, hidden: '' }, 'More');
     btn.addEventListener('click', () => { const open = p.classList.toggle('clamp') === false; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Less' : 'More'; });
     requestAnimationFrame(() => { if (p.scrollHeight > p.clientHeight + 2) btn.hidden = false; else p.classList.remove('clamp'); });
-    return h('div', null, p, btn);
+    return [p, btn];
   }
   function treeMode() { try { return localStorage.getItem('cbq.treeMode') || (window.innerWidth < 720 ? 'list' : 'tree'); } catch (e) { return 'tree'; } }
   function viewTree() {
@@ -283,15 +290,24 @@
       h('span', null, s('svg', { width: 34, height: 8 }, s('line', { x1: 2, y1: 4, x2: 32, y2: 4, class: 'rpath rp-past' })), 'Done'),
       h('span', null, 'Hover or tab to a module to see its own prerequisites.'));
     const routeHolder = h('div', { class: 'route-holder' });
-    page.append(routeHolder, h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns)), stateKey, holder);
+    const toolbar = h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns));
+    page.append(routeHolder, toolbar, stateKey, holder);
+    let rKey = null;
     let route = routeSel(), lastW = 0;
-    const drawRoute = () => { if (!ROUTES.length) return; clear(routeHolder); routeHolder.append(routePanel(route, () => { route = routeSel(); drawNu(); drawRoute(); draw(); }, mode)); };
+    const drawRoute = () => {
+      // Track filters don't combine clearly with a route, so they are hidden (and reset) while one is on.
+      legend.hidden = !!route;
+      page.classList.toggle('route-on', !!route);
+      // With the filters hidden, the state key shares the toolbar row instead of taking its own.
+      if (route) toolbar.prepend(stateKey); else toolbar.after(stateKey);
+      if (route && treeFilter) { treeFilter = null; chips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === 0))); }
+      if (!ROUTES.length) return; clear(routeHolder); routeHolder.append(routePanel(route, () => { route = routeSel(); drawNu(); drawRoute(); draw(); }, mode)); };
     function draw() {
       lastW = holder.clientWidth;
       stateKey.querySelector('.sk-hint').textContent = mode === 'tree' && !route ? HINT : '';
-      const oldKey = stateKey.nextElementSibling;
-      if (oldKey && oldKey.classList.contains('route-key')) oldKey.remove();
-      if (route && mode === 'tree') stateKey.after(routeKey());
+      if (rKey) rKey.remove();
+      rKey = route && mode === 'tree' ? routeKey() : null;
+      if (rKey) toolbar.after(rKey);
       clear(holder); holder.append(mode === 'tree' ? treeGraph(route, lastW) : route ? routeList(route) : treeList(route));
     }
     drawRoute();

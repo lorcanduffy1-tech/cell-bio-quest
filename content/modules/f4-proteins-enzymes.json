@@ -273,9 +273,9 @@
             "type": "mcq",
             "q": "Predict: an inhibitor binds an allosteric site on the enzyme, away from the active site (non-competitive). Can you overcome it by adding lots of substrate?",
             "options": [
-              "Yes, enough substrate always outcompetes any inhibitor",
+              "Yes, a high enough substrate concentration outcompetes the inhibitor",
               "No: Vmax is lowered whatever the substrate level",
-              "Only at low temperature, when the inhibitor binds weakly",
+              "Yes, at low temperature, when the inhibitor binds weakly",
               "Only if the inhibitor is covalent rather than allosteric"
             ],
             "answer": 1,
@@ -604,9 +604,9 @@
       "q": "Why are covalent drugs historically treated with caution?",
       "options": [
         "Permanent bonds to the wrong proteins can raise safety concerns",
-        "They cannot inhibit enzymes, only bind to receptors",
-        "They always lower Km, which makes dosing unpredictable",
-        "They are too large to be absorbed after oral dosing at all"
+        "They bind receptors but are unable to inhibit enzymes",
+        "They lower Km, which makes dosing unpredictable",
+        "They are too large to be absorbed after oral dosing"
       ],
       "answer": 0,
       "explanation": "Covalent drugs have been successful but were often avoided because of safety concerns; targeted covalent inhibitors aim to keep the benefit and reduce that risk.",

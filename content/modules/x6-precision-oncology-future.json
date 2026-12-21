@@ -448,8 +448,8 @@
       "q": "What makes an approval 'tissue-agnostic'?",
       "options": [
         "The indication is defined by a molecular biomarker across solid tumours, regardless of organ of origin",
-        "The drug is given to any cancer patient without any testing, whatever the tumour type",
-        "The drug is approved only for blood cancers, which have no tissue of origin to define",
+        "The drug is given to cancer patients without biomarker testing, irrespective of tumour type",
+        "The drug is approved for blood cancers, which have no tissue of origin to define",
         "The drug works without binding any molecular target, so no tissue-specific biology matters"
       ],
       "answer": 0,
@@ -549,8 +549,8 @@
       "q": "Which biological finding underpinned the first tissue-agnostic approval?",
       "options": [
         "Mismatch repair-deficient tumours of many types respond to PD-1 blockade, likely because their many mutations create neoantigens",
-        "NTRK gene fusions occur in every tumour, so any patient could benefit from the same targeted drug",
-        "PSMA is expressed on the surface of all cancers, so one radioligand can treat every tumour type",
+        "NTRK gene fusions are common across tumour types, so most patients could benefit from the same targeted drug",
+        "PSMA is expressed on the surface of most cancers, so one radioligand can treat many tumour types",
         "ctDNA in the blood predicts recurrence after surgery in every cancer type studied so far"
       ],
       "answer": 0,

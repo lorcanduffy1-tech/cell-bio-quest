@@ -587,8 +587,8 @@
       "options": [
         "Cancer usually needs stepwise accumulation of several driver changes",
         "Every mutation is reliably repaired by DNA-repair enzymes before division",
-        "Only passenger mutations drive tumour growth, not driver mutations",
-        "Cells cannot mutate"
+        "Passenger mutations, rather than driver mutations, are what drive tumour growth",
+        "Somatic cells rarely acquire mutations during a lifetime"
       ],
       "answer": 0,
       "explanation": "Cancer is the end-point of stepwise accumulation of genetic changes; typical tumours carry 2–8 drivers.",

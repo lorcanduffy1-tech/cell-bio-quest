@@ -436,10 +436,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour is microsatellite-stable (mismatch repair intact). Would a WRN inhibitor be expected to kill it selectively?",
             "options": [
-              "Yes, WRN is essential in all cancers, whatever their mismatch-repair status, so it would kill it",
+              "Yes, WRN is essential in cancers irrespective of mismatch-repair status, so it would kill it",
               "No; screens showed WRN is essential in MSI cells, while microsatellite-stable cells do not need it",
               "Yes, but only if the tumour also carries a BRCA mutation that disables homologous recombination",
-              "No, because WRN inhibitors only act by blocking PARP, which MSS tumours do not use"
+              "No, because WRN inhibitors act by blocking PARP, which MSS tumours do not use"
             ],
             "answer": 1,
             "explanation": "WRN dependence is the synthetic lethal partner of mismatch-repair deficiency (MSI). Microsatellite-stable cells do not depend on WRN.",

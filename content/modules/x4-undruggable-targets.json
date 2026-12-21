@@ -60,8 +60,8 @@
             "q": "Why could researchers not simply design a nucleotide-competitive RAS inhibitor, as they did for ATP-competitive kinase inhibitors?",
             "options": [
               "RAS binds GTP/GDP with picomolar affinity, so a drug cannot realistically out-compete the nucleotide",
-              "RAS has no nucleotide-binding site at all, so there is no pocket in which a competitive drug could sit",
-              "RAS is only found outside the cell",
+              "RAS lacks a nucleotide-binding site, so there is no pocket in which a competitive drug could sit",
+              "RAS is located outside the cell",
               "GTP is present in cells at far lower concentrations than ATP, so any inhibitor would bind too weakly to matter"
             ],
             "answer": 0,
@@ -408,10 +408,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour carries KRAS G12D rather than G12C. Would a G12C OFF-state inhibitor such as sotorasib be expected to bind?",
             "options": [
-              "Yes, it binds any KRAS mutant at codon 12 equally well",
+              "Yes, it binds KRAS codon-12 mutants equally well",
               "No; it bonds covalently to the cysteine at position 12, which G12D lacks",
-              "Yes, but only to the active GTP-bound form of KRAS G12D",
-              "No, because G12D is a mutation found only in BRAF, never in the RAS genes"
+              "Yes, it binds the active GTP-bound form of KRAS G12D instead",
+              "No, because G12D is a BRAF mutation rather than a RAS mutation"
             ],
             "answer": 1,
             "explanation": "G12C inhibitors bond covalently to the mutant Cys12 in the switch-II pocket of GDP-bound KRAS. G12D has aspartate there, so a different approach is needed (zoldonrasib, for example, targets Asp12).",

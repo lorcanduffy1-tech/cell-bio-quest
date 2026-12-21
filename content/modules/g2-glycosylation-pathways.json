@@ -721,8 +721,8 @@
       "q": "A protein sequence contains Asn-Pro-Ser. Will OST glycosylate this Asn?",
       "options": [
         "No, because X cannot be proline",
-        "Yes, any Asn is glycosylated",
-        "Only in the Golgi",
+        "Yes, the Asn sits in an Asn-X-Ser sequon, so it is glycosylated",
+        "Yes, but in the Golgi rather than the ER",
         "Only if O-GlcNAc is present"
       ],
       "answer": 0,

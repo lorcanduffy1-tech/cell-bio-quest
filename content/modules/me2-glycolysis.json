@@ -491,8 +491,8 @@
       "options": [
         "Its high Km (~6 mM) means its rate tracks blood glucose, and it is not inhibited by glucose-6-phosphate",
         "It has the lowest Km of all hexokinases, so it is always saturated and fully active at any glucose level",
-        "It is inhibited by insulin, so it only phosphorylates glucose when blood glucose is low after fasting",
-        "It only works in red blood cells"
+        "It is inhibited by insulin, so it phosphorylates glucose mainly when blood glucose is low after fasting",
+        "It works mainly in red blood cells"
       ],
       "answer": 0,
       "explanation": "Glucokinase's Km (~6 mM) is near blood glucose (~5–8 mM), so its activity rises in proportion; it escapes G6P product inhibition.",

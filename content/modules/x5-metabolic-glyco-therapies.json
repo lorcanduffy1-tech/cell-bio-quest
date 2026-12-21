@@ -415,10 +415,10 @@
             "type": "mcq",
             "q": "Prediction: why could a CAR-T cell aimed at Tn-MUC1, rather than MUC1 protein alone, better distinguish tumour from normal tissue?",
             "options": [
-              "MUC1 protein is never made by any normal epithelial cell, so a MUC1-only CAR would already be completely tumour-specific",
+              "MUC1 protein is absent from normal epithelial cells, so a MUC1-only CAR would already be tumour-specific",
               "Many adenocarcinomas display truncated O-glycans (Tn antigen) on MUC1, a glycoform typical of tumours",
-              "Tn is a point mutation in the MUC1 protein sequence, so it is a neoantigen found only in the tumour's genome",
-              "CAR-T cells cannot recognise proteins at all, only sugars, so the glycan is the only thing they could ever target"
+              "Tn is a point mutation in the MUC1 protein sequence, so it is a neoantigen encoded in the tumour's genome",
+              "CAR-T cells recognise sugars rather than proteins, so the glycan is their natural target"
             ],
             "answer": 1,
             "explanation": "Many adenocarcinomas display the truncated Tn O-glycan; targeting MUC1 carrying Tn lets the CAR focus on the tumour glycoform.",
@@ -560,9 +560,9 @@
       "q": "What reasoning led to the first antifolate leukaemia treatments?",
       "options": [
         "Folic acid seemed to speed up leukaemia, so folate antagonists might slow it",
-        "Folic acid was known to be directly toxic to all dividing cells",
-        "Leukaemia cells were known to lack folate receptors entirely",
-        "Folate was thought to be needed only by normal cells, not by leukaemia"
+        "Folic acid was known to be directly toxic to dividing cells",
+        "Leukaemia cells were known to lack folate receptors",
+        "Folate was thought to be needed by normal cells but not by leukaemia"
       ],
       "answer": 0,
       "explanation": "Farber noticed folic acid seemed to accelerate leukaemia and reasoned antagonists such as aminopterin might slow it; they produced temporary remissions in 1948.",

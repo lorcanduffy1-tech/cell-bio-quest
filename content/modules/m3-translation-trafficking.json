@@ -600,9 +600,9 @@
       "q": "A cell is short of GTP. Which steps of translation are directly affected?",
       "options": [
         "Initiation, elongation factor activity and termination/subunit separation",
-        "Only the aminoacyl-tRNA synthetase reaction that charges each tRNA with its amino acid",
-        "Only splicing",
-        "None, because translation uses only ATP and never GTP at any step"
+        "The aminoacyl-tRNA synthetase reaction that charges each tRNA, but not the ribosome steps",
+        "Splicing in the nucleus",
+        "Translation continues normally, because it runs on ATP rather than GTP"
       ],
       "answer": 0,
       "explanation": "Elongation factors hydrolyse GTP to power tRNA binding and translocation; GTP is also used in initiation and in separating subunits at termination.",

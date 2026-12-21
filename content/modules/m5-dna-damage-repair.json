@@ -513,9 +513,9 @@
             "type": "mcq",
             "q": "Why should a PARP inhibitor spare most normal cells in a BRCA2 mutation carrier?",
             "options": [
-              "Normal cells do not express PARP, so the inhibitor has no target in them at all",
+              "Normal cells do not express PARP, so the inhibitor has no target in them",
               "Normal cells retain one working BRCA2 copy and can still repair by homologous recombination",
-              "PARP inhibitors cannot cross the membrane of normal cells, only that of tumour cells",
+              "PARP inhibitors are kept out of normal cells by their membranes and enter tumour cells selectively",
               "Normal cells never replicate their DNA, so they never form collapsed replication forks"
             ],
             "answer": 1,
@@ -713,9 +713,9 @@
       "q": "Why are double-strand breaks the most dangerous lesion?",
       "options": [
         "Large chromosomal regions can be lost if they are not repaired",
-        "They are by far the most common lesion in every cell",
-        "They are always repaired perfectly by NHEJ, but slowly",
-        "They only occur in mitochondria"
+        "They are by far the most common lesion in cells",
+        "They are repaired accurately by NHEJ, just slowly",
+        "They occur mainly in mitochondria"
       ],
       "answer": 0,
       "explanation": "DSBs, produced by ionizing radiation, are the most dangerous lesion because large chromosomal regions can be lost.",

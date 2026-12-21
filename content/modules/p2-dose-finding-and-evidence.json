@@ -526,10 +526,10 @@
       "type": "mcq",
       "q": "According to FDA's 2024 guidance, why can the MTD be a poor choice for targeted therapies?",
       "options": [
-        "Targeted drugs are never toxic, so no maximum dose exists",
+        "Targeted drugs are not toxic, so no maximum dose exists",
         "Doses below the MTD may have similar activity with fewer toxicities",
-        "The MTD cannot be measured for oral drugs taken daily",
-        "FDA has banned dose escalation in all new oncology trials"
+        "The MTD is not measurable for oral drugs taken daily",
+        "FDA has banned dose escalation in new oncology trials"
       ],
       "answer": 1,
       "explanation": "The guidance says this directly and warns labelled doses may be unnecessarily high.",

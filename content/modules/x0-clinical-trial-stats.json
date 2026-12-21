@@ -107,10 +107,10 @@
             "type": "mcq",
             "q": "In a trial, 15% of patients in the new-drug arm stop the drug early because of side effects. The investigators analyse only patients who completed treatment. What is the main problem?",
             "options": [
-              "Nothing: analysing only completers is what intention-to-treat means",
+              "Nothing: a completers analysis is what intention-to-treat means",
               "It breaks the balance created by randomisation and can overstate the benefit",
-              "It makes the trial blinded, so investigators can no longer see the arms",
-              "It converts the trial into a phase 1 study of tolerability only, not efficacy"
+              "It turns the trial into a blinded study, hiding the arms from investigators",
+              "It converts the trial into a phase 1 study of tolerability rather than efficacy"
             ],
             "answer": 1,
             "explanation": "Dropping patients after randomisation is a per-protocol analysis. ITT keeps everyone in their assigned arm, preserves prognostic balance and gives a generally conservative estimate.",
@@ -219,8 +219,8 @@
             "options": [
               "ORR includes stable disease as well as responses, so 45% overstates activity and cannot be linked to any survival effect",
               "Single-arm trials can't adequately characterise time-to-event endpoints such as OS; a randomised comparison is needed",
-              "OS is not an endpoint that regulators accept for cancer drugs, so phase 2 trials never try to measure it at all",
-              "RECIST cannot be used in phase 2 trials, so the 45% ORR is not a valid measure and says nothing about survival"
+              "OS is not an endpoint that regulators accept for cancer drugs, so phase 2 trials do not try to measure it",
+              "RECIST is not used in phase 2 trials, so the 45% ORR is not a valid measure of activity"
             ],
             "answer": 1,
             "explanation": "FDA guidance notes that single-arm trials do not adequately characterise time-to-event endpoints such as OS; that needs a randomised control.",

@@ -501,10 +501,10 @@
       "type": "mcq",
       "q": "Which statement best distinguishes an adverse event from an adverse drug reaction?",
       "options": [
-        "An AE is always caused by the drug, whereas an ADR may be coincidental",
+        "An AE is by definition caused by the drug, whereas an ADR may be coincidental",
         "An ADR requires that a causal link is at least a reasonable possibility; an AE does not",
-        "An ADR is always serious, while an AE can be mild or moderate",
-        "They are synonyms used interchangeably in all safety reporting rules"
+        "An ADR is the serious form of an AE, while an AE is mild or moderate",
+        "They are synonyms used interchangeably in safety reporting rules"
       ],
       "answer": 1,
       "explanation": "ICH E2A: an AE need not be causally related; an ADR implies a causal relationship that is at least a reasonable possibility.",

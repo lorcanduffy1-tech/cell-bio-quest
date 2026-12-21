@@ -590,9 +590,9 @@
       "type": "mcq",
       "q": "EGFR-mutant lung cancers that become resistant to EGFR inhibitors can keep the EGFR mutation yet change histology, for example to small-cell lung cancer. What practical lesson follows?",
       "options": [
-        "Never re-biopsy resistant tumours, since the EGFR mutation is always kept",
+        "Avoid re-biopsying resistant tumours, since the EGFR mutation is retained",
         "Reassess cancers repeatedly, because resistance can change histology",
-        "Stop all EGFR inhibitors permanently",
+        "Stop EGFR inhibitors permanently at the first sign of resistance",
         "Resistant tumours always lose the EGFR mutation, so testing it again is pointless"
       ],
       "answer": 1,
@@ -661,8 +661,8 @@
       "q": "Why do cancer stem cells make eradication harder than first hoped?",
       "options": [
         "Plasticity, quiescence and renewal behaviours make them hard to identify and kill",
-        "They lack DNA, so DNA-damaging drugs have nothing to act on",
-        "They always express CD34, but no antibody can reach that marker",
+        "They lack DNA, so DNA-damaging drugs have no target",
+        "They express high levels of CD34, but antibodies fail to reach that marker",
         "They divide faster than all other tumour cells, so they outpace any chemotherapy schedule"
       ],
       "answer": 0,

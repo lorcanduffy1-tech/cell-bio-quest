@@ -562,8 +562,8 @@
       "options": [
         "Because it caused no side effects at all, showing that it acted on leukaemia cells and nothing else",
         "Blocking one kinase (BCR-ABL) gave complete haematological responses in 53/54 patients at ≥300 mg/day",
-        "Because it repaired the t(9;22) translocation, restoring normal ABL in every leukaemic cell",
-        "Because it worked equally well in all cancers, including those without the BCR-ABL fusion"
+        "Because it reversed the t(9;22) translocation, restoring normal ABL in the leukaemic cells",
+        "Because it worked equally well in cancers lacking the BCR-ABL fusion"
       ],
       "answer": 1,
       "explanation": "A 2001 study concluded the results show the essential role of BCR-ABL kinase activity in CML.",

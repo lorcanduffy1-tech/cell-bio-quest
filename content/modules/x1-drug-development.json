@@ -646,9 +646,9 @@
       "q": "A platform trial differs from a fixed basket trial because:",
       "options": [
         "Arms can be dropped and new drugs added during the trial",
-        "It tests only one drug in one tumour type at a time",
-        "It has no control group by definition, so every arm is single-arm",
-        "It enrols only healthy volunteers"
+        "It tests a single drug in a single tumour type at a time",
+        "It has no control group by definition, so each arm is single-arm",
+        "It enrols healthy volunteers instead of patients"
       ],
       "answer": 0,
       "explanation": "Platform trials are master protocols that evolve: arms are added or dropped over time.",

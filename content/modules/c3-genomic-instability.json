@@ -156,10 +156,10 @@
             "type": "mcq",
             "q": "Prediction: a PARP inhibitor is given to a patient whose tumour is BRCA2-deficient. Which cells die?",
             "options": [
-              "All dividing cells equally, since PARP inhibitors kill any cell that is replicating its DNA",
+              "Dividing tumour and normal cells to a similar degree, since PARP inhibitors target DNA replication itself",
               "Mainly the BRCA2-deficient tumour cells; normal cells still repair by homologous recombination",
-              "Mainly normal cells, because BRCA2-deficient cells no longer depend on PARP for repair",
-              "Neither cell type, because PARP inhibitors only work when combined with chemotherapy"
+              "Mainly normal cells, because BRCA2-deficient cells depend less on PARP for repair",
+              "Neither cell type, because PARP inhibitors need to be combined with chemotherapy to work"
             ],
             "answer": 1,
             "explanation": "BRCA-deficient cells cannot use homologous recombination; blocking PARP as well leaves lesions unrepaired, while normal cells with working HR survive.",

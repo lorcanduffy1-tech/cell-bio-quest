@@ -652,8 +652,8 @@
       "options": [
         "Grade 3 cytokine-release syndrome was less common at 10 mg (1% vs 6%)",
         "Only the 10-mg dose crossed the blood–brain barrier to reach brain metastases",
-        "The 100-mg dose saturated CD3 and so no longer bound DLL3 on tumour cells",
-        "10 mg was the only dose that could be given orally rather than intravenously"
+        "The 100-mg dose saturated CD3 and so stopped binding DLL3 on tumour cells",
+        "10 mg could be given orally rather than intravenously"
       ],
       "answer": 0,
       "explanation": "Grade 3 CRS occurred in 1% at 10 mg vs 6% at 100 mg, which helped favour the lower dose; 10 mg gave a 40% response rate.",

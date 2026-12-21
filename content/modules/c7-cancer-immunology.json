@@ -643,8 +643,8 @@
       "q": "Why might two patients with the same tumour type need different immunotherapies?",
       "options": [
         "The rate-limiting step of their cancer–immunity cycle can differ (priming vs infiltration vs braking)",
-        "Immune checkpoints only exist in some people, depending on which inherited HLA type they carry",
-        "T cells cannot recognise tumours, so only the dose of the same drug needs to change between patients",
+        "Immune checkpoints are present in some people and absent in others, depending on inherited HLA type",
+        "T cells do not recognise tumours, so the same drug is used and just the dose changes between patients",
         "All tumours of one type are equally cold, so the choice depends only on the patient's body weight"
       ],
       "answer": 0,

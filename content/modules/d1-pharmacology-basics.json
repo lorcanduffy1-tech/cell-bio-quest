@@ -620,10 +620,10 @@
       "type": "mcq",
       "q": "A candidate has molecular weight 650 Da, 3 H-bond donors, 8 H-bond acceptors and cLogP 3. Which statement is best?",
       "options": [
-        "It passes every rule-of-five criterion",
+        "It meets the rule-of-five criteria, so absorption risk is low",
         "It breaks one criterion (MW > 500): higher risk of poor absorption, but an oral drug is not ruled out",
-        "It breaks the rule of five, so it cannot be developed as an oral drug and must be given intravenously",
-        "The rule of five only applies to antibodies and other biologics, not to small molecules like this"
+        "It breaks the rule of five, so it is unsuitable as an oral drug and needs intravenous dosing",
+        "The rule of five applies to antibodies and other biologics rather than to small molecules like this"
       ],
       "answer": 1,
       "explanation": "Only molecular weight exceeds a Ro5 limit. Lipinski's rule predicts poor absorption is *more likely*, and researchers show many oral drugs lie beyond the rule of 5.",

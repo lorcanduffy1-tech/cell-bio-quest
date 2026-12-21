@@ -577,9 +577,9 @@
       "q": "Why are epigenetic marks considered attractive drug targets compared with DNA mutations?",
       "options": [
         "They are reversible",
-        "They are always inherited from parents",
-        "They never affect gene expression",
-        "They only occur in bacteria"
+        "They are fixed at birth and inherited from parents",
+        "They have little effect on gene expression",
+        "They occur mainly in bacteria"
       ],
       "answer": 0,
       "explanation": "Because epigenetic marks are reversible, they are attractive drug targets.",

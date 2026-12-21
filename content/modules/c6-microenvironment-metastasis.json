@@ -661,8 +661,8 @@
       "options": [
         "Stroma such as CAFs shapes the ECM and immune state and can drive chemoresistance",
         "Dishes contain more oxygen than tumours, and that alone explains every failure",
-        "Cancer cells in patients have lost their DNA, so DNA-damaging drugs cannot act on them",
-        "Drugs can never enter solid tumours at all, whatever their size or chemistry"
+        "Cancer cells in patients shed their DNA, so DNA-damaging drugs lose their target",
+        "Drug molecules are digested by tumour enzymes before they reach the cancer cells"
       ],
       "answer": 0,
       "explanation": "CAFs build ECM and reprogramme metabolism and immunity, contributing to adaptive chemoresistance; models with stroma are therefore used.",

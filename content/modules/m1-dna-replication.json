@@ -573,10 +573,10 @@
       "type": "mcq",
       "q": "A drug-discovery team stabilises CDT1 throughout S and G2 phase in cancer cells. What is the most likely direct consequence?",
       "options": [
-        "Cells stop replicating their DNA entirely",
+        "Cells fail to start DNA replication",
         "Origins re-license and some DNA is re-replicated",
-        "Telomeres lengthen in every S phase",
-        "Okazaki fragments are no longer made on the lagging strand"
+        "Telomeres lengthen with each S phase",
+        "Okazaki fragments stop being made on the lagging strand"
       ],
       "answer": 1,
       "explanation": "CDT1 destruction and geminin inhibition prevent re-licensing. If CDT1 is stabilised (e.g. by overexpression or the neddylation inhibitor MLN4924), re-replication can occur.",

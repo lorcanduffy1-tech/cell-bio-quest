@@ -545,10 +545,10 @@
       "type": "mcq",
       "q": "A patient has ER-positive, HER2-negative metastatic breast cancer that progressed on endocrine therapy, with no ESR1 mutation detected. Based on the 2026 FDA label indication, is vepdegestrant indicated?",
       "options": [
-        "Yes, it is approved for all ER-positive breast cancers",
+        "Yes, its approval covers ER-positive breast cancer whether or not ESR1 is mutated",
         "No, the approval is restricted to ESR1-mutated disease",
-        "Yes, but only with fulvestrant",
-        "No, it is only approved for prostate cancer"
+        "Yes, but in combination with fulvestrant",
+        "No, it is approved for prostate cancer instead"
       ],
       "answer": 1,
       "explanation": "The FDA approval covers ER-positive, HER2-negative, ESR1-mutated disease, identified with a companion diagnostic, reflecting the VERITAC-2 subgroup result.",

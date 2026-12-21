@@ -595,9 +595,9 @@
       "q": "Program-team case: a selective BTK inhibitor matches ibrutinib's PFS but with fewer cardiac events. Why is that commercially and clinically important for a drug taken continuously?",
       "options": [
         "Continuous therapy makes tolerability decisive; fewer cardiac events and discontinuations favour long-term use",
-        "Efficacy no longer matters once a drug is approved, so cardiac safety is the only thing that payers consider",
-        "It allows a much shorter phase 3 trial, because cardiac events are the trial's only primary endpoint",
-        "It removes the need for any safety monitoring at all, since the drug no longer has any clinically relevant toxicities"
+        "Efficacy matters less once a drug is approved, so payers focus on cardiac safety instead",
+        "It allows a much shorter phase 3 trial, because cardiac events are the trial's primary endpoint",
+        "It removes the need for safety monitoring, since the drug has no clinically relevant toxicities"
       ],
       "answer": 0,
       "explanation": "The trial hypothesised that greater selectivity would improve continuous-therapy tolerability; discontinuations for AEs were 14.7% vs 21.3%.",

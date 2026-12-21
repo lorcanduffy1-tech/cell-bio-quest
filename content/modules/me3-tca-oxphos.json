@@ -115,10 +115,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour loses succinate dehydrogenase. Which two things are affected?",
             "options": [
-              "Glycolysis in the cytosol and fatty-acid synthesis from exported citrate, but nothing in mitochondria",
+              "Glycolysis in the cytosol and fatty-acid synthesis from exported citrate, while mitochondria are unaffected",
               "The TCA cycle step from succinate to fumarate, and complex II of the electron transport chain",
               "Only citrate synthase, since SDH supplies its oxaloacetate directly from the matrix",
-              "Nothing at all; another mitochondrial dehydrogenase simply replaces it at both steps"
+              "Neither; another mitochondrial dehydrogenase takes over at both steps"
             ],
             "answer": 1,
             "explanation": "Succinate dehydrogenase converts succinate to fumarate and is also complex II of the electron transport chain, so both are hit and succinate builds up.",

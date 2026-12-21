@@ -492,8 +492,8 @@
             "options": [
               "Resistant cells grow faster than sensitive cells even without drug, so they must be targeted first",
               "Resistant cells are often less fit, so surviving sensitive cells can suppress them",
-              "All tumours can be cured by the maximum tolerated dose given continuously",
-              "Resistance never exists before treatment starts"
+              "Tumours can be cured by the maximum tolerated dose given continuously",
+              "Resistant cells are absent before treatment starts"
             ],
             "answer": 1,
             "explanation": "Gatenby's models assume resistance carries a fitness cost, so sensitive cells out-compete resistant cells when the drug is withdrawn. Killing as many cells as possible removes that competition.",

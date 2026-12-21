@@ -1239,3 +1239,46 @@ body.in-player .footer { display: none; }
 .route-more { background: none; border: 0; padding: 0; font: inherit; font-size: .85rem; font-weight: 700; color: var(--primary); cursor: pointer; margin-top: .15rem; }
 .route-list li + li::before { left: calc(6px + .8rem + 1.1rem - 1px); }
 .route-list, .route-off { max-width: 56rem; }
+
+/* ---------- round 8: compact route panel so the tree is visible on load ---------- */
+.route-head .route-prog { margin: 0 0 0 auto; }
+.route-panel.on .route-next { margin-top: .5rem; }
+@media (min-width: 721px) { .route-desc.clamp { -webkit-line-clamp: 1; line-clamp: 1; } }
+.route-all > summary { margin-top: .1rem; }
+.route-more { margin-right: .9rem; }
+@media (max-width: 720px) {
+  .stats.stats-calm { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .stats-calm > :last-child:nth-child(odd) { grid-column: auto; }
+  .stats-calm .stat { padding: .5rem .55rem; gap: .3rem; }
+  .stats-calm .stat-val { font-size: .82rem; line-height: 1.25; }
+  .stats-calm .stat-sub { font-size: .72rem; }
+  .stats-calm .stat-icon { display: none; }
+  .route-head .route-prog { margin-left: 0; }
+}
+.route-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .9rem; margin-top: .45rem; }
+.route-foot > .route-desc { flex: 1 1 100%; margin: 0; }
+.route-foot > .route-more { margin: 0; }
+.route-foot > .route-all { margin: 0; flex: 0 1 auto; }
+.route-foot > .route-all[open] { flex-basis: 100%; }
+.tree-toolbar > .state-key { margin: 0; flex: 1 1 auto; }
+.tree-toolbar + .route-key { margin-top: 0; }
+@media (max-width: 720px) { .tree-toolbar > .state-key { order: 2; } }
+/* Phones: with a route on, the route panel carries the progress, so the stats row steps aside and
+   the panel tightens up; the tree or route list then starts near the top of the screen. */
+@media (max-width: 720px) {
+  .page-tree .page-head .lead { font-size: .95rem; margin-bottom: .25rem; }
+  .page-tree.route-on .stats { display: none; }
+  .route-panel { padding: .6rem .75rem; }
+  .route-head .route-lab { flex: 1 1 auto; }
+  .route-head .route-prog { margin-left: auto; order: 1; }
+  .route-head .route-select { order: 2; flex: 1 1 100%; }
+  .route-next { flex-wrap: nowrap; padding: .5rem .6rem; gap: .5rem; }
+  .route-next .btn { padding: .45rem .7rem; font-size: .85rem; white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  .page-tree.route-on .tree-toolbar { flex-direction: row; align-items: center; gap: .35rem; margin: .4rem 0 .2rem; }
+  .page-tree.route-on .tree-toolbar > .state-key { flex: 1 1 100%; gap: .2rem .7rem; font-size: .75rem; }
+  .route-key { gap: .2rem .8rem; font-size: .75rem; }
+  .route-key > span:last-child { display: none; }
+}
+@media (max-width: 720px) { .page-tree.route-on .page-head .lead { display: none; } .page-tree.route-on .page-head { margin-bottom: .5rem; } }
