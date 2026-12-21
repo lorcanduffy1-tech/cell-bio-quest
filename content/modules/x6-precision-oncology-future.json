@@ -42,7 +42,7 @@
         },
         {
           "type": "pharma",
-          "md": "Why this matters for drugs: a tissue-agnostic label depends on a **biomarker test**, so drug and diagnostic are developed together. These approvals were based on single-arm studies pooled across many tumour types (149 and 55 patients) rather than one large randomised trial per cancer. The larotrectinib approval is accelerated, so continued approval may depend on confirmatory trials.",
+          "md": "Why this matters for drugs: a tissue-agnostic label depends on a **biomarker test**, so drug and diagnostic are developed together. These approvals were based on single-arm studies pooled across many tumour types (149 and 55 patients) rather than one large randomised trial per cancer. Both were granted as accelerated approvals, so continued approval depended on confirmatory evidence.",
           "cite": [2, 4]
         },
         {
@@ -145,8 +145,8 @@
         },
         {
           "type": "text",
-          "md": "On **31 July 2026** the FDA extended Pluvicto, combined with an androgen receptor pathway inhibitor, to earlier-stage metastatic hormone-sensitive prostate cancer, based on the PSMAddition trial (radiographic PFS HR 0.72; overall survival immature). The older radioligand **¹⁷⁷Lu-dotatate** (Lutathera) binds somatostatin receptors on neuroendocrine tumours. In NETTER-1, 20-month progression-free survival was 65.2% vs 10.8%, and it was approved on 29 January 2018.",
-          "cite": [14, 15, 16]
+          "md": "On **31 July 2026** the FDA extended Pluvicto, combined with an androgen receptor pathway inhibitor, to earlier-stage metastatic hormone-sensitive prostate cancer, based on the PSMAddition trial (radiographic PFS HR 0.72; overall survival immature). The older radioligand **¹⁷⁷Lu-dotatate** (Lutathera) binds somatostatin receptors on neuroendocrine tumours. In NETTER-1, 20-month progression-free survival was 65.2% vs 10.8%, and it was approved on 26 January 2018.",
+          "cite": [14, 15, 16, 21]
         },
         {
           "type": "visual",
@@ -155,14 +155,14 @@
             "title": "Frontier milestones",
             "events": [
               { "year": "2017", "label": "First tissue-agnostic approval", "detail": "Pembrolizumab for MSI-H/dMMR solid tumours (23 May)." },
-              { "year": "2018", "label": "Lutathera; larotrectinib", "detail": "¹⁷⁷Lu-dotatate for GEP-NETs (29 Jan); larotrectinib for NTRK fusions (26 Nov)." },
+              { "year": "2018", "label": "Lutathera; larotrectinib", "detail": "¹⁷⁷Lu-dotatate for GEP-NETs (26 Jan); larotrectinib for NTRK fusions (26 Nov)." },
               { "year": "2021", "label": "AlphaFold", "detail": "Structure prediction with atomic accuracy published." },
               { "year": "2022", "label": "Pluvicto; DYNAMIC", "detail": "¹⁷⁷Lu-PSMA-617 approved (23 Mar); ctDNA-guided adjuvant therapy trial published." },
               { "year": "2024", "label": "AlphaFold 3", "detail": "Joint structure prediction of proteins with nucleic acids, ligands and ions." },
               { "year": "2026", "label": "INTerpath-001; Pluvicto expanded", "detail": "Phase 3 mRNA neoantigen therapy positive; Pluvicto approved in hormone-sensitive disease (31 Jul)." }
             ]
           },
-          "cite": [2, 4, 6, 10, 13, 14, 16, 17, 18]
+          "cite": [2, 4, 6, 10, 13, 14, 16, 17, 18, 21]
         },
         {
           "type": "pharma",
@@ -354,7 +354,7 @@
     { "front": "DYNAMIC trial", "back": "ctDNA-guided adjuvant chemo in stage II colon cancer: chemo use 15% vs 28%, RFS non-inferior.", "cite": [6] },
     { "front": "INTerpath-001", "back": "Intismeran + pembrolizumab, resected melanoma: 24-mo RFS 82.2% vs 70.0% (NEJM 2026).", "cite": [10] },
     { "front": "¹⁷⁷Lu-PSMA-617 (Pluvicto)", "back": "Beta-emitting radioligand to PSMA; VISION OS 15.3 vs 11.3 mo; FDA 23 Mar 2022.", "cite": [12, 13] },
-    { "front": "¹⁷⁷Lu-dotatate (Lutathera)", "back": "Radioligand to somatostatin receptors on NETs; FDA 29 Jan 2018 (NETTER-1).", "cite": [15, 16] },
+    { "front": "¹⁷⁷Lu-dotatate (Lutathera)", "back": "Radioligand to somatostatin receptors on NETs; FDA 26 Jan 2018 (NETTER-1).", "cite": [15, 16, 21] },
     { "front": "AlphaFold 3 vs AlphaFold 2", "back": "AF2: single protein structures (2021). AF3: complexes with DNA/RNA, ligands, ions (2024).", "cite": [17, 18] },
     { "front": "Single-cell multi-omics", "back": "Per-cell measurement of transcriptome plus layers like spatial position, immune repertoire and epitopes.", "cite": [19] }
   ],
@@ -378,6 +378,7 @@
     { "id": 17, "citation": "Jumper J, Evans R, Pritzel A, et al. (2021). Highly accurate protein structure prediction with AlphaFold. Nature 596(7873):583-589.", "url": "https://doi.org/10.1038/s41586-021-03819-2", "doi": "10.1038/s41586-021-03819-2", "pmid": "34265844", "type": "primary" },
     { "id": 18, "citation": "Abramson J, Adler J, Dunger J, et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630(8016):493-500.", "url": "https://doi.org/10.1038/s41586-024-07487-w", "doi": "10.1038/s41586-024-07487-w", "pmid": "38718835", "type": "primary" },
     { "id": 19, "citation": "Wu X, Yang X, Dai Y, et al. (2024). Single-cell sequencing to multi-omics: technologies and applications. Biomarker Research 12(1):110.", "url": "https://doi.org/10.1186/s40364-024-00643-4", "doi": "10.1186/s40364-024-00643-4", "pmid": "39334490", "type": "review" },
-    { "id": 20, "citation": "Greten TF, Villanueva A, Korangy F, et al. (2023). Biomarkers for immunotherapy of hepatocellular carcinoma. Nature Reviews Clinical Oncology 20(11):780-798.", "url": "https://doi.org/10.1038/s41571-023-00816-4", "doi": "10.1038/s41571-023-00816-4", "pmid": "37726418", "type": "review" }
+    { "id": 20, "citation": "Greten TF, Villanueva A, Korangy F, et al. (2023). Biomarkers for immunotherapy of hepatocellular carcinoma. Nature Reviews Clinical Oncology 20(11):780-798.", "url": "https://doi.org/10.1038/s41571-023-00816-4", "doi": "10.1038/s41571-023-00816-4", "pmid": "37726418", "type": "review" },
+    { "id": 21, "citation": "Drugs.com. (2018, January 26). FDA Approves Lutathera (lutetium Lu 177 dotatate) for Gastroenteropancreatic Neuroendocrine Tumors [reproduces the FDA news release].", "url": "https://www.drugs.com/newdrugs/fda-approves-lutathera-lutetium-lu-177-dotatate-gastroenteropancreatic-neuroendocrine-tumors-4686.html", "doi": null, "pmid": null, "type": "web" }
   ]
 }

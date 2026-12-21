@@ -498,9 +498,9 @@
   },
   {
    "type": "tf",
-   "q": "All receptor tyrosine kinases are activated by ligand-induced dimerisation followed by tyrosine phosphorylation of the partner receptor's kinase domain.",
+   "q": "Most receptor tyrosine kinases are activated by ligand-induced dimerisation followed by tyrosine phosphorylation of the partner receptor's kinase domain.",
    "answer": true,
-   "explanation": "The general scheme is dimerisation and trans-phosphorylation, although the detailed ways ligands induce dimerisation differ between RTK families.",
+   "explanation": "The general scheme is dimerisation and trans-phosphorylation, although the detailed ways ligands induce dimerisation differ between RTK families. Not all RTKs need ligand to dimerise: the insulin and IGF1 receptors sit on the cell surface as pre-formed, disulfide-linked dimers.",
    "cite": [
     5,
     1

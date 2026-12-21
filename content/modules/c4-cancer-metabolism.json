@@ -35,7 +35,7 @@
           { "id": "myc", "label": "MYC", "detail": "Transcription factor that programs glutaminolysis.", "group": "tf" },
           { "id": "hif", "label": "HIF-1", "detail": "Activates glucose-metabolism, angiogenesis and survival genes under hypoxia.", "group": "tf" },
           { "id": "mir", "label": "miR-23a/b", "detail": "Repressed by MYC; normally limits glutaminase.", "group": "inhibitor" },
-          { "id": "gls", "label": "Glutaminase", "detail": "Converts glutamine to glutamate.", "group": "kinase" },
+          { "id": "gls", "label": "Glutaminase", "detail": "Converts glutamine to glutamate.", "group": "process" },
           { "id": "glc", "label": "Glucose uptake and glycolysis", "detail": "Raised in many tumours; seen on FDG-PET.", "group": "process" },
           { "id": "tca", "label": "TCA anaplerosis, glutathione", "detail": "Glutamate refills TCA intermediates and supports redox defence.", "group": "outcome" }
         ], "edges": [
@@ -70,7 +70,7 @@
       "id": "l4",
       "title": "Lactate, hypoxia and the hungry microenvironment",
       "blocks": [
-        { "type": "text", "md": "Lactate is not just waste. Isotope-tracing in mice showed that circulating **lactate** has the highest turnover flux of any circulating metabolite and is a **primary carbon source for the TCA cycle** in most tissues and in lung and pancreatic tumours. In human non-small-cell lung cancers infused with ¹³C-lactate, lactate extensively labelled TCA metabolites, especially in aggressive, high-FDG tumours.", "cite": [14, 15] },
+        { "type": "text", "md": "Lactate is not just waste. Isotope-tracing in mice showed that circulating **lactate** has the highest turnover flux of any circulating metabolite and is a **primary carbon source for the TCA cycle** in most tissues; in mouse lung and pancreatic tumours it contributed more TCA-cycle carbon than glucose (although glutamine contributed even more in the pancreatic tumours). In human non-small-cell lung cancers infused with ¹³C-lactate, lactate extensively labelled TCA metabolites, especially in aggressive, high-FDG tumours.", "cite": [14, 15] },
         { "type": "text", "md": "Tumours and immune cells compete for the same nutrients. In a mouse sarcoma model, **tumour glucose consumption metabolically restricted T cells**, dampening their mTOR activity, glycolysis and **IFN-γ** production. Checkpoint-blocking antibodies against **CTLA-4, PD-1 and PD-L1** restored glucose in the microenvironment and T cell glycolysis.", "cite": [16] },
         { "type": "text", "md": "Lactic acid itself is immunosuppressive. Melanomas producing high levels of lactic acid via **LDHA** grew faster in immune-competent mice; pathophysiological lactic acid concentrations blocked **NFAT** upregulation in T cells and NK cells, reducing IFN-γ and allowing **immune escape**.", "cite": [17] },
         { "type": "pharma", "md": "Why this matters for drugs: metabolism is now a bridge between targeted therapy and immunotherapy. Pavlova and Thompson's 2022 update stresses that tumours deplete local nutrients and accumulate metabolic waste, and that metabolites can change the behaviour of non-cancer cells nearby – a rationale for combining metabolic and immune drugs.", "cite": [4] },

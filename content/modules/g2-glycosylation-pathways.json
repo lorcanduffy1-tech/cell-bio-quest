@@ -477,10 +477,11 @@
         },
         {
           "type": "pharma",
-          "md": "Two approved examples: **mogamulizumab** (anti-CCR4), made in **FUT8 (α1-6 fucosyltransferase)-deficient CHO cells**, approved in Japan in **2012**; and **obinutuzumab** (anti-CD20), made in CHO cells engineered to overexpress **GnT-III and Golgi mannosidase II** so its Fc glycans are low in fucose, approved in the US in **2013**. Because glycoforms change function, Fc glycan profiles are treated as **critical quality attributes (CQAs)** in antibody manufacturing.",
+          "md": "Two approved examples: **mogamulizumab** (anti-CCR4), made in **FUT8 (α1-6 fucosyltransferase)-deficient CHO cells**, approved in Japan in **2012**; and **obinutuzumab** (anti-CD20), made in CHO cells engineered to overexpress **GnT-III and Golgi mannosidase II** so its Fc glycans are low in fucose, first approved by the US FDA on **1 November 2013**, in combination with chlorambucil, for previously untreated chronic lymphocytic leukaemia (CLL). Because glycoforms change function, Fc glycan profiles are treated as **critical quality attributes (CQAs)** in antibody manufacturing.",
           "cite": [
             11,
-            14
+            14,
+            15
           ]
         },
         {
@@ -876,6 +877,14 @@
       "doi": "10.1007/978-3-030-76912-3_15",
       "pmid": "34687020",
       "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Lee HZ, Miller BW, Kwitkowski VE, et al. (2014). U.S. Food and Drug Administration approval: obinutuzumab in combination with chlorambucil for the treatment of previously untreated chronic lymphocytic leukemia. Clin Cancer Res 20(15):3902-3907.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-14-0516",
+      "doi": "10.1158/1078-0432.CCR-14-0516",
+      "pmid": "24824310",
+      "type": "regulatory"
     }
   ]
 }

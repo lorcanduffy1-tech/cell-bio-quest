@@ -546,7 +546,7 @@
    "type": "mcq",
    "q": "A drug prevents kinetochores from attaching to microtubules. At which point will cells most likely arrest?",
    "options": [
-    "Metaphase, held by the spindle assembly checkpoint",
+    "In mitosis, before anaphase, held by the spindle assembly checkpoint",
     "G1",
     "S phase",
     "Cytokinesis"

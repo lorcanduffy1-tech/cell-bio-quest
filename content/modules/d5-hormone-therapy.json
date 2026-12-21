@@ -379,7 +379,7 @@
     },
     {
      "type": "text",
-     "md": "Most prostate cancers eventually become **castration resistant**, growing despite very low androgen levels. Often AR signalling is restored, for example through raised AR levels or the splice variant **AR-V7**, which lacks the ligand-binding domain targeted by enzalutamide and abiraterone yet is always active. Other tumours bypass AR or become fully AR-independent.",
+     "md": "Most prostate cancers eventually become **castration resistant**, growing despite very low androgen levels. Often AR signalling is restored, for example through raised AR levels or the splice variant **AR-V7**, which lacks the ligand-binding domain (where androgens bind and enzalutamide acts) yet is always active, so neither blocking that domain (enzalutamide) nor removing its androgen fuel (abiraterone) switches it off. Other tumours bypass AR or become fully AR-independent.",
      "cite": [
       13,
       16,
@@ -424,7 +424,7 @@
     },
     {
      "type": "keyfact",
-     "md": "AR-V7 lacks the ligand-binding domain, the target of both enzalutamide and abiraterone. In one study, no AR-V7-positive patient had a PSA response to either drug.",
+     "md": "AR-V7 lacks the ligand-binding domain, which enzalutamide binds directly and abiraterone acts on indirectly by depleting its androgens. In one study, no AR-V7-positive patient had a PSA response to either drug.",
      "cite": [
       18
      ]

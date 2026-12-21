@@ -85,7 +85,7 @@
     },
     {
      "type": "text",
-     "md": "**Asciminib** works differently. It is an **allosteric** ABL1 inhibitor that binds the **myristoyl pocket**, away from the ATP site, and forces an inactive shape. Because it binds a different site, its resistance mutations differ from those of ATP-site drugs such as nilotinib; in mice the combination prevented relapse. The FDA granted accelerated approval on 29 October 2021, including for chronic-phase CML carrying the **T315I** mutation.",
+     "md": "**Asciminib** works differently. It is an **allosteric** ABL1 inhibitor that binds the **myristoyl pocket**, away from the ATP site, and forces an inactive shape. Because it binds a different site, its resistance mutations differ from those of ATP-site drugs such as nilotinib; in mice the combination prevented relapse. On 29 October 2021 the FDA approved it for chronic-phase CML previously treated with two or more tyrosine kinase inhibitors (an accelerated approval) and for chronic-phase CML carrying the **T315I** mutation.",
      "cite": [
       6,
       7

@@ -274,10 +274,12 @@
         },
         {
           "type": "text",
-          "md": "Finishing the lagging strand: the RNA primers are removed (OpenStax describes this enzyme as RNase H, also called flap endonuclease) and the gaps filled with DNA. **DNA ligase** then seals the remaining nicks by forming phosphodiester bonds, using ATP. Okazaki fragments are about 100–200 nucleotides long in eukaryotes versus 1000–2000 in bacteria.",
+          "md": "Finishing the lagging strand: the RNA primers are removed by structure-specific nucleases, chiefly **flap endonuclease 1 (FEN1)**, with RNase H also implicated (these are two different enzymes, although some textbooks merge them), and the gaps are filled with DNA. **DNA ligase** then seals the remaining nicks by forming phosphodiester bonds, using ATP. Okazaki fragments are about 100–200 nucleotides long in eukaryotes versus 1000–2000 in bacteria.",
           "cite": [
             3,
-            4
+            4,
+            16,
+            17
           ]
         },
         {
@@ -826,6 +828,22 @@
       "doi": null,
       "pmid": null,
       "type": "regulatory"
+    },
+    {
+      "id": 16,
+      "citation": "Zheng L, Shen B. (2011). Okazaki fragment maturation: nucleases take centre stage. J Mol Cell Biol 3(1):23–30.",
+      "url": "https://doi.org/10.1093/jmcb/mjq048",
+      "doi": "10.1093/jmcb/mjq048",
+      "pmid": "21278448",
+      "type": "review"
+    },
+    {
+      "id": 17,
+      "citation": "Kao HI, Bambara RA. (2003). The protein components and mechanism of eukaryotic Okazaki fragment maturation. Crit Rev Biochem Mol Biol 38(5):433–452.",
+      "url": "https://doi.org/10.1080/10409230390259382",
+      "doi": "10.1080/10409230390259382",
+      "pmid": "14693726",
+      "type": "review"
     }
   ]
 }

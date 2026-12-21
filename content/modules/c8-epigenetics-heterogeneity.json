@@ -97,9 +97,9 @@
             "kind": "flow",
             "title": "How IDH mutations rewire the methylome",
             "nodes": [
-              { "id": "idh", "label": "Mutant IDH1/2", "detail": "Neomorphic enzyme activity.", "group": "kinase" },
+              { "id": "idh", "label": "Mutant IDH1/2", "detail": "Neomorphic enzyme activity.", "group": "process" },
               { "id": "hg", "label": "2-hydroxyglutarate (2HG)", "detail": "Oncometabolite produced by mutant IDH.", "group": "metabolite" },
-              { "id": "tet", "label": "TET2 function", "detail": "α-ketoglutarate-dependent enzyme in the demethylation pathway; also directly mutated in myeloid cancers.", "group": "tf" },
+              { "id": "tet", "label": "TET2 function", "detail": "α-ketoglutarate-dependent enzyme in the demethylation pathway; also directly mutated in myeloid cancers.", "group": "process" },
               { "id": "meth", "label": "DNA hypermethylation", "detail": "Global and specific hypermethylation signature in IDH-mutant AML.", "group": "process" },
               { "id": "diff", "label": "Blocked differentiation", "detail": "More stem/progenitor marker expression – pro-leukaemic.", "group": "outcome" }
             ],

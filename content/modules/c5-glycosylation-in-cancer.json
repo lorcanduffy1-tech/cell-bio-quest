@@ -100,7 +100,7 @@
             "kind": "flow",
             "title": "From altered glycans to metastasis",
             "nodes": [
-              { "id": "mgat5", "label": "MGAT5 up", "detail": "β1,6-GlcNAc branching enzyme, up-regulated in carcinomas.", "group": "kinase" },
+              { "id": "mgat5", "label": "MGAT5 up", "detail": "β1,6-GlcNAc branching enzyme, up-regulated in carcinomas.", "group": "process" },
               { "id": "lac", "label": "Branched poly-LacNAc N-glycans", "detail": "Preferred ligand for galectin-3.", "group": "metabolite" },
               { "id": "gal3", "label": "Galectin-3 lattice", "detail": "Cross-links glycans on EGF and TGF-β receptors, delaying endocytosis.", "group": "process" },
               { "id": "sig", "label": "Sustained receptor signalling", "detail": "Promotes EMT, motility and metastasis.", "group": "outcome" },
@@ -211,7 +211,7 @@
             "kind": "flow",
             "title": "The sialic acid–Siglec 'glyco-immune checkpoint'",
             "nodes": [
-              { "id": "st", "label": "Sialyltransferases up", "detail": "Altered sialyltransferase/sialidase expression in cancer.", "group": "kinase" },
+              { "id": "st", "label": "Sialyltransferases up", "detail": "Altered sialyltransferase/sialidase expression in cancer.", "group": "process" },
               { "id": "sia", "label": "Hypersialylated tumour glycans", "detail": "Act as 'self' signals.", "group": "ligand" },
               { "id": "siglec", "label": "Inhibitory Siglecs (e.g. Siglec-7, -9)", "detail": "On NK cells, myeloid cells and some tumour-infiltrating T cells.", "group": "receptor" },
               { "id": "supp", "label": "Immune cell inhibition", "detail": "Reduced anti-tumour activity – a PD-1-like brake.", "group": "outcome" },

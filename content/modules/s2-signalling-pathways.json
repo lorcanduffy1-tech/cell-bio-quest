@@ -394,7 +394,7 @@
     },
     {
      "type": "text",
-     "md": "**NF-κB** is a family of five inducible transcription factors: p50, p52, RelA (p65), RelB and c-Rel. In resting cells NF-κB is held in the cytoplasm by inhibitor proteins (IκBs). Inflammatory signals activate the kinase **IKK**, which phosphorylates IκBα; phosphorylation inactivates the inhibitor and frees NF-κB to enter the nucleus and turn on genes for cytokines, chemokines and cell survival. There are canonical and non-canonical routes.",
+     "md": "**NF-κB** is a family of five inducible transcription factors: p50, p52, RelA (p65), RelB and c-Rel. In resting cells NF-κB is held in the cytoplasm by inhibitor proteins (IκBs). Inflammatory signals activate the kinase **IKK**, which phosphorylates IκBα; phosphorylation marks the inhibitor for ubiquitination and proteasomal degradation, freeing NF-κB to enter the nucleus and turn on genes for cytokines, chemokines and cell survival. There are canonical and non-canonical routes.",
      "cite": [
       11,
       17

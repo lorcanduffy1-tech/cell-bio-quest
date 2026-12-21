@@ -68,8 +68,8 @@
             "kind": "flow",
             "title": "How a G12C inhibitor switches KRAS off",
             "nodes": [
-              { "id": "gdp", "label": "KRAS G12C–GDP (off)", "detail": "The inactive state. G12C inhibitors bind here, in the pocket under switch II.", "group": "receptor" },
-              { "id": "gtp", "label": "KRAS G12C–GTP (on)", "detail": "The mutation impairs GTP hydrolysis, so more KRAS is in the active state.", "group": "receptor" },
+              { "id": "gdp", "label": "KRAS G12C–GDP (off)", "detail": "The inactive state. G12C inhibitors bind here, in the pocket under switch II.", "group": "process" },
+              { "id": "gtp", "label": "KRAS G12C–GTP (on)", "detail": "The mutation impairs GTP hydrolysis, so more KRAS is in the active state.", "group": "process" },
               { "id": "raf", "label": "RAF → MEK → ERK", "detail": "Downstream growth signalling driven by active RAS.", "group": "kinase" },
               { "id": "drug", "label": "Sotorasib / adagrasib", "detail": "Covalently bind Cys12 and lock KRAS G12C in its inactive state.", "group": "drug" },
               { "id": "growth", "label": "Tumour cell proliferation", "detail": "The outcome of sustained RAS pathway signalling.", "group": "outcome" }

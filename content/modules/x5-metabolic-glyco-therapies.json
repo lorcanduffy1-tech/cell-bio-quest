@@ -105,7 +105,7 @@
                 "id": "mut",
                 "label": "Mutant IDH1/IDH2",
                 "detail": "Gains a neomorphic NADPH-dependent activity.",
-                "group": "kinase"
+                "group": "process"
               },
               {
                 "id": "hg",
