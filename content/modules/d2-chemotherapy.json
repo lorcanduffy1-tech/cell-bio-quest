@@ -456,7 +456,24 @@
             13,
             15,
             14
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: methotrexate and 5-FU both commonly cause gut and bone-marrow toxicity. Why?",
+            "options": [
+              "They crosslink DNA in every cell equally",
+              "They block nucleotide production, which fast-dividing tissues such as the gut lining and marrow depend on",
+              "They are removed by P-glycoprotein",
+              "They stabilise microtubules"
+            ],
+            "answer": 1,
+            "explanation": "Antimetabolites block DHFR or thymidylate synthase, starving DNA synthesis. Rapidly dividing normal tissues, such as gut lining and marrow, are hit alongside the tumour.",
+            "cite": [
+              4,
+              8,
+              16
+            ]
+          }
         },
         {
           "type": "pharma",

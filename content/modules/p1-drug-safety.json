@@ -769,15 +769,15 @@
     },
     {
       "type": "mcq",
-      "q": "Which cancer drugs does the 2023 review cite as having doses modified after marketing?",
+      "q": "Why were the labelled doses of several targeted cancer drugs (e.g. ceritinib, dasatinib, niraparib) modified after they reached the market?",
       "options": [
-        "Ceritinib, dasatinib and niraparib (among others)",
-        "Aspirin and paracetamol",
-        "Only monoclonal antibodies",
-        "None: oncology doses never change"
+        "They were developed with the maximum-tolerated-dose approach borrowed from cytotoxic chemotherapy, so the first labelled doses were not always the best balance of benefit and tolerability",
+        "The drugs were reformulated as antibodies",
+        "Regulators require every dose to be halved after five years",
+        "Their targets disappeared from tumours"
       ],
       "answer": 0,
-      "explanation": "The review lists ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel and gemtuzumab ozogamicin.",
+      "explanation": "Many targeted drugs inherited the MTD paradigm from cytotoxic chemotherapy; some labelled doses (ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel, gemtuzumab ozogamicin) were later modified, which motivated FDA’s dose-optimisation push.",
       "cite": [
         13
       ]

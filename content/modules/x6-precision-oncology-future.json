@@ -390,7 +390,22 @@
             17,
             18,
             19
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: after surgery for colon cancer, a patient’s scans are clear. Which tool would best ask whether microscopic cancer remains?",
+            "options": [
+              "NGS tumour panel on the removed tumour",
+              "A ctDNA liquid biopsy",
+              "AlphaFold",
+              "A radioligand"
+            ],
+            "answer": 1,
+            "explanation": "ctDNA detects cancer DNA in the blood after surgery (minimal residual disease), as in the DYNAMIC trial of ctDNA-guided adjuvant chemotherapy.",
+            "cite": [
+              6
+            ]
+          }
         },
         {
           "type": "keyfact",

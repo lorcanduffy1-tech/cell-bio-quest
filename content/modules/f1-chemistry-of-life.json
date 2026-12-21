@@ -97,7 +97,22 @@
           "cite": [
             1,
             8
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: an enzyme must separate the two strands of DNA without breaking either strand. Which interactions does it need to disrupt?",
+            "options": [
+              "The covalent sugar–phosphate backbone",
+              "The hydrogen bonds between base pairs",
+              "Ionic bonds in table salt",
+              "Peptide bonds"
+            ],
+            "answer": 1,
+            "explanation": "Base pairs are held together by weak hydrogen bonds, which can be broken and re-formed; each strand’s backbone is held by strong covalent bonds and stays intact.",
+            "cite": [
+              1
+            ]
+          }
         },
         {
           "type": "check",
@@ -158,7 +173,7 @@
               },
               {
                 "label": "Pure water",
-                "value": 7.0,
+                "value": 7,
                 "detail": "Neutral: [H⁺] = 10⁻⁷ mol/L"
               },
               {
@@ -168,7 +183,7 @@
               },
               {
                 "label": "Seawater",
-                "value": 8.0,
+                "value": 8,
                 "detail": "Slightly alkaline"
               }
             ]

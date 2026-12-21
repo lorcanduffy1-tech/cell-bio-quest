@@ -159,6 +159,14 @@
         },
         {
           "type": "text",
+          "md": "**The Fc bridge to drugs.** The constant stem of the Y, the **Fc region**, is how an antibody calls in the rest of the immune system. After the arms bind antigen, the Fc engages **Fc receptors (FcγRs)** on immune cells, the neonatal Fc receptor (**FcRn**) and the first complement component (**C1**), triggering *effector functions*. The antibody’s subclass and the sugars on its Fc tune how strongly this happens, and therapeutic cancer antibodies are designed to exploit it. The Antibodies module shows the main forms, including **ADCC**, in which NK cells kill antibody-coated tumour cells.",
+          "cite": [
+            12,
+            4
+          ]
+        },
+        {
+          "type": "text",
           "md": "**How antibodies get better: affinity maturation and class switching.** After activation, B cells gather in **germinal centres** in lymphoid organs. There they multiply and mutate their antibody genes (**somatic hypermutation**), and the cells whose antibodies bind the antigen best are selected to survive. This Darwinian process, **affinity maturation**, produces the high-affinity antibodies needed for effective immunity, and the germinal centre exports memory B cells and plasma cells. B cells can also **class-switch**, for example from making IgM to making IgA or IgG, by recombining their DNA. Both class switching and hypermutation need one enzyme, **activation-induced cytidine deaminase (AID)**: mice lacking AID could not class-switch and made only IgM (a 'hyper-IgM' state).",
           "cite": [
             10,
@@ -993,9 +1001,10 @@
     },
     {
       "front": "Antibody structure in one line",
-      "back": "Y-shape: 2 heavy + 2 light chains; variable tips bind the epitope; constant region (Fc) recruits effectors.",
+      "back": "Y-shape: 2 heavy + 2 light chains; variable tips bind the epitope; the constant Fc region engages Fc receptors and complement to trigger effector functions.",
       "cite": [
-        4
+        4,
+        12
       ]
     },
     {
@@ -1124,6 +1133,14 @@
       "doi": "10.1016/s0092-8674(00)00078-7",
       "pmid": "11007474",
       "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "de Taeye SW, Rispens T, Vidarsson G. (2019). The ligands for human IgG and their effector functions. Antibodies 8(2):30.",
+      "url": "https://doi.org/10.3390/antib8020030",
+      "doi": "10.3390/antib8020030",
+      "pmid": "31544836",
+      "type": "review"
     }
   ]
 }

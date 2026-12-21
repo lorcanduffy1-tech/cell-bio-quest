@@ -283,7 +283,22 @@
           },
           "cite": [
             9
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a drug completely blocked matrix metalloproteinases (MMPs). Which step of the cascade would it hit most directly?",
+            "options": [
+              "Local invasion through the basement membrane",
+              "Survival in the circulation",
+              "Restarting proliferation in a distant organ",
+              "None; MMPs are not involved in metastasis"
+            ],
+            "answer": 0,
+            "explanation": "Carcinoma cells breach the basement membrane mainly with MMPs, so blocking them targets the first step, local invasion.",
+            "cite": [
+              9
+            ]
+          }
         },
         {
           "type": "text",

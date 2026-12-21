@@ -329,7 +329,23 @@
           "cite": [
             7,
             17
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour has CD8+ T cells piled up at its edge but none inside. How would it be expected to respond to a checkpoint inhibitor alone?",
+            "options": [
+              "Well; it is an inflamed (hot) tumour",
+              "Usually poorly; it is immune-excluded, so the T cells cannot reach the tumour cells",
+              "It cannot be classified",
+              "Better than an inflamed tumour"
+            ],
+            "answer": 1,
+            "explanation": "T cells stuck at the invasive margin define the immune-excluded phenotype, which usually responds poorly to checkpoint inhibitor monotherapy.",
+            "cite": [
+              7,
+              17
+            ]
+          }
         },
         {
           "type": "pharma",

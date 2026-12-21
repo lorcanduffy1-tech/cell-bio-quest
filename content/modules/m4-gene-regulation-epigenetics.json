@@ -116,7 +116,23 @@
           "cite": [
             5,
             12
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: cells are treated with an HDAC inhibitor (an eraser blocker). What happens to chromatin at affected genes?",
+            "options": [
+              "Acetyl marks build up, histones grip DNA less tightly and chromatin opens, favouring transcription",
+              "Chromatin coils more tightly",
+              "DNA methylation is removed directly",
+              "Histones become more positively charged"
+            ],
+            "answer": 0,
+            "explanation": "HDACs remove acetyl groups. Blocking them leaves histones acetylated and less positive, loosening their hold on DNA and favouring transcription.",
+            "cite": [
+              1,
+              5
+            ]
+          }
         },
         {
           "type": "text",

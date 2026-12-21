@@ -459,7 +459,23 @@
             10,
             17,
             18
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: in adaptive therapy, why stop the drug while sensitive tumour cells are still alive?",
+            "options": [
+              "To save money only",
+              "Sensitive cells compete with the often less-fit resistant cells and keep them in check",
+              "Sensitive cells turn into resistant cells when the drug is stopped",
+              "Stopping the drug cures the cancer"
+            ],
+            "answer": 1,
+            "explanation": "Adaptive therapy keeps tumour burden stable so that sensitive cells survive and suppress resistant ones, rather than clearing the way for resistant cells with maximum dosing.",
+            "cite": [
+              17,
+              18
+            ]
+          }
         },
         {
           "type": "keyfact",

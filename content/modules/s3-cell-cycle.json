@@ -621,17 +621,18 @@
     },
     {
       "type": "mcq",
-      "q": "In PALOMA-2, what was the median progression-free survival with palbociclib plus letrozole?",
+      "q": "Palbociclib blocks CDK4/6. In which tumour would you expect it to fail, and why?",
       "options": [
-        "24.8 months",
-        "14.5 months",
-        "6.8 months",
-        "48 months"
+        "A tumour that has lost RB, because CDK4/6 drives the cycle by phosphorylating RB, so there is nothing left for the drug to keep in check",
+        "A tumour with high cyclin D, because cyclin D blocks the drug",
+        "An ER-positive breast cancer, because ER blocks CDK4/6",
+        "Any tumour with intact p53"
       ],
       "answer": 0,
-      "explanation": "24.8 months versus 14.5 months for placebo plus letrozole (hazard ratio 0.58; an HR below 1 favours the new treatment, explained in 'Reading clinical trials').",
+      "explanation": "CDK4/6 inhibitors work through RB: keeping RB unphosphorylated holds E2F in check. Without RB, E2F is already free, and loss of RB confers profound resistance.",
       "cite": [
-        9
+        3,
+        4
       ]
     },
     {
@@ -694,11 +695,12 @@
     },
     {
       "type": "tf",
-      "q": "CDK1 is required for the mammalian cell cycle, whereas interphase CDKs are essential only for proliferation of specialised cells, according to mouse genetics.",
+      "q": "Phosphorylation of RB by cyclin D–CDK4/6 (completed by cyclin E–CDK2) frees E2F to switch on the genes needed to enter S phase.",
       "answer": true,
-      "explanation": "Genetic studies in mice showed CDK1 is required, whereas interphase CDKs are essential only for specialised cells.",
+      "explanation": "Unphosphorylated RB binds and represses E2F; phosphorylation in mid-to-late G1 releases E2F, which is how the restriction point is passed.",
       "cite": [
-        5
+        3,
+        4
       ]
     },
     {

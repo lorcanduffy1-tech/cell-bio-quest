@@ -20,7 +20,7 @@
   B['kaplan-meier'] = function () {
     const compact = narrow();
     const W = compact ? 360 : 640, H = compact ? 280 : 330;
-    const m = { l: compact ? 40 : 54, r: 12, t: 14, b: 42 };
+    const m = { l: compact ? 46 : 56, r: 12, t: 14, b: 42 };
     const PW = W - m.l - m.r, PH = H - m.t - m.b, TMAX = 36, N = 60, CTRL_MEDIAN = 12;
     const X = (t) => m.l + (t / TMAX) * PW, Y = (sv) => m.t + (1 - sv) * PH;
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'bsvg km-svg' + (compact ? ' compact' : ''), role: 'img', 'aria-label': 'Kaplan–Meier plot of two simulated trial arms' });

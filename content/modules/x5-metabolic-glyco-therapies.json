@@ -410,7 +410,23 @@
             22,
             25,
             27
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: why could a CAR-T cell aimed at Tn-MUC1, rather than MUC1 protein alone, better distinguish tumour from normal tissue?",
+            "options": [
+              "MUC1 is never made by normal cells",
+              "Many adenocarcinomas display truncated O-glycans (the Tn antigen) on MUC1, a glycoform typical of the tumour",
+              "Tn is a protein mutation",
+              "CAR-T cells cannot recognise proteins"
+            ],
+            "answer": 1,
+            "explanation": "Many adenocarcinomas display the truncated Tn O-glycan; targeting MUC1 carrying Tn lets the CAR focus on the tumour glycoform.",
+            "cite": [
+              23,
+              25
+            ]
+          }
         },
         {
           "type": "text",

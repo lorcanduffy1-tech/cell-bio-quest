@@ -272,7 +272,22 @@
             7,
             10,
             11
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a premenopausal woman with ER-positive breast cancer is given an aromatase inhibitor on its own. Why is that not enough?",
+            "options": [
+              "Aromatase inhibitors do not work in ER-positive disease",
+              "Her ovaries still make oestrogen, so ovarian suppression (e.g. a GnRH agonist) is also needed",
+              "Aromatase inhibitors degrade the receptor too strongly",
+              "She should be given fulvestrant instead of any endocrine therapy"
+            ],
+            "answer": 1,
+            "explanation": "Aromatase inhibitors are used mainly after menopause; premenopausal women need their ovaries suppressed too, for example with GnRH agonists.",
+            "cite": [
+              6
+            ]
+          }
         },
         {
           "type": "keyfact",

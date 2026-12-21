@@ -260,7 +260,23 @@
           "cite": [
             7,
             8
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a poison stops a cell making ATP. Which of these transport processes stops directly?",
+            "options": [
+              "Simple diffusion of O₂",
+              "The Na⁺/K⁺-ATPase pump",
+              "Water flow through aquaporins",
+              "Glucose moving down its gradient through GLUT"
+            ],
+            "answer": 1,
+            "explanation": "Only primary active transport uses ATP directly. Diffusion, channels and carriers moving cargo down its gradient need no energy (secondary active transport would fail later, as the Na⁺ gradient runs down).",
+            "cite": [
+              7,
+              8
+            ]
+          }
         },
         {
           "type": "keyfact",

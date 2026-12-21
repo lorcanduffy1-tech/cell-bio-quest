@@ -256,7 +256,23 @@
           },
           "cite": [
             1
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a metastatic breast cancer is HER2 IHC 1+ (HER2-low). Which ADC has shown a survival benefit in this setting?",
+            "options": [
+              "T-DM1",
+              "Trastuzumab deruxtecan (T-DXd)",
+              "Enfortumab vedotin",
+              "None; HER2 drugs never work below HER2-positive"
+            ],
+            "answer": 1,
+            "explanation": "In DESTINY-Breast04, T-DXd improved progression-free and overall survival versus chemotherapy in HER2-low breast cancer; earlier HER2 drugs did not work here.",
+            "cite": [
+              5,
+              6
+            ]
+          }
         },
         {
           "type": "text",

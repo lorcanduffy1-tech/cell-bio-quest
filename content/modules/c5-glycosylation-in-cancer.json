@@ -320,7 +320,22 @@
             9,
             10,
             11
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a patient with pancreatic cancer has the Lewis-negative phenotype. What would you expect their CA19-9 to show?",
+            "options": [
+              "Very high levels that track the tumour well",
+              "Low levels despite the tumour, because they cannot make the antigen (a false negative)",
+              "High levels only because of the cancer, never from other causes",
+              "Levels identical to CA-125"
+            ],
+            "answer": 1,
+            "explanation": "CA19-9 is a sialyl-Lewis A glycan. People who are Lewis-negative (5–10%) cannot make it, so the marker can be falsely negative.",
+            "cite": [
+              9
+            ]
+          }
         },
         {
           "type": "pharma",

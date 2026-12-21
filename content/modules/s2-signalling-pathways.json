@@ -366,7 +366,22 @@
             8,
             9,
             10
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour has lost Patched (PTCH1) function. Would a Smoothened (SMO) inhibitor be expected to block the pathway?",
+            "options": [
+              "No, losing Patched turns the pathway off",
+              "Yes; Patched normally inhibits SMO, so losing it leaves SMO active, and blocking SMO acts downstream",
+              "No, SMO inhibitors act on Wnt",
+              "Only if β-catenin is also mutated"
+            ],
+            "answer": 1,
+            "explanation": "Patched inhibits SMO and SMO activates GLI. With Patched gone, SMO is the active switch, which is where vismodegib, sonidegib and glasdegib act.",
+            "cite": [
+              9
+            ]
+          }
         },
         {
           "type": "keyfact",

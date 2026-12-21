@@ -71,6 +71,22 @@
                 "detail": "Cells spread to distant organs, the main reason cancer is deadly."
               }
             ]
+          },
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: sequencing finds 50 mutations in a tumour. How many are likely to be drivers?",
+            "options": [
+              "All 50",
+              "Only a handful (typically about 2–8); the rest are passengers",
+              "None; mutations do not drive cancer",
+              "Exactly half"
+            ],
+            "answer": 1,
+            "explanation": "A typical tumour carries about two to eight driver mutations; the rest are passengers that give no growth advantage.",
+            "cite": [
+              4,
+              5
+            ]
           }
         },
         {
@@ -468,17 +484,17 @@
     },
     {
       "type": "mcq",
-      "q": "Roughly how many new cancer cases were there worldwide in 2022?",
+      "q": "A large lump is found that has not invaded the tissue around it and has not spread. What best describes it, and why does the distinction matter?",
       "options": [
-        "About 20 million",
-        "About 2 million",
-        "About 200 million",
-        "About 200,000"
+        "Benign: it does not invade or spread, which is what separates it from a cancer",
+        "Malignant: size alone makes a tumour cancer",
+        "Metastatic: all lumps spread eventually",
+        "It must be a leukaemia"
       ],
       "answer": 0,
-      "explanation": "GLOBOCAN 2022: close to 20 million new cases and 9.7 million deaths.",
+      "explanation": "Benign tumours do not invade nearby tissue; malignant tumours (cancers) can invade and metastasise, and spread is the main reason cancer is deadly.",
       "cite": [
-        3
+        1
       ]
     }
   ],

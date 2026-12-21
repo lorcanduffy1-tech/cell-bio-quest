@@ -171,7 +171,22 @@
             10,
             11,
             12
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a previously treated metastatic pancreatic tumour is MSI-H/dMMR. Under the 2017 approval, could pembrolizumab be used?",
+            "options": [
+              "No, the approval covers colorectal cancer only",
+              "Yes; the approval was tissue-agnostic, defined by the biomarker rather than the organ",
+              "Only if PD-L1 is ≥50%",
+              "Only if TMB is below 10 mutations/Mb"
+            ],
+            "answer": 1,
+            "explanation": "The 2017 accelerated approval covered any unresectable or metastatic MSI-H or dMMR solid tumour that had progressed after prior treatment: the biomarker, not the organ, defines the indication.",
+            "cite": [
+              11
+            ]
+          }
         },
         {
           "type": "pharma",

@@ -125,7 +125,22 @@
           "cite": [
             1,
             2
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: if a cell let its ATP level fall and ADP rise towards standard conditions, what would happen to the energy released per ATP hydrolysed?",
+            "options": [
+              "It would rise above −57 kJ/mol",
+              "It would shrink towards −30.5 kJ/mol",
+              "It would stay the same",
+              "ATP hydrolysis would become unfavourable at any ratio"
+            ],
+            "answer": 1,
+            "explanation": "In cells ATP hydrolysis releases about −57 kJ/mol because ATP is kept high and ADP low; at standard conditions it is −30.5 kJ/mol.",
+            "cite": [
+              2
+            ]
+          }
         },
         {
           "type": "keyfact",

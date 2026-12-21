@@ -258,7 +258,22 @@
           "cite": [
             8,
             9
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: myeloma cells carry a single amino-acid change in IKZF3 that stops cereblon recognising it. What happens with lenalidomide?",
+            "options": [
+              "The cells become more sensitive",
+              "The cells resist lenalidomide, because IKZF3 is no longer degraded",
+              "Lenalidomide switches to inhibiting a kinase",
+              "Cereblon is degraded instead"
+            ],
+            "answer": 1,
+            "explanation": "Lenalidomide works by making CRBN–CRL4 degrade IKZF1/3; a single amino-acid change in IKZF3 made cells resistant.",
+            "cite": [
+              9
+            ]
+          }
         },
         {
           "type": "keyfact",
@@ -704,10 +719,11 @@
       ]
     },
     {
-      "front": "Most-used E3 ligases for PROTACs",
-      "back": "Cereblon (CRBN) and von Hippel–Lindau (VHL).",
+      "front": "Why does a PROTAC need an E3 ligase ligand, and which E3s do most use?",
+      "back": "The E3 is the enzyme that picks the substrate for ubiquitination, so the PROTAC must recruit one to tag its target. Most modern PROTACs recruit cereblon (CRBN, CRL4) or VHL (CRL2).",
       "cite": [
-        3
+        3,
+        1
       ]
     },
     {

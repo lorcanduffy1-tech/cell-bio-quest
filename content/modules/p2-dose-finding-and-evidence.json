@@ -579,17 +579,18 @@
     },
     {
       "type": "mcq",
-      "q": "Which cancer drugs had their doses modified after marketing, according to the 2023 review?",
+      "q": "Several targeted cancer drugs had their doses modified after marketing. What lesson does this history teach for planning a new dose-finding programme?",
       "options": [
-        "Ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel, gemtuzumab ozogamicin",
-        "Imatinib only",
-        "Only antibodies",
-        "None"
+        "Pick the MTD from a 3+3 trial and move straight to phase 3",
+        "Compare more than one dose early, using activity, low-grade toxicity and dose modifications, rather than assuming the highest tolerated dose is best",
+        "Dose never matters for targeted drugs",
+        "Leave dose selection until after approval"
       ],
-      "answer": 0,
-      "explanation": "The review gives these examples as motivation for dose optimisation.",
+      "answer": 1,
+      "explanation": "Post-marketing dose changes (e.g. ceritinib, dasatinib, niraparib) showed the MTD was not always optimal, motivating FDA guidance that stresses low-grade toxicity, dose modifications and randomised comparison of multiple dosages.",
       "cite": [
-        5
+        5,
+        4
       ]
     },
     {

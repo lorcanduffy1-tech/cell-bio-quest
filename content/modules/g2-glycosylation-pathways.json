@@ -230,7 +230,23 @@
           "cite": [
             2,
             5
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a glycoprotein made in Lec1 CHO cells (no GlcNAcT-I) is treated with Endo H. What happens?",
+            "options": [
+              "Its N-glycans resist Endo H",
+              "Its N-glycans are cut, because without GlcNAcT-I only high-mannose glycans can form",
+              "It has no N-glycans at all",
+              "Only its O-glycans are removed"
+            ],
+            "answer": 1,
+            "explanation": "Lec1 cells never make hybrid or complex N-glycans, so the glycans stay high-mannose, which Endo H cleaves.",
+            "cite": [
+              5,
+              2
+            ]
+          }
         },
         {
           "type": "text",

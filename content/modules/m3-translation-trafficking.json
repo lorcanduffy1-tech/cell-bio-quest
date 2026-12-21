@@ -121,7 +121,22 @@
           },
           "cite": [
             2
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a mutation turns a codon in the middle of an mRNA into UAG. What happens when the ribosome reaches it?",
+            "options": [
+              "A tRNA brings in methionine",
+              "A release factor binds and a shortened polypeptide is released",
+              "The ribosome skips the codon",
+              "Translation restarts at the 5′ cap"
+            ],
+            "answer": 1,
+            "explanation": "UAG is a stop codon; release factors bind in the A site instead of a tRNA, and the polypeptide made so far is released.",
+            "cite": [
+              2
+            ]
+          }
         },
         {
           "type": "keyfact",

@@ -388,7 +388,22 @@
           "cite": [
             2,
             1
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: methotrexate blocks DHFR. Why does that starve both purine and thymidylate synthesis?",
+            "options": [
+              "DHFR makes PRPP",
+              "Without THF regeneration, the folate carbon donors needed for purines and for dTMP run out",
+              "DHFR is the same enzyme as thymidylate synthase",
+              "Methotrexate also blocks ribonucleotide reductase directly"
+            ],
+            "answer": 1,
+            "explanation": "Purine synthesis uses N10-formyl-THF and thymidylate synthase uses 5,10-methylene-THF; DHFR regenerates THF, so blocking it drains both.",
+            "cite": [
+              2
+            ]
+          }
         },
         {
           "type": "pharma",

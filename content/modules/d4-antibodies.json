@@ -328,7 +328,23 @@
             14,
             6,
             8
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: bevacizumab binds VEGF, a signal molecule, rather than a receptor on the cancer cell. How does that change how it works compared with trastuzumab?",
+            "options": [
+              "It neutralises the ligand (blocking angiogenesis signalling) rather than blocking a receptor on tumour cells",
+              "It kills tumour cells mainly through Fc binding to them",
+              "It binds HER2 at a different site",
+              "It is a small molecule, not an antibody"
+            ],
+            "answer": 0,
+            "explanation": "Bevacizumab soaks up the angiogenesis signal VEGF (ligand neutralisation). Trastuzumab binds the HER2 receptor on tumour cells and adds Fc effects.",
+            "cite": [
+              10,
+              14
+            ]
+          }
         },
         {
           "type": "pharma",

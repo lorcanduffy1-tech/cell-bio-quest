@@ -63,7 +63,22 @@
           },
           "cite": [
             1
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a cancer starts in the cells lining the inside of the bowel. Which class would you expect it to be?",
+            "options": [
+              "Carcinoma",
+              "Sarcoma",
+              "Leukaemia",
+              "Lymphoma"
+            ],
+            "answer": 0,
+            "explanation": "Organ linings and surfaces are epithelial, and cancers of epithelial cells are carcinomas, the most common type of cancer.",
+            "cite": [
+              1
+            ]
+          }
         },
         {
           "type": "keyfact",

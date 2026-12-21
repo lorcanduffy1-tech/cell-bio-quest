@@ -393,12 +393,22 @@ body.modal-open { overflow: hidden; }
 .flow-detail h4, .b-info h4 { margin: 0 0 .3rem; font-size: 1rem; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .b-info p:last-child, .flow-detail p:last-child { margin-bottom: 0; }
 .steps-dots { list-style: none; padding: 0; margin: 0 0 .6rem; display: flex; gap: .25rem; overflow-x: auto; padding-bottom: .3rem; }
-.steps-dots li { display: flex; flex-direction: column; align-items: center; flex: 1 0 70px; text-align: center; position: relative; }
+.steps-dots li { display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-width: 0; text-align: center; position: relative; }
 .steps-dots li:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: calc(50% + 20px); right: calc(-50% + 20px); height: 3px; background: var(--surface-3); border-radius: 2px; }
 .step-dot { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); font: inherit; font-weight: 800; color: var(--muted); cursor: pointer; z-index: 1; }
 .step-dot.past { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 .step-dot.active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); transform: scale(1.1); }
-.step-dot-label { font-size: .7rem; color: var(--muted); margin-top: .25rem; line-height: 1.2; max-width: 90px; }
+.step-dot-label { font-size: .7rem; color: var(--muted); margin-top: .25rem; line-height: 1.2; max-width: 90px; overflow-wrap: anywhere; hyphens: auto; }
+.step-dot { flex: none; padding: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .steps-dots { overflow-x: visible; gap: .15rem; }
+  .steps-dots li:not(:last-child)::after { left: calc(50% + 16px); right: calc(-50% + 16px); top: 15px; }
+  .step-dot { width: 32px; height: 32px; font-size: .85rem; }
+  .step-dot-label { font-size: .62rem; }
+  .steps-dots.many .step-dot-label { display: none; }
+  .steps-dots.many { margin-bottom: .2rem; }
+}
+@media (max-width: 400px) { .steps-dots.many .step-dot { width: 28px; height: 28px; font-size: .8rem; } .steps-dots.many li:not(:last-child)::after { top: 13px; left: calc(50% + 14px); right: calc(-50% + 14px); } }
 .steps-card { background: var(--surface-2); border-radius: 12px; padding: .9rem 1rem; border-left: 5px solid var(--primary); }
 .steps-count { font-size: .75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: .06em; }
 .anim-in { animation: slideIn .3s ease; }
@@ -1137,3 +1147,27 @@ body.in-player .footer { display: none; }
   a { color: #000; }
 }
 .tnode-opt { font-size: .68rem; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px dashed var(--border); border-radius: 999px; padding: 0 6px; }
+
+/* round 5: skill tree legibility — tier bands, full titles, focus-only edges */
+.tier-band { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border); pointer-events: none; }
+.tier-band.alt { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.tier-band .tier-label { position: sticky; left: 10px; display: inline-block; margin: 6px 0 0 10px; z-index: 2; box-shadow: 0 0 0 1px var(--border); }
+.tnode { width: 144px; }
+.tnode-title { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; max-width: 144px; }
+.tree-canvas .tedge { opacity: .2; }
+.tree-canvas .tedge.done { opacity: .4; }
+.tree-canvas .tedge.rec { opacity: .85; stroke: var(--primary); stroke-dasharray: none; }
+.tree-canvas.focusing .tedge.rec:not(.hl) { opacity: .2; stroke: var(--border); }
+.tree-canvas.focusing .tedge.done.rec:not(.hl) { opacity: .4; }
+.tree-canvas .tedge.hl { opacity: 1; stroke: var(--primary); stroke-width: 3.5; }
+.tree-canvas .tedge.hl-dep { stroke: color-mix(in srgb, var(--primary) 55%, var(--text)); stroke-dasharray: 7 4; }
+.tree-canvas .tedge.dim { opacity: .08; }
+.tnode.rel .tnode-badge { outline: 3px solid var(--primary); outline-offset: 4px; }
+.tnode.active .tnode-title { color: var(--primary); }
+.sk-hint { font-size: .78rem; flex-basis: 100%; }
+/* round 5: summary flashcards self-test */
+.sum-cards.hide-ans dd { cursor: pointer; position: relative; }
+.sum-cards.hide-ans dd:not(.shown) .sum-ans { visibility: hidden; }
+.sum-cards.hide-ans dd:not(.shown)::after { content: "Tap to reveal"; position: absolute; inset: .3rem .4rem; display: grid; place-items: center; border: 1px dashed var(--border); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .8rem; font-weight: 700; }
+.sum-cards.hide-ans dd:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+@media print { .sum-cards.hide-ans dd .sum-ans { visibility: visible !important; } .sum-cards.hide-ans dd::after { display: none !important; } }

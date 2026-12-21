@@ -73,7 +73,23 @@
             2,
             17,
             4
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a colorectal tumour has lost DNA mismatch repair. What pattern of genetic change would you expect?",
+            "options": [
+              "Mainly whole-chromosome gains and losses",
+              "Many single-base changes and small insertions/deletions, giving a very high mutation load",
+              "No new mutations, because repair is not needed in tumours",
+              "Only chromosome translocations"
+            ],
+            "answer": 1,
+            "explanation": "Mismatch repair fixes small replication errors. Without it, single-base and small indel errors pile up (MSI), giving a hypermutated tumour; whole-chromosome changes are the CIN pattern instead.",
+            "cite": [
+              1,
+              2
+            ]
+          }
         },
         {
           "type": "keyfact",

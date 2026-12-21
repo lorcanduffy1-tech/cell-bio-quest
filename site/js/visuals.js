@@ -84,6 +84,7 @@
       pan.classList.toggle('more-l', pan.scrollLeft > 4);
     };
     pan.addEventListener('scroll', edges, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => pan.addEventListener(ev, () => { pan._userScrolled = true; }, { passive: true }));
     function apply() {
       if (fig.classList.contains('zoomed')) return;
       const narrow = window.matchMedia(NARROW).matches;
@@ -100,6 +101,12 @@
       if (need > avail + 4 && !fitted) {
         fig.classList.add('b-panning');
         svg.style.minWidth = need + 'px'; svg.style.maxHeight = 'none';
+        // Charts with a key marker (e.g. EC50) open centred on it rather than at the left edge.
+        const mk = !pan._userScrolled && svg.querySelector('[data-pan-focus]');
+        if (mk) {
+          const pr = pan.getBoundingClientRect(), r = mk.getBoundingClientRect();
+          if (r.width || r.height) pan.scrollLeft = Math.max(0, Math.min(pan.scrollWidth - pan.clientWidth, r.left - pr.left + pan.scrollLeft + r.width / 2 - pan.clientWidth / 2));
+        }
       }
       edges();
       fig.querySelectorAll('.b-info').forEach((p) => { if (p._follow) p._follow(); });
@@ -207,7 +214,7 @@
   function steps(v) {
     const n = v.steps.length;
     let i = 0, timer = null;
-    const dots = h('ol', { class: 'steps-dots' });
+    const dots = h('ol', { class: 'steps-dots' + (n >= 6 ? ' many' : '') });
     const panel = h('div', { class: 'steps-panel', 'aria-live': 'polite' });
     const prev = h('button', { class: 'btn btn-ghost', type: 'button', 'aria-label': 'Previous step' }, '← Prev');
     const next = h('button', { class: 'btn btn-ghost', type: 'button', 'aria-label': 'Next step' }, 'Next →');

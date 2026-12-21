@@ -327,7 +327,23 @@
             13,
             14,
             15
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: two bases are deleted near the start of a gene’s coding sequence. What is the most likely result?",
+            "options": [
+              "One amino acid is missing, the rest is normal",
+              "A frameshift: downstream codons are misread, often with an early stop codon",
+              "A fusion gene forms",
+              "More copies of the gene are made"
+            ],
+            "answer": 1,
+            "explanation": "Two is not a multiple of three, so the reading frame shifts and everything downstream is misread, often creating an early stop codon.",
+            "cite": [
+              10,
+              11
+            ]
+          }
         },
         {
           "type": "pharma",

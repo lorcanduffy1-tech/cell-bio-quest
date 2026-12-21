@@ -288,7 +288,23 @@
             11,
             12,
             13
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a kidney tumour loses fumarate hydratase (FH). What happens to HIF-α in normal oxygen?",
+            "options": [
+              "It is degraded as usual",
+              "It is stabilised, because accumulated fumarate inhibits HIF prolyl hydroxylases",
+              "2-HG accumulates and degrades HIF-α",
+              "Nothing; FH has no link to HIF"
+            ],
+            "answer": 1,
+            "explanation": "FH loss makes fumarate build up; fumarate inhibits the HIF prolyl hydroxylases that normally mark HIF-α for destruction, so HIF-α is stabilised even in normal oxygen (pseudohypoxia).",
+            "cite": [
+              12,
+              13
+            ]
+          }
         },
         {
           "type": "pharma",

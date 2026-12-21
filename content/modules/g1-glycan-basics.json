@@ -154,7 +154,23 @@
           "cite": [
             4,
             5
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: an SNFG drawing shows a yellow filled square. Which sugar is it?",
+            "options": [
+              "Galactose",
+              "N-acetylgalactosamine (GalNAc)",
+              "N-acetylglucosamine (GlcNAc)",
+              "Fucose"
+            ],
+            "answer": 1,
+            "explanation": "A filled square means an N-acetylhexosamine, and yellow means galactose-type stereochemistry, so it is GalNAc.",
+            "cite": [
+              4,
+              5
+            ]
+          }
         },
         {
           "type": "text",

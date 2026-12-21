@@ -348,7 +348,7 @@
         },
         {
           "type": "text",
-          "md": "**Status (as of the 2025–2026 sources).** **Revumenib** received FDA approval in **November 2024** for relapsed or refractory acute leukaemia with a KMT2A translocation, based on a phase 2 study in adult and paediatric patients in which complete remission (or complete remission with partial blood recovery) occurred in **22.8%** of 57 patients. Grade 3/4 QT prolongation (12%) was the primary dose-limiting effect. In October 2025 the FDA extended revumenib to **relapsed or refractory AML with an NPM1 mutation**, and in November 2025 it approved a second menin inhibitor, **ziftomenib**, for adults with relapsed or refractory NPM1-mutated AML. Combination trials with chemotherapy and other targeted drugs are ongoing.",
+          "md": "**Status (as of the 2025–2026 sources).** **Revumenib** received FDA approval in **November 2024** for relapsed or refractory acute leukaemia with a KMT2A translocation, based on an analysis of 57 adult and paediatric patients from the phase 2 AUGMENT-101 trial, in which complete remission (or complete remission with partial blood recovery) occurred in **22.8%**; the review also reports longer follow-up of 104 patients for efficacy. Grade 3/4 QT prolongation (12%) was the primary dose-limiting effect. In October 2025 the FDA extended revumenib to **relapsed or refractory AML with an NPM1 mutation**, and in November 2025 it approved a second menin inhibitor, **ziftomenib**, for adults with relapsed or refractory NPM1-mutated AML. Combination trials with chemotherapy and other targeted drugs are ongoing.",
           "cite": [
             10,
             11,
@@ -706,18 +706,18 @@
     },
     {
       "type": "mcq",
-      "q": "What was revumenib's FDA-approved indication in November 2024 (per the 2025 reviews)?",
+      "q": "Why can a menin inhibitor such as revumenib work in acute leukaemia with a KMT2A translocation?",
       "options": [
-        "Relapsed or refractory acute leukaemia with a KMT2A translocation",
-        "First-line CLL",
-        "Multiple myeloma",
-        "FLT3-mutated AML"
+        "It interrupts the interaction between the KMT2A protein and its scaffold partner menin, which these leukaemias depend on",
+        "It degrades BCR-ABL",
+        "It blocks FLT3 kinase activity",
+        "It is a cytotoxic DNA crosslinker"
       ],
       "answer": 0,
-      "explanation": "Approval was based on a phase 2 study with a CR/CRh rate of 22.8%.",
+      "explanation": "Revumenib is a protein–protein interaction inhibitor that blocks the KMT2A–menin interaction; it was approved for relapsed or refractory KMT2A-rearranged acute leukaemia (CR/CRh 22.8% in 57 patients), with differentiation syndrome as an on-target effect.",
       "cite": [
-        10,
-        11
+        11,
+        10
       ]
     },
     {

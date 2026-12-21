@@ -170,7 +170,22 @@
           },
           "cite": [
             8
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: you want to test a new PD-1 antibody before human trials. Why is a patient-derived xenograft (PDX) model a poor choice?",
+            "options": [
+              "PDX tumours lose all heterogeneity",
+              "The host mice are immunodeficient, so there are no normal T cells for the antibody to act on",
+              "PDX models are grown on plastic",
+              "PDX models cannot be treated with antibodies"
+            ],
+            "answer": 1,
+            "explanation": "PDX tumours grow in immunodeficient mice, which makes them poor for studying immunotherapy; GEMMs keep an intact immune system.",
+            "cite": [
+              8
+            ]
+          }
         },
         {
           "type": "text",

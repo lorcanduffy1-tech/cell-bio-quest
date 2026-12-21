@@ -73,7 +73,22 @@
             1,
             2,
             3
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: an MSI colorectal cancer cell line has MLH1 silenced by promoter hypermethylation. What happens after treatment with decitabine?",
+            "options": [
+              "MLH1 protein and mismatch-repair capacity return",
+              "Nothing, because the gene has been deleted",
+              "MLH1 becomes even more methylated",
+              "The cells lose all DNA methylation and die at once"
+            ],
+            "answer": 0,
+            "explanation": "Decitabine is a demethylating drug. In MSI cell lines it restored MLH1 protein and mismatch repair, showing the gene was silenced, not destroyed.",
+            "cite": [
+              3
+            ]
+          }
         },
         {
           "type": "pharma",

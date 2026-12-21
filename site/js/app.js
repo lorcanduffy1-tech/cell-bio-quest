@@ -226,7 +226,7 @@
     cur.tracks.forEach((t) => mk(t.id, t.name, t.color));
     let mode = treeMode();
     const modeBtns = ['tree', 'list'].map((m) => h('button', { type: 'button', class: 'seg-btn', 'aria-pressed': String(mode === m), onclick: () => { mode = m; try { localStorage.setItem('cbq.treeMode', m); } catch (e) { /* ignore */ } modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); draw(); }, dataset: { m } }, m === 'tree' ? '🌳 Tree' : '☰ List'));
-    const stateKey = h('div', { class: 'state-key', 'aria-label': 'Legend' }, ...['available', 'inprogress', 'completed', 'locked', 'soon'].map((k) => h('span', { class: 'sk sk-' + k }, h('span', { class: 'sk-dot', 'aria-hidden': 'true' }), STATE_LABEL[k])));
+    const stateKey = h('div', { class: 'state-key', 'aria-label': 'Legend' }, ...['available', 'inprogress', 'completed', 'locked', 'soon'].map((k) => h('span', { class: 'sk sk-' + k }, h('span', { class: 'sk-dot', 'aria-hidden': 'true' }), STATE_LABEL[k])), h('span', { class: 'sk sk-hint muted' }, 'Hover or tab to a module to trace its links: solid = prerequisites, dashed = what it opens.'));
     page.append(h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns)), stateKey, holder);
     function draw() { clear(holder); holder.append(mode === 'tree' ? treeGraph() : treeList()); }
     draw();
@@ -250,28 +250,33 @@
     const m = metaOf(id);
     return `${code(id)}: ${m.title}.` + (isOptional(id) ? ' Optional taster, no prerequisites.' : '') + ` ${STATE_LABEL[st]}.` + (MODS[id] && st === 'completed' ? ` Mastery ${crownsOf(id)} of 3.` : '') + (st === 'locked' ? ' Activate to see prerequisites.' : '');
   }
-  const TREE = { colW: 156, rowH: 176, padX: 100, padY: 70 };
+  const TREE = { colW: 160, rowH: 200, padX: 100, padY: 76 };
   function treeGraph() {
     const lay = L.treeLayout(cur, TREE);
     const canvas = h('div', { class: 'tree-canvas', style: { width: lay.width + 'px', height: lay.height + 90 + 'px' } });
     const svg = s('svg', { class: 'tree-edges', width: lay.width, height: lay.height + 90, 'aria-hidden': 'true' });
     canvas.appendChild(svg);
     const inF = (id) => !treeFilter || metaOf(id).track === treeFilter;
-    lay.tiers.forEach((t) => canvas.appendChild(h('div', { class: 'tier-label', style: { top: t.y - 64 + 'px' } }, `Tier ${t.tier}`)));
+    // Each tier is a faint band spanning all of its rows, labelled at its top-left corner.
+    lay.tiers.forEach((t, k) => {
+      const top = t.y - 56, bottom = k + 1 < lay.tiers.length ? lay.tiers[k + 1].y - 56 : lay.height + 90;
+      canvas.appendChild(h('div', { class: 'tier-band' + (k % 2 ? ' alt' : ''), style: { top: top + 'px', height: bottom - top + 'px' } }, h('span', { class: 'tier-label' }, `Tier ${t.tier}`)));
+    });
     const edgeEls = [];
     // Routed orthogonally through the gaps between rows and columns, so no line crosses a node or label.
-    const routes = L.treeRoutes(lay, { colW: TREE.colW, rowH: TREE.rowH, top: 36, bottom: 96 });
+    const routes = L.treeRoutes(lay, { colW: TREE.colW, rowH: TREE.rowH, top: 36, bottom: 118 });
     const isDone = (e) => !!(store.get().modules[e.from] || {}).passed;
+    const rec = recommended();
+    const nodeEls = {};
     routes.sort((x, y) => isDone(x) - isDone(y)).forEach((e) => {
       const done = isDone(e);
-      const p = s('path', { d: e.d, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') });
+      const p = s('path', { d: e.d, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') + (rec && (e.to === rec.id || e.from === rec.id) ? ' rec' : '') });
       p.dataset.e = e.from + '>' + e.to;
       if (done) p.style.stroke = trackOf(metaOf(e.from).track).color;
       svg.appendChild(p);
       edgeEls.push({ e, p });
     });
     let firstOpen = null;
-    const rec = recommended();
     cur.modules.forEach((m) => {
       const pos = lay.pos[m.id];
       if (!pos) return;
@@ -279,14 +284,25 @@
       const tr = trackOf(m.track);
       const cr = crownsOf(m.id);
       const isRec = rec && rec.id === m.id;
-      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 66 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
+      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 72 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
         isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
         h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : code(m.id)), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
         st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? (isOptional(m.id) ? 'optional taster' : 'start') : ''),
         h('span', { class: 'tnode-title', 'aria-hidden': 'true' }, m.title));
       node.title = `${code(m.id)} · ${m.title}`;
       node.addEventListener('click', () => onNode(m.id, node));
-      const hl = (on) => edgeEls.forEach(({ e, p }) => { const x = on && (e.to === m.id || e.from === m.id); p.classList.toggle('hl', x); if (x) svg.appendChild(p); });
+      nodeEls[m.id] = node;
+      // Only the active node's prerequisite and dependant links are drawn at full strength.
+      const hl = (on) => {
+        canvas.classList.toggle('focusing', on);
+        edgeEls.forEach(({ e, p }) => {
+          const pre = on && e.to === m.id, dep = on && e.from === m.id;
+          p.classList.toggle('hl', pre || dep); p.classList.toggle('hl-dep', dep);
+          if (pre || dep) { svg.appendChild(p); const o = nodeEls[pre ? e.from : e.to]; if (o) o.classList.add('rel'); }
+        });
+        if (!on) Object.values(nodeEls).forEach((n) => n.classList.remove('rel'));
+        node.classList.toggle('active', on);
+      };
       node.addEventListener('mouseenter', () => hl(true)); node.addEventListener('mouseleave', () => hl(false));
       node.addEventListener('focus', () => hl(true)); node.addEventListener('blur', () => hl(false));
       if (isRec) firstOpen = pos;
@@ -400,8 +416,24 @@
         h('p', { class: 'no-print small' }, link(`#/module/${id}/lesson/${i}`, null, 'Open lesson →'))));
     });
     if ((mod.flashcards || []).length) page.append(h('section', { class: 'sum-sec' }, h('h2', null, `Flashcards (${mod.flashcards.length})`),
-      h('p', { class: 'muted small no-print' }, 'Cover the right-hand side and test yourself. Passing the module quiz adds these to your spaced review.'),
-      h('dl', { class: 'sum-cards' }, mod.flashcards.map((f) => [h('dt', null, md(f.front, { inline: true })), h('dd', null, md(f.back, { inline: true }), ' ', citeChips(f.cite, S))]))));
+      h('p', { class: 'muted small no-print' }, 'Hide the answers to test yourself, then tap an answer to reveal it. Passing the module quiz adds these cards to your spaced review.'),
+      (() => {
+        const dl = h('dl', { class: 'sum-cards' }, mod.flashcards.map((f) => [h('dt', null, md(f.front, { inline: true })),
+          h('dd', { tabindex: '-1' }, h('span', { class: 'sum-ans' }, md(f.back, { inline: true }), ' ', citeChips(f.cite, S)))]));
+        const reveal = (dd) => { if (dl.classList.contains('hide-ans')) { dd.classList.toggle('shown'); dd.setAttribute('aria-label', dd.classList.contains('shown') ? '' : 'Answer hidden. Activate to reveal.'); } };
+        dl.querySelectorAll('dd').forEach((dd) => {
+          dd.addEventListener('click', (e) => { if (!e.target.closest('a, button')) reveal(dd); });
+          dd.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(dd); } });
+        });
+        const btn = h('button', { type: 'button', class: 'btn btn-ghost sm no-print', 'aria-pressed': 'false' }, 'Hide answers');
+        btn.addEventListener('click', () => {
+          const on = !dl.classList.contains('hide-ans');
+          dl.classList.toggle('hide-ans', on);
+          btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Show all answers' : 'Hide answers';
+          dl.querySelectorAll('dd').forEach((dd) => { dd.classList.remove('shown'); if (on) { dd.tabIndex = 0; dd.setAttribute('role', 'button'); dd.setAttribute('aria-label', 'Answer hidden. Activate to reveal.'); } else { dd.tabIndex = -1; dd.removeAttribute('role'); dd.removeAttribute('aria-label'); } });
+        });
+        return h('div', null, btn, dl);
+      })()));
     page.append(h('section', { class: 'sum-sec' }, h('h2', null, `Sources (${S.length})`), h('ol', { class: 'src-list' }, S.map((src) => h('li', { value: String(src.id) }, sourceDetails(src))))));
     return page;
   }

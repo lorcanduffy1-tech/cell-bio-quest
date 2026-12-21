@@ -110,7 +110,24 @@
             2,
             4,
             1
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: a tumour loses succinate dehydrogenase. Which two things are affected?",
+            "options": [
+              "Glycolysis and fatty-acid synthesis",
+              "The TCA cycle step from succinate to fumarate, and complex II of the electron transport chain",
+              "Only citrate synthase",
+              "Nothing; another enzyme replaces it"
+            ],
+            "answer": 1,
+            "explanation": "Succinate dehydrogenase converts succinate to fumarate and is also complex II of the electron transport chain, so both are hit and succinate builds up.",
+            "cite": [
+              2,
+              4,
+              1
+            ]
+          }
         },
         {
           "type": "text",

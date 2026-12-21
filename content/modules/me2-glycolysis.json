@@ -124,7 +124,23 @@
           "cite": [
             2,
             1
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Prediction: phosphofructokinase-1 (PFK-1) is completely blocked. What happens to glycolysis?",
+            "options": [
+              "It continues normally",
+              "It stalls at step 3, so no payoff-phase ATP or NADH is made",
+              "Only the payoff phase stops",
+              "Pyruvate is still made from glucose-6-phosphate"
+            ],
+            "answer": 1,
+            "explanation": "PFK-1 catalyses the irreversible, committed step 3. Without it, fructose-6-phosphate cannot proceed, so the payoff phase (which makes the ATP and NADH) never runs.",
+            "cite": [
+              1,
+              2
+            ]
+          }
         },
         {
           "type": "text",

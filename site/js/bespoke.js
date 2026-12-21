@@ -201,7 +201,8 @@
     svg.append(
       txt(x0 - 22, cy - A + 4, "5′", 't small'), txt(x1 + 22, cy - A + 4, "3′", 't small'),
       txt(x0 - 22, cy + A + 4, "3′", 't small'), txt(x1 + 22, cy + A + 4, "5′", 't small'),
-      txt(W / 2, H - 28, 'Two antiparallel sugar–phosphate backbones · bases paired in the middle · about 10.5 base pairs per turn (B-DNA)', 'tm xsmall'),
+      txt(W / 2, H - 44, 'Two antiparallel sugar–phosphate backbones · bases paired in the middle', 'tm xsmall'),
+      txt(W / 2, H - 29, 'About 10.5 base pairs per turn (B-DNA)', 'tm xsmall'),
       s('g', { transform: `translate(${W / 2 - 150},${H - 12})` },
         ...[['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']].map(([b, n], i) => s('g', { transform: `translate(${i * 78},0)` }, s('rect', { x: 0, y: -9, width: 12, height: 10, class: 'base-sw b-' + b }), txt(16, 0, n, 'tm xsmall', 'start')))));
     const draw = (phase) => {
@@ -498,7 +499,7 @@
         P.curve((S) => (st.Vmax * S) / (st.Km + S), 'curve ref'),
         s('line', { x1: P.m.l, x2: P.m.l + P.pw, y1: P.Y(a.V), y2: P.Y(a.V), class: 'guide' }),
         s('line', { x1: P.m.l, x2: P.X(Math.min(100, a.K)), y1: P.Y(a.V / 2), y2: P.Y(a.V / 2), class: 'guide' }),
-        a.K <= 100 ? s('line', { x1: P.X(a.K), x2: P.X(a.K), y1: P.Y(a.V / 2), y2: P.Y(0), class: 'guide' }) : null,
+        a.K <= 100 ? s('line', { x1: P.X(a.K), x2: P.X(a.K), y1: P.Y(a.V / 2), y2: P.Y(0), class: 'guide', 'data-pan-focus': '' }) : null,
         P.curve(rate, 'curve main'),
         txt(P.m.l + P.pw - 4, P.Y(a.V) - 6, 'Vmax' + (st.I ? ' (apparent)' : ''), 't xsmall', 'end'),
         txt(P.m.l + 6, P.Y(a.V / 2) - 6, 'Vmax/2', 't xsmall', 'start'),
@@ -540,7 +541,7 @@
         s('line', { x1: P.X(ec), x2: P.X(ec), y1: P.Y(st.Emax / 2), y2: P.Y(0), class: 'guide' }),
         s('line', { x1: P.m.l, x2: P.m.l + P.pw, y1: P.Y(st.Emax), y2: P.Y(st.Emax), class: 'guide' }),
         P.curve(E, 'curve main'),
-        s('circle', { cx: P.X(ec), cy: P.Y(st.Emax / 2), r: 5, class: 'ro-dot' }),
+        s('circle', { cx: P.X(ec), cy: P.Y(st.Emax / 2), r: 5, class: 'ro-dot', 'data-pan-focus': '' }),
         txt(P.X(ec) + 6, P.Y(0) - 8, 'EC50', 't xsmall', 'start'), txt(P.m.l + P.pw - 4, P.Y(st.Emax) - 6, 'Emax', 't xsmall', 'end'));
       clear(eq);
       eq.append(h('code', null, 'E = Emax·[D]ⁿ / (EC50ⁿ + [D]ⁿ)'),
