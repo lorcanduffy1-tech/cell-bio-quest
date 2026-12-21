@@ -298,6 +298,13 @@
           ]
         },
         {
+          "type": "text",
+          "md": "The bases come in two shapes. **Purines** (adenine, A, and guanine, G) have two carbon–nitrogen rings; **pyrimidines** (cytosine, C, thymine, T, and uracil, U) have one. In the DNA double helix the two strands run in opposite directions and are held together by **hydrogen bonds between complementary bases**: A pairs with T through two hydrogen bonds, and G pairs with C through three. Each pair is one purine plus one pyrimidine. RNA uses U in place of T.",
+          "cite": [
+            7
+          ]
+        },
+        {
           "type": "visual",
           "visual": {
             "kind": "compare",
@@ -540,6 +547,138 @@
       "cite": [
         7
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A DNA region is 70% G+C. Compared with a region that is 30% G+C, it should need…",
+      "options": [
+        "A higher temperature to separate its strands",
+        "A lower temperature to separate its strands",
+        "The same temperature, since strand separation breaks covalent bonds",
+        "No heat at all, since G–C pairs are ionic"
+      ],
+      "answer": 0,
+      "explanation": "G–C pairs are held by three hydrogen bonds and A–T pairs by two, so GC-rich DNA holds its strands together more tightly. Heating separates strands by breaking these hydrogen bonds, not the covalent backbone.",
+      "cite": [
+        7,
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which pairing would be geometrically wrong in a DNA double helix?",
+      "options": [
+        "A with T",
+        "G with C",
+        "A with G (two purines)",
+        "C with G"
+      ],
+      "answer": 2,
+      "explanation": "Each base pair is one two-ring purine plus one one-ring pyrimidine (A–T, G–C). Two purines would be too wide for the helix.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Adenine and guanine, which have two carbon–nitrogen rings, are called ___.",
+      "accept": [
+        "purines",
+        "purine"
+      ],
+      "explanation": "A and G are purines (two rings); C, T and U are pyrimidines (one ring).",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "You add a drop of acid to blood and the pH barely changes. What did the work?",
+      "options": [
+        "The bicarbonate buffer absorbed the extra H⁺",
+        "Water molecules destroyed the H⁺ ions",
+        "The H⁺ formed covalent bonds with proteins permanently",
+        "Blood has no H⁺ to begin with"
+      ],
+      "answer": 0,
+      "explanation": "A buffer soaks up excess H⁺ or OH⁻. In blood, bicarbonate and carbonic acid buffer the H⁺, and excess carbonic acid becomes CO₂ that is breathed out.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Hydrolysis of a protein into amino acids consumes water molecules.",
+      "answer": true,
+      "explanation": "Hydrolysis adds a water molecule across each bond it breaks; dehydration synthesis releases one when the bond forms.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Table salt dissolves readily in water but olive oil does not. The best explanation is that…",
+      "options": [
+        "Water forms hydration shells around the charged Na⁺ and Cl⁻ ions, but cannot interact favourably with nonpolar oil",
+        "Oil is denser than water",
+        "Salt forms covalent bonds with water",
+        "Oil is a polymer and salt is a monomer"
+      ],
+      "answer": 0,
+      "explanation": "Water is polar and surrounds ions with hydration shells; nonpolar substances are hydrophobic and are pushed together instead.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each macromolecule to the bond that links its monomers.",
+      "pairs": [
+        [
+          "Protein",
+          "Peptide bond"
+        ],
+        [
+          "Polysaccharide",
+          "Glycosidic bond"
+        ],
+        [
+          "Nucleic acid",
+          "Phosphodiester linkage"
+        ],
+        [
+          "Fat (triglyceride)",
+          "Ester bond"
+        ]
+      ],
+      "explanation": "Amino acids join by peptide bonds, sugars by glycosidic bonds, nucleotides by phosphodiester linkages, and fatty acids attach to glycerol through ester bonds.",
+      "cite": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "A drug designer adds several –OH groups to a lead compound. Which effects are expected? (Select all that apply.)",
+      "options": [
+        "More hydrogen-bond donors",
+        "Greater water solubility",
+        "Higher lipophilicity (logP)",
+        "Risk of breaking the 'more than 5 H-bond donors' rule"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "–OH groups are polar hydrogen-bond donors, so they raise water solubility and lower (not raise) logP; too many donors (>5) is one of Lipinski's flags for poor absorption.",
+      "cite": [
+        9,
+        2
+      ]
     }
   ],
   "flashcards": [
@@ -551,17 +690,18 @@
       ]
     },
     {
-      "front": "Polar vs nonpolar covalent bond",
-      "back": "Polar: electrons shared unequally (partial charges, e.g. water). Nonpolar: shared equally (e.g. O₂, CH₄).",
+      "front": "Why do water molecules stick to each other (and dissolve salts)?",
+      "back": "Water is polar: O pulls electrons, leaving δ− on O and δ+ on the Hs, so neighbouring molecules hydrogen-bond and ions get hydration shells.",
       "cite": [
-        1
+        2
       ]
     },
     {
-      "front": "Hydrophobic effect",
-      "back": "Tendency of oil and water to segregate; drives membrane formation and protein folding/assembly.",
+      "front": "How does the hydrophobic effect build membranes without a strong oil–oil attraction?",
+      "back": "Water pushes nonpolar tails together (segregation), so phospholipids self-assemble into a bilayer with heads facing water.",
       "cite": [
-        8
+        8,
+        5
       ]
     },
     {
@@ -572,8 +712,8 @@
       ]
     },
     {
-      "front": "Main blood buffer system",
-      "back": "Carbonic acid / bicarbonate / CO₂; keeps blood near pH 7.4",
+      "front": "How does breathing help keep blood pH near 7.4?",
+      "back": "Excess H⁺ combines with bicarbonate to form carbonic acid → CO₂, which the lungs exhale.",
       "cite": [
         2
       ]
@@ -586,10 +726,10 @@
       ]
     },
     {
-      "front": "Four classes of macromolecules",
-      "back": "Carbohydrates, lipids, proteins, nucleic acids",
+      "front": "Why is a pill's chemistry a balancing act between water and fat?",
+      "back": "It must dissolve in gut fluid (water) yet cross fatty membranes; too many H-bond donors/acceptors or too high a logP hurts absorption (rule of 5).",
       "cite": [
-        3
+        9
       ]
     },
     {
@@ -600,8 +740,8 @@
       ]
     },
     {
-      "front": "Purines vs pyrimidines",
-      "back": "Purines (A, G): two rings. Pyrimidines (C, T, U): one ring.",
+      "front": "Why does every DNA base pair contain one purine and one pyrimidine?",
+      "back": "A (purine, 2 rings) pairs with T (pyrimidine, 1 ring) and G with C, so every rung is the same width; G–C has 3 H-bonds, A–T 2.",
       "cite": [
         7
       ]

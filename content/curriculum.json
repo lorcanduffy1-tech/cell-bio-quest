@@ -301,7 +301,8 @@
       "tier": 4,
       "prereqs": [
         "c1-hallmarks",
-        "m5-dna-damage-repair"
+        "m5-dna-damage-repair",
+        "x0-clinical-trial-stats"
       ],
       "owner": "C",
       "scope": "Chromosomal instability vs microsatellite instability, mismatch-repair deficiency and Lynch syndrome, HR deficiency and BRCAness, mutational signatures (COSMIC/Alexandrov), tumour mutational burden, intratumour heterogeneity and branched evolution (TRACERx), chromothripsis, extrachromosomal DNA."
@@ -336,7 +337,8 @@
       "track": "cancer",
       "tier": 4,
       "prereqs": [
-        "c2-oncogenes-tumour-suppressors"
+        "c2-oncogenes-tumour-suppressors",
+        "x0-clinical-trial-stats"
       ],
       "owner": "C",
       "scope": "Stroma (CAFs, ECM), hypoxia and HIF, angiogenic switch and VEGF, invasion and EMT, metastatic cascade (intravasation, circulation, extravasation, colonisation), seed and soil (Paget), pre-metastatic niche, dormancy."
@@ -348,7 +350,8 @@
       "tier": 4,
       "prereqs": [
         "c6-microenvironment-metastasis",
-        "i1-immune-basics"
+        "i1-immune-basics",
+        "x0-clinical-trial-stats"
       ],
       "owner": "C",
       "scope": "Innate vs adaptive immunity basics, antigen presentation (MHC I/II), T cell activation (signal 1/2), the cancer-immunity cycle (Chen & Mellman), immunoediting (elimination, equilibrium, escape), neoantigens, immune checkpoints (CTLA-4, PD-1/PD-L1), immunosuppressive cells (Tregs, MDSCs, M2 macrophages), hot vs cold tumours."

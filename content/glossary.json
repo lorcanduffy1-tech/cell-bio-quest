@@ -1369,7 +1369,6 @@
   {
     "term": "Hallmarks of cancer",
     "aliases": [
-      "hallmark",
       "hallmarks"
     ],
     "definition": "The set of capabilities, such as sustained proliferative signalling and resisting cell death, that cells acquire on the way to cancer.",
@@ -2394,8 +2393,11 @@
     "aliases": [
       "p value"
     ],
-    "definition": "The probability-based test of a pre-specified null hypothesis; it does not measure effect size or clinical importance.",
-    "module": "x0-clinical-trial-stats"
+    "definition": "The probability of getting a result at least as extreme as the one observed if the null hypothesis (and the other model assumptions) were true. It is not the probability that the treatment works and does not measure effect size.",
+    "module": "x0-clinical-trial-stats",
+    "cite": [
+      10
+    ]
   },
   {
     "term": "Intention to treat",
@@ -2403,7 +2405,7 @@
       "ITT",
       "intention-to-treat"
     ],
-    "definition": "Analysing every randomised patient in the arm they were assigned to, preserving the balance from randomisation.",
+    "definition": "Analysing every randomised patient in the arm they were assigned to, preserving the balance from randomisation. Generally conservative in superiority trials, but anti-conservative in non-inferiority trials with protocol violations.",
     "module": "x0-clinical-trial-stats"
   },
   {

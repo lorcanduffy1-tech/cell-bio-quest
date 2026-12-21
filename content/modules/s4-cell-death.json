@@ -660,12 +660,119 @@
       "cite": [
         4
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why must type II cells such as hepatocytes cleave BID to die by the extrinsic pathway?",
+      "options": [
+        "XIAP restrains executioner caspases, so the mitochondrial amplifier (tBID → MOMP) is needed",
+        "They lack caspase-8",
+        "They have no death receptors",
+        "BID is a death ligand"
+      ],
+      "answer": 0,
+      "explanation": "In type II cells XIAP restrains caspase-3/7, so caspase-8 cleaves BID to tBID, which triggers MOMP; MOMP also releases SMAC to neutralise XIAP.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour lacks caspase-8 activity. Which death mode may become easier to trigger by TNF?",
+      "options": [
+        "Necroptosis via RIPK1–RIPK3–MLKL",
+        "Ferroptosis via GPX4",
+        "Mitosis",
+        "Senescence via p16"
+      ],
+      "answer": 0,
+      "explanation": "Caspase-8 normally holds necroptosis in check; when it is inactive, RIPK1 can activate RIPK3, which phosphorylates MLKL.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does GPX4 inhibition kill some cancer cells?",
+      "options": [
+        "Lipid peroxides accumulate and trigger ferroptosis",
+        "Caspase-3 is activated",
+        "Gasdermin D is cleaved",
+        "BCL-2 is degraded"
+      ],
+      "answer": 0,
+      "explanation": "GPX4 converts lipid hydroperoxides into lipid alcohols; without it toxic lipid peroxidation drives iron-dependent ferroptosis.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Apoptosis spills cell contents and causes inflammation, unlike pyroptosis.",
+      "answer": false,
+      "explanation": "Apoptosis removes cells without spilling contents (apoptotic bodies are engulfed); pyroptosis is inflammatory, with gasdermin pores.",
+      "cite": [
+        3,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "After irreparable DNA damage, how does p53 push a cell into apoptosis?",
+      "options": [
+        "It increases transcription of BH3-only proteins such as PUMA and NOXA, activating BAX/BAK",
+        "It cleaves gasdermin D",
+        "It phosphorylates MLKL",
+        "It blocks cytochrome c release"
+      ],
+      "answer": 0,
+      "explanation": "PUMA, NOXA and BIM are switched on mainly by increased transcription; p53 can thus tip the balance toward MOMP.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which describe cellular senescence? (Select all that apply.)",
+      "options": [
+        "Irreversible loss of proliferative potential",
+        "A secretory phenotype (SASP) that affects neighbours",
+        "A target of 'senotherapy' research",
+        "Rupture of the plasma membrane by MLKL"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Senescence is irreversible proliferative arrest with a SASP; senotherapy aims to target senescent cells. MLKL is necroptosis.",
+      "cite": [
+        10,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why has hydroxychloroquine been tested in cancers such as KRAS-driven pancreatic cancer?",
+      "options": [
+        "It inhibits lysosomes and so blocks autophagy, on which these tumours may depend",
+        "It activates GPX4",
+        "It is a BH3 mimetic",
+        "It blocks death receptors"
+      ],
+      "answer": 0,
+      "explanation": "Clinical attempts to inhibit autophagy have mainly used chloroquine and hydroxychloroquine; KRAS-driven pancreatic cancer is thought to be especially autophagy-dependent.",
+      "cite": [
+        9
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Who coined 'apoptosis' and when?",
-      "back": "Kerr, Wyllie and Currie, 1972.",
+      "front": "How does apoptosis differ from mitosis in controlling cell numbers?",
+      "back": "It is the complementary but opposite process: controlled deletion of cells (shrinking into apoptotic bodies that neighbours engulf) versus production.",
       "cite": [
         1
       ]
@@ -678,8 +785,8 @@
       ]
     },
     {
-      "front": "Pore-forming BCL-2 proteins",
-      "back": "BAX and BAK (also BOK).",
+      "front": "Why is MOMP called the point of no return in intrinsic apoptosis?",
+      "back": "BAX/BAK pores release cytochrome c (→ apoptosome → caspase-9 → caspase-3/7) and SMAC (neutralises XIAP).",
       "cite": [
         2
       ]
@@ -699,8 +806,8 @@
       ]
     },
     {
-      "front": "Venetoclax",
-      "back": "BH3 mimetic that inhibits BCL-2; approved for CLL.",
+      "front": "How does venetoclax trigger apoptosis?",
+      "back": "As a BH3 mimetic it binds BCL-2, freeing BAX/BAK to permeabilise mitochondria. Rapid tumour death means tumour lysis syndrome risk, managed by dose ramp-up.",
       "cite": [
         2,
         4

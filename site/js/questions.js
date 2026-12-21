@@ -205,6 +205,10 @@
           const ok = pairOf[i] != null && q.pairs[pairOf[i]][1] === q.pairs[i][1];
           b.classList.add(ok ? 'is-correct' : 'is-wrong');
         });
+        rightBtns.forEach((b, k) => {
+          const owner = pairOf.indexOf(rightOrder[k]);
+          b.classList.add(owner >= 0 && q.pairs[rightOrder[k]][1] === q.pairs[owner][1] ? 'is-correct' : 'is-wrong');
+        });
       };
     } else {
       body.appendChild(h('p', null, 'Unsupported question type: ' + q.type));

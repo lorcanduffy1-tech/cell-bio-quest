@@ -52,21 +52,21 @@
    * ===================================================================== */
   T['rtk-cascade'] = 'Receptor tyrosine kinase signalling: the RAS–MAPK cascade';
   B['rtk-cascade'] = function () {
-    const W = 640, H = 520, X = 210;
+    const W = 560, H = 560, X = 200;
     const svg = svgBox(W, H, 'Growth factor receptor signalling cascade from receptor to nucleus');
-    const panel = info('Toggle the growth factor, a RAS mutation or a drug, or tap a component.');
+    const panel = info('Tap a component for details.');
     const D = arrowDefs('rtk');
     svg.appendChild(D.defs);
     svg.append(s('rect', { x: 0, y: 96, width: W, height: 30, class: 'mem-band' }),
       txt(W - 10, 90, 'Outside the cell', 'tm xsmall', 'end'), txt(W - 10, 142, 'Cytoplasm', 'tm xsmall', 'end'));
     const nodes = {
-      lig: { y: 40, l1: 'Growth factor', l2: 'e.g. EGF', body: 'A signalling protein such as epidermal growth factor (EGF) binds the extracellular part of its receptor.' },
+      lig: { y: 34, l1: 'Growth factor', l2: 'e.g. EGF', body: 'A signalling protein such as epidermal growth factor (EGF) binds the extracellular part of its receptor.' },
       rec: { y: 111, l1: 'Receptor (RTK)', l2: 'e.g. EGFR — dimer', body: ['Ligand binding brings two receptors together (dimerisation). Their intracellular kinase domains then phosphorylate each other on tyrosine residues (autophosphorylation).', 'The phosphotyrosines are docking sites for adaptor proteins.'] },
-      grb: { y: 180, l1: 'GRB2 / SOS', l2: 'adaptor + GEF', body: 'The adaptor GRB2 binds phosphotyrosines and recruits SOS, a guanine nucleotide exchange factor (GEF) that makes RAS swap GDP for GTP.' },
-      ras: { y: 245, l1: 'RAS', l2: 'GDP → GTP (on)', body: ['RAS is a small GTPase: a molecular switch that is ON when bound to GTP and OFF when bound to GDP. It switches itself off by hydrolysing GTP, helped by GTPase-activating proteins (GAPs).', 'Oncogenic mutations (for example at codon 12 of KRAS) impair GTP hydrolysis, so RAS stays ON without any upstream signal.'] },
-      raf: { y: 305, l1: 'RAF', l2: 'kinase (e.g. BRAF)', body: 'GTP-bound RAS recruits and activates RAF kinases. Activating BRAF mutations such as V600E occur in many melanomas and are targeted by BRAF inhibitors.' },
-      mek: { y: 365, l1: 'MEK', l2: 'kinase', body: 'RAF phosphorylates and activates MEK1/2, which in turn phosphorylate ERK.' },
-      erk: { y: 425, l1: 'ERK', l2: 'kinase (MAPK)', body: 'Activated ERK1/2 move into the nucleus and phosphorylate transcription factors, switching on genes that drive cell growth and division.' },
+      grb: { y: 186, l1: 'GRB2 / SOS', l2: 'adaptor + GEF', body: 'The adaptor GRB2 binds phosphotyrosines and recruits SOS, a guanine nucleotide exchange factor (GEF) that makes RAS swap GDP for GTP.' },
+      ras: { y: 256, l1: 'RAS', l2: 'GDP → GTP (on)', body: ['RAS is a small GTPase: a molecular switch that is ON when bound to GTP and OFF when bound to GDP. It switches itself off by hydrolysing GTP, helped by GTPase-activating proteins (GAPs).', 'Oncogenic mutations (for example at codon 12 of KRAS) impair GTP hydrolysis, so RAS stays ON without any upstream signal.'] },
+      raf: { y: 326, l1: 'RAF', l2: 'kinase (e.g. BRAF)', body: 'GTP-bound RAS recruits and activates RAF kinases. Activating BRAF mutations such as V600E occur in many melanomas and are targeted by BRAF inhibitors.' },
+      mek: { y: 396, l1: 'MEK', l2: 'kinase', body: 'RAF phosphorylates and activates MEK1/2, which in turn phosphorylate ERK.' },
+      erk: { y: 466, l1: 'ERK', l2: 'kinase (MAPK)', body: 'Activated ERK1/2 move into the nucleus and phosphorylate transcription factors, switching on genes that drive cell growth and division.' },
     };
     const order = ['lig', 'rec', 'grb', 'ras', 'raf', 'mek', 'erk'];
     const edges = [];
@@ -75,7 +75,7 @@
       const p = s('path', { d: `M${X},${a.y + 20} L${X},${b.y - 22}`, class: 'sig-edge', 'marker-end': D.arrow });
       svg.appendChild(p); edges.push({ from: order[i], to: order[i + 1], p });
     }
-    const toNuc = s('path', { d: `M${X + 75},${nodes.erk.y} C${X + 140},${nodes.erk.y} ${X + 160},${nodes.erk.y} ${X + 205},${nodes.erk.y}`, class: 'sig-edge', 'marker-end': D.arrow });
+    const toNuc = s('path', { d: `M${X + 75},${nodes.erk.y} L${X + 186},${nodes.erk.y}`, class: 'sig-edge', 'marker-end': D.arrow });
     svg.appendChild(toNuc);
     const pLayer = s('g', { class: 'particles' });
     svg.appendChild(pLayer);
@@ -85,17 +85,16 @@
         : box(X, n.y, 150, 42, n.l1, n.l2, 'sig-' + id);
       svg.appendChild(hot(n.el, panel, n.l1, n.body, grp));
     });
-    const nuc = s('g', { class: 'nb sig-nuc' }, s('rect', { x: X + 210, y: nodes.erk.y - 40, width: 190, height: 80, rx: 30 }),
-      txt(X + 305, nodes.erk.y - 8, 'Nucleus', 't-dark small'), txt(X + 305, nodes.erk.y + 10, 'growth & division genes', 't-dark xsmall'));
+    const nuc = s('g', { class: 'nb sig-nuc' }, s('rect', { x: X + 192, y: nodes.erk.y - 40, width: 160, height: 80, rx: 30 }),
+      txt(X + 272, nodes.erk.y - 8, 'Nucleus', 't-dark small'), txt(X + 272, nodes.erk.y + 10, 'growth & division genes', 't-dark xsmall'));
     svg.appendChild(hot(nuc, panel, 'Gene expression', 'Transcription factors activated by ERK switch on genes that push the cell into the cell cycle. Persistent activation of this pathway is a common driver of cancer.', grp));
     const drug = (y, label) => { const g = s('g', { class: 'drug-badge', transform: `translate(${X + 85},${y - 11})` }, s('rect', { width: 140, height: 22, rx: 11 }), txt(70, 15, label, 't-dark xsmall')); svg.appendChild(g); return g; };
     const tkiB = drug(nodes.rec.y, 'EGFR kinase inhibitor');
     const mekB = drug(nodes.mek.y, 'MEK inhibitor');
-    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 205},${nodes.ras.y - 11})` }, s('rect', { width: 126, height: 22, rx: 11 }), txt(63, 15, 'oncogenic mutation', 't-dark xsmall'));
+    const mutB = s('g', { class: 'mut-badge', transform: `translate(${X - 197},${nodes.ras.y - 11})` }, s('rect', { width: 116, height: 22, rx: 11 }), txt(58, 15, 'oncogenic mutation', 't-dark xsmall'));
     svg.appendChild(mutB);
     const outcome = txt(W / 2, H - 12, '', 't small');
     svg.appendChild(outcome);
-    svg.appendChild(txt(20, H - 40, 'RAS also activates other branches (e.g. PI3K–AKT), not shown.', 'tm xsmall', 'start'));
     const st = { lig: true, mut: false, tki: false, meki: false };
     const rebuild = particles(svg, pLayer, 'sig-dot');
     const update = () => {
@@ -128,7 +127,7 @@
       toggle('Oncogenic RAS mutation', st.mut, (v) => { st.mut = v; update(); }),
       toggle('EGFR kinase inhibitor', st.tki, (v) => { st.tki = v; update(); }, 'drug'),
       toggle('MEK inhibitor', st.meki, (v) => { st.meki = v; update(); }, 'drug'));
-    return wrap(svg, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model. Try: RAS mutation + EGFR inhibitor — a drug acting upstream of a constitutively active component cannot switch the pathway off.'));
+    return wrap(svg, controls, panel, h('p', { class: 'muted small' }, 'Simplified teaching model (RAS also activates other branches such as PI3K–AKT, not shown). Try: RAS mutation + EGFR inhibitor — a drug acting upstream of a constitutively active component cannot switch the pathway off.'));
   };
 
   /* =====================================================================
@@ -153,7 +152,7 @@
       svg.appendChild(g);
       const glut = s('g', { class: 'nb wb-glut' }, s('rect', { x: c.x - 14, y: 40, width: 28, height: 22, rx: 6 }), txt(c.x + 22, 72, 'GLUT', 'tm xsmall', 'start'));
       const glc = s('path', { d: `M${c.x},30 L${c.x},96`, class: 'wb-flow', 'marker-end': D.arrow });
-      const gly = box(c.x, 120, 170, 44, 'Glycolysis', 'glucose → 2 pyruvate (net 2 ATP)', 'wb-gly');
+      const gly = box(c.x, 120, 236, 44, 'Glycolysis', 'glucose → 2 pyruvate · net 2 ATP', 'wb-gly');
       const toMito = s('path', { d: `M${c.x - 30},142 C${c.x - 50},180 ${c.x - 70},200 ${c.x - 75},236`, class: 'wb-flow', 'marker-end': D.arrow });
       const toLac = s('path', { d: `M${c.x + 30},142 C${c.x + 50},180 ${c.x + 70},200 ${c.x + 75},236`, class: 'wb-flow', 'marker-end': D.arrow });
       const mito = s('g', { class: 'nb wb-mito' }, s('rect', { x: c.x - 135, y: 240, width: 120, height: 56, rx: 26 }), txt(c.x - 75, 263, 'Mitochondrion', 't-dark xsmall'), txt(c.x - 75, 280, 'TCA + OXPHOS', 't-dark xsmall'));
@@ -307,19 +306,21 @@
     };
     // hinge
     const hinge = s('g', { class: 'ab-hinge' },
-      s('path', { d: `M${cx - 28},${py} L${cx - 22 + 0},${py + 30} M${cx + 28},${py} L${cx + 22},${py + 30}`, class: 'ab-line' }),
+      s('path', { d: `M${cx - 28},${py} L${cx - 36},${py + 34} M${cx + 28},${py} L${cx + 36},${py + 34}`, class: 'ab-line' }),
       s('line', { x1: cx - 24, y1: py + 14, x2: cx + 24, y2: py + 14, class: 'ab-ss' }), s('line', { x1: cx - 23, y1: py + 22, x2: cx + 23, y2: py + 22, class: 'ab-ss' }));
     const fab = s('g', { class: 'ab-fab' }, arm(-1, 'c'), arm(1, 'c'));
     const vreg = s('g', { class: 'ab-vreg' }, arm(-1, 'v'), arm(1, 'v'));
-    const fc = s('g', { class: 'ab-fc' }, dom(cx - 44, py + 34, 40, 56, 'hc', 'CH2'), dom(cx + 4, py + 34, 40, 56, 'hc', 'CH2'), dom(cx - 44, py + 98, 40, 56, 'hc', 'CH3'), dom(cx + 4, py + 98, 40, 56, 'hc', 'CH3'));
+    // CH2 domains sit apart (the N297 glycans fill the gap between them); CH3 domains pair closely.
+    const fc = s('g', { class: 'ab-fc' }, dom(cx - 60, py + 34, 40, 56, 'hc', 'CH2'), dom(cx + 20, py + 34, 40, 56, 'hc', 'CH2'), dom(cx - 44, py + 98, 40, 56, 'hc', 'CH3'), dom(cx + 4, py + 98, 40, 56, 'hc', 'CH3'));
     // N297 glycans (simplified SNFG: GlcNAc-GlcNAc-Man branch) tucked between the CH2 domains
     const glyc = s('g', { class: 'ab-glycan' });
     [-1, 1].forEach((sg) => {
-      const x0 = cx + sg * 6, y0 = py + 80;
+      const x0 = cx + sg * 9, y0 = py + 84;
       glyc.append(s('line', { x1: x0, y1: y0, x2: x0, y2: y0 - 34, class: 'gly-bond' }),
         residue('glcnac', x0, y0 - 2, 5), residue('glcnac', x0, y0 - 18, 5), residue('man', x0, y0 - 34, 5));
     });
-    glyc.append(txt(cx + 70, py + 62, 'N297 glycan', 't xsmall', 'start'), s('line', { x1: cx + 68, y1: py + 58, x2: cx + 12, y2: py + 58, class: 'leader' }));
+    glyc.append(txt(cx + 72, py + 22, 'N297 glycan', 't xsmall', 'start'), s('line', { x1: cx + 70, y1: py + 20, x2: cx + 14, y2: py + 46, class: 'leader' }));
+    svg.setAttribute('viewBox', `0 70 ${W} ${H - 70}`); // the arms start ~80 px down: no empty band on top
     svg.append(hinge, fab, vreg, fc, glyc);
     hot(vreg, panel, 'Variable domains (antigen-binding site)', ['The tips of each arm are formed by one heavy-chain and one light-chain variable domain (VH + VL). Hypervariable loops called CDRs (complementarity-determining regions) form the antigen-binding site.', 'An IgG has two identical binding sites, so it is bivalent.'], grp);
     hot(fab, panel, 'Fab (fragment, antigen-binding)', 'Each arm is a Fab: a whole light chain (VL + CL) paired with the VH and CH1 domains of a heavy chain, joined by a disulfide bond.', grp);
@@ -437,7 +438,7 @@
    * ===================================================================== */
   T.checkpoint = 'Immune checkpoints and checkpoint inhibitors';
   B.checkpoint = function () {
-    const W = 680, H = 420;
+    const W = 680, H = 456;
     const svg = svgBox(W, H, 'Immune checkpoints: CTLA-4 during priming and PD-1/PD-L1 in the tumour');
     const panel = info('Toggle the blocking antibodies, or tap a receptor.');
     const grp = [];
@@ -465,7 +466,7 @@
     const abC = mini('drug'); const abP = mini('drug');
     abC.setAttribute('transform', `translate(${ctla4.x},228)`); abP.setAttribute('transform', `translate(${pd1.x},228)`);
     svg.append(abC, abP);
-    const stL = txt(170, 395, '', 'tm small'), stR = txt(510, 395, '', 'tm small');
+    const stL = txt(170, 438, '', 'tm small'), stR = txt(510, 438, '', 'tm small');
     svg.append(stL, stR);
     const st = { ctla: false, pd: false };
     const update = () => {
@@ -559,8 +560,8 @@
     const eA = s('path', { d: 'M195,110 C250,110 250,170 290,170', class: 'sig-edge on', 'marker-end': D.arrow });
     const eB = s('path', { d: 'M195,230 C250,230 250,170 290,170', class: 'sig-edge on', 'marker-end': D.arrow });
     const out = box(345, 170, 110, 60, 'DNA repair', 'cell survives', 'sl-out');
-    const xA = s('path', { d: 'M55,95 L185,125 M55,125 L185,95', class: 'sl-x' });
-    const xB = s('path', { d: 'M55,215 L185,245 M55,245 L185,215', class: 'sl-x' });
+    const xMark = (x, y) => s('g', { class: 'sl-xb', transform: `translate(${x},${y})` }, s('circle', { r: 12 }), s('path', { d: 'M-5,-5 L5,5 M-5,5 L5,-5', class: 'sl-x' }));
+    const xA = xMark(195, 85), xB = xMark(195, 205);
     svg.append(eA, eB, gA, gB, out, xA, xB);
     // truth table
     const tbl = s('g', { transform: 'translate(450,60)' });

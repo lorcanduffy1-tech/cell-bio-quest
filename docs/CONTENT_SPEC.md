@@ -112,7 +112,16 @@ the arrows downstream are ones you would defend — the toggles will make them e
 Bespoke diagram names available: `cell`, `dna-helix`, `replication-fork`, `central-dogma`, `membrane`,
 `enzyme-kinetics` (interactive Michaelis–Menten plot with sliders), `dose-response` (interactive sigmoid
 with EC50/Emax sliders), `cell-cycle`, `apoptosis`, `rtk-cascade`, `warburg`, `n-glycan`, `antibody`,
-`adc`, `protac`, `checkpoint`, `car-t`, `synthetic-lethality`.
+`adc`, `protac`, `checkpoint`, `car-t`, `synthetic-lethality`, `kaplan-meier` (two simulated trial
+arms as step curves with censor ticks, median lines, a number-at-risk table and a hazard-ratio slider),
+`forest-plot` (made-up subgroup hazard ratios with 95% CIs, the line of no effect at HR = 1 and an overall
+diamond; tap a row for how to read it). Both new ones use clearly labelled illustrative data, so the
+lesson's `cite` should point at sources for *how to read* the chart (e.g. a statistics primer), not at a trial.
+
+Flow edges may carry `"feedback": true` for a loop back up the pathway (e.g. S6K1 ⊣ IRS1). Such edges are
+drawn as a dotted loop on the right and are **not** followed by the *What if…* toggles (the app says so).
+An untagged edge that closes a cycle is treated the same way, but tag it explicitly.
+Cycle stage labels should not start with numbers ("1. …"): the app numbers them.
 
 ## Glossary (`content/glossary.json`, optional)
 

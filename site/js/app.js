@@ -42,6 +42,20 @@
     return h('header', { class: 'page-head' }, h('h1', { tabindex: '-1', class: 'page-title' }, title), sub ? h('p', { class: 'lead' }, sub) : null);
   }
   const plural = (n, w, pl) => `${n} ${n === 1 ? w : pl || w + 's'}`;
+  // Achievements / level-ups / daily goal earned during a session, shown inline on its results card.
+  function heldNotices() {
+    const got = CBQ.takeToasts();
+    if (!got.length) return null;
+    return h('ul', { class: 'unlocks-inline', 'aria-label': 'Unlocked this session' }, got.map((g, k) => h('li', { class: CBQ.reducedMotion() ? '' : 'anim', style: { animationDelay: 0.25 + k * 0.15 + 's' } }, g.icon ? h('span', { 'aria-hidden': 'true' }, g.icon) : null, g.msg)));
+  }
+  // Level / daily-goal / streak strip for "done" screens.
+  function progressStrip() {
+    const p = store.get(), lv = L.levelFromXp(p.xp), xpT = store.xpToday(), streak = L.currentStreak(p.streak, store.today());
+    return h('div', { class: 'done-strip' },
+      h('div', { class: 'ds-item' }, h('span', { class: 'ds-ic', 'aria-hidden': 'true' }, '⭐'), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, `Level ${lv.level}`), progressBar(lv.into / lv.needed, `Level progress ${lv.into} of ${lv.needed} XP`), h('div', { class: 'ds-s' }, `${lv.needed - lv.into} XP to level ${lv.level + 1}`))),
+      h('div', { class: 'ds-item' }, ring(xpT / p.dailyGoal, 40, 5, `Daily goal ${xpT} of ${p.dailyGoal} XP`), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, xpT >= p.dailyGoal ? 'Daily goal done!' : 'Daily goal'), h('div', { class: 'ds-s' }, `${Math.min(xpT, 9999)} / ${p.dailyGoal} XP today`))),
+      h('div', { class: 'ds-item' + (streak ? ' ds-flame' : '') }, h('span', { class: 'ds-ic', 'aria-hidden': 'true' }, '🔥'), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, plural(streak, 'day')), h('div', { class: 'ds-s' }, 'streak'))));
+  }
 
   /* ---------- review item index ---------- */
   let itemIndex = null;
@@ -60,13 +74,15 @@
   }
 
   /* ---------- achievements / goal ---------- */
-  function checkAchievements() {
+  // silent: record without notifying (used on page load, so nothing pops up over the page).
+  function checkAchievements(silent) {
+    const note = silent ? () => {} : toast;
     const p = store.get();
     const today = store.today();
     let changed = false;
     if (store.xpToday() >= p.dailyGoal && p.goalDay !== today) {
       p.goalDay = today; p.goalHit = true; changed = true;
-      toast(`Daily goal reached: ${p.dailyGoal} XP!`, '🎯');
+      note(`Daily goal reached: ${p.dailyGoal} XP!`, '🎯');
     }
     const passedIds = Object.keys(p.modules).filter((id) => p.modules[id].passed && MODS[id]);
     const ctx = {
@@ -84,12 +100,12 @@
       if (!p.achievements[id]) {
         p.achievements[id] = Date.now(); changed = true;
         const a = L.ACHIEVEMENTS.find((x) => x.id === id);
-        if (a) toast(`Achievement unlocked: ${a.name}`, a.icon);
+        if (a) note(`Achievement unlocked: ${a.name}`, a.icon);
       }
     }
     const lvl = L.levelFromXp(p.xp).level;
     if (p.levelSeen == null) { p.levelSeen = lvl; changed = true; }
-    else if (lvl > p.levelSeen) { p.levelSeen = lvl; changed = true; CBQ.levelUp(lvl); }
+    else if (lvl > p.levelSeen) { p.levelSeen = lvl; changed = true; if (!silent) CBQ.levelUp(lvl); }
     if (changed) store.save();
   }
 
@@ -239,9 +255,10 @@
       const isRec = rec && rec.id === m.id;
       const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 66 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
         isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
-        h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : st === 'locked' ? '🔒' : code(m.id))),
+        h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : code(m.id)), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
         st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? 'start' : ''),
         h('span', { class: 'tnode-title', 'aria-hidden': 'true' }, m.title));
+      node.title = `${code(m.id)} · ${m.title}`;
       node.addEventListener('click', () => onNode(m.id, node));
       const hl = (on) => edgeEls.forEach(({ e, p }) => p.classList.toggle('hl', on && (e.to === m.id || e.from === m.id)));
       node.addEventListener('mouseenter', () => hl(true)); node.addEventListener('mouseleave', () => hl(false));
@@ -265,7 +282,7 @@
         const missing = L.missingPrereqs(m.id, cur, store.get());
         const isRec = rec && rec.id === m.id;
         const b = h('button', { type: 'button', class: `mcard st-${st}` + (isRec ? ' recommended' : ''), style: { '--c': trackOf(m.track).color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st) },
-          h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : st === 'locked' ? '🔒' : code(m.id)),
+          h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : code(m.id), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
           h('span', { class: 'mcard-main', 'aria-hidden': 'true' },
             h('span', { class: 'mcard-title' }, m.title, isRec ? h('span', { class: 'next-pill' }, 'Next') : null),
             h('span', { class: 'mcard-meta' }, trackOf(m.track).name, ' · ', STATE_LABEL[st], st === 'completed' ? stars(crownsOf(m.id)) : null),
@@ -454,6 +471,7 @@
     const sh = playerShell('#/module/' + id, `${mod.title}: ${lesson.title}`);
     const blocks = lesson.blocks;
     const answered = new Set();
+    const firstTry = {}; // block index -> correct on the first attempt
     let i = 0;
     const back = btn('← Back', () => show(i - 1), 'btn-ghost');
     const next = btn('Continue', () => (i === blocks.length - 1 ? finish() : show(i + 1)), 'btn-primary btn-lg');
@@ -469,6 +487,7 @@
       const b = blocks[i];
       const card = renderBlock(b, mod.sources, (res, resp, attempt) => {
         answered.add(i);
+        if (!attempt && !(i in firstTry)) firstTry[i] = !!res.correct;
         sh.combo(res.correct && !attempt);
         if (res.correct) { const x = attempt ? 1 : 2; store.addXp(x); store.save(); checkAchievements(); CBQ.xpFloat([...card.querySelectorAll('.fb-title')].pop() || card, `+${x} XP`); }
         next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true });
@@ -495,14 +514,24 @@
       CBQ.clearTimers(); setPlayerKeys(null);
       clear(sh.stage); clear(sh.foot);
       sh.setProgress(1, 'Done');
-      CBQ.sfx('done'); sh.release();
-      const nextIdx = mod.lessons.findIndex((_, j) => !store.mod(id).lessonsDone.includes(j));
+      CBQ.sfx('done');
+      document.querySelectorAll('.xp-float').forEach((x) => x.remove());
+      const notices = heldNotices();
+      sh.release();
+      // the next lesson in order if it is unfinished, otherwise the first unfinished one
+      const doneNow = store.mod(id).lessonsDone;
+      const nextIdx = n + 1 < mod.lessons.length && !doneNow.includes(n + 1) ? n + 1 : mod.lessons.findIndex((_, j) => !doneNow.includes(j));
+      const asked = Object.keys(firstTry).length, right = Object.values(firstTry).filter(Boolean).length;
+      const perfect = asked > 0 && right === asked;
       sh.stage.append(h('div', { class: 'done-card' + (CBQ.reducedMotion() ? '' : ' pop') },
-        h('div', { class: 'done-icon', 'aria-hidden': 'true' }, '✓'),
-        h('h2', { tabindex: '-1' }, 'Lesson complete!'),
+        h('div', { class: 'done-icon', 'aria-hidden': 'true' }, perfect ? '🌟' : '✓'),
+        h('h2', { tabindex: '-1' }, perfect ? 'Perfect lesson!' : 'Lesson complete!'),
+        asked ? h('p', { class: 'done-acc' }, h('strong', null, `${right} of ${asked}`), ` questions right first time` + (perfect ? ' — flawless.' : '.')) : null,
         h('p', { class: 'xp-gain' }, first ? '+10 XP' : 'Reviewed (XP is awarded on first completion)'),
+        notices,
+        progressStrip(),
         h('div', { class: 'row center' },
-          nextIdx >= 0 ? link(`#/module/${id}/lesson/${nextIdx}`, { class: 'btn btn-primary btn-lg' }, `Next: lesson ${nextIdx + 1}`) : link(`#/module/${id}/quiz`, { class: 'btn btn-primary btn-lg' }, '⚔️ Take the boss quiz'),
+          nextIdx >= 0 ? link(`#/module/${id}/lesson/${nextIdx}`, { class: 'btn btn-primary btn-lg' }, `${nextIdx === n + 1 ? 'Next' : 'Next unfinished'}: Lesson ${nextIdx + 1} · ${mod.lessons[nextIdx].title}`) : link(`#/module/${id}/quiz`, { class: 'btn btn-primary btn-lg' }, '⚔️ Take the boss quiz'),
           link('#/module/' + id, { class: 'btn btn-ghost' }, 'Module overview'))));
       const hd = sh.stage.querySelector('h2'); if (hd) hd.focus();
     }
@@ -510,7 +539,11 @@
     const last = store.get().last;
     const resumeAt = last && last.module === id && last.lesson === n && Number.isInteger(last.card) && last.card > 0 && last.card < blocks.length ? last.card : 0;
     show(resumeAt);
-    if (resumeAt) hint.textContent = `Resumed at card ${resumeAt + 1} — use ← Back to revisit earlier cards.`;
+    if (resumeAt && !hint.textContent) {
+      const msg = `Resumed · card ${resumeAt + 1}`;
+      hint.textContent = msg;
+      CBQ.registerTimer(setTimeout(() => { if (hint.textContent === msg) hint.textContent = ''; }, 4000));
+    }
     return sh.page;
   }
 
@@ -520,10 +553,18 @@
   function viewQuiz(id) {
     const mod = MODS[id];
     if (!mod || !mod.quiz.length) return viewModule(id);
-    // Each attempt draws a fresh sample from the quiz plus the lesson checks, with answer options
-    // reshuffled, so a retry tests understanding rather than memory of the previous attempt.
-    const pool = mod.quiz.concat(mod.lessons.flatMap((l) => l.blocks.filter((b) => b.type === 'check').map((b) => b.question)));
-    const qs = L.shuffle(pool).slice(0, Math.min(mod.quiz.length, pool.length)).map((q) => L.permuteOptions(q));
+    // A locked module's quiz cannot be opened by URL (the module page explains what to pass first).
+    if (stateOf(id) === 'locked' && !previewOK.has(id)) return viewModule(id);
+    // Each attempt draws from the boss-quiz items (lesson checks only top up a small pool). After an
+    // attempt, the next one brings back the questions you missed (options reshuffled) and otherwise
+    // prefers questions you did not see last time. See L.quizDraw.
+    const pool = mod.quiz.map((q) => ({ key: 'q:' + L.questionKey(q), q, fromQuiz: true }))
+      .concat(mod.lessons.flatMap((l) => l.blocks.filter((b) => b.type === 'check').map((b) => ({ key: 'c:' + L.questionKey(b.question), q: b.question, fromQuiz: false }))));
+    const byKey = new Map(pool.map((p) => [p.key, p]));
+    const lastQuiz = store.mod(id).lastQuiz || null;
+    const keys = L.quizDraw(pool, Math.max(10, Math.min(12, mod.quiz.length)), lastQuiz);
+    const qs = keys.map((k) => L.permuteOptions(byKey.get(k).q));
+    const missedBefore = new Set((lastQuiz && lastQuiz.wrong) || []);
     const results = [];
     const sh = playerShell('#/module/' + id, `${mod.title}: boss quiz`);
     let i = 0;
@@ -535,7 +576,7 @@
       i = k; closePopover();
       clear(sh.stage);
       const q = CBQ.renderQuestion(qs[i], { sources: mod.sources, onResult: (res, resp) => { results[i] = { q: qs[i], res, resp }; sh.combo(res.correct); next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true }); } });
-      const card = h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('p', { class: 'eyebrow' }, `⚔️ ${code(id)} boss quiz · question ${i + 1} of ${qs.length}`), q.el);
+      const card = h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('p', { class: 'eyebrow' }, `⚔️ ${code(id)} boss quiz · question ${i + 1} of ${qs.length}`, missedBefore.has(keys[i]) ? h('span', { class: 'tag tag-again' }, '↻ missed last time') : null), q.el);
       sh.stage.append(card);
       next.disabled = true; hint.textContent = 'Check your answer to continue';
       next.textContent = i === qs.length - 1 ? 'See results' : 'Next question';
@@ -552,6 +593,7 @@
       p.started = true;
       p.attempts = (p.attempts || 0) + 1;
       p.bestScore = Math.max(p.bestScore || 0, score);
+      p.lastQuiz = { seen: keys.slice(), wrong: keys.filter((k, j) => !(results[j] && results[j].res.correct)) };
       let xp = pass ? (wasPassed ? 10 : 50) : 5;
       if (score === 1 && !p.perfectBonus) { xp += 20; p.perfectBonus = true; }
       let added = 0, unlocked = [];
@@ -563,6 +605,7 @@
       setPlayerKeys(null);
       store.addXp(xp); store.save(); checkAchievements();
       if (pass) { confetti(); CBQ.sfx('level'); }
+      const notices = heldNotices();
       sh.release();
       clear(sh.stage); clear(sh.foot);
       sh.setProgress(1, 'Results');
@@ -572,8 +615,9 @@
         h('h2', { tabindex: '-1' }, pass ? (score === 1 ? 'Flawless victory! 💎' : 'Boss defeated! 🏆') : 'Not quite — keep going! 💪'),
         h('p', null, `${correct} of ${qs.length} correct · pass mark ${Math.round(L.PASS_MARK * 100)}%`),
         h('p', { class: 'xp-gain' }, `+${xp} XP`),
+        notices,
         pass && added ? h('p', null, `🧠 ${plural(added, 'item')} added to your daily review.`) : null,
-        !pass ? h('p', { class: 'muted' }, 'Re-read the explanations below, revisit the lessons, then try again.') : null,
+        !pass ? h('p', { class: 'muted' }, `Read the explanations below first. Your retry brings back the ${plural(p.lastQuiz.wrong.length, 'question')} you missed (reshuffled) and swaps the rest for questions you have not just seen.`) : null,
         unlocked.length ? h('div', { class: 'unlocked' }, h('h3', null, '🔓 Unlocked'), h('ul', null, unlocked.map((u) => h('li', null, link('#/module/' + u.id, null, `${code(u.id)} · ${u.title}`), u.ready ? '' : ' (coming soon)')))) : null,
         h('div', { class: 'row center' },
           pass ? link('#/tree', { class: 'btn btn-primary btn-lg' }, 'Back to the skill tree') : btn('Retry quiz', () => render(), 'btn-primary btn-lg'),
@@ -609,15 +653,17 @@
         h('h2', null, enrolled.length ? 'All caught up!' : 'Nothing to review yet'),
         h('p', null, enrolled.length ? `${plural(enrolled.length, 'item')} in rotation. Next review ${future - store.today() <= 1 ? 'tomorrow' : 'in ' + (future - store.today()) + ' days'}.` : 'Pass a module’s boss quiz to add its flashcards and questions here.'),
         h('div', { class: 'row center' }, enrolled.length ? btn('Practise anyway (doesn’t change schedule)', () => session(L.shuffle(enrolled).slice(0, 10), true), 'btn-ghost') : null, link('#/tree', { class: 'btn btn-primary' }, 'Go to the skill tree'))));
+      if (enrolled.length) page.append(mixedCard());
       return page;
     }
     const startBox = h('section', { class: 'card center' }, h('h2', null, `${plural(ids.length, 'item')} due today`),
       h('p', { class: 'muted' }, 'Flip each card, answer honestly, then rate how well you remembered. Keyboard: Space = flip, 1–4 = grade.'),
       btn(`Start review (${Math.min(ids.length, 30)})`, () => session(ids.slice(0, 30), false), 'btn-primary btn-lg'));
-    page.append(startBox);
+    page.append(startBox, mixedCard());
     function session(queue, cram) {
       clear(page);
       const sh = playerShell('#/review', 'Review session');
+      document.body.classList.add('in-player');
       sh.page.querySelector('.icon-btn').setAttribute('href', '#/tree');
       clear(page); page.append(sh.page);
       const total = queue.length;
@@ -661,14 +707,25 @@
           next();
         }
         if (it.kind === 'fc') {
-          const back = h('div', { class: 'fc-back', hidden: true }, mdCite(it.obj.back, it.obj.cite, it.sources));
+          // Typed recall: write the answer first (optional), then compare it with the card.
+          const mine = h('div', { class: 'fc-mine', hidden: true });
+          const back = h('div', { class: 'fc-back', hidden: true }, mine, mdCite(it.obj.back, it.obj.cite, it.sources));
           const flipBtn = btn('Show answer', () => flip(), 'btn-primary btn-lg');
-          const fc = h('div', { class: 'flashcard' }, h('div', { class: 'fc-front' }, md(it.obj.front)), back);
-          function flip() { if (!back.hidden) return; back.hidden = false; fc.classList.add('flipped'); flipBtn.remove(); showGrades([0, 1, 2, 3], 2); }
+          const typed = h('textarea', { class: 'input fc-type', rows: 2, placeholder: 'Type your answer from memory (optional), then Show answer', 'aria-label': 'Your answer (optional)' });
+          typed.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); flip(); } });
+          const fc = h('div', { class: 'flashcard' }, h('div', { class: 'fc-front' }, md(it.obj.front)), typed, back);
+          function flip() {
+            if (!back.hidden) return;
+            const v = typed.value.trim();
+            if (v) { mine.hidden = false; mine.append(h('span', { class: 'fc-mine-l' }, 'You wrote: '), v); }
+            typed.remove();
+            back.hidden = false; fc.classList.add('flipped'); flipBtn.remove();
+            showGrades([0, 1, 2, 3], 2);
+          }
           keyHandler = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
           sh.stage.append(h('div', { class: 'lcard lc-review ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('div', { class: 'lc-tag' }, '🃏 Flashcard ', chip), fc));
           sh.foot.append(flipBtn, gradeRow);
-          flipBtn.focus();
+          if (window.matchMedia && window.matchMedia('(hover: hover)').matches) typed.focus(); else flipBtn.focus({ preventScroll: true });
         } else {
           const q = CBQ.renderQuestion(it.obj, { sources: it.sources, onResult: (res) => showGrades(res.correct ? [1, 2, 3] : [0, 1], res.correct ? 2 : 0) });
           sh.stage.append(h('div', { class: 'lcard lc-review ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('div', { class: 'lc-tag' }, '❓ Question ', chip), q.el));
@@ -679,18 +736,85 @@
       }
       function summary() {
         keyHandler = null;
+        const notices = heldNotices();
         sh.release();
         sh.setProgress(1, 'Done');
         sh.stage.append(h('div', { class: 'done-card' + (CBQ.reducedMotion() ? '' : ' pop') }, h('div', { class: 'done-icon', 'aria-hidden': 'true' }, '🧠'),
           h('h2', { tabindex: '-1' }, cram ? 'Practice complete' : 'Review complete!'),
           h('p', null, `${plural(doneN, 'card')} reviewed` + (cram ? ' (schedule unchanged).' : '.')),
-          xp ? h('p', { class: 'xp-gain' }, `+${xp} XP`) : null,
+          xp ? h('p', { class: 'xp-gain' }, `+${xp} XP`) : null, notices,
           h('div', { class: 'row center' }, dueIds().length && !cram ? link('#/review', { class: 'btn btn-primary', onclick: (e) => { e.preventDefault(); render(); } }, 'Review more') : null, link('#/tree', { class: 'btn btn-primary' }, 'Back to the skill tree'))));
         const hd = sh.stage.querySelector('h2'); if (hd) hd.focus();
       }
       next();
     }
     return page;
+  }
+
+
+  /* =====================================================================
+   * Mixed review quiz: interleaved questions from every module you have passed
+   * ===================================================================== */
+  function passedModules() { const p = store.get(); return [...contentIds].filter((id) => (p.modules[id] || {}).passed && (MODS[id].quiz || []).length); }
+  function mixedCard() {
+    const ids = passedModules();
+    return h('section', { class: 'card center mixed-card' }, h('h2', null, '🔀 Mixed review quiz'),
+      h('p', { class: 'muted' }, ids.length >= 2 ? `12 questions shuffled across your ${ids.length} passed modules. Mixing topics (interleaving) makes you pick the right idea, not just recall the last lesson.`
+        : 'Pass at least two modules’ boss quizzes to unlock a quiz that mixes questions across them.'),
+      ids.length >= 2 ? link('#/mixed', { class: 'btn btn-primary' }, 'Start mixed quiz') : null);
+  }
+  function viewMixed() {
+    const ids = passedModules();
+    if (ids.length < 2) { const page = h('div', { class: 'page' }, pageHead('Mixed review quiz')); page.append(mixedCard()); return page; }
+    const groups = Object.fromEntries(ids.map((id) => [id, MODS[id].quiz.map((q) => L.itemId(id, 'q', q))]));
+    const keys = L.mixedDraw(groups, 12);
+    const idx = items();
+    const qs = keys.map((k) => ({ key: k, it: idx.get(k) })).filter((x) => x.it).map((x) => Object.assign(x, { q: L.permuteOptions(x.it.obj) }));
+    if (!qs.length) return viewNotFound();
+    const sh = playerShell('#/review', 'Mixed review quiz');
+    const results = [];
+    let i = 0;
+    const next = btn('Next', () => (i === qs.length - 1 ? finish() : show(i + 1)), 'btn-primary btn-lg');
+    const hint = h('span', { class: 'muted small foot-hint' });
+    sh.foot.append(hint, kbdHint(), next);
+    setPlayerKeys(playerKeys(() => next));
+    function show(k) {
+      i = k; closePopover(); clear(sh.stage);
+      const x = qs[i], mm = metaOf(x.it.moduleId);
+      const q = CBQ.renderQuestion(x.q, { sources: x.it.sources, onResult: (res) => { results[i] = { x, res }; sh.combo(res.correct); next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true }); } });
+      sh.stage.append(h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') },
+        h('p', { class: 'eyebrow' }, `🔀 Mixed quiz · question ${i + 1} of ${qs.length} · `, h('span', { class: 'track-chip', style: { '--c': trackOf(mm.track).color } }, `${code(mm.id)} · ${mm.title}`)), q.el));
+      next.disabled = true; hint.textContent = 'Check your answer to continue';
+      next.textContent = i === qs.length - 1 ? 'See results' : 'Next question';
+      sh.setProgress(i / qs.length, `${i + 1} / ${qs.length}`);
+      q.focus(); window.scrollTo(0, 0);
+    }
+    function finish() {
+      const p = store.get(), today = store.today();
+      const right = results.filter((r) => r && r.res.correct).length;
+      const wrong = results.filter((r) => r && !r.res.correct);
+      // Missed items come back in today's daily review ("Again").
+      wrong.forEach((r) => { if (p.srs[r.x.key]) p.srs[r.x.key] = L.schedule(p.srs[r.x.key], 0, today); });
+      store.addXp(right); store.save(); checkAchievements();
+      setPlayerKeys(null);
+      const notices = heldNotices();
+      sh.release(); clear(sh.stage); clear(sh.foot); sh.setProgress(1, 'Results');
+      const byMod = {};
+      results.forEach((r) => { if (!r) return; const m = r.x.it.moduleId; byMod[m] = byMod[m] || [0, 0]; byMod[m][1]++; if (r.res.correct) byMod[m][0]++; });
+      sh.stage.append(h('div', { class: 'result' + (CBQ.reducedMotion() ? '' : ' pop') },
+        h('div', { class: 'result-ring' }, ring(right / qs.length, 120, 12, `Score ${right} of ${qs.length}`), h('span', { class: 'result-pct' }, `${right}/${qs.length}`)),
+        h('h2', { tabindex: '-1' }, right === qs.length ? 'Clean sweep! 🧹' : 'Mixed quiz done'),
+        h('p', { class: 'xp-gain' }, `+${right} XP`), notices,
+        wrong.length ? h('p', null, `🧠 ${plural(wrong.length, 'missed question')} moved to today’s review.`) : null,
+        h('ul', { class: 'mix-by-mod', 'aria-label': 'Score by module' }, Object.entries(byMod).map(([m, [a, b]]) => h('li', { class: a < b ? 'weak' : '' }, h('span', { class: 'track-chip', style: { '--c': trackOf(metaOf(m).track).color } }, code(m)), ` ${a}/${b}`))),
+        h('div', { class: 'row center' }, link('#/review', { class: 'btn btn-primary btn-lg' }, 'Back to review'), btn('Another mixed quiz', () => render(), 'btn-ghost'))));
+      if (wrong.length) sh.stage.append(h('section', { class: 'review-wrong' }, h('h3', null, 'Review your mistakes'), ...wrong.map((r) => h('div', { class: 'wrong-item' },
+        h('div', { class: 'wrong-q' }, md(r.x.q.type === 'tf' ? 'True or false: ' + r.x.q.q : r.x.q.q)),
+        h('p', null, h('strong', null, 'Correct answer: '), md(L.correctAnswerText(r.x.q), { inline: true })), mdCite(r.x.q.explanation || '', r.x.q.cite, r.x.it.sources, 'expl')))));
+      const hd = sh.stage.querySelector('h2'); if (hd) hd.focus();
+    }
+    show(0);
+    return sh.page;
   }
 
   /* =====================================================================
@@ -756,6 +880,8 @@
       terms.forEach((t) => { const j = lower.indexOf(t, i); if (j >= 0 && (best < 0 || j < best)) { best = j; len = t.length; } });
       if (best < 0) { out.push(text.slice(i)); break; }
       if (best > i) out.push(text.slice(i, best));
+      // mark whole words: extend the match to the end of the word ("Kinase" + "s" → "Kinases")
+      while (best + len < text.length && /[\p{L}\p{N}]/u.test(text[best + len])) len++;
       out.push(h('mark', null, text.slice(best, best + len)));
       i = best + len;
     }
@@ -909,6 +1035,7 @@
           nav = 'tree';
           break;
         case 'review': view = viewReview(); title = 'Daily review'; break;
+        case 'mixed': view = viewMixed(); title = 'Mixed review quiz'; nav = 'review'; break;
         case 'sources': view = viewSources(); title = 'Sources'; break;
         case 'about': view = viewAbout(); title = 'About'; break;
         case 'search': view = viewSearch(params.get('q') || ''); title = 'Search'; break;
@@ -925,7 +1052,7 @@
     app.appendChild(view);
     document.title = (title ? title + ' · ' : '') + (cur.title || 'Cell Bio Quest');
     document.querySelectorAll('[data-nav]').forEach((a) => { if (a.dataset.nav === nav || (a.dataset.nav === 'more' && ['progress', 'sources', 'about'].includes(nav))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    document.body.classList.toggle('in-player', parts[0] === 'module' && (parts[2] === 'lesson' || parts[2] === 'quiz'));
+    document.body.classList.toggle('in-player', !!app.querySelector('.page-player'));
     if (!(parts[0] === 'search' || parts[0] === 'glossary')) {
       window.scrollTo(0, 0);
       const t = app.querySelector('h1[tabindex]');
@@ -956,7 +1083,7 @@
     store.onChange(updateHeader);
     window.addEventListener('hashchange', render);
     window.addEventListener('storage', (e) => { if (e.key === store.KEY) location.reload(); });
-    checkAchievements();
+    checkAchievements(true);
     render();
   }
   CBQ.app = { render, checkAchievements, items, dueIds };

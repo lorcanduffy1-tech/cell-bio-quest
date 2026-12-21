@@ -613,7 +613,7 @@
         "48 months"
       ],
       "answer": 0,
-      "explanation": "24.8 months versus 14.5 months for placebo plus letrozole (hazard ratio 0.58).",
+      "explanation": "24.8 months versus 14.5 months for placebo plus letrozole (hazard ratio 0.58; an HR below 1 favours the new treatment, explained in 'Reading clinical trials').",
       "cite": [
         9
       ]
@@ -643,14 +643,126 @@
         4,
         2
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour has deleted CDKN2A (p16INK4a). What is the direct consequence?",
+      "options": [
+        "Cyclin D–CDK4/6 is no longer restrained, so RB is phosphorylated more readily",
+        "RB cannot be phosphorylated",
+        "p53 is lost",
+        "Cohesin is not removed"
+      ],
+      "answer": 0,
+      "explanation": "p16INK4a binds and inhibits cyclin D–CDK4; losing it releases the brake on RB phosphorylation.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is cyclin D synthesis described as the link between mitogens and the cell cycle?",
+      "options": [
+        "D-type cyclins are made in response to growth factors and activate CDK4/6",
+        "Cyclin D is made only in S phase",
+        "Cyclin D inhibits CDK1",
+        "Cyclin D degrades RB"
+      ],
+      "answer": 0,
+      "explanation": "In G1, CDK4 and CDK6 are activated by D-type cyclins made in response to extracellular signals such as growth factors.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "CDK1 is required for the mammalian cell cycle, whereas interphase CDKs are essential only for proliferation of specialised cells, according to mouse genetics.",
+      "answer": true,
+      "explanation": "Genetic studies in mice showed CDK1 is required, whereas interphase CDKs are essential only for specialised cells.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Replication forks stall after a drug blocks DNA synthesis. Which events follow?",
+      "options": [
+        "RPA coats single-stranded DNA, recruiting ATR; ATR–CHK1 arrest the cycle and suppress new origin firing",
+        "Cohesin is cleaved",
+        "Cyclin D is degraded only",
+        "The cell skips to mitosis"
+      ],
+      "answer": 0,
+      "explanation": "The intra-S checkpoint: RPA-coated ssDNA recruits ATR; ATR–CHK1 arrest the cycle, suppress origin firing and stabilise forks.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What would happen if a cell left mitosis before every kinetochore was attached?",
+      "options": [
+        "Daughter cells could gain or lose whole chromosomes",
+        "Cells would become tetraploid by S phase",
+        "Nothing, since kinetochores are optional",
+        "Cohesin would remain bound forever"
+      ],
+      "answer": 0,
+      "explanation": "The SAC prevents mitotic exit with unattached chromosomes, avoiding whole-chromosome gains or losses.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What is the main toxicity of palbociclib in PALOMA-2?",
+      "options": [
+        "Neutropenia",
+        "Hair loss",
+        "Heart failure",
+        "Hyperglycaemia"
+      ],
+      "answer": 0,
+      "explanation": "The main toxicity was neutropenia.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do mature neurons rarely give rise to tumours by uncontrolled division?",
+      "options": [
+        "They are permanently in G0",
+        "They lack DNA",
+        "They have no cyclins at all",
+        "They skip G1"
+      ],
+      "answer": 0,
+      "explanation": "Mature heart muscle cells and nerve cells stay permanently in G0, out of the cycle.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Sister chromatids are held together until anaphase by the protein complex ___.",
+      "accept": [
+        "cohesin"
+      ],
+      "explanation": "Cohesin holds sister chromatids together; it is broken down at anaphase.",
+      "cite": [
+        1
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Phases of the cell cycle",
-      "back": "G1 → S → G2 → M (mitosis + cytokinesis); G0 = quiescent.",
+      "front": "Why do cancer cells depend so heavily on their remaining checkpoints?",
+      "back": "Continuous division increases damage risk, so they rely on the checkpoints left to avoid catastrophe—an exploitable dependency.",
       "cite": [
-        1
+        10
       ]
     },
     {
@@ -698,8 +810,8 @@
       ]
     },
     {
-      "front": "Palbociclib",
-      "back": "Selective CDK4/6 inhibitor; FDA 2015 with letrozole, ER+/HER2− breast cancer.",
+      "front": "Why does RB loss make CDK4/6 inhibitors fail?",
+      "back": "CDK4/6 inhibitors work by keeping RB unphosphorylated so it holds E2F; with no RB, E2F is free regardless, so loss of RB confers profound resistance.",
       "cite": [
         3
       ]

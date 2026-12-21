@@ -23,7 +23,7 @@
         },
         {
           "type": "text",
-          "md": "How does the switch work? When an activating hormone (an **agonist**) binds the receptor's **ligand-binding domain**, the receptor recruits **coactivator** proteins that turn on target genes. Shiau and colleagues solved crystal structures of the oestrogen receptor (ER): with an agonist bound, a coactivator peptide docks into a groove on the receptor surface. With the tamoxifen metabolite 4-hydroxytamoxifen bound, a flexible segment called **helix 12** folds into that groove and blocks the coactivator.",
+          "md": "How does the switch work? When an activating hormone (an **agonist**) binds the receptor's **ligand-binding domain**, the receptor recruits **coactivator** proteins that turn on target genes. Crystal structures of the oestrogen receptor show (ER): with an agonist bound, a coactivator peptide docks into a groove on the receptor surface. With the tamoxifen metabolite 4-hydroxytamoxifen bound, a flexible segment called **helix 12** folds into that groove and blocks the coactivator.",
           "cite": [
             2
           ]
@@ -179,7 +179,7 @@
               "The drug binds DNA directly"
             ],
             "answer": 1,
-            "explanation": "Shiau and colleagues showed that with 4-hydroxytamoxifen bound, helix 12 folds into the coactivator recognition groove, mimicking the coactivator and blocking its binding.",
+            "explanation": "Researchers showed that with 4-hydroxytamoxifen bound, helix 12 folds into the coactivator recognition groove, mimicking the coactivator and blocking its binding.",
             "cite": [
               2
             ]
@@ -301,14 +301,14 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Many ER-positive cancers become resistant to hormone therapy after spreading. In 2013 Toy and colleagues found mutations in **ESR1**, the gene encoding ER, in the ligand-binding domain in 14 of 80 metastatic ER-positive tumours, including recurrent **Y537S**, **Y537N** and **D538G**. These mutant receptors stay in the active shape: they drive ER-dependent growth *without* hormone and reduce the efficacy of ER antagonists.",
+          "md": "Many ER-positive cancers become resistant to hormone therapy after spreading. In 2013 researchers found mutations in **ESR1**, the gene encoding ER, in the ligand-binding domain in 14 of 80 metastatic ER-positive tumours, including recurrent **Y537S**, **Y537N** and **D538G**. These mutant receptors stay in the active shape: they drive ER-dependent growth *without* hormone and reduce the efficacy of ER antagonists.",
           "cite": [
             8
           ]
         },
         {
           "type": "text",
-          "md": "This explains why taking oestrogen away (as AIs do) stops working: the mutant receptor no longer needs it. The authors suggested that more potent ER antagonists might help, and that led to oral SERDs.",
+          "md": "This explains why taking oestrogen away (as AIs do) stops working: the mutant receptor no longer needs it. The discoverers suggested that more potent ER antagonists might help, and that led to oral SERDs.",
           "cite": [
             8
           ]
@@ -348,7 +348,7 @@
               "They block tamoxifen uptake"
             ],
             "answer": 1,
-            "explanation": "Toy and colleagues showed mutant receptors (e.g. Y537S, D538G) favour the agonist conformation and drive ER-dependent transcription and proliferation in the absence of hormone, so depleting oestrogen no longer works.",
+            "explanation": "Researchers showed mutant receptors (e.g. Y537S, D538G) favour the agonist conformation and drive ER-dependent transcription and proliferation in the absence of hormone, so depleting oestrogen no longer works.",
             "cite": [
               8
             ]
@@ -573,7 +573,7 @@
         "Ligand-independent AR variants such as AR-V7",
         "AR bypass or complete AR independence"
       ],
-      "explanation": "Watson and colleagues group resistance into restored AR signalling, AR bypass and complete AR independence; AR-V7 is a ligand-independent form of restored signalling.",
+      "explanation": "Researchers group resistance into restored AR signalling, AR bypass and complete AR independence; AR-V7 is a ligand-independent form of restored signalling.",
       "cite": [
         19,
         18
@@ -603,7 +603,7 @@
         "BRCA2 mutation"
       ],
       "answer": 1,
-      "explanation": "Tran and colleagues optimised MDV3100 (enzalutamide) to retain activity when AR is overexpressed, the driver of CRPC in their models; it binds AR more tightly than bicalutamide.",
+      "explanation": "Researchers optimised MDV3100 (enzalutamide) to retain activity when AR is overexpressed, the driver of CRPC in their models; it binds AR more tightly than bicalutamide.",
       "cite": [
         16
       ]
@@ -631,6 +631,131 @@
       "cite": [
         7
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does tamoxifen protect bone in postmenopausal women but block breast cancer growth?",
+      "options": [
+        "As a SERM it acts like oestrogen in bone and blocks ER in breast",
+        "It destroys ER everywhere",
+        "It inhibits aromatase",
+        "It blocks AR"
+      ],
+      "answer": 0,
+      "explanation": "SERMs block oestrogen's effects in breast but act like oestrogen in other tissues such as bone.",
+      "cite": [
+        6,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A prostate cancer expresses AR-V7. Why might enzalutamide fail?",
+      "options": [
+        "AR-V7 lacks the ligand-binding domain that enzalutamide binds, yet is always active",
+        "AR-V7 is not a receptor",
+        "Enzalutamide degrades AR-V7",
+        "AR-V7 needs more testosterone"
+      ],
+      "answer": 0,
+      "explanation": "AR-V7 lacks the ligand-binding domain where androgens bind and enzalutamide acts; in one study no AR-V7-positive patient had a PSA response.",
+      "cite": [
+        18,
+        19
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In EMERALD, elacestrant's PFS HR was 0.70 overall and 0.55 in ESR1-mutated patients. What does this show?",
+      "options": [
+        "Benefit was greater in the biomarker-defined subgroup",
+        "The drug harmed ESR1-mutated patients",
+        "The drug had no effect",
+        "OS doubled"
+      ],
+      "answer": 0,
+      "explanation": "Lower HR = larger relative benefit; the ESR1-mutated group benefited more, supporting a mutation-defined approval.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Abiraterone is given with prednisone, and side effects include fluid retention, high blood pressure and low potassium.",
+      "answer": true,
+      "explanation": "In COU-AA-301 abiraterone + prednisone caused more fluid retention, hypertension and hypokalaemia.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do LHRH antagonists not cause a testosterone flare?",
+      "options": [
+        "They block the receptor immediately rather than first over-stimulating it",
+        "They act on the adrenal gland",
+        "They are AR antagonists",
+        "They degrade testosterone"
+      ],
+      "answer": 0,
+      "explanation": "Agonists first stimulate (flare) before shutting down; antagonists such as degarelix and relugolix do not.",
+      "cite": [
+        13,
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is ER status called a predictive biomarker for tamoxifen?",
+      "options": [
+        "It predicts who benefits: large benefit in ER-positive, little or none in ER-negative disease",
+        "It predicts age",
+        "It predicts blood clots",
+        "It predicts AI resistance only"
+      ],
+      "answer": 0,
+      "explanation": "In the EBCTCG meta-analysis ER status was the only recorded factor that importantly predicted benefit.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A postmenopausal woman chooses between 5 years of an AI and 5 years of tamoxifen. What did the meta-analysis show?",
+      "options": [
+        "Somewhat lower 10-year breast-cancer mortality with the AI (12.1% vs 14.2%)",
+        "Tamoxifen was clearly better",
+        "No difference",
+        "AIs only work in men"
+      ],
+      "answer": 0,
+      "explanation": "In 31,920 postmenopausal women, AIs gave lower 10-year breast-cancer mortality than tamoxifen.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are ways prostate cancers become castration resistant? (Select all that apply.)",
+      "options": [
+        "Raised AR levels",
+        "Constitutively active splice variants such as AR-V7",
+        "Bypassing AR or becoming AR-independent",
+        "Becoming ER-positive breast cancer"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Often AR signalling is restored (raised AR, AR-V7); other tumours bypass AR or become AR-independent.",
+      "cite": [
+        13,
+        16,
+        18,
+        19
+      ]
     }
   ],
   "flashcards": [
@@ -657,23 +782,24 @@
       ]
     },
     {
-      "front": "Aromatase inhibitors are mainly for…",
-      "back": "Postmenopausal women (premenopausal need ovarian suppression too).",
+      "front": "Why can't aromatase inhibitors alone treat premenopausal women?",
+      "back": "Working ovaries make most oestrogen; AIs are used mainly after menopause, so premenopausal women also need ovarian suppression (e.g. GnRH agonists).",
       "cite": [
         6
       ]
     },
     {
-      "front": "Common ESR1 resistance mutations",
-      "back": "Y537S, Y537N, D538G in the ligand-binding domain.",
+      "front": "Why do ESR1 ligand-binding-domain mutations defeat aromatase inhibitors?",
+      "back": "Mutant receptors (e.g. Y537S, D538G) stay in the active shape without hormone, so removing oestrogen no longer switches them off.",
       "cite": [
         8
       ]
     },
     {
-      "front": "Elacestrant FDA approval",
-      "back": "27 January 2023, ESR1-mutated ER+/HER2- advanced breast cancer; Guardant360 CDx.",
+      "front": "Why does elacestrant need a blood test before use?",
+      "back": "Its approval is for ESR1-mutated disease (greater benefit: HR 0.55 vs 0.70 overall); Guardant360 CDx detects ESR1 mutations in circulating tumour DNA.",
       "cite": [
+        9,
         10
       ]
     },
@@ -701,11 +827,9 @@
     },
     {
       "front": "Why does lowering androgens control many prostate cancers?",
-      "back": "Most prostate cancers need androgens to grow, so lowering testosterone (surgically or medically) is the basis of androgen deprivation therapy. Huggins' work on hormonal treatment of prostatic cancer won the 1966 Nobel Prize.",
+      "back": "Most prostate cancers need androgen-receptor signalling to grow, so cutting testosterone by 90–95% (orchiectomy or drugs) slows them.",
       "cite": [
-        12,
-        13,
-        20
+        13
       ]
     }
   ],

@@ -10,7 +10,7 @@ const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'content/curriculu
 const ids = new Set(curriculum.modules.map((m) => m.id));
 const BESPOKE = new Set(['cell', 'dna-helix', 'replication-fork', 'central-dogma', 'membrane', 'enzyme-kinetics',
   'dose-response', 'cell-cycle', 'apoptosis', 'rtk-cascade', 'warburg', 'n-glycan', 'antibody', 'adc', 'protac',
-  'checkpoint', 'car-t', 'synthetic-lethality']);
+  'checkpoint', 'car-t', 'synthetic-lethality', 'kaplan-meier', 'forest-plot']);
 const SRC_TYPES = new Set(['textbook', 'review', 'primary', 'regulatory', 'database', 'guideline', 'web']);
 
 let files = process.argv.slice(2);

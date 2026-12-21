@@ -31,7 +31,7 @@
         },
         {
           "type": "text",
-          "md": "**Amplification.** Extra copies of a gene raise the amount of protein. Slamon and colleagues found the **HER-2/neu** gene amplified from 2- to more than 20-fold in **30% of 189 primary breast cancers**, and amplification predicted shorter survival and earlier relapse.",
+          "md": "**Amplification.** Extra copies of a gene raise the amount of protein. Researchers found the **HER-2/neu** gene amplified from 2- to more than 20-fold in **30% of 189 primary breast cancers**, and amplification predicted shorter survival and earlier relapse.",
           "cite": [
             4
           ]
@@ -356,7 +356,7 @@
               "RAS cannot hydrolyse GTP"
             ],
             "answer": 1,
-            "explanation": "Korinek et al. showed that APC-/- colon carcinoma cells contain a constitutively active β-catenin–hTcf-4 complex; reintroducing APC removed β-catenin from Tcf-4.",
+            "explanation": "Researchers showed that APC-/- colon carcinoma cells contain a constitutively active β-catenin–hTcf-4 complex; reintroducing APC removed β-catenin from Tcf-4.",
             "cite": [
               14
             ]
@@ -370,7 +370,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Cancer genomes contain many mutations, but only some matter. Vogelstein and colleagues estimated about **140 driver genes** (altered by intragenic mutations), with a typical tumour carrying **two to eight** driver mutations; the rest are **passengers**. Drivers cluster into **12 signalling pathways** governing cell fate, cell survival and genome maintenance. A larger 2018 TCGA analysis of 9,423 tumour exomes identified **299 driver genes**.",
+          "md": "Cancer genomes contain many mutations, but only some matter. Researchers estimated about **140 driver genes** (altered by intragenic mutations), with a typical tumour carrying **two to eight** driver mutations; the rest are **passengers**. Drivers cluster into **12 signalling pathways** governing cell fate, cell survival and genome maintenance. A larger 2018 TCGA analysis of 9,423 tumour exomes identified **299 driver genes**.",
           "cite": [
             16,
             19
@@ -386,7 +386,7 @@
         },
         {
           "type": "pharma",
-          "md": "KRAS was long called undruggable. In 2013 Ostrem et al. found a new pocket in the **KRAS G12C** mutant that small molecules could bind **covalently via the mutant cysteine**, sparing normal KRAS. The KRAS G12C inhibitor **sotorasib** then produced objective responses in **37.1%** of 124 evaluable patients with previously treated KRAS G12C non-small-cell lung cancer.",
+          "md": "KRAS was long called undruggable. In 2013 researchers found a new pocket in the **KRAS G12C** mutant that small molecules could bind **covalently via the mutant cysteine**, sparing normal KRAS. The KRAS G12C inhibitor **sotorasib** then produced objective responses in **37.1%** of 124 evaluable patients with previously treated KRAS G12C non-small-cell lung cancer.",
           "cite": [
             17,
             18
@@ -581,17 +581,138 @@
       "cite": [
         16
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are tumour suppressor losses usually exploited indirectly rather than by 'switching the gene back on'?",
+      "options": [
+        "A deleted or inactivated gene cannot easily be restored by a small molecule",
+        "Suppressors are always oncogenes",
+        "They are not mutated in cancer",
+        "They are too common"
+      ],
+      "answer": 0,
+      "explanation": "You cannot easily switch on a deleted brake, so suppressor loss is exploited indirectly, e.g. PARP inhibition in BRCA-deficient cells.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do inherited retinoblastoma carriers often get tumours earlier than sporadic cases?",
+      "options": [
+        "Every cell already has the first hit, so only one more somatic hit is needed",
+        "They have extra RB copies",
+        "Their tumours are benign",
+        "They have no RB1 gene at all from birth"
+      ],
+      "answer": 0,
+      "explanation": "In hereditary cases one mutation is inherited; only one somatic event is needed in any retinal cell.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Mutant oncogenes can transform cells even when only one copy is altered.",
+      "answer": true,
+      "explanation": "Oncogenes act dominantly: one altered copy is enough.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "APC-deficient colon cells have β-catenin permanently bound to Tcf-4. What does this do?",
+      "options": [
+        "Constitutively switches on Tcf target genes",
+        "Repairs DNA by HR",
+        "Dephosphorylates PIP3",
+        "Blocks RAS"
+      ],
+      "answer": 0,
+      "explanation": "Without APC, β-catenin forms a constitutively active complex with Tcf-4, an early event in colon transformation.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Burkitt lymphoma translocations place c-myc next to which chromosomes?",
+      "options": [
+        "2, 14 or 22",
+        "9 only",
+        "13",
+        "X"
+      ],
+      "answer": 0,
+      "explanation": "Translocations move the c-myc region of chromosome 8 next to chromosome 2, 14 or 22.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does trastuzumab plus chemotherapy show about amplified oncogenes?",
+      "options": [
+        "Blocking an amplified driver with an antibody can lengthen survival (20.3 → 25.1 months median)",
+        "Amplified genes cannot be targeted",
+        "Trastuzumab cures all breast cancer",
+        "It works by repairing DNA"
+      ],
+      "answer": 0,
+      "explanation": "In HER2-overexpressing metastatic breast cancer, trastuzumab + chemo lengthened median survival 20.3 → 25.1 months; cardiac dysfunction was the key adverse event.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does sotorasib spare normal KRAS?",
+      "options": [
+        "It covalently binds the mutant cysteine at codon 12 found only in G12C",
+        "It degrades all RAS",
+        "It binds GTP",
+        "It blocks EGFR"
+      ],
+      "answer": 0,
+      "explanation": "Small molecules bind a pocket in KRAS G12C covalently via the mutant cysteine, sparing wild-type KRAS.",
+      "cite": [
+        17,
+        18
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which genes are classic tumour suppressors? (Select all that apply.)",
+      "options": [
+        "RB1",
+        "TP53",
+        "PTEN",
+        "KRAS"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "RB1, TP53 and PTEN are tumour suppressors; KRAS is a proto-oncogene.",
+      "cite": [
+        2,
+        12,
+        13,
+        3
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Proto-oncogene → oncogene: three mechanisms",
-      "back": "Point mutation (KRAS), amplification (HER2), translocation (BCR-ABL, MYC).",
+      "front": "Why do oncogenes act dominantly but tumour suppressors recessively?",
+      "back": "One overactive oncogene copy pushes the accelerator; a suppressor normally needs both brakes lost (two hits), though partial loss can matter (haploinsufficiency).",
       "cite": [
-        3,
-        4,
-        7,
-        9
+        2,
+        1,
+        11
       ]
     },
     {
@@ -610,8 +731,8 @@
       ]
     },
     {
-      "front": "Most frequently mutated gene in human cancer",
-      "back": "TP53",
+      "front": "Why is losing p53 so damaging?",
+      "back": "p53 is activated by many stresses and drives an anti-proliferative programme; losing it removes a central safety system (TP53 is the most mutated cancer gene).",
       "cite": [
         12
       ]
@@ -640,8 +761,8 @@
       ]
     },
     {
-      "front": "How many driver mutations in a typical tumour?",
-      "back": "About 2–8.",
+      "front": "Why do drivers, not passengers, matter for drug targeting?",
+      "back": "Drivers (~2–8 per tumour) confer the selective advantage the tumour depends on; passengers confer none.",
       "cite": [
         16
       ]

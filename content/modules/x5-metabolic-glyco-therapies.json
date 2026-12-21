@@ -78,7 +78,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**Isocitrate dehydrogenase (IDH)** normally converts isocitrate to α-ketoglutarate in central metabolism. Cancer mutations hit a single active-site residue (e.g. arginine 132 in IDH1), and only one copy of the gene is mutated. In 2009, Dang and colleagues showed why: the mutant enzyme gains a **new function**. It reduces α-ketoglutarate to **R(−)-2-hydroxyglutarate (2-HG)**, which builds up to very high levels in gliomas. 2-HG is called an **oncometabolite**.",
+          "md": "**Isocitrate dehydrogenase (IDH)** normally converts isocitrate to α-ketoglutarate in central metabolism. Cancer mutations hit a single active-site residue (e.g. arginine 132 in IDH1), and only one copy of the gene is mutated. In 2009, researchers showed why: the mutant enzyme gains a **new function**. It reduces α-ketoglutarate to **R(−)-2-hydroxyglutarate (2-HG)**, which builds up to very high levels in gliomas. 2-HG is called an **oncometabolite**.",
           "cite": [
             3
           ]
@@ -241,11 +241,11 @@
             "pairs": [
               [
                 "Enasidenib",
-                "Mutant IDH2, relapsed/refractory AML (FDA 2017)"
+                "Mutant IDH2, relapsed/refractory AML"
               ],
               [
                 "Ivosidenib",
-                "Mutant IDH1, relapsed/refractory AML (FDA 2018)"
+                "Mutant IDH1, relapsed/refractory AML"
               ],
               [
                 "Vorasidenib",

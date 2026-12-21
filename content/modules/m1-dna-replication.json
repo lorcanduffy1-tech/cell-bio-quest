@@ -397,10 +397,11 @@
         },
         {
           "type": "text",
-          "md": "Linear chromosomes have an **end-replication problem**: at the very end of the lagging strand, the last RNA primer cannot be replaced with DNA, so chromosome ends would shorten every division. The ends are capped by **telomeres**, which in humans are the sequence **TTAGGG** repeated in long tandem arrays; they encode no genes and act as a buffer.",
+          "md": "Linear chromosomes have an **end-replication problem**: at the very end of the lagging strand, the last RNA primer cannot be replaced with DNA, so chromosome ends would shorten every division. The ends are capped by **telomeres**, which in humans are the sequence **TTAGGG** repeated in long tandem arrays, about 5–15 kb long in humans; they encode no genes and act as a buffer.",
           "cite": [
             3,
-            18
+            18,
+            19
           ]
         },
         {
@@ -430,7 +431,7 @@
         },
         {
           "type": "keyfact",
-          "md": "Telomerase = RNA template + reverse transcriptase (TERT) that adds TTAGGG repeats. It is reactivated in most cancers (90/101 tumours in Kim et al. 1994); imetelstat is the first approved telomerase inhibitor.",
+          "md": "Telomerase = RNA template + reverse transcriptase (TERT) that adds TTAGGG repeats. It is reactivated in most cancers (90 of 101 tumour biopsies in a landmark study); imetelstat is the first approved telomerase inhibitor.",
           "cite": [
             12,
             15
@@ -641,6 +642,106 @@
         14,
         15
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Human telomeres are long tandem arrays of which sequence, and roughly how long?",
+      "options": [
+        "TTAGGG; about 5–15 kb",
+        "TTAGGG; about 15 base pairs",
+        "ATGC; about 1 Mb",
+        "CCCTAA RNA; about 100 nt"
+      ],
+      "answer": 0,
+      "explanation": "Human telomeric DNA is a tandemly repeated TTAGGG sequence varying from about 5 to 15 kb.",
+      "cite": [
+        19,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why can't DNA polymerase finish the very end of the lagging strand?",
+      "options": [
+        "The last RNA primer cannot be replaced with DNA, as there is no upstream 3′ end to extend from",
+        "Helicase cannot reach the chromosome end",
+        "Ligase does not work near telomeres",
+        "The leading strand blocks it"
+      ],
+      "answer": 0,
+      "explanation": "Polymerases need a primer and only extend 3′ ends; once the final primer is removed, nothing can fill the gap, so chromosome ends shorten each division.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug inhibits topoisomerase in a dividing cell. What problem builds up at the replication fork?",
+      "options": [
+        "Over-twisting (supercoiling) of DNA ahead of the fork",
+        "Loss of RNA primers",
+        "Failure of mismatch repair",
+        "Telomere lengthening"
+      ],
+      "answer": 0,
+      "explanation": "Unwinding over-twists the DNA ahead of the fork; topoisomerases relieve this strain with transient nicks (topo I) or double-strand breaks (topo II).",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Replication starts at many origins in human cells partly because eukaryotic forks move far more slowly than bacterial forks.",
+      "answer": true,
+      "explanation": "Eukaryotic forks move ~50–100 nucleotides/s versus ~1000/s in bacteria, so a human cell uses up to ~100,000 origins to copy 6 billion bp in S phase.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell lacks proofreading 3′→5′ exonuclease activity in its replicative polymerase. What do you predict?",
+      "options": [
+        "A higher mutation rate",
+        "No change, because mismatch repair does everything",
+        "Faster telomere loss only",
+        "Replication stops completely"
+      ],
+      "answer": 0,
+      "explanation": "Proofreading removes a wrongly paired nucleotide at the growing end; without it more errors escape to mismatch repair, raising the mutation rate.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The ring-shaped sliding clamp that holds the polymerase on the template is called ___.",
+      "accept": [
+        "PCNA",
+        "proliferating cell nuclear antigen"
+      ],
+      "explanation": "PCNA is the sliding clamp that keeps polymerases on DNA.",
+      "cite": [
+        3,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why did the Meselson–Stahl result after ONE generation rule out the conservative model?",
+      "options": [
+        "Conservative replication would give one heavy and one light band, not a single intermediate band",
+        "Conservative replication predicts no DNA at all",
+        "It predicts a single heavy band",
+        "It predicts three bands"
+      ],
+      "answer": 0,
+      "explanation": "After one generation a single band halfway between heavy and light appeared. Conservative replication would keep an intact heavy helix and make a wholly light one: two bands.",
+      "cite": [
+        1,
+        2
+      ]
     }
   ],
   "flashcards": [
@@ -669,10 +770,11 @@
       ]
     },
     {
-      "front": "Leading-strand polymerase (best-supported model)",
-      "back": "Pol ε",
+      "front": "Why can the leading strand be made continuously but not the lagging strand?",
+      "back": "Polymerases only extend 3′ ends (5′→3′). Strands are antiparallel, so one strand is synthesised toward the fork and the other backwards in Okazaki fragments.",
       "cite": [
-        9
+        4,
+        10
       ]
     },
     {
@@ -690,9 +792,10 @@
       ]
     },
     {
-      "front": "Okazaki fragment length",
-      "back": "~100–200 nt in eukaryotes; ~1000–2000 nt in bacteria.",
+      "front": "Why are bacterial Okazaki fragments longer than eukaryotic ones?",
+      "back": "~1000–2000 nt vs ~100–200 nt; bacterial forks move much faster (~1000 vs 50–100 nt/s) and use one origin.",
       "cite": [
+        3,
         4
       ]
     },
@@ -704,24 +807,27 @@
       ]
     },
     {
-      "front": "Human telomere repeat",
-      "back": "TTAGGG, repeated 100–1000 times.",
+      "front": "Why do telomeres shorten in normal dividing cells?",
+      "back": "End-replication problem: the last lagging-strand primer can't be replaced by DNA. The TTAGGG arrays (~5–15 kb in humans) act as a gene-free buffer; most somatic cells lack telomerase.",
       "cite": [
-        3
+        3,
+        19
       ]
     },
     {
-      "front": "Telomerase",
-      "back": "Reverse transcriptase (TERT) with its own RNA template; adds telomeric repeats to 3′ ends. Discovered 1985 (Greider & Blackburn).",
+      "front": "How does telomerase extend a chromosome end?",
+      "back": "It is a reverse transcriptase (TERT) carrying its own RNA template, which it copies into TTAGGG repeats on the 3′ end.",
       "cite": [
         3,
         11
       ]
     },
     {
-      "front": "First approved telomerase inhibitor",
-      "back": "Imetelstat (Rytelo), FDA 6 June 2024, lower-risk MDS.",
+      "front": "Why is telomerase a plausible cancer target but a risky one?",
+      "back": "Most tumours reactivate it while most somatic cells lack it; but the approved inhibitor imetelstat causes common grade 3–4 cytopenias, as blood stem cells rely on it.",
       "cite": [
+        12,
+        14,
         15
       ]
     }
@@ -870,6 +976,14 @@
       "doi": "10.1073/pnas.85.18.6622",
       "pmid": "3413114",
       "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "Callén E, Surrallés J. (2004). Telomere dysfunction in genome instability syndromes. Mutat Res 567(1):85–104.",
+      "url": "https://doi.org/10.1016/j.mrrev.2004.06.003",
+      "doi": "10.1016/j.mrrev.2004.06.003",
+      "pmid": "15341904",
+      "type": "review"
     }
   ]
 }

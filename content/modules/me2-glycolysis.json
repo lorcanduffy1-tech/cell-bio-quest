@@ -187,6 +187,13 @@
           ]
         },
         {
+          "type": "text",
+          "md": "**This story is debated.** Later mouse genetics complicated the 'PKM2 is required' picture. Deleting PKM2 (while keeping PKM1) *accelerated* mammary tumour formation in a Brca1-loss breast-cancer model, and proliferating tumour cells in those tumours expressed no detectable pyruvate kinase at all. The current interpretation is that **low pyruvate-kinase activity** suits dividing tumour cells, while non-dividing tumour cells need active enzyme; PKM2 itself is not strictly necessary for tumour growth.",
+          "cite": [
+            10
+          ]
+        },
+        {
           "type": "keyfact",
           "md": "Low PKM2 activity creates a 'traffic jam' above pyruvate kinase, so glycolytic intermediates can be diverted into biosynthesis instead of being burned for ATP.",
           "cite": [
@@ -452,21 +459,146 @@
       "cite": [
         7
       ]
-    }
-  ],
-  "flashcards": [
+    },
     {
-      "front": "Net yield of glycolysis per glucose",
-      "back": "2 ATP, 2 NADH, 2 pyruvate",
+      "type": "tf",
+      "q": "Deleting PKM2 in mice always prevents tumour formation.",
+      "answer": false,
+      "explanation": "In a Brca1-loss breast-cancer model, PKM2 deletion accelerated mammary tumour formation, suggesting PKM2 is not necessary for tumour cell proliferation.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does liver glucokinase suit its job as a blood-glucose sensor?",
+      "options": [
+        "Its high Km (~6 mM) means its rate tracks blood glucose, and it is not inhibited by glucose-6-phosphate",
+        "It has the lowest Km of all hexokinases",
+        "It is inhibited by insulin",
+        "It only works in red blood cells"
+      ],
+      "answer": 0,
+      "explanation": "Glucokinase's Km (~6 mM) is near blood glucose (~5–8 mM), so its activity rises in proportion; it escapes G6P product inhibition.",
       "cite": [
         1
       ]
     },
     {
-      "front": "Three irreversible glycolytic enzymes",
-      "back": "Hexokinase, PFK-1, pyruvate kinase",
+      "type": "mcq",
+      "q": "High ATP inhibits PFK-1. What overcomes this inhibition when the cell's energy is low?",
+      "options": [
+        "AMP",
+        "Citrate",
+        "Glucose-6-phosphate",
+        "Acetyl-CoA"
+      ],
+      "answer": 0,
+      "explanation": "AMP overcomes ATP inhibition of PFK-1; citrate inhibits it.",
       "cite": [
         1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour PET scan uses ¹⁸F-FDG. What tumour property does it detect?",
+      "options": [
+        "Increased glucose uptake, e.g. via upregulated GLUT1",
+        "High oxygen consumption",
+        "DNA mutations",
+        "Fructose transport via GLUT5"
+      ],
+      "answer": 0,
+      "explanation": "Tumours take up glucose avidly and often upregulate GLUT1; FDG-PET locates them by this increased uptake.",
+      "cite": [
+        3,
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A rapidly dividing cell needs ribose for nucleotides and NADPH for lipid synthesis. Which pathway supplies both?",
+      "options": [
+        "The pentose phosphate pathway",
+        "Gluconeogenesis",
+        "The Cori cycle",
+        "Lactate fermentation"
+      ],
+      "answer": 0,
+      "explanation": "The oxidative PPP branch (G6PD) makes NADPH and ribulose-5-phosphate; the non-oxidative branch makes ribose-5-phosphate.",
+      "cite": [
+        4,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Metformin lowers blood glucose mainly by…",
+      "options": [
+        "Reducing hepatic gluconeogenesis",
+        "Blocking GLUT1",
+        "Activating PKM2",
+        "Inhibiting LDH in muscle"
+      ],
+      "answer": 0,
+      "explanation": "Metformin lowers blood glucose by reducing gluconeogenesis in the liver.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each gluconeogenic enzyme to the glycolytic step it bypasses.",
+      "pairs": [
+        [
+          "Pyruvate carboxylase + PEPCK",
+          "Pyruvate kinase"
+        ],
+        [
+          "Fructose-1,6-bisphosphatase",
+          "PFK-1"
+        ],
+        [
+          "Glucose-6-phosphatase",
+          "Hexokinase"
+        ]
+      ],
+      "explanation": "Gluconeogenesis bypasses the three irreversible glycolytic steps with these enzymes.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "When pyruvate kinase activity is kept low in a growing tumour cell, what is the proposed benefit?",
+      "options": [
+        "Upstream glycolytic intermediates pile up and can be diverted into biosynthesis",
+        "ATP production rises",
+        "Lactate production stops",
+        "Glucose uptake falls"
+      ],
+      "answer": 0,
+      "explanation": "Low PKM2 activity creates a 'traffic jam' above pyruvate kinase so intermediates can feed biosynthesis; later genetics suggest low pyruvate-kinase activity suits proliferating cells.",
+      "cite": [
+        6,
+        10
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Why is glycolysis's net yield 2 ATP when it makes 4?",
+      "back": "Two ATP are invested in reactions 1–5 to phosphorylate and split the sugar; the payoff phase makes 4 ATP (and 2 NADH).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why are hexokinase, PFK-1 and pyruvate kinase the control points?",
+      "back": "They have large negative ΔG, so they are effectively irreversible; gluconeogenesis must bypass them with different enzymes.",
+      "cite": [
+        1,
+        7
       ]
     },
     {
@@ -491,10 +623,11 @@
       ]
     },
     {
-      "front": "PKM2",
-      "back": "Embryonic pyruvate kinase isoform expressed by tumour cells; supports aerobic glycolysis",
+      "front": "Why is 'PKM2 drives cancer' an oversimplification?",
+      "back": "Swapping PKM2 for PKM1 reduced xenograft growth, but deleting PKM2 in a Brca1-loss mouse model accelerated tumours; low pyruvate-kinase activity, not PKM2 per se, seems to suit proliferating cells.",
       "cite": [
-        5
+        5,
+        10
       ]
     },
     {
@@ -512,8 +645,8 @@
       ]
     },
     {
-      "front": "Warburg effect",
-      "back": "High glucose uptake and lactate secretion by tumours even with oxygen present",
+      "front": "Why might tumours ferment glucose even with oxygen (Warburg effect)?",
+      "back": "One proposed reason: it supports building biomass (nucleotides, amino acids, lipids) rather than maximising ATP; most cancer cells still have working mitochondria.",
       "cite": [
         1,
         9
@@ -592,6 +725,14 @@
       "doi": "10.1126/science.1160809",
       "pmid": "19460998",
       "type": "review"
+    },
+    {
+      "id": 10,
+      "citation": "Israelsen WJ, Dayton TL, Davidson SM, et al. (2013). PKM2 isoform-specific deletion reveals a differential requirement for pyruvate kinase in tumor cells. Cell 155(2):397–409.",
+      "url": "https://doi.org/10.1016/j.cell.2013.09.025",
+      "doi": "10.1016/j.cell.2013.09.025",
+      "pmid": "24120138",
+      "type": "primary"
     }
   ]
 }

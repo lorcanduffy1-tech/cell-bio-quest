@@ -16,14 +16,14 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Modern drug treatment of cancer grew out of research programmes linked to the Second World War. DeVita and Chu describe how four war-related programmes, and the drugs that came from them, gave the impetus for the US to set up a national drug development effort, the **Cancer Chemotherapy National Service Center**, in 1955.",
+          "md": "Modern drug treatment of cancer grew out of research programmes linked to the Second World War. A history of chemotherapy describes how four war-related programmes, and the drugs that came from them, gave the impetus for the US to set up a national drug development effort, the **Cancer Chemotherapy National Service Center**, in 1955.",
           "cite": [
             1
           ]
         },
         {
           "type": "text",
-          "md": "The first of these drugs were **nitrogen mustards**. A 1946 *JAMA* report by Goodman, Gilman and colleagues described using two nitrogen mustards to treat Hodgkin's disease, lymphosarcoma and leukaemia. Mustard drugs are **alkylating agents**: they attach alkyl groups to DNA. Cyclophosphamide, for example, works through its metabolite phosphoramide mustard.",
+          "md": "The first of these drugs were **nitrogen mustards**. A 1946 *JAMA* report by researchers described using two nitrogen mustards to treat Hodgkin's disease, lymphosarcoma and leukaemia. Mustard drugs are **alkylating agents**: they attach alkyl groups to DNA. Cyclophosphamide, for example, works through its metabolite phosphoramide mustard.",
           "cite": [
             2,
             5,
@@ -54,7 +54,7 @@
               {
                 "year": "1946",
                 "label": "Nitrogen mustard therapy",
-                "detail": "Goodman, Gilman and colleagues report nitrogen mustards for Hodgkin's disease, lymphosarcoma and leukaemia."
+                "detail": "Researchers report nitrogen mustards for Hodgkin's disease, lymphosarcoma and leukaemia."
               },
               {
                 "year": "1948",
@@ -69,7 +69,7 @@
               {
                 "year": "1965",
                 "label": "Platinum discovered by accident",
-                "detail": "Rosenberg and colleagues see that products from platinum electrodes stop E. coli dividing; the responsible compound was later identified as cisplatin."
+                "detail": "Researchers see that products from platinum electrodes stop E. coli dividing; the responsible compound was later identified as cisplatin."
               },
               {
                 "year": "1960s–70s",
@@ -125,7 +125,7 @@
         },
         {
           "type": "text",
-          "md": "**Cisplatin** was found by accident: in 1965 Rosenberg's group saw that products from platinum electrodes stopped *E. coli* from dividing, and the active species was later identified as cisplatin. Cisplatin **crosslinks purine bases** on DNA, interfering with repair and triggering apoptosis. Side effects such as kidney damage and hearing loss drove the use of relatives like **carboplatin** and **oxaliplatin**.",
+          "md": "**Cisplatin** was found by accident: in 1965 a research group saw that products from platinum electrodes stopped *E. coli* from dividing, and the active species was later identified as cisplatin. Cisplatin **crosslinks purine bases** on DNA, interfering with repair and triggering apoptosis. Side effects such as kidney damage and hearing loss drove the use of relatives like **carboplatin** and **oxaliplatin**.",
           "cite": [
             6,
             23,
@@ -394,7 +394,7 @@
         },
         {
           "type": "text",
-          "md": "Skipper's **log-kill hypothesis**, from mouse leukaemia experiments, says a given dose kills a **constant fraction** of tumour cells, not a constant number. Each cycle drops the cell count by some logs, then regrowth resumes. Norton notes that human tumours often follow slower **Gompertzian** growth instead, which supports non-cross-resistant combinations and dose-dense schedules.",
+          "md": "Skipper's **log-kill hypothesis**, from mouse leukaemia experiments, says a given dose kills a **constant fraction** of tumour cells, not a constant number. Each cycle drops the cell count by some logs, then regrowth resumes. Later work notes that human tumours often follow slower **Gompertzian** growth instead, which supports non-cross-resistant combinations and dose-dense schedules.",
           "cite": [
             18,
             19,
@@ -532,7 +532,7 @@
         "Both inhibit topoisomerase II"
       ],
       "answer": 1,
-      "explanation": "Risinger and colleagues explain that at clinically relevant concentrations both stabilisers and destabilisers slow microtubule dynamics, giving mitotic arrest and apoptosis.",
+      "explanation": "Researchers explain that at clinically relevant concentrations both stabilisers and destabilisers slow microtubule dynamics, giving mitotic arrest and apoptosis.",
       "cite": [
         14
       ]
@@ -592,7 +592,7 @@
         "Gemcitabine triphosphate is incorporated into growing DNA",
         "One more nucleotide is added, then the polymerase stalls (masked chain termination)"
       ],
-      "explanation": "Plunkett and colleagues describe phosphorylation by deoxycytidine kinase, self-potentiation through ribonucleotide reductase inhibition, incorporation and masked chain termination.",
+      "explanation": "Researchers describe phosphorylation by deoxycytidine kinase, self-potentiation through ribonucleotide reductase inhibition, incorporation and masked chain termination.",
       "cite": [
         10
       ]
@@ -649,6 +649,120 @@
       "cite": [
         15
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do chemotherapy patients commonly get mucositis and hair loss?",
+      "options": [
+        "These tissues contain rapidly dividing normal cells",
+        "The drugs target keratin",
+        "Chemotherapy is an immune attack on hair",
+        "These are allergic reactions"
+      ],
+      "answer": 0,
+      "explanation": "Cytotoxic drugs hit fast-dividing normal tissues: 60–100% on high-dose chemo have gut side effects; ~65% get hair loss.",
+      "cite": [
+        16,
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might phase-specific drugs give survival curves that plateau at high doses?",
+      "options": [
+        "Cells outside the sensitive phase (e.g. not in S phase) escape",
+        "High doses become inactive",
+        "Tumours stop dividing",
+        "Drug efflux stops"
+      ],
+      "answer": 0,
+      "explanation": "Phase-specific drugs were most toxic to S-phase cells, and their survival curves flattened at high doses because cells in other phases escaped.",
+      "cite": [
+        20
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A topoisomerase II poison turns a temporary DNA cut into lasting damage. How?",
+      "options": [
+        "It traps the enzyme–DNA cleavage complex, so the cut is not resealed",
+        "It prevents the enzyme binding DNA",
+        "It methylates DNA",
+        "It blocks tubulin"
+      ],
+      "answer": 0,
+      "explanation": "Topoisomerase poisons increase levels of covalent enzyme-cleaved DNA complexes, normally short-lived intermediates.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why were carboplatin and oxaliplatin developed after cisplatin?",
+      "options": [
+        "To reduce cisplatin's side effects such as kidney damage and hearing loss",
+        "Because cisplatin does not damage DNA",
+        "To target tubulin",
+        "To make an oral prodrug of 5-FU"
+      ],
+      "answer": 0,
+      "explanation": "Cisplatin's side effects (nephrotoxicity, ototoxicity) drove use of relatives like carboplatin and oxaliplatin.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Combination chemotherapy cured some childhood acute leukaemias and advanced Hodgkin's disease in the 1960s–70s.",
+      "answer": true,
+      "explanation": "Combination chemotherapy cured acute childhood leukaemia and advanced Hodgkin's disease, overturning the belief that drugs could not cure advanced cancer.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do non-cross-resistant drug combinations make sense under the log-kill and Gompertzian ideas?",
+      "options": [
+        "Different mechanisms kill cells resistant to one drug, and dose-dense schedules limit regrowth",
+        "Combinations always reduce toxicity",
+        "Tumours grow linearly",
+        "Only one drug ever reaches the tumour"
+      ],
+      "answer": 0,
+      "explanation": "Gompertzian growth supports non-cross-resistant combinations and dose-dense schedules.",
+      "cite": [
+        18,
+        19,
+        21
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Ixabepilone was designed to be a poor P-glycoprotein substrate. Why?",
+      "options": [
+        "P-gp efflux is the best-established clinical cause of taxane resistance",
+        "P-gp activates the drug",
+        "P-gp is the drug's target",
+        "To make it orally available only"
+      ],
+      "answer": 0,
+      "explanation": "P-glycoprotein overexpression is the best-established taxane resistance mechanism.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Gemcitabine's diphosphate inhibits ribonucleotide ___, lowering dCTP pools.",
+      "accept": [
+        "reductase"
+      ],
+      "explanation": "Gemcitabine diphosphate inhibits ribonucleotide reductase, aiding incorporation of its triphosphate.",
+      "cite": [
+        10
+      ]
     }
   ],
   "flashcards": [
@@ -667,15 +781,15 @@
       ]
     },
     {
-      "front": "5-FU active metabolite and main target",
-      "back": "FdUMP, which targets thymidylate synthase.",
+      "front": "Why does high thymidylate synthase cause 5-FU resistance?",
+      "back": "FdUMP's main target is TS; more TS enzyme needs more drug to block thymidylate production.",
       "cite": [
         8
       ]
     },
     {
-      "front": "Cyclophosphamide activation",
-      "back": "Liver converts it to 4-hydroxycyclophosphamide, which breaks down to phosphoramide mustard.",
+      "front": "Why does cyclophosphamide need a working liver?",
+      "back": "It is a prodrug: the liver converts it to 4-hydroxycyclophosphamide, which breaks down to the alkylating phosphoramide mustard.",
       "cite": [
         5
       ]
@@ -710,11 +824,11 @@
       ]
     },
     {
-      "front": "Log-kill hypothesis",
-      "back": "Each dose kills a constant fraction (not number) of tumour cells (Skipper).",
+      "front": "Why does the log-kill idea argue for repeated cycles of chemotherapy?",
+      "back": "Each dose kills a constant fraction, not number, of cells, so many cycles are needed to approach zero; regrowth between cycles works against you.",
       "cite": [
-        19,
-        18
+        18,
+        19
       ]
     },
     {

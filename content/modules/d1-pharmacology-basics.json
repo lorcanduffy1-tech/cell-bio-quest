@@ -17,7 +17,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Most drugs work by binding a specific molecule in the body, its **target**, usually a protein. In 2017 Santos and colleagues mapped the targets of **1,578** US Food and Drug Administration (FDA)-approved drugs and found they act through **893** biomolecules, of which **667** are human proteins. A small number of protein families dominate this list.",
+          "md": "Most drugs work by binding a specific molecule in the body, its **target**, usually a protein. In 2017 researchers mapped the targets of **1,578** US Food and Drug Administration (FDA)-approved drugs and found they act through **893** biomolecules, of which **667** are human proteins. A small number of protein families dominate this list.",
           "cite": [
             5
           ]
@@ -33,7 +33,7 @@
           "type": "visual",
           "visual": {
             "kind": "compare",
-            "title": "Privileged target families (Santos et al., 2017)",
+            "title": "Privileged target families",
             "columns": [
               "Family",
               "What it is",
@@ -87,7 +87,7 @@
         },
         {
           "type": "pharma",
-          "md": "Why this matters for drugs: oncology is where kinase drugs live. Santos and colleagues note that kinase-modulating drugs are almost all antineoplastic or immunomodulating agents, and that 20 protein kinase inhibitors were approved from 2011 onwards (28% of all kinase-modulating drugs at the time).",
+          "md": "Why this matters for drugs: oncology is where kinase drugs live. Researchers note that kinase-modulating drugs are almost all antineoplastic or immunomodulating agents, and that 20 protein kinase inhibitors were approved from 2011 onwards (28% of all kinase-modulating drugs at the time).",
           "cite": [
             5
           ]
@@ -363,7 +363,7 @@
         },
         {
           "type": "text",
-          "md": "Lipinski's **rule of five** (Ro5) flags small molecules likely to be poorly absorbed: more than 5 hydrogen-bond donors, more than 10 hydrogen-bond acceptors, molecular weight over 500, or calculated logP (a lipophilicity measure) over 5. It is a guideline, not a law: Doak and colleagues found many oral drugs far 'beyond the rule of 5', helped by macrocycles, internal hydrogen bonds and formulation.",
+          "md": "Lipinski's **rule of five** (Ro5) flags small molecules likely to be poorly absorbed: more than 5 hydrogen-bond donors, more than 10 hydrogen-bond acceptors, molecular weight over 500, or calculated logP (a lipophilicity measure) over 5. It is a guideline, not a law: Researchers found many oral drugs far 'beyond the rule of 5', helped by macrocycles, internal hydrogen bonds and formulation.",
           "cite": [
             6,
             7
@@ -610,7 +610,7 @@
         "The rule of five only applies to antibodies"
       ],
       "answer": 1,
-      "explanation": "Only molecular weight exceeds a Ro5 limit. Lipinski's rule predicts poor absorption is *more likely*, and Doak and colleagues show many oral drugs lie beyond the rule of 5.",
+      "explanation": "Only molecular weight exceeds a Ro5 limit. Lipinski's rule predicts poor absorption is *more likely*, and researchers show many oral drugs lie beyond the rule of 5.",
       "cite": [
         6,
         7
@@ -623,6 +623,124 @@
       "explanation": "False. Antibodies are eliminated through catabolism and target-mediated drug disposition; small molecules are eliminated primarily by liver metabolism.",
       "cite": [
         14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Drug A: EC50 1 nM, Emax 50%. Drug B: EC50 100 nM, Emax 100%. Which is true?",
+      "options": [
+        "A is more potent; B has greater efficacy",
+        "A is more potent and more efficacious",
+        "B is more potent; A has greater efficacy",
+        "They are equally potent"
+      ],
+      "answer": 0,
+      "explanation": "Potency is about the amount needed (lower EC50 = more potent); efficacy is about the maximum response (Emax).",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "An oral drug has 20% bioavailability while IV is 100%. The most likely cause is…",
+      "options": [
+        "The first-pass effect in gut wall and liver",
+        "Too small a volume of distribution",
+        "High renal clearance",
+        "Binding to its target"
+      ],
+      "answer": 0,
+      "explanation": "Oral drugs are often partly broken down by the gut wall and liver before reaching the circulation, the first-pass effect, lowering bioavailability.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient is a CYP2D6 ultrarapid metaboliser. For a drug inactivated by CYP2D6, you would expect…",
+      "options": [
+        "Lower exposure and possibly reduced effect at the standard dose",
+        "Higher exposure and more toxicity",
+        "No difference",
+        "Zero-order kinetics"
+      ],
+      "answer": 0,
+      "explanation": "Inherited variants create poor to ultrarapid metabolisers; faster metabolism of an active drug lowers its exposure.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Only free (unbound) drug in plasma can act at the target.",
+      "answer": true,
+      "explanation": "Only free drug can act at its target, so plasma-protein binding matters.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do drugs like warfarin and lithium need close blood monitoring?",
+      "options": [
+        "They have a narrow therapeutic index",
+        "They are biologics",
+        "They are never absorbed",
+        "They have zero-order kinetics in everyone"
+      ],
+      "answer": 0,
+      "explanation": "Narrow-TI drugs have toxic doses close to effective doses, so small exposure changes matter.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "An antibody drug clears faster in patients with high tumour burden. Which mechanism best explains it?",
+      "options": [
+        "Target-mediated drug disposition: binding the target helps clear the drug",
+        "CYP3A4 induction",
+        "Renal filtration of the whole antibody",
+        "First-pass liver metabolism"
+      ],
+      "answer": 0,
+      "explanation": "Antibodies are eliminated by catabolism and target-mediated drug disposition, where binding to the target itself helps clear the drug.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which describe a competitive receptor antagonist? (Select all that apply.)",
+      "options": [
+        "Shifts the agonist curve to the right",
+        "Leaves Emax unchanged",
+        "Can be overcome by more agonist",
+        "Lowers Emax permanently"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A reversible competitive antagonist competes for the same site: surmountable, rightward shift, same Emax.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are kinase inhibitors central to oncology?",
+      "options": [
+        "Kinase-modulating drugs are almost all anticancer or immunomodulating agents",
+        "Kinases account for most drug targets overall",
+        "Kinase inhibitors are all biologics",
+        "Kinases are GPCRs"
+      ],
+      "answer": 0,
+      "explanation": "In the 2017 map, kinases were 3% of drug effects overall but kinase drugs are almost all antineoplastic or immunomodulating agents.",
+      "cite": [
+        5
       ]
     }
   ],
@@ -663,9 +781,10 @@
       ]
     },
     {
-      "front": "IC50",
-      "back": "Inhibitor concentration causing 50% inhibition; related to Ki by Cheng and Prusoff (1973).",
+      "front": "Why report a Ki rather than just an IC50?",
+      "back": "IC50 depends on assay conditions such as substrate concentration; the Cheng–Prusoff relation converts it to the inhibition constant Ki.",
       "cite": [
+        12,
         15
       ]
     },
@@ -684,8 +803,8 @@
       ]
     },
     {
-      "front": "Share of drugs metabolised by CYP1/2/3 families",
-      "back": "70-80% of clinically used drugs (about a dozen CYPs).",
+      "front": "Why do CYP enzymes cause so much variability between patients?",
+      "back": "About a dozen CYPs metabolise 70–80% of drugs, and their activity varies with genetics (poor to ultrarapid metabolisers), inducers, disease, sex and age.",
       "cite": [
         8
       ]
@@ -698,15 +817,16 @@
       ]
     },
     {
-      "front": "Rule of five limits",
-      "back": "≤5 H-bond donors, ≤10 acceptors, MW ≤500, cLogP ≤5.",
+      "front": "Why is the rule of five a guideline, not a law?",
+      "back": "Many oral drugs sit 'beyond the rule of 5', helped by macrocycles, internal hydrogen bonds and formulation.",
       "cite": [
-        6
+        6,
+        7
       ]
     },
     {
-      "front": "Small molecule vs biologic size",
-      "back": "Typically <500 Da (oral) vs >5,000 Da (injected).",
+      "front": "Why must antibodies be injected while many small molecules are pills?",
+      "back": "Biologics (>5,000 Da) aren't orally bioavailable and permeate membranes poorly; small molecules (<500 Da) can be absorbed from the gut.",
       "cite": [
         13
       ]

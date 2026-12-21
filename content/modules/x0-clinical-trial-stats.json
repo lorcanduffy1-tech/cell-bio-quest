@@ -31,9 +31,10 @@
         },
         {
           "type": "text",
-          "md": "**Randomisation** assigns patients to arms by chance, so known and unknown prognostic factors balance out between arms. **Intention-to-treat (ITT)** analysis then keeps every randomised patient in the arm they were assigned to, even if they stopped treatment or broke protocol. This preserves the balance that randomisation created, and its estimate of the treatment effect is generally conservative. A **per-protocol** analysis includes only patients who completed the study without major violations.",
+          "md": "**Randomisation** assigns patients to arms by chance, so known and unknown prognostic factors balance out between arms. **Intention-to-treat (ITT)** analysis then keeps every randomised patient in the arm they were assigned to, even if they stopped treatment or broke protocol. This preserves the balance that randomisation created, and in a standard **superiority** trial its estimate of the treatment effect is generally conservative. The caveat: in a **non-inferiority** trial (testing whether a new drug is 'no worse'), diluting the difference between arms makes ITT *anti*-conservative when there are protocol violations, so per-protocol results are examined too. A **per-protocol** analysis includes only patients who completed the study without major violations.",
           "cite": [
-            7
+            7,
+            11
           ]
         },
         {
@@ -258,6 +259,14 @@
         {
           "type": "visual",
           "visual": {
+            "kind": "bespoke",
+            "name": "kaplan-meier",
+            "caption": "Illustrative simulated curves (not real trial data): drag the hazard-ratio slider to see how the two arms separate, where the medians fall, and what censored patients (tick marks) look like."
+          }
+        },
+        {
+          "type": "visual",
+          "visual": {
             "kind": "scale",
             "title": "Worked KM example (6 patients; events at 1, 2, 3, 4, 4.5 y; one censored at 5 y)",
             "unit": "% still event-free",
@@ -357,10 +366,11 @@
         },
         {
           "type": "text",
-          "md": "A **p-value** tests a null hypothesis that was set **before** the study (usually 'no difference'). It does not say how *big* or how *clinically important* an effect is. That is why CIs and absolute numbers such as median months gained matter. KM curves are usually compared with the **log-rank test**, which uses the entire curve, and small trials can miss real differences (low power).",
+          "md": "A **p-value** is the probability that the test statistic would be at least as extreme as the one observed **if the null hypothesis (usually 'no difference') and every other model assumption were true**. It is used to test a null hypothesis set **before** the study. It is *not* the probability that the drug works or that the null is true. It does not say how *big* or how *clinically important* an effect is. That is why CIs and absolute numbers such as median months gained matter. KM curves are usually compared with the **log-rank test**, which uses the entire curve, and small trials can miss real differences (low power).",
           "cite": [
             2,
-            4
+            4,
+            10
           ]
         },
         {
@@ -369,6 +379,14 @@
           "cite": [
             8
           ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "forest-plot",
+            "caption": "Illustrative forest plot (not real trial data): each square is a subgroup's hazard ratio and each line its 95% confidence interval; lines crossing 1.0 are compatible with no effect."
+          }
         },
         {
           "type": "visual",
@@ -685,6 +703,113 @@
         5,
         6
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A trial reports p = 0.01 for OS. Which statement is correct?",
+      "options": [
+        "If there were truly no difference, data at least this extreme would arise about 1% of the time",
+        "There is a 99% chance the drug works",
+        "The drug improves survival by 99%",
+        "The hazard ratio is 0.01"
+      ],
+      "answer": 0,
+      "explanation": "A P value is the probability that the test statistic would be at least as large as observed if every model assumption, including the null hypothesis, were correct. It is not the probability that a hypothesis is true and says nothing about effect size.",
+      "cite": [
+        10,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In a non-inferiority trial of a new oral drug versus the standard, many patients swap or stop treatment. Why is ITT alone not reassuring?",
+      "options": [
+        "Protocol violations make the arms look more alike, which biases towards concluding 'no worse'",
+        "ITT excludes those patients",
+        "ITT always favours the control arm",
+        "ITT cannot be used with survival endpoints"
+      ],
+      "answer": 0,
+      "explanation": "In non-inferiority trials ITT is considered anti-conservative in the presence of protocol violations, so per-protocol analysis is compared.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A hazard ratio's 95% CI of 0.62–0.98 excludes 1, so the result is statistically significant at the 5% level.",
+      "answer": true,
+      "explanation": "If the 95% CI for an HR excludes 1, the result is significant at the usual 5% level; here the upper bound 0.98 is close to 1, so the effect could be small.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Median PFS is 6.0 months with the new drug and 4.0 months with control, HR 0.65 (95% CI 0.50–0.85). What is the absolute gain in median PFS?",
+      "options": [
+        "2 months",
+        "35%",
+        "0.65 months",
+        "6 months"
+      ],
+      "answer": 0,
+      "explanation": "The absolute gain in median is 6.0 − 4.0 = 2 months. The HR of 0.65 is a relative measure (35% lower hazard), not a time gain.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does a drug crossing over to the control arm after progression make OS harder to interpret?",
+      "options": [
+        "Later treatment can dilute the OS difference between arms",
+        "It makes PFS impossible to measure",
+        "It breaks randomisation at baseline",
+        "It increases ORR in the control arm"
+      ],
+      "answer": 0,
+      "explanation": "OS needs long follow-up, and later lines of treatment can dilute the difference between arms; PFS is not confounded by subsequent therapy.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "On a KM curve, 5 of 5 patients at risk are alive; one dies. The curve at this step falls to…",
+      "options": [
+        "80% of its previous value",
+        "50%",
+        "20%",
+        "It does not change"
+      ],
+      "answer": 0,
+      "explanation": "At each event the curve multiplies by (at risk − events)/at risk = 4/5 = 0.8 of its previous level.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which make a progression-free survival result more trustworthy? (Select all that apply.)",
+      "options": [
+        "Blinded independent central review of scans",
+        "A double-blind design",
+        "Pre-specifying PFS as the primary endpoint",
+        "Investigator-assessed scans in an open-label study"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "FDA warns PFS is open to assessment bias, particularly in open-label studies, and recommends blinded central review; pre-specification protects against multiplicity.",
+      "cite": [
+        1,
+        8
+      ]
     }
   ],
   "flashcards": [
@@ -751,6 +876,20 @@
       "back": "Multiplicity: many comparisons produce chance 'wins'. Treat them as hypotheses.",
       "cite": [
         8
+      ]
+    },
+    {
+      "front": "What does p = 0.03 actually mean?",
+      "back": "If there were truly no difference (and the model assumptions held), a result at least this extreme would occur about 3% of the time. It is not the chance the drug works.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "front": "Why is ITT not 'safe' in a non-inferiority trial?",
+      "back": "Non-compliance blurs the arms towards looking alike, which helps a 'no worse' claim; ITT is anti-conservative there, so per-protocol results are checked too.",
+      "cite": [
+        11
       ]
     }
   ],
@@ -826,6 +965,22 @@
       "doi": null,
       "pmid": null,
       "type": "regulatory"
+    },
+    {
+      "id": 10,
+      "citation": "Greenland S, Senn SJ, Rothman KJ, et al. (2016). Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. Eur J Epidemiol 31(4):337–350.",
+      "url": "https://doi.org/10.1007/s10654-016-0149-3",
+      "doi": "10.1007/s10654-016-0149-3",
+      "pmid": "27209009",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Parpia S, Ofori S, McKechnie T, et al. (2025). Comparison of intention-to-treat and per-protocol results in non-inferiority trials: a methodological review protocol. BMJ Open 15(11):e111418.",
+      "url": "https://doi.org/10.1136/bmjopen-2025-111418",
+      "doi": "10.1136/bmjopen-2025-111418",
+      "pmid": "41314826",
+      "type": "primary"
     }
   ]
 }

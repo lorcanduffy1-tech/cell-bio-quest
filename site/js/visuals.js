@@ -41,13 +41,104 @@
   };
   CBQ.fmtNum = fmtNum;
 
-  function figure(v, cls, body, sources, cite) {
-    return h('figure', { class: 'visual ' + cls },
-      v.title ? h('figcaption', { class: 'visual-title' }, v.title, citeChips(cite, sources)) : null,
+  function figure(v, cls, body, sources, cite, zoomable) {
+    const fig = h('figure', { class: 'visual ' + cls });
+    const expand = zoomable ? h('button', { type: 'button', class: 'btn btn-ghost sm zoom-btn', 'aria-label': 'Expand diagram to full screen (pinch or use + / − to zoom)', onclick: () => openZoom(fig, v.title) }, '⤢ ', h('span', { class: 'zoom-btn-l' }, 'Expand')) : null;
+    append(fig,
+      v.title || expand ? h('div', { class: 'visual-head' }, v.title ? h('figcaption', { class: 'visual-title' }, v.title, citeChips(cite, sources)) : h('span'), expand) : null,
       body,
       v.caption ? h('p', { class: 'visual-caption' }, md(v.caption, { inline: true }), v.title ? null : citeChips(cite, sources)) : null,
       !v.title && !v.caption && cite && cite.length ? h('p', { class: 'visual-caption' }, 'Sources ', citeChips(cite, sources)) : null);
+    return fig;
   }
+
+  /* ---------- full-screen zoom (tap ⤢ Expand): pinch, ctrl/⌘ + wheel, or the + / − buttons ---------- */
+  // The live figure moves into the overlay (so its controls keep working) and returns on close.
+  // It opens at a zoom where the diagram's text is at least ~12 px; drag/scroll to pan.
+  function mainSvg(fig) {
+    let best = null, bw = 0;
+    fig.querySelectorAll('svg[viewBox]').forEach((sv) => { const w = sv.viewBox.baseVal.width; if (w > bw) { bw = w; best = sv; } });
+    return best;
+  }
+  function openZoom(fig, title) {
+    const svg = mainSvg(fig);
+    if (!svg || document.querySelector('.zoom-overlay')) return;
+    const vb = svg.viewBox.baseVal;
+    const holder = h('div', { class: 'zoom-placeholder', style: { height: fig.offsetHeight + 'px' } });
+    fig.parentNode.insertBefore(holder, fig);
+    const opener = document.activeElement;
+    const pan = h('div', { class: 'zoom-pan', tabindex: '0', 'aria-label': 'Diagram. Scroll to pan.' });
+    const svgParent = svg.parentNode, svgNext = svg.nextSibling;
+    svgParent.insertBefore(pan, svg); pan.append(svg);
+    const prevStyle = svg.getAttribute('style') || '';
+    let scale = 1;
+    const label = h('span', { class: 'zoom-pct', 'aria-live': 'polite' });
+    const setScale = (sc, cx, cy) => {
+      const old = scale;
+      scale = Math.max(0.3, Math.min(4, sc));
+      const r = pan.getBoundingClientRect();
+      const px = cx == null ? r.width / 2 : cx - r.left, py = cy == null ? r.height / 2 : cy - r.top;
+      const ux = (pan.scrollLeft + px) / old, uy = (pan.scrollTop + py) / old;
+      svg.setAttribute('style', `width:${vb.width * scale}px;height:${vb.height * scale}px;max-width:none;max-height:none;min-width:0`);
+      pan.scrollLeft = ux * scale - px; pan.scrollTop = uy * scale - py;
+      label.textContent = Math.round(scale * 100) + '%';
+    };
+    const fit = () => { const r = pan.getBoundingClientRect(); return Math.min((r.width - 8) / vb.width, (r.height - 8) / vb.height); };
+    const minFont = () => {
+      let m = 99;
+      svg.querySelectorAll('text').forEach((t) => { const f = parseFloat(getComputedStyle(t).fontSize); if (f >= 9 && f < m) m = f; });
+      return m === 99 ? 12 : m;
+    };
+    const close = () => {
+      document.removeEventListener('keydown', onKey, true);
+      svg.setAttribute('style', prevStyle); if (!prevStyle) svg.removeAttribute('style');
+      svgParent.insertBefore(svg, svgNext && svgNext.parentNode === svgParent ? svgNext : pan); pan.remove();
+      fig.classList.remove('zoomed');
+      if (holder.parentNode) holder.parentNode.replaceChild(fig, holder);
+      overlay.remove(); document.body.classList.remove('zoom-open');
+      if (opener && document.contains(opener)) opener.focus();
+    };
+    const zb = (txt, lab, fn) => h('button', { type: 'button', class: 'icon-btn sm', 'aria-label': lab, onclick: fn }, txt);
+    const closeBtn = zb('✕', 'Close full-screen view', close);
+    const bar = h('div', { class: 'zoom-bar' }, h('strong', { class: 'zoom-title' }, title || 'Diagram'),
+      zb('−', 'Zoom out', () => setScale(scale / 1.25)), label, zb('+', 'Zoom in', () => setScale(scale * 1.25)),
+      h('button', { type: 'button', class: 'btn btn-ghost sm', onclick: () => setScale(fit()) }, 'Fit'), closeBtn);
+    const overlay = h('div', { class: 'zoom-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': (title || 'Diagram') + ' (full screen)' }, bar);
+    fig.classList.add('zoomed');
+    overlay.append(fig);
+    document.body.append(overlay); document.body.classList.add('zoom-open');
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if ((e.key === '+' || e.key === '=') && !e.target.closest('input')) { e.preventDefault(); setScale(scale * 1.25); }
+      else if (e.key === '-' && !e.target.closest('input')) { e.preventDefault(); setScale(scale / 1.25); }
+      else if (e.key === 'Tab') { // keep focus inside the dialog
+        const f = [...overlay.querySelectorAll('button, [href], input, select, [tabindex="0"]')].filter((x) => !x.disabled && x.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+    pan.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setScale(scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY); }, { passive: false });
+    // two-finger pinch (one finger pans natively: touch-action pan-x pan-y)
+    let pinch = null;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    pan.addEventListener('touchstart', (e) => { if (e.touches.length === 2) pinch = { d: dist(e.touches), s: scale }; }, { passive: true });
+    pan.addEventListener('touchmove', (e) => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      setScale(pinch.s * dist(e.touches) / pinch.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+    }, { passive: false });
+    pan.addEventListener('touchend', (e) => { if (e.touches.length < 2) pinch = null; });
+    CBQ.registerCleanup(() => { if (document.contains(overlay)) close(); });
+    requestAnimationFrame(() => {
+      const f = fit();
+      setScale(Math.max(f, Math.min(2.5, 12 / minFont())));
+      pan.scrollLeft = 0; pan.scrollTop = 0;
+      closeBtn.focus();
+    });
+  }
+  CBQ.openZoom = openZoom;
 
   /* ---------- steps ---------- */
   function steps(v) {
@@ -92,30 +183,45 @@
     const words = String(label).split(/\s+/);
     const lines = [''];
     words.forEach((w) => { const cur = lines[lines.length - 1]; if ((cur + ' ' + w).trim().length > max && cur) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim(); });
-    return lines.slice(0, 3);
+    return lines.slice(0, 4);
   }
+  // Narrow screens get a compact flow layout (narrower nodes, larger relative text) so node text
+  // stays at least ~12 px on a 360 px phone.
+  const narrow = () => (window.innerWidth || 1024) < 600;
   // Element.append(null) would insert the text "null" — skip empty children.
   const append = (el, ...kids) => { kids.forEach((k) => { if (k != null && k !== false) el.append(k); }); return el; };
   const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   let flowUid = 0;
   function flow(v) {
     const fid = 'f' + ++flowUid;
-    const edges = (v.edges || []).filter((e) => v.nodes.some((n) => n.id === e.from) && v.nodes.some((n) => n.id === e.to));
-    const lay = L.flowLayout(v.nodes, edges);
+    let edges = (v.edges || []).filter((e) => v.nodes.some((n) => n.id === e.from) && v.nodes.some((n) => n.id === e.to));
+    // Feedback edges (tagged `feedback: true`) close a loop; lay the pathway out without them and
+    // draw them as side arcs.
+    const lay = L.flowLayout(v.nodes, edges.filter((e) => !e.feedback));
     const { layers, layerOf, back, dummies, isDummy } = lay;
-    const NW = 150, NH = 50, DW = 26, GX = 24, GY = 74, PAD = 24;
+    const compact = narrow();
+    const NW = compact ? 104 : 150, DW = compact ? 14 : 26, GX = compact ? 10 : 24, GY = compact ? 66 : 74, PAD = compact ? 12 : 24;
+    const WRAP = compact ? 13 : 19, LH = compact ? 15 : 14;
+    const wrapped = Object.fromEntries(v.nodes.map((n) => [n.id, wrapText(n.label, WRAP)]));
+    const maxLines = Math.max(1, ...Object.values(wrapped).map((l) => l.length));
+    const NH = Math.max(50, 18 + maxLines * LH);
     const wOf = (id) => (isDummy(id) ? DW : NW);
     const rowW = (ids) => ids.reduce((s2, id) => s2 + wOf(id), 0) + Math.max(0, ids.length - 1) * GX;
-    const hasBack = edges.some((e) => back.has(e.from + '>' + e.to) || layerOf.get(e.to) <= layerOf.get(e.from));
-    const W = Math.max(Math.max(...layers.map(rowW)) + PAD * 2 + (hasBack ? 90 : 0), 340);
-    const H = layers.length * (NH + GY) - GY + PAD * 2;
+    // An untagged edge that closes a cycle is treated as feedback too (what-if must not loop on it).
+    edges = edges.map((e) => (!e.feedback && back.has(e.from + '>' + e.to) ? Object.assign({}, e, { feedback: true }) : e));
+    const isBack = (e) => e.feedback || back.has(e.from + '>' + e.to) || layerOf.get(e.to) <= layerOf.get(e.from);
+    const hasBack = edges.some(isBack);
+    const W = Math.max(Math.max(...layers.map(rowW)) + PAD * 2 + (hasBack ? 90 : 0), compact ? 260 : 340);
+    const PADY = hasBack ? Math.max(PAD, 26) : PAD;
+    const H = layers.length * (NH + GY) - GY + PADY * 2;
     const pos = {};
     layers.forEach((ids, li) => {
       let x = (W - (hasBack ? 90 : 0) - rowW(ids)) / 2;
-      ids.forEach((id) => { pos[id] = { x, y: PAD + li * (NH + GY), w: wOf(id) }; x += wOf(id) + GX; });
+      ids.forEach((id) => { pos[id] = { x, y: PADY + li * (NH + GY), w: wOf(id) }; x += wOf(id) + GX; });
     });
     const byId = Object.fromEntries(v.nodes.map((n) => [n.id, n]));
-    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'flow-svg', role: 'group', 'aria-label': (v.title || 'Pathway diagram') + '. Select a node for details.', style: `max-width:${W}px` });
+    // On phones the SVG may not shrink below ~92% of its natural size (it scrolls sideways instead).
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'flow-svg' + (compact ? ' compact' : ''), role: 'group', 'aria-label': (v.title || 'Pathway diagram') + '. Select a node for details.', style: `max-width:${W}px` + (compact ? `;min-width:${Math.round(W * 0.92)}px` : '') });
     svg.appendChild(s('defs', null,
       s('marker', { id: fid + '-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' })),
       s('marker', { id: fid + '-conv', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto' }, s('path', { d: 'M0,1 L10,5 L0,9 L3,5 z', class: 'mk-conv' })),
@@ -127,9 +233,10 @@
     const blocked = v.nodes.map((n) => ({ x: pos[n.id].x - 4, y: pos[n.id].y - 4, w: NW + 8, h: NH + 8 }));
     const curve = (x1, y1, x2, y2) => { const c = (y2 - y1) / 2; return `C${x1},${y1 + c} ${x2},${y2 - c} ${x2},${y2}`; };
     const edgeEls = [];
+    let backK = 0;
     // Spread the ports of several forward edges on one node across its width, ordered by the x of
     // the other end, so arrows into the same node do not pile up on a single point.
-    const isFwd = (e) => !(back.has(e.from + '>' + e.to) || layerOf.get(e.to) <= layerOf.get(e.from));
+    const isFwd = (e) => !isBack(e);
     const firstHop = (e) => { const d = dummies[e.from + '>' + e.to]; return d && d.length ? d : null; };
     const otherX = (e, end) => { const d = firstHop(e); const id = end === 'in' ? (d ? d[d.length - 1] : e.from) : (d ? d[0] : e.to); return pos[id].x + pos[id].w / 2; };
     const port = {};
@@ -147,11 +254,15 @@
       types.add(type);
       let d, mx, my;
       const key = e.from + '>' + e.to;
-      if (back.has(key) || layerOf.get(e.to) <= layerOf.get(e.from)) {
-        const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x + NW, y2 = b.y + NH / 2;
-        const bulge = Math.max(x1, x2) + 60;
-        d = `M${x1},${y1} C${bulge},${y1} ${bulge},${y2} ${x2 + 4},${y2}`;
-        mx = bulge - 15; my = (y1 + y2) / 2;
+      if (isBack(e)) {
+        // Loop-back (feedback) edges leave from the bottom of the source, run in the gap below its
+        // row to a lane on the right, climb, and enter the target from above — never through nodes.
+        const lane = W - 46 + (backK++ % 3) * 14;
+        const x1 = a.x + NW / 2 + 18, y1 = a.y + NH, ya = y1 + Math.min(16, GY / 3);
+        const x2 = b.x + NW / 2 + 18, yb = b.y - Math.min(16, GY / 3), y2 = b.y - 3;
+        const rr = 8;
+        d = `M${x1},${y1} L${x1},${ya - rr} Q${x1},${ya} ${x1 + rr},${ya} L${lane - rr},${ya} Q${lane},${ya} ${lane},${ya - rr} L${lane},${yb + rr} Q${lane},${yb} ${lane - rr},${yb} L${x2 + rr},${yb} Q${x2},${yb} ${x2},${yb + rr} L${x2},${y2}`;
+        mx = lane; my = (ya + yb) / 2;
       } else {
         const x1 = port['out:' + key], y1 = a.y + NH, x2 = port['in:' + key], y2 = b.y - (type === 'inhibits' ? 3 : 2);
         const via = (dummies[key] || []).map((id) => pos[id]);
@@ -163,18 +274,27 @@
         mx = (x1 + nx) / 2; my = (y1 + ny) / 2;
       }
       const marker = type === 'inhibits' ? `url(#${fid}-bar)` : type === 'converts' ? `url(#${fid}-conv)` : `url(#${fid}-arrow)`;
-      const path = s('path', { d, class: 'edge edge-' + type, 'marker-end': marker, dataset: { from: e.from, to: e.to } },
+      const path = s('path', { d, class: 'edge edge-' + type + (e.feedback ? ' edge-feedback' : ''), 'marker-end': marker, dataset: { from: e.from, to: e.to } },
         s('title', null, `${byId[e.from].label} ${e.label || type} ${byId[e.to].label}`));
       gEdges.appendChild(path);
       edgeEls.push({ e, path });
-      if (e.label) {
-        const lw = e.label.length * 6.6 + 10, lh = 17;
+      if (e.label && isBack(e)) {
+        // loop-back edges: label runs vertically along the lane, clear of every node
+        const lw = Math.min(e.label.length * (compact ? 7.1 : 6.6) + 10, H - 8), lh = 17;
+        const cy = Math.max(lw / 2 + 4, Math.min(H - lw / 2 - 4, my));
+        blocked.push({ x: mx - lh / 2, y: cy - lw / 2, w: lh, h: lw });
+        gLabels.appendChild(s('g', { class: 'edge-label-g', dataset: { from: e.from, to: e.to }, transform: `translate(${mx},${cy}) rotate(-90)` },
+          s('rect', { x: -lw / 2, y: -lh / 2, width: lw, height: lh, rx: 4, class: 'edge-label-bg' }),
+          s('text', { x: 0, y: 4.5, class: 'edge-label', 'text-anchor': 'middle' }, e.label)));
+      } else if (e.label) {
+        const lw = e.label.length * (compact ? 7.1 : 6.6) + 10, lh = 17;
+        const clampX = (b) => Object.assign(b, { x: Math.max(2, Math.min(W - b.w - 2, b.x)) }); // never clipped by the SVG edge
         let box = null;
         for (const [dx, dy] of [[0, 0], [0, -13], [0, 13], [-lw / 2 - 6, 0], [lw / 2 + 6, 0], [0, -24], [0, 24]]) {
-          const cand = { x: mx + dx - lw / 2, y: my + dy - lh / 2, w: lw, h: lh };
+          const cand = clampX({ x: mx + dx - lw / 2, y: my + dy - lh / 2, w: lw, h: lh });
           if (!blocked.some((r) => overlaps(cand, r))) { box = cand; break; }
         }
-        if (!box) box = { x: mx - lw / 2, y: my - lh / 2, w: lw, h: lh };
+        if (!box) box = clampX({ x: mx - lw / 2, y: my - lh / 2, w: lw, h: lh });
         blocked.push(box);
         const lab = s('g', { class: 'edge-label-g', dataset: { from: e.from, to: e.to } },
           s('rect', { x: box.x, y: box.y, width: box.w, height: box.h, rx: 4, class: 'edge-label-bg' }),
@@ -189,12 +309,14 @@
     v.nodes.forEach((n) => {
       const p = pos[n.id];
       const group = GROUPS.includes(n.group) ? n.group : 'process';
-      const lines = wrapText(n.label, 19);
-      const tag = s('text', { x: NW - 6, y: 13, class: 'fx-tag', 'text-anchor': 'end' }, '');
-      effectTags[n.id] = tag;
+      const lines = wrapped[n.id];
+      // What-if badge: a coloured disc with ▲/▼ on the node's top-right corner (hidden until used).
+      const tagText = s('text', { x: 0, y: 5, class: 'fx-tag', 'text-anchor': 'middle' }, '');
+      const tag = s('g', { class: 'fx-badge', transform: `translate(${NW - 4},2)` }, s('circle', { r: 11 }), tagText);
+      effectTags[n.id] = tagText;
       const g = s('g', { class: 'fnode g-' + group, tabindex: '0', role: 'button', 'aria-label': `${n.label} (${group})`, transform: `translate(${p.x},${p.y})` },
         s('rect', { width: NW, height: NH, rx: group === 'drug' || group === 'inhibitor' ? 25 : 10 }),
-        ...lines.map((ln, k) => s('text', { x: NW / 2, y: NH / 2 + (k - (lines.length - 1) / 2) * 14 + 4.5, 'text-anchor': 'middle' }, ln)), tag);
+        ...lines.map((ln, k) => s('text', { x: NW / 2, y: NH / 2 + (k - (lines.length - 1) / 2) * LH + 4.5, 'text-anchor': 'middle' }, ln)), tag);
       const select = () => { stopWalk(); showNode(n.id); };
       g.addEventListener('click', select);
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
@@ -242,9 +364,13 @@
       edgeEls.forEach(({ path }) => path.classList.remove('walk-lit', 'walk-later'));
       gLabels.querySelectorAll('.walk-later').forEach((g) => g.classList.remove('walk-later'));
       prevBtn.hidden = nextBtn.hidden = true; walkBtn.textContent = '▶ Walk through';
+      Object.values(nodeEls).forEach((x) => x.classList.remove('selected'));
+      edgeEls.forEach(({ path }) => path.classList.remove('hl'));
+      clear(detail); detail.append(h('p', { class: 'muted' }, 'Select a node to see what it does, or press ▶ Walk through.'));
     }
     walkBtn.addEventListener('click', () => {
       if (walkTimer) return stopTimer();
+      resetWhatIf(); // the walk-through and what-if both recolour nodes; only one at a time
       prevBtn.hidden = nextBtn.hidden = false;
       walkTo(walkI < 0 || walkI === order.length - 1 ? 0 : walkI + 1);
       if (reducedMotion()) return;
@@ -258,78 +384,105 @@
     /* "what if" toggles for drug / inhibitor nodes */
     const toggleable = L.flowToggleable(v.nodes, edges);
     let whatIf = null;
+    let resetWhatIf = () => {};
+    let fxNote = null;
     if (toggleable.length) {
       const toggles = {};
-      const note = h('p', { class: 'muted small fx-note', 'aria-live': 'polite' });
+      const note = h('div', { class: 'fx-note', 'aria-live': 'polite' });
+      const labelOf = (id) => byId[id].label;
       const apply = () => {
         const fx = L.flowEffects(v.nodes, edges, toggles);
+        const active = Object.values(toggles).some(Boolean);
+        wrap.classList.toggle('whatif-on', active);
         v.nodes.forEach((n) => {
           const st = fx.get(n.id);
-          ['fx-up', 'fx-down', 'fx-mixed', 'fx-on', 'fx-lost'].forEach((c) => nodeEls[n.id].classList.remove(c));
-          if (st) nodeEls[n.id].classList.add('fx-' + st);
-          effectTags[n.id].textContent = st === 'up' ? '▲' : st === 'down' ? '▼' : st === 'mixed' ? '±' : st === 'lost' ? '✕' : st === 'on' ? '●' : '';
+          ['fx-up', 'fx-down', 'fx-mixed', 'fx-on', 'fx-lost', 'fx-none'].forEach((c) => nodeEls[n.id].classList.remove(c));
+          nodeEls[n.id].classList.add(st ? 'fx-' + st : 'fx-none');
+          effectTags[n.id].textContent = st === 'up' ? '▲' : st === 'down' ? '▼' : st === 'mixed' ? '±' : st === 'lost' ? '✕' : st === 'on' ? '💊' : '';
         });
-        edgeEls.forEach(({ e, path }) => path.classList.toggle('fx-cut', fx.get(e.from) === 'lost' || (fx.get(e.from) === 'down')));
-        const ups = v.nodes.filter((n) => fx.get(n.id) === 'up').map((n) => n.label);
-        const downs = v.nodes.filter((n) => fx.get(n.id) === 'down').map((n) => n.label);
+        edgeEls.forEach(({ e, path }) => path.classList.toggle('fx-cut', !e.feedback && (fx.get(e.from) === 'lost' || fx.get(e.from) === 'on' || fx.get(e.from) === 'down')));
         clear(note);
-        if (!Object.values(toggles).some(Boolean)) { note.textContent = 'Switch a drug on (or remove a brake) to see what the arrows predict downstream.'; return; }
-        append(note, downs.length ? h('span', { class: 'fx-l fx-l-down' }, '▼ goes down: ' + downs.join(', ')) : null, ' ',
-          ups.length ? h('span', { class: 'fx-l fx-l-up' }, '▲ goes up: ' + ups.join(', ')) : null,
-          h('span', { class: 'fx-caveat' }, ' Simplified: follows only the arrows drawn here — real cells have feedback and bypass routes.'));
+        if (!active) { note.append(h('p', { class: 'muted small' }, 'Switch a drug on (or remove a brake) to see what the arrows predict downstream.')); return; }
+        const sentence = Object.keys(toggles).filter((id) => toggles[id]).map((id) => (byId[id].group === 'drug' ? `Adding ${labelOf(id)}` : `Losing ${labelOf(id)}`)).join(' and ');
+        const changed = v.nodes.filter((n) => ['up', 'down', 'mixed'].includes(fx.get(n.id)));
+        const row = (n) => {
+          const st = fx.get(n.id);
+          return h('li', { class: 'fx-li fx-li-' + st }, h('span', { class: 'fx-pill', 'aria-hidden': 'true' }, st === 'up' ? '▲' : st === 'down' ? '▼' : '±'),
+            h('span', null, h('strong', null, n.label), st === 'up' ? ' goes up' : st === 'down' ? ' goes down' : ' is pushed both ways', ' — ', L.flowWhy(fx, n.id, labelOf), '.'));
+        };
+        append(note, h('p', { class: 'fx-head' }, changed.length ? `${sentence}: following the arrows drawn here…` : `${sentence} changes nothing further along the arrows drawn here.`),
+          changed.length ? h('ol', { class: 'fx-list' }, changed.map(row)) : null,
+          fx.feedback.length ? h('p', { class: 'fx-fb small' }, '↺ Feedback loop not followed: ', fx.feedback.map((e) => `${labelOf(e.from)} → ${labelOf(e.to)}` + (e.label ? ` (${e.label})` : '')).join('; '),
+            '. In cells, a loop like this pushes back against the change.') : null,
+          h('p', { class: 'fx-caveat muted small' }, 'Simplified: follows only the arrows drawn here — real cells also have bypass routes and doses matter.'));
       };
       const btns = toggleable.map((n) => {
         const drug = n.group === 'drug';
-        const b = h('button', { type: 'button', class: 'chip fx-btn' + (drug ? ' fx-drug' : ' fx-brake'), 'aria-pressed': 'false' }, drug ? `💊 Add ${n.label}` : `✂️ Remove ${n.label}`);
-        b.addEventListener('click', () => { toggles[n.id] = !toggles[n.id]; b.setAttribute('aria-pressed', String(!!toggles[n.id])); apply(); });
+        const b = h('button', { type: 'button', class: 'chip fx-btn' + (drug ? ' fx-drug' : ' fx-brake'), 'aria-pressed': 'false', dataset: { id: n.id } }, drug ? `💊 Add ${n.label}` : `✂️ Remove ${n.label}`);
+        b.addEventListener('click', () => { stopWalk(); toggles[n.id] = !toggles[n.id]; b.setAttribute('aria-pressed', String(!!toggles[n.id])); apply(); });
         return b;
       });
+      resetWhatIf = () => { if (!Object.values(toggles).some(Boolean)) return; Object.keys(toggles).forEach((k) => { toggles[k] = false; }); btns.forEach((b) => b.setAttribute('aria-pressed', 'false')); apply(); };
       apply();
-      whatIf = h('div', { class: 'flow-whatif', role: 'group', 'aria-label': 'What if?' }, h('span', { class: 'fx-title' }, 'What if…'), btns, note);
+      whatIf = h('div', { class: 'flow-whatif', role: 'group', 'aria-label': 'What if?' }, h('span', { class: 'fx-title' }, 'What if…'), btns);
+      fxNote = note;
     }
     const legend = h('div', { class: 'flow-legend', 'aria-label': 'Edge legend' },
       [...types].map((t) => h('span', { class: 'lg lg-' + t }, s('svg', { width: 34, height: 12, 'aria-hidden': 'true' },
         s('line', { x1: 2, y1: 6, x2: t === 'inhibits' ? 30 : 26, y2: 6, class: 'edge edge-' + t }),
         t === 'inhibits' ? s('line', { x1: 31, y1: 1, x2: 31, y2: 11, class: 'mk-bar' }) : s('path', { d: 'M24,2 L32,6 L24,10 z', class: t === 'converts' ? 'mk-conv' : 'mk-arrow' })), t)));
-    append(wrap, controls, whatIf, h('div', { class: 'flow-scroll' }, svg), legend, detail);
+    append(wrap, controls, whatIf, h('div', { class: 'flow-scroll' }, svg), legend, fxNote, detail);
     return wrap;
   }
 
   /* ---------- cycle ---------- */
+  // The ring carries large numbered stops (always legible); the stage names sit in a list beside
+  // (desktop) or below (phone) the ring, so long labels never overflow a circle.
+  const stripNum = (l) => String(l).replace(/^\s*\d+[.)]\s*/, '');
+  let cycUid = 0;
   function cycle(v) {
     const n = v.stages.length;
-    const S = 360, cx = 180, cy = 180, R = 125;
+    const S = 300, cx = 150, cy = 150, R = 112, r = n > 8 ? 17 : 20;
+    const mid = 'cyc' + ++cycUid;
     const svg = s('svg', { viewBox: `0 0 ${S} ${S}`, class: 'cycle-svg', role: 'group', 'aria-label': (v.title || 'Cycle') + '. Select a stage for details.' });
     const ang = (k) => -Math.PI / 2 + (k / n) * Math.PI * 2;
+    svg.appendChild(s('defs', null, s('marker', { id: mid, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' }))));
     svg.appendChild(s('circle', { cx, cy, r: R, class: 'cycle-track' }));
+    const gap = (r + 6) / R;
     for (let k = 0; k < n; k++) {
-      const a1 = ang(k) + 0.22, a2 = ang(k + 1) - 0.22;
-      svg.appendChild(s('path', { class: 'cycle-arc', d: `M${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} A${R},${R} 0 0 1 ${cx + R * Math.cos(a2)},${cy + R * Math.sin(a2)}`, 'marker-end': 'url(#cyc-arrow)' }));
+      const a1 = ang(k) + gap, a2 = ang(k + 1) - gap;
+      if (a2 <= a1) continue;
+      svg.appendChild(s('path', { class: 'cycle-arc', d: `M${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} A${R},${R} 0 0 1 ${cx + R * Math.cos(a2)},${cy + R * Math.sin(a2)}`, 'marker-end': `url(#${mid})` }));
     }
-    svg.insertBefore(s('defs', null, s('marker', { id: 'cyc-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'mk-arrow' }))), svg.firstChild);
-    const dot = s('circle', { r: 7, class: 'cycle-dot' });
+    const dot = s('circle', { r: 6, class: 'cycle-dot' });
     svg.appendChild(dot);
+    const centre = s('text', { x: cx, y: cy + 5, class: 'cycle-centre', 'text-anchor': 'middle' }, '');
+    svg.appendChild(centre);
     const detail = h('div', { class: 'flow-detail', 'aria-live': 'polite' });
     let active = 0, auto = !reducedMotion();
+    const select = (k) => { auto = false; toggle.textContent = '▶ Play'; setActive(k); };
     const nodes = v.stages.map((st, k) => {
       const x = cx + R * Math.cos(ang(k)), y = cy + R * Math.sin(ang(k));
-      const lines = wrapText(st.label, 14);
-      const g = s('g', { class: 'cnode', tabindex: '0', role: 'button', 'aria-label': `Stage ${k + 1}: ${st.label}`, transform: `translate(${x},${y})` },
-        s('circle', { r: 36 }), ...lines.map((ln, j) => s('text', { y: (j - (lines.length - 1) / 2) * 12 + 4, 'text-anchor': 'middle' }, ln)));
-      const sel = () => { auto = false; toggle.textContent = '▶ Play'; setActive(k); };
-      g.addEventListener('click', sel);
-      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } });
+      const g = s('g', { class: 'cnode', tabindex: '-1', 'aria-hidden': 'true', transform: `translate(${x},${y})` },
+        s('circle', { r }), s('text', { y: 6, 'text-anchor': 'middle' }, String(k + 1)));
+      g.addEventListener('click', () => select(k));
       svg.appendChild(g);
       return g;
     });
+    const items = v.stages.map((st, k) => h('li', null, h('button', { type: 'button', class: 'cyc-item', 'aria-label': `Stage ${k + 1}: ${stripNum(st.label)}`, onclick: () => select(k) },
+      h('span', { class: 'cyc-num', 'aria-hidden': 'true' }, String(k + 1)), h('span', { class: 'cyc-label' }, stripNum(st.label)))));
+    const list = h('ol', { class: 'cyc-list' }, items);
+    const btns = items.map((li) => li.firstChild);
     function setActive(k) {
       active = k;
       nodes.forEach((g, j) => g.classList.toggle('active', j === k));
+      btns.forEach((b, j) => { b.classList.toggle('active', j === k); b.setAttribute('aria-pressed', String(j === k)); });
+      centre.textContent = `${k + 1} / ${n}`;
       clear(detail);
-      detail.append(h('h4', null, `${k + 1}. ${v.stages[k].label}`), md(v.stages[k].detail || ''));
+      detail.append(h('h4', null, `${k + 1}. ${stripNum(v.stages[k].label)}`), md(v.stages[k].detail || ''));
       if (!auto) { const a = ang(k); dot.setAttribute('cx', cx + R * Math.cos(a)); dot.setAttribute('cy', cy + R * Math.sin(a)); }
     }
-    const toggle = h('button', { class: 'btn btn-ghost', type: 'button' }, auto ? '❚❚ Pause' : '▶ Play');
+    const toggle = h('button', { class: 'btn btn-ghost sm', type: 'button' }, auto ? '❚❚ Pause' : '▶ Play');
     toggle.addEventListener('click', () => { auto = !auto; toggle.textContent = auto ? '❚❚ Pause' : '▶ Play'; if (auto) t0 = null; else setActive(active); });
     setActive(0);
     let t0 = null;
@@ -343,7 +496,7 @@
       const k = Math.floor(p + 0.0001) % n;
       if (k !== active) setActive(k);
     });
-    return h('div', { class: 'cycle' }, h('div', { class: 'cycle-wrap' }, svg), h('div', { class: 'visual-controls' }, toggle), detail);
+    return h('div', { class: 'cycle' }, h('div', { class: 'cycle-grid' }, h('div', { class: 'cycle-wrap' }, svg), h('div', { class: 'cyc-side' }, list, h('div', { class: 'visual-controls' }, toggle))), detail);
   }
 
   /* ---------- compare ---------- */
@@ -381,12 +534,13 @@
     const useLog = !!v.log && items.every((i) => i.value > 0);
     const vals = items.map((i) => i.value);
     let minE = 0, maxE = 1, maxV = Math.max(...vals, 0);
+    let axisMax = useLog ? 0 : (maxV > 0 ? L.niceTicks(maxV, 4).ticks.slice(-1)[0] : 1);
     if (useLog) {
       minE = Math.floor(Math.log10(Math.min(...vals))) - 1;
       maxE = Math.ceil(Math.log10(Math.max(...vals)));
       if (maxE === minE) maxE++;
     }
-    const frac = (val) => (useLog ? (Math.log10(val) - minE) / (maxE - minE) : maxV > 0 ? Math.max(0, val) / maxV : 0);
+    const frac = (val) => (useLog ? (Math.log10(val) - minE) / (maxE - minE) : axisMax > 0 ? Math.max(0, val) / axisMax : 0);
     const detail = h('div', { class: 'flow-detail', 'aria-live': 'polite' }, h('p', { class: 'muted' }, 'Select a bar for details.'));
     const rows = items.map((it) => {
       const b = h('button', { type: 'button', class: 'scale-row', 'aria-label': `${it.label}: ${fmtNum(it.value)} ${v.unit || ''}` },
@@ -405,7 +559,10 @@
       const step = Math.ceil((maxE - minE) / 8);
       for (let e = minE; e <= maxE; e += step) ticks.push(h('span', { class: 'tick', style: { left: ((e - minE) / (maxE - minE)) * 100 + '%' } }, fmtNum(Math.pow(10, e))));
     } else {
-      for (let k = 0; k <= 4; k++) ticks.push(h('span', { class: 'tick', style: { left: k * 25 + '%' } }, fmtNum((maxV * k) / 4)));
+      // round-number ticks (0, 5, 10, 15 …); bars are scaled to the last tick
+      const nt = L.niceTicks(maxV, 4);
+      axisMax = nt.ticks[nt.ticks.length - 1];
+      nt.ticks.forEach((t) => ticks.push(h('span', { class: 'tick', style: { left: (t / axisMax) * 100 + '%' } }, fmtNum(t))));
     }
     return h('div', { class: 'scale' },
       h('div', { class: 'scale-axis-note muted small' }, (useLog ? 'Logarithmic axis' : 'Linear axis') + (v.unit ? ` · unit: ${v.unit}` : '')),
@@ -418,7 +575,7 @@
     try {
       switch (v.kind) {
         case 'steps': return figure(v, 'v-steps', steps(v), sources, cite);
-        case 'flow': return figure(v, 'v-flow', flow(v), sources, cite);
+        case 'flow': return figure(v, 'v-flow', flow(v), sources, cite, true);
         case 'cycle': return figure(v, 'v-cycle', cycle(v), sources, cite);
         case 'compare': return figure(v, 'v-compare', compare(v), sources, cite);
         case 'timeline': return figure(v, 'v-timeline', timeline(v), sources, cite);
@@ -426,7 +583,7 @@
         case 'bespoke': {
           const fn = CBQ.bespoke && CBQ.bespoke[v.name];
           const body = fn ? fn(v) : h('p', { class: 'muted' }, `Diagram "${v.name}" is not available.`);
-          return figure(Object.assign({ title: (CBQ.bespokeTitles || {})[v.name] }, v), 'v-bespoke b-' + v.name, body, sources, cite);
+          return figure(Object.assign({ title: (CBQ.bespokeTitles || {})[v.name] }, v), 'v-bespoke b-' + v.name, body, sources, cite, !!fn && v.name !== 'forest-plot');
         }
         default: return figure(v, 'v-unknown', h('p', { class: 'muted' }, 'Unsupported visual: ' + v.kind), sources, cite);
       }

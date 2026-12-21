@@ -16,7 +16,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**Epigenetics** means heritable control of gene activity without changing the DNA sequence. A key mark is **DNA methylation** – a methyl group on cytosine, usually where C is followed by G (a **CpG** site). Many gene promoters sit in **CpG islands**, CpG-rich stretches that are normally **unmethylated** so the gene can be read. A 2011 study describe abnormal **gains** of methylation at these promoter CpG islands as a hallmark of the cancer epigenome, silencing genes such as **CDKN2A** in several tumour types.",
+          "md": "**Epigenetics** means heritable control of gene activity without changing the DNA sequence. A key mark is **DNA methylation** – a methyl group on cytosine, usually where C is followed by G (a **CpG** site). Many gene promoters sit in **CpG islands**, CpG-rich stretches that are normally **unmethylated** so the gene can be read. A 2011 review describes abnormal **gains** of methylation at these promoter CpG islands as a hallmark of the cancer epigenome, silencing genes such as **CDKN2A** in several tumour types.",
           "cite": [
             1
           ]
@@ -30,7 +30,7 @@
         },
         {
           "type": "text",
-          "md": "At the same time, cancer genomes lose methylation elsewhere. A 1983 study compared human cancers with adjacent normal tissue and found **substantial hypomethylation** of genes in cancer cells in four of five patients, progressive in one metastasis. Baylin and Jones note that such losses are **even more widespread** than the focal gains.",
+          "md": "At the same time, cancer genomes lose methylation elsewhere. A 1983 study compared human cancers with adjacent normal tissue and found **substantial hypomethylation** of genes in cancer cells in four of five patients, progressive in one metastasis. That review notes that such losses are **even more widespread** than the focal gains.",
           "cite": [
             2,
             1
@@ -59,7 +59,7 @@
               ],
               [
                 "Landmark evidence",
-                "Herman et al. 1998 (MLH1 in MSI colorectal cancer)",
+                "MLH1 in MSI colorectal cancer",
                 "Feinberg & Vogelstein 1983"
               ],
               [
@@ -286,12 +286,12 @@
               {
                 "year": "2003",
                 "label": "Breast CSCs",
-                "detail": "Al-Hajj et al.: 100 CD44+CD24−/low cells form tumours."
+                "detail": "100 CD44+CD24−/low cells form tumours."
               },
               {
                 "year": "2008",
                 "label": "Not always rare",
-                "detail": "Quintana et al.: ~25% of melanoma cells form tumours in more permissive mice."
+                "detail": "~25% of melanoma cells form tumours in more permissive mice."
               },
               {
                 "year": "2017",
@@ -309,7 +309,7 @@
         },
         {
           "type": "text",
-          "md": "The current view is more nuanced. A 2017 study report that many tumours do harbour CSCs in dedicated **niches**, but lineage-tracing and cell-ablation studies reveal **plasticity, quiescence and renewal** behaviours that make CSCs harder to identify and eradicate than first hoped. Whether a CSC hierarchy exists – and how rigid it is – varies by cancer type and is still debated.",
+          "md": "The current view is more nuanced. A 2017 review reports that many tumours do harbour CSCs in dedicated **niches**, but lineage-tracing and cell-ablation studies reveal **plasticity, quiescence and renewal** behaviours that make CSCs harder to identify and eradicate than first hoped. Whether a CSC hierarchy exists – and how rigid it is – varies by cancer type and is still debated.",
           "cite": [
             12,
             13
@@ -396,7 +396,7 @@
         },
         {
           "type": "pharma",
-          "md": "Plasticity means a targeted drug can lose its target without any new mutation in it. Sequist et al. stress the importance of **repeatedly assessing cancers** (re-biopsy) throughout the disease. Hanahan's framework suggests a drug-discovery agenda aimed at the **epigenetic reprogramming** that enables these state changes.",
+          "md": "Plasticity means a targeted drug can lose its target without any new mutation in it. Researchers stress the importance of **repeatedly assessing cancers** (re-biopsy) throughout the disease. The 2022 hallmarks framework suggests a drug-discovery agenda aimed at the **epigenetic reprogramming** that enables these state changes.",
           "cite": [
             15,
             14
@@ -452,7 +452,7 @@
           "Tyr641 mutations in germinal-centre lymphomas"
         ]
       ],
-      "explanation": "Ley 2010; Delhommeau 2009; Figueroa 2010; Morin 2010.",
+      "explanation": "DNMT3A (R882 hotspot) in ~22% of de novo AML; TET2 in ~15% of myeloid cancers; mutant IDH makes 2HG and hypermethylation; EZH2 Y641 in germinal-centre lymphomas.",
       "cite": [
         4,
         5,
@@ -524,13 +524,13 @@
       "type": "mcq",
       "q": "Which finding most challenges the idea that tumorigenic cells are always rare?",
       "options": [
-        "Bonnet & Dick 1997 in AML",
-        "Al-Hajj et al. 2003 in breast cancer",
-        "Quintana et al. 2008 in melanoma",
-        "Ley et al. 2010 in AML"
+        "Only CD34++CD38− cells initiated AML in mice",
+        "As few as 100 CD44+CD24−/low breast cancer cells formed tumours",
+        "About 25% of unselected melanoma cells formed tumours in more permissive mice",
+        "DNMT3A mutations are common in AML"
       ],
       "answer": 2,
-      "explanation": "Quintana et al. found ~25% of unselected melanoma cells formed tumours in more permissive mice.",
+      "explanation": "In more highly immunodeficient mice about 25% of unselected melanoma cells formed tumours, so in melanoma tumorigenic cells are common, and CSC frequency depends on the assay.",
       "cite": [
         13
       ]
@@ -585,6 +585,126 @@
       "cite": [
         15
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do IDH and TET2 mutations rarely occur together in AML?",
+      "options": [
+        "Both impair the same pathway (TET2 function), so one is enough",
+        "They cancel each other out",
+        "They are on the same gene",
+        "IDH activates TET2"
+      ],
+      "answer": 0,
+      "explanation": "IDH mutations are mutually exclusive with TET2 mutations, impair TET2 function, and both block differentiation.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "MGMT promoter hypermethylation predicts the best response to temozolomide. What is the logic?",
+      "options": [
+        "Silencing the DNA-repair gene MGMT leaves tumours less able to repair alkylating damage",
+        "MGMT activates temozolomide",
+        "Methylation blocks drug entry",
+        "MGMT is an oncogene"
+      ],
+      "answer": 0,
+      "explanation": "Hypermethylation that silences MGMT predicts the best response to the alkylating drug temozolomide.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "TET2 mutations were found already in haematopoietic stem cells and before JAK2 V617F. What does this suggest?",
+      "options": [
+        "TET2 loss can be an early, founding event in myeloid cancers",
+        "TET2 mutations are late passengers",
+        "JAK2 causes TET2 mutations",
+        "TET2 is only in mature cells"
+      ],
+      "answer": 0,
+      "explanation": "TET2 mutations were present in haematopoietic stem cells and preceded JAK2 V617F in the samples analysed.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Global loss of DNA methylation in cancer is less widespread than focal promoter hypermethylation.",
+      "answer": false,
+      "explanation": "Losses of methylation are even more widespread than the focal gains.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do cancer stem cells make eradication harder than first hoped?",
+      "options": [
+        "Plasticity, quiescence and renewal behaviours make them hard to identify and kill",
+        "They lack DNA",
+        "They always express CD34",
+        "They divide fastest of all cells"
+      ],
+      "answer": 0,
+      "explanation": "Lineage-tracing and ablation studies reveal plasticity, quiescence and renewal that make CSCs harder to eradicate.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "EZH2 is a drug target in INI1-deficient epithelioid sarcoma. Which mark does EZH2 write?",
+      "options": [
+        "H3K27me3, a repressive mark",
+        "H3K4me3, an activating mark",
+        "DNA 5mC",
+        "Histone acetylation"
+      ],
+      "answer": 0,
+      "explanation": "EZH2 trimethylates H3K27, a repressive mark; INI1 loss creates dependence on EZH2.",
+      "cite": [
+        6,
+        9
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which describe non-mutational epigenetic reprogramming in the 2022 hallmarks? (Select all that apply.)",
+      "options": [
+        "An enabling characteristic",
+        "Can let cancer cells change identity without new mutations",
+        "Underlies phenotypic plasticity",
+        "A type of point mutation"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Non-mutational epigenetic reprogramming was proposed as an enabling characteristic supporting phenotypic plasticity.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "DNMT3A-mutant de novo AML had median survival 12.3 vs 41.1 months in the discovery cohort. What role does the mutation play clinically?",
+      "options": [
+        "A marker of poorer prognosis",
+        "A marker of cure",
+        "A drug target for imatinib",
+        "Irrelevant to outcome"
+      ],
+      "answer": 0,
+      "explanation": "DNMT3A mutations were associated with shorter survival (12.3 vs 41.1 months).",
+      "cite": [
+        4
+      ]
     }
   ],
   "flashcards": [
@@ -596,8 +716,8 @@
       ]
     },
     {
-      "front": "MLH1 hypermethylation",
-      "back": "Main cause of MSI in sporadic colorectal cancer; reversible with 5-aza-2'-deoxycytidine in cell lines.",
+      "front": "How did researchers prove MLH1 was silenced rather than destroyed in MSI colorectal cancer?",
+      "back": "Demethylating drug 5-aza-2'-deoxycytidine restored MLH1 protein and mismatch-repair capacity in MSI cell lines.",
       "cite": [
         3
       ]
@@ -642,8 +762,8 @@
       ]
     },
     {
-      "front": "Lineage switching",
-      "back": "Cancer changes cell identity under therapy, e.g. EGFR-mutant NSCLC → SCLC (14% in Sequist 2011).",
+      "front": "How can a tumour become resistant without any new mutation in the drug target?",
+      "back": "Lineage switching: e.g. EGFR-mutant NSCLC keeps its EGFR mutation but transforms to SCLC (5 of 37, 14% of re-biopsies), so re-biopsy matters.",
       "cite": [
         15
       ]

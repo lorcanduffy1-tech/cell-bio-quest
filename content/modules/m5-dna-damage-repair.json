@@ -675,12 +675,130 @@
         3,
         7
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell is irradiated in G1, when no sister chromatid is available. Which DSB repair route will it mostly use?",
+      "options": [
+        "NHEJ",
+        "Homologous recombination",
+        "Mismatch repair",
+        "Base excision repair"
+      ],
+      "answer": 0,
+      "explanation": "NHEJ repairs most DSBs throughout the cycle; HR needs a homologous template (a sister chromatid after replication).",
+      "cite": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are double-strand breaks the most dangerous lesion?",
+      "options": [
+        "Large chromosomal regions can be lost if they are not repaired",
+        "They are the most common lesion",
+        "They are repaired perfectly by NHEJ",
+        "They only occur in mitochondria"
+      ],
+      "answer": 0,
+      "explanation": "DSBs, produced by ionizing radiation, are the most dangerous lesion because large chromosomal regions can be lost.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Stalled replication forks expose single-stranded DNA. Which kinase cascade responds?",
+      "options": [
+        "ATR → CHK1",
+        "ATM → CHK2",
+        "DNA-PK → BRCA2",
+        "PARP → p53 only"
+      ],
+      "answer": 0,
+      "explanation": "ATR–CHK1 is activated by single-stranded DNA, e.g. at stalled replication forks; ATM–CHK2 responds to DSBs.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does checkpoint signalling stop the cell cycle after damage?",
+      "options": [
+        "CHK1 and CHK2 inhibit Cdc25, a driver of cell-cycle progression, and p53 is activated",
+        "It destroys all cyclins immediately",
+        "It activates Cdc25",
+        "It removes the nuclear envelope"
+      ],
+      "answer": 0,
+      "explanation": "DDR kinases phosphorylate CHK1, CHK2 and p53; both CHK1 and CHK2 inhibit Cdc25.",
+      "cite": [
+        12,
+        13,
+        19
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "In E. coli, mismatch repair identifies the new strand because it is not yet methylated.",
+      "answer": true,
+      "explanation": "In E. coli the parental strand is methylated and the new strand is not; in eukaryotes the signal may involve nicks in the new strand.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why would a mismatch-repair-deficient tumour accumulate many mutations?",
+      "options": [
+        "Replication errors that escape proofreading are no longer corrected",
+        "Its DSBs are repaired by HR",
+        "It cannot replicate DNA",
+        "It overexpresses PARP"
+      ],
+      "answer": 0,
+      "explanation": "MMR corrects replication mismatches that escaped proofreading; without it they become mutations.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A BRCA2-mutant tumour regains homologous-recombination function. What do you predict for its PARP-inhibitor sensitivity?",
+      "options": [
+        "Reduced sensitivity, because collapsed forks can again be repaired by HR",
+        "Greater sensitivity",
+        "No change",
+        "The tumour becomes MMR-deficient"
+      ],
+      "answer": 0,
+      "explanation": "The proposed killing mechanism is that persistent single-strand breaks collapse forks into lesions needing HR, which BRCA-mutant cells lack; restoring HR removes the synthetic lethality.",
+      "cite": [
+        15,
+        16,
+        9
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Defective nucleotide excision repair causes the disease xeroderma ___.",
+      "accept": [
+        "pigmentosum"
+      ],
+      "explanation": "People with xeroderma pigmentosum cannot repair UV thymine dimers and have very high skin-cancer risk.",
+      "cite": [
+        3
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Spontaneous DNA decay",
-      "back": "Hydrolysis, oxidation and non-enzymatic methylation at significant rates in vivo.",
+      "front": "Why is DNA damage a constant problem even without carcinogens?",
+      "back": "DNA spontaneously undergoes hydrolysis, oxidation and non-enzymatic methylation at significant rates; repair must keep up.",
       "cite": [
         1
       ]
@@ -700,9 +818,10 @@
       ]
     },
     {
-      "front": "Mismatch repair genes (Lynch syndrome)",
-      "back": "MLH1, MSH2, MSH6, PMS2 (+ EPCAM deletions).",
+      "front": "Why does Lynch syndrome raise colorectal cancer risk?",
+      "back": "Inherited defects in MMR genes (MLH1, MSH2, MSH6, PMS2, or EPCAM deletions) let replication mismatches persist as mutations.",
       "cite": [
+        5,
         6
       ]
     },
@@ -735,10 +854,12 @@
       ]
     },
     {
-      "front": "Olaparib first approval",
-      "back": "FDA 19 Dec 2014: gBRCA-mutated advanced ovarian cancer (≥3 prior lines); ORR 34%.",
+      "front": "Why did olaparib's first approval come with a companion diagnostic?",
+      "back": "Its benefit relies on BRCA loss (synthetic lethality), so patients had to be selected with a germline BRCA test (BRACAnalysis CDx).",
       "cite": [
-        18
+        18,
+        15,
+        16
       ]
     }
   ],

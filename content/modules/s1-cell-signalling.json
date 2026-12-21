@@ -589,7 +589,7 @@
         "Almost none"
       ],
       "answer": 0,
-      "explanation": "Hauser et al. counted 475 drugs, about 34% of all FDA-approved drugs, acting at 108 GPCRs.",
+      "explanation": "Researchers counted 475 drugs, about 34% of all FDA-approved drugs, acting at 108 GPCRs.",
       "cite": [
         4
       ]
@@ -648,6 +648,117 @@
       "cite": [
         2
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Cholera toxin keeps a G protein permanently active. Why does this cause massive fluid loss?",
+      "options": [
+        "The G protein keeps signalling, holding a chloride channel open",
+        "It blocks all GPCRs",
+        "It destroys cAMP",
+        "It makes RAS inactive"
+      ],
+      "answer": 0,
+      "explanation": "Cholera toxin modifies a G protein so it stays active, keeping a chloride channel open and causing fluid loss.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug inhibits phosphodiesterase. What happens to cAMP signalling?",
+      "options": [
+        "It is prolonged, because cAMP is not broken down",
+        "It is blocked at the receptor",
+        "IP₃ is no longer made",
+        "PKC is inhibited"
+      ],
+      "answer": 0,
+      "explanation": "Phosphodiesterase degrades cAMP to AMP to end the signal; blocking it prolongs cAMP/PKA signalling.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does Notch signalling only work between neighbouring cells?",
+      "options": [
+        "Its ligand is membrane-bound on the adjacent cell (juxtacrine)",
+        "It is carried in blood",
+        "It uses gap junctions only",
+        "Its ligand is a steroid"
+      ],
+      "answer": 0,
+      "explanation": "Notch is activated by a ligand presented on a neighbouring cell, making it a short-range, contact-dependent system.",
+      "cite": [
+        1,
+        11
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "In autocrine signalling a cell responds to a ligand that it released itself.",
+      "answer": true,
+      "explanation": "Autocrine signalling is self-signalling; it can also affect nearby cells of the same type.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Tamoxifen acts as an antagonist in breast tissue but an agonist in some other tissues. What kind of nuclear-receptor ligand is this?",
+      "options": [
+        "A selective modulator",
+        "A full agonist",
+        "A GPCR antagonist",
+        "A kinase inhibitor"
+      ],
+      "answer": 0,
+      "explanation": "Selective modulators act as agonists in some tissues and antagonists in others.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Oncogenic RAS mutations at G12, G13 or Q61 mainly…",
+      "options": [
+        "Slow GTP hydrolysis so RAS stays GTP-bound (on)",
+        "Stop RAS binding GTP",
+        "Make RAS a GEF",
+        "Delete RAS"
+      ],
+      "answer": 0,
+      "explanation": "These mutations slow GTP hydrolysis so much that most RAS sits in the active GTP-bound state.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the second messenger to what it does next.",
+      "pairs": [
+        [
+          "cAMP",
+          "Activates PKA"
+        ],
+        [
+          "DAG",
+          "Activates PKC in the membrane"
+        ],
+        [
+          "IP₃",
+          "Opens ER Ca²⁺ channels"
+        ],
+        [
+          "Ca²⁺",
+          "Triggers responses such as muscle contraction"
+        ]
+      ],
+      "explanation": "cAMP→PKA; PLC splits PIP₂ into DAG (→PKC) and IP₃ (→Ca²⁺ release); Ca²⁺ triggers e.g. insulin release or contraction.",
+      "cite": [
+        2
+      ]
     }
   ],
   "flashcards": [
@@ -673,15 +784,15 @@
       ]
     },
     {
-      "front": "How many human RTKs?",
-      "back": "58, in 20 subfamilies.",
+      "front": "Why do RTKs need to dimerise to signal?",
+      "back": "Each kinase domain phosphorylates tyrosines on its partner (trans-phosphorylation); these switch the kinase fully on and create SH2/PTB docking sites.",
       "cite": [
         5
       ]
     },
     {
-      "front": "Human kinome size",
-      "back": "518 protein kinase genes.",
+      "front": "Why are kinases such common cancer drug targets?",
+      "back": "Phosphorylation switches many signalling proteins on; the 518-gene kinome includes 244 kinases mapping to disease loci or cancer amplicons.",
       "cite": [
         6
       ]
@@ -708,15 +819,15 @@
       ]
     },
     {
-      "front": "JAK–STAT parts list",
-      "back": "4 JAKs (JAK1, JAK2, JAK3, TYK2) and 7 STATs, used by >50 cytokines.",
+      "front": "How can >50 cytokines signal with only 4 JAKs and 7 STATs?",
+      "back": "Receptor-associated JAKs are shared; specificity comes from which receptor/JAK/STAT combinations each cytokine engages.",
       "cite": [
         9
       ]
     },
     {
-      "front": "Share of FDA drugs on GPCRs",
-      "back": "~34% (475 drugs, 108 GPCRs; 2017 analysis).",
+      "front": "Why are GPCRs the most studied drug-target family?",
+      "back": "~475 FDA drugs (~34%) act on 108 GPCRs: they sit at the cell surface and control second-messenger cascades.",
       "cite": [
         4
       ]

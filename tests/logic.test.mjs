@@ -7,11 +7,11 @@ const require = createRequire(import.meta.url);
 const L = require('../site/js/logic.js');
 
 /* ---------------- SM-2 scheduler ---------------- */
-test('newCard starts due today with SM-2 defaults', () => {
+test('newCard is first due the next day, with SM-2 defaults', () => {
   const c = L.newCard(100);
-  assert.deepEqual(c, { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: 100, last: null });
-  assert.equal(L.isDue(c, 100), true);
-  assert.equal(L.isDue(c, 99), false);
+  assert.deepEqual(c, { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: 101, last: null });
+  assert.equal(L.isDue(c, 101), true);
+  assert.equal(L.isDue(c, 100), false);
 });
 
 test('schedule: Good grows 1 → 6 → interval × ease', () => {

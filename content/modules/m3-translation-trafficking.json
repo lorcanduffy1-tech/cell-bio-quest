@@ -564,14 +564,131 @@
         4,
         5
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug blocks bacterial 70S but not eukaryotic 80S ribosomes. Why could it be a safe antibiotic?",
+      "options": [
+        "Bacterial and eukaryotic ribosomes differ in structure (70S vs 80S)",
+        "Human cells do not translate mRNA",
+        "Bacteria lack tRNA",
+        "80S ribosomes use DNA templates"
+      ],
+      "answer": 0,
+      "explanation": "Bacterial ribosomes are 70S (30S+50S) and eukaryotic ribosomes 80S (40S+60S), allowing selective targeting.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell is short of GTP. Which steps of translation are directly affected?",
+      "options": [
+        "Initiation, elongation factor activity and termination/subunit separation",
+        "Only the aminoacyl-tRNA synthetase reaction",
+        "Only splicing",
+        "None, translation uses only ATP"
+      ],
+      "answer": 0,
+      "explanation": "Elongation factors hydrolyse GTP to power tRNA binding and translocation; GTP is also used in initiation and in separating subunits at termination.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Proteins are synthesised from the C-terminus to the N-terminus.",
+      "answer": false,
+      "explanation": "Proteins are always made from N-terminus to C-terminus as the ribosome moves 5′→3′ along the mRNA.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour cell secretes huge amounts of protein and its ER is overloaded. Which response is triggered first?",
+      "options": [
+        "The unfolded protein response, raising folding capacity",
+        "Immediate necrosis",
+        "Shutdown of all ubiquitination",
+        "Conversion of ER into mitochondria"
+      ],
+      "answer": 0,
+      "explanation": "ER stress activates the UPR (IRE1, PERK, ATF6), which is adaptive first and triggers apoptosis only if stress persists.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the ubiquitin–proteasome steps.",
+      "items": [
+        "E1 activates ubiquitin",
+        "E2 carries the activated ubiquitin",
+        "E3 transfers ubiquitin to a specific substrate",
+        "The proteasome degrades the tagged protein"
+      ],
+      "explanation": "E1 activates, E2 conjugates, E3 ligates to the chosen substrate, and the proteasome degrades it.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do cells need two disposal routes, the proteasome and autophagy?",
+      "options": [
+        "Autophagy can deliver whole organelles and aggregates to lysosomes, which the proteasome cannot handle",
+        "The proteasome only works in bacteria",
+        "Autophagy only degrades DNA",
+        "They are the same pathway"
+      ],
+      "answer": 0,
+      "explanation": "The ubiquitin–proteasome system destroys tagged proteins; autophagy delivers proteins and whole organelles to lysosomes.",
+      "cite": [
+        9,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How many kinds of tRNA does a cell need to read all 61 sense codons?",
+      "options": [
+        "Fewer than 61, because some tRNAs read more than one codon",
+        "Exactly 64",
+        "Exactly 20",
+        "One per stop codon"
+      ],
+      "answer": 0,
+      "explanation": "Cells typically have about 40–60 kinds of cytoplasmic tRNA, so some read more than one codon.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might a decline in chaperone capacity with age matter?",
+      "options": [
+        "Misfolded proteins aggregate, contributing to diseases like Alzheimer's and Parkinson's",
+        "Ribosomes stop working",
+        "DNA replication fails",
+        "Glucose uptake stops"
+      ],
+      "answer": 0,
+      "explanation": "Chaperones prevent aggregation; an age-related decline in proteostasis is thought to contribute to aggregation diseases.",
+      "cite": [
+        6
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Stop codons",
-      "back": "UAA, UAG, UGA",
+      "front": "Why does a premature stop codon usually give a short, useless protein?",
+      "back": "Release factors bind a stop codon (UAA, UAG, UGA) in the A site and release the chain early.",
       "cite": [
-        1
+        1,
+        2
       ]
     },
     {
@@ -589,15 +706,15 @@
       ]
     },
     {
-      "front": "Kozak consensus",
-      "back": "gccRccAUGG: a good context for the start codon raises translation efficiency.",
+      "front": "Why does a weak Kozak context reduce protein output?",
+      "back": "The scanning 40S subunit uses start codons in a good context (gccRccAUGG) more efficiently; poor context means fewer initiations.",
       "cite": [
         2
       ]
     },
     {
-      "front": "Signal hypothesis",
-      "back": "An N-terminal signal sequence directs nascent secretory proteins to the ER and is removed co-translationally.",
+      "front": "How did the signal hypothesis start?",
+      "back": "Immunoglobulin light chains were made on membrane-bound ribosomes as longer precursors whose N-terminal segment was clipped by the ER before the chain was finished.",
       "cite": [
         4
       ]
@@ -626,10 +743,11 @@
       ]
     },
     {
-      "front": "Bortezomib",
-      "back": "Proteasome inhibitor; FDA accelerated approval May 2003, regular approval March 2005 (multiple myeloma).",
+      "front": "Why can blocking the proteasome kill myeloma cells?",
+      "back": "The ubiquitin–proteasome system degrades short-lived regulators controlling cell cycle and death; bortezomib inhibits it and beat high-dose dexamethasone in relapsed myeloma (APEX).",
       "cite": [
-        14
+        9,
+        13
       ]
     }
   ],

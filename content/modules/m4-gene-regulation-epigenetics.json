@@ -494,16 +494,16 @@
     },
     {
       "type": "order",
-      "q": "Put these FDA epigenetic-drug approvals in chronological order.",
+      "q": "Order the chain of reasoning behind tazemetostat in epithelioid sarcoma.",
       "items": [
-        "Azacitidine for MDS",
-        "Vorinostat for cutaneous T-cell lymphoma",
-        "Tazemetostat for epithelioid sarcoma"
+        "The tumour loses INI1 (SMARCB1), a SWI/SNF subunit",
+        "The tumour becomes dependent on the repressor EZH2",
+        "An oral selective EZH2 inhibitor is given",
+        "Tumours respond in a subset of patients (15% response rate)"
       ],
-      "explanation": "2004, 2006, 2020.",
+      "explanation": "Over 90% of epithelioid sarcomas lose INI1, creating dependence on EZH2; inhibiting EZH2 exploits that dependence, giving a 15% response rate and accelerated approval.",
       "cite": [
-        14,
-        15,
+        16,
         17
       ]
     },
@@ -514,6 +514,123 @@
       "explanation": "A 2008 study note exactly this uncertainty.",
       "cite": [
         13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour-suppressor gene is silent, but its DNA sequence is normal. Its promoter CpG island is heavily methylated. Which drug class might reactivate it?",
+      "options": [
+        "A DNA methyltransferase inhibitor such as azacitidine",
+        "An EZH2 activator",
+        "A proteasome inhibitor",
+        "A microRNA mimic"
+      ],
+      "answer": 0,
+      "explanation": "Methylated promoter CpG islands silence genes; cytosine-analogue DNMT inhibitors can reactivate silenced tumour suppressors in vitro.",
+      "cite": [
+        1,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does DNA methylation survive cell division?",
+      "options": [
+        "After replication, UHRF1 recruits DNMT1 to hemi-methylated DNA to methylate the new strand",
+        "Methyl groups are copied by RNA polymerase",
+        "Methylation is encoded in the DNA sequence",
+        "Histones carry the methyl groups to daughter cells"
+      ],
+      "answer": 0,
+      "explanation": "Each new double helix is hemi-methylated; UHRF1 marks H3 with ubiquitin, recruiting DNMT1 to restore full methylation.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A bromodomain protein that binds acetylated histones is an example of an epigenetic 'reader'.",
+      "answer": true,
+      "explanation": "Readers are proteins with specialised domains that recognise marks; writers add and erasers remove them.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are epigenetic marks considered attractive drug targets compared with DNA mutations?",
+      "options": [
+        "They are reversible",
+        "They are always inherited from parents",
+        "They never affect gene expression",
+        "They only occur in bacteria"
+      ],
+      "answer": 0,
+      "explanation": "Because epigenetic marks are reversible, they are attractive drug targets.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which mechanisms are part of epigenetic regulation as described in this module? (Select all that apply.)",
+      "options": [
+        "DNA methylation",
+        "Histone modification",
+        "Nucleosome remodelling",
+        "Point mutation of a coding exon"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "DNA methylation, histone modification, nucleosome remodelling (and RNA-mediated targeting) are core epigenetic mechanisms; point mutations change the sequence itself.",
+      "cite": [
+        11,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "For an imprinted gene, a child inherits a working copy from the mother and a silenced copy from the father. What happens if the maternal copy is deleted?",
+      "options": [
+        "The gene is not expressed, since the paternal copy is imprinted (silent)",
+        "The paternal copy automatically switches on",
+        "Nothing, because imprinted genes are not needed",
+        "Both copies are expressed"
+      ],
+      "answer": 0,
+      "explanation": "For imprinted genes only the copy from one parent is expressed; the imprint survives reprogramming, so losing the expressed copy removes expression.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does DNA methylation combine with histone state to silence a region?",
+      "options": [
+        "Methylated DNA with deacetylated histones forms tightly coiled, inactive chromatin",
+        "Methylation acetylates histones",
+        "Methylation removes histones",
+        "Methylation splits DNA strands"
+      ],
+      "answer": 0,
+      "explanation": "DNA methylation combined with deacetylated histones produces tightly coiled, inactive chromatin.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Enzymes that add epigenetic marks are called ___.",
+      "accept": [
+        "writers",
+        "writer"
+      ],
+      "explanation": "Writers add marks, readers recognise them, erasers remove them.",
+      "cite": [
+        5
       ]
     }
   ],
@@ -568,25 +685,25 @@
       ]
     },
     {
-      "front": "XIST",
-      "back": "Gene expressed only from the inactive X chromosome.",
+      "front": "How does a female cell equalise X-chromosome dosage?",
+      "back": "It silences one X; XIST is expressed only from the inactive X, making it a key candidate regulator.",
       "cite": [
         9
       ]
     },
     {
-      "front": "Vorinostat",
-      "back": "HDAC inhibitor; FDA 6 Oct 2006 for cutaneous T-cell lymphoma.",
+      "front": "How can an HDAC inhibitor switch genes back on?",
+      "back": "HDACs are erasers that remove acetyl groups; blocking them keeps histones acetylated (less positive), loosening chromatin. Vorinostat is approved in cutaneous T-cell lymphoma.",
       "cite": [
+        1,
         15
       ]
     },
     {
-      "front": "Tazemetostat",
-      "back": "EZH2 inhibitor; FDA accelerated approval 23 Jan 2020, epithelioid sarcoma (INI1 loss).",
+      "front": "Why does INI1 loss make epithelioid sarcoma sensitive to EZH2 inhibition?",
+      "back": "Losing the SWI/SNF subunit INI1 leaves the tumour dependent on the repressor EZH2: a dependency created by a chromatin defect.",
       "cite": [
-        16,
-        17
+        16
       ]
     }
   ],

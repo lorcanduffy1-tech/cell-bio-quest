@@ -430,7 +430,7 @@
       "accept": [
         "146"
       ],
-      "explanation": "Luger and colleagues (1997) showed 146 bp of DNA organised as a superhelix around the histone octamer.",
+      "explanation": "Researchers showed 146 bp of DNA organised as a superhelix around the histone octamer.",
       "cite": [
         5
       ]
@@ -493,7 +493,7 @@
         "Heterozygosity"
       ],
       "answer": 1,
-      "explanation": "Extra copies of a segment are copy number variation; Slamon et al. found HER-2/neu amplified 2- to >20-fold in 30% of breast tumours.",
+      "explanation": "Extra copies of a segment are copy number variation; researchers found HER-2/neu amplified 2- to >20-fold in 30% of breast tumours.",
       "cite": [
         12,
         14
@@ -522,6 +522,142 @@
       "cite": [
         9
       ]
+    },
+    {
+      "type": "cloze",
+      "q": "If one strand reads 5′-GGATC-3′, its complementary strand written 5′→3′ is 5′-___-3′.",
+      "accept": [
+        "GATCC"
+      ],
+      "explanation": "Pair each base (G–C, A–T) and reverse the order because the strands are antiparallel: complement of GGATC read 3′→5′ is CCTAG, so 5′→3′ it is GATCC.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A 3-base deletion inside a gene most likely…",
+      "options": [
+        "Removes one amino acid but keeps the downstream reading frame",
+        "Shifts the reading frame of everything downstream",
+        "Deletes the whole chromosome arm",
+        "Has no effect because DNA is double-stranded"
+      ],
+      "answer": 0,
+      "explanation": "Genes are read in three-base codons, so an indel that is a multiple of three keeps the frame; only indels not a multiple of three cause a frameshift.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do histone tails matter for gene regulation?",
+      "options": [
+        "They reach out between DNA coils, contact neighbouring nucleosomes and carry many chemical marks",
+        "They are the part of histones that cuts DNA",
+        "They form the phosphodiester backbone",
+        "They replace the sugar in nucleotides"
+      ],
+      "answer": 0,
+      "explanation": "The 1997 nucleosome structure showed amino-terminal tails extending between the DNA coils to contact neighbours; these tails carry many regulatory marks.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Most of the human genome codes for protein.",
+      "answer": false,
+      "explanation": "There are ~20,000 protein-coding genes, but repeats alone make up about 54% of the sequence, so most of the genome does not code for protein.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A gene that is actively transcribed in a liver cell is most likely packaged as…",
+      "options": [
+        "Euchromatin",
+        "Heterochromatin near a centromere",
+        "A naked circular nucleoid",
+        "Mitochondrial DNA"
+      ],
+      "answer": 0,
+      "explanation": "Euchromatin is the looser form containing actively transcribed genes; heterochromatin is tightly packed and mostly silent.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the genetic change to the test idea it suggests.",
+      "pairs": [
+        [
+          "HER2 amplification (extra copies)",
+          "Count gene copies"
+        ],
+        [
+          "BCR-ABL (Philadelphia chromosome)",
+          "Detect a fusion of two chromosomes' pieces"
+        ],
+        [
+          "Single-base change",
+          "Sequence the base"
+        ],
+        [
+          "2-base deletion",
+          "Look for a frameshift"
+        ]
+      ],
+      "explanation": "Copy-number gains are measured by counting copies; translocations make fusions; point mutations and indels are found by sequencing. Knowing the mutation type tells you which test to use.",
+      "cite": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why could imatinib work so well in chronic myeloid leukaemia?",
+      "options": [
+        "The disease is driven by one fusion kinase, BCR-ABL, that the drug inhibits",
+        "It kills every dividing cell equally",
+        "It repairs the Philadelphia chromosome",
+        "It blocks HER2"
+      ],
+      "answer": 0,
+      "explanation": "The Philadelphia chromosome produces BCR-ABL, a tyrosine kinase that causes CML; inhibiting it gave complete haematological responses in 53 of 54 patients at ≥300 mg in phase 1.",
+      "cite": [
+        15,
+        16
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which statements about DNA structure are correct? (Select all that apply.)",
+      "options": [
+        "Sugar–phosphate backbones are on the outside",
+        "Bases stack on the inside",
+        "The helix is right-handed",
+        "Each strand has two 3′ ends"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The backbones lie outside, bases stack inside a right-handed helix, and each strand has one 5′ and one 3′ end.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
     }
   ],
   "flashcards": [
@@ -533,17 +669,16 @@
       ]
     },
     {
-      "front": "Who solved the double helix (1953)?",
-      "back": "Watson & Crick, using Rosalind Franklin's X-ray diffraction data (Franklin & Gosling published alongside)",
+      "front": "Why does complementary base pairing make DNA copyable?",
+      "back": "Each strand specifies its partner (A–T, G–C), so either strand carries the information to rebuild the other.",
       "cite": [
-        2,
-        3,
-        4
+        1,
+        2
       ]
     },
     {
-      "front": "DNA helix dimensions",
-      "back": "≈2 nm wide; ≈10 bp per turn; 3.4 nm per turn",
+      "front": "Why do proteins like transcription factors bind in DNA's grooves?",
+      "back": "The helix twist creates major and minor grooves where the edges of the bases are exposed, so proteins can 'read' the sequence without unzipping it.",
       "cite": [
         2
       ]
@@ -579,8 +714,8 @@
       ]
     },
     {
-      "front": "HER2 amplification",
-      "back": "2- to >20-fold in 30% of breast cancers; predicts shorter survival and relapse",
+      "front": "Why did HER2 amplification become a drug target?",
+      "back": "Extra HER2 copies (2 to >20-fold, in ~30% of breast cancers) predicted worse survival, implicating the gene as a driver worth blocking.",
       "cite": [
         14
       ]

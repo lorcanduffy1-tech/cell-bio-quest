@@ -63,7 +63,7 @@
         },
         {
           "type": "keyfact",
-          "md": "The Warburg effect is **aerobic glycolysis**; its modern explanation is that it supports **biomass production** for proliferation, not efficient ATP generation (Vander Heiden et al., 2009).",
+          "md": "The Warburg effect is **aerobic glycolysis**; its modern explanation is that it supports **biomass production** for proliferation, not efficient ATP generation.",
           "cite": [
             2
           ]
@@ -80,7 +80,7 @@
               "It is actively secreted by normal cells"
             ],
             "answer": 1,
-            "explanation": "Pauwels et al.: FDG uptake relies on glucose transporters, and highly active hexokinase traps phosphorylated FDG in the cell.",
+            "explanation": "FDG uptake relies on glucose transporters, and highly active hexokinase traps phosphorylated FDG in the cell.",
             "cite": [
               5
             ]
@@ -448,7 +448,7 @@
           "Stimulates glucose uptake"
         ]
       ],
-      "explanation": "Xu 2011; Selak 2005; Wise 2008.",
+      "explanation": "2-HG competitively inhibits α-KG-dependent dioxygenases (TET, histone demethylases); succinate inhibits HIF prolyl hydroxylases; MYC drives glutaminolysis; PI3K/AKT stimulates glucose uptake.",
       "cite": [
         11,
         12,
@@ -459,7 +459,7 @@
       "type": "tf",
       "q": "FDG uptake is highly specific for cancer because normal cells do not take up glucose.",
       "answer": false,
-      "explanation": "Pauwels et al. note FDG uptake is relatively non-specific because all living cells need glucose; clinical use is recommended in carefully selected patients.",
+      "explanation": "Researchers note FDG uptake is relatively non-specific because all living cells need glucose; clinical use is recommended in carefully selected patients.",
       "cite": [
         5
       ]
@@ -553,6 +553,128 @@
         19,
         18
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might a drug that boosts tumour glycolysis harm anti-tumour T cells?",
+      "options": [
+        "Tumour glucose consumption restricts T cell glycolysis and IFN-γ, and lactic acid suppresses T/NK cells",
+        "T cells do not use glucose",
+        "It would increase NFAT in T cells",
+        "Glycolysis produces antibodies"
+      ],
+      "answer": 0,
+      "explanation": "Tumour glucose consumption metabolically restricted T cells, and LDHA-derived lactic acid blocked NFAT and IFN-γ in T and NK cells.",
+      "cite": [
+        16,
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "SDH-deficient tumours show HIF activation in normal oxygen. Why?",
+      "options": [
+        "Accumulated succinate inhibits HIF prolyl hydroxylases, stabilising HIF-α",
+        "SDH directly makes HIF",
+        "Succinate is a growth factor",
+        "They are hypoxic"
+      ],
+      "answer": 0,
+      "explanation": "Succinate (and fumarate) inhibit HIF prolyl hydroxylases, producing a pseudohypoxic state.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "The Warburg effect means cancer cells lack functional mitochondria.",
+      "answer": false,
+      "explanation": "The modern view is that aerobic glycolysis supports biomass production; it does not require absent mitochondria.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "MYC-driven cells are 'addicted' to glutamine. Why?",
+      "options": [
+        "MYC drives glutaminolysis beyond protein and nucleotide needs to keep the TCA cycle topped up",
+        "Glutamine is their only carbon source",
+        "MYC blocks glucose uptake",
+        "Glutamine makes ATP directly"
+      ],
+      "answer": 0,
+      "explanation": "MYC coordinates glutamine catabolism genes, making cells depend on glutamine for anaplerosis.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why can 2-HG change gene expression without mutating any gene?",
+      "options": [
+        "It resembles α-KG and inhibits α-KG-dependent demethylases, altering DNA and histone methylation",
+        "It binds DNA directly",
+        "It degrades RNA",
+        "It activates PI3K"
+      ],
+      "answer": 0,
+      "explanation": "2-HG is a competitive inhibitor of α-KG-dependent dioxygenases including TET and histone demethylases.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "HIF-1 activation is associated with which gene programmes?",
+      "options": [
+        "Angiogenesis, survival, glucose metabolism and invasion",
+        "DNA replication licensing",
+        "Antibody class switching",
+        "Telomere elongation"
+      ],
+      "answer": 0,
+      "explanation": "HIF-1 activates genes for angiogenesis, cell survival, glucose metabolism and invasion.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which processes are among the 2016 hallmarks of cancer metabolism? (Select all that apply.)",
+      "options": [
+        "Opportunistic modes of nutrient acquisition",
+        "Increased demand for nitrogen",
+        "Metabolite-driven gene regulation",
+        "Loss of all glycolysis"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The six hallmarks include deregulated uptake, opportunistic acquisition, biosynthesis/NADPH, nitrogen demand, metabolite-driven gene regulation and microenvironment interactions.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Human lung tumours infused with ¹³C-lactate showed extensive labelling of TCA metabolites. Which tumours showed it most?",
+      "options": [
+        "Aggressive, high-FDG tumours",
+        "Benign tumours only",
+        "Tumours with no glucose uptake",
+        "None; lactate was not taken up"
+      ],
+      "answer": 0,
+      "explanation": "In human NSCLC, lactate extensively labelled TCA metabolites, especially in aggressive, high-FDG tumours.",
+      "cite": [
+        15
+      ]
     }
   ],
   "flashcards": [
@@ -595,16 +717,16 @@
       ]
     },
     {
-      "front": "Ivosidenib / enasidenib",
-      "back": "Mutant IDH1 / mutant IDH2 inhibitors for AML; act by inducing differentiation.",
+      "front": "How do mutant-IDH inhibitors produce responses in AML, and what is the risk?",
+      "back": "They block 2-HG production so leukaemic cells differentiate; this can cause IDH-inhibitor differentiation syndrome.",
       "cite": [
         18,
         19
       ]
     },
     {
-      "front": "Lactate in vivo",
-      "back": "A major circulating TCA fuel for tissues and tumours.",
+      "front": "Why is lactate not just waste?",
+      "back": "Circulating lactate has the highest turnover flux and is a primary TCA carbon source in most tissues and in some tumours.",
       "cite": [
         14,
         15

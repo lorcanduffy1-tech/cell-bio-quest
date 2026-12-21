@@ -16,7 +16,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Resistance is often split into two kinds. **Primary (intrinsic) resistance**: the tumour never responds. **Acquired resistance**: a prolonged response is followed by tumour regrowth. Vasan, Baselga and Hyman point out that real tumours often resist through overlapping mixtures of both. A classic primary example from lung cancer: KRAS mutations had been associated with primary resistance to the EGFR inhibitors gefitinib and erlotinib.",
+          "md": "Resistance is often split into two kinds. **Primary (intrinsic) resistance**: the tumour never responds. **Acquired resistance**: a prolonged response is followed by tumour regrowth. A 2019 review points out that real tumours often resist through overlapping mixtures of both. A classic primary example from lung cancer: KRAS mutations had been associated with primary resistance to the EGFR inhibitors gefitinib and erlotinib.",
           "cite": [
             1,
             5
@@ -24,7 +24,7 @@
         },
         {
           "type": "text",
-          "md": "Resistance to old-style cytotoxic chemotherapy and to precisely targeted drugs share many features. Holohan and colleagues group them into **alterations in the drug target**, **activation of pro-survival (bypass) pathways** and **ineffective induction of cell death**. Vasan and colleagues add tumour burden and growth kinetics, tumour heterogeneity, physical barriers, the immune system and microenvironment, and the consequences of therapeutic pressure itself.",
+          "md": "Resistance to old-style cytotoxic chemotherapy and to precisely targeted drugs share many features. Researchers group them into **alterations in the drug target**, **activation of pro-survival (bypass) pathways** and **ineffective induction of cell death**. Researchers add tumour burden and growth kinetics, tumour heterogeneity, physical barriers, the immune system and microenvironment, and the consequences of therapeutic pressure itself.",
           "cite": [
             2,
             1
@@ -32,7 +32,7 @@
         },
         {
           "type": "text",
-          "md": "Size matters. In 1979 Goldie and Coldman built a mathematical model linking a tumour's drug sensitivity to its **spontaneous mutation rate**. The chance that at least one resistant cell exists rises with mutation rate, and for any tumour it flips from low to high probability over a **very short interval** of its growth history. Vasan and colleagues summarise: the probability of resistant clones depends on mutation rate and tumour size, and there is an almost universal correlation between tumour burden and curability.",
+          "md": "Size matters. In 1979 Goldie and Coldman built a mathematical model linking a tumour's drug sensitivity to its **spontaneous mutation rate**. The chance that at least one resistant cell exists rises with mutation rate, and for any tumour it flips from low to high probability over a **very short interval** of its growth history. Researchers summarise: the probability of resistant clones depends on mutation rate and tumour size, and there is an almost universal correlation between tumour burden and curability.",
           "cite": [
             15,
             1
@@ -190,7 +190,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "The first clear mechanism came from imatinib in chronic myeloid leukaemia (CML). In 2001 Gorre, Sawyers and colleagues found that relapsing patients had **reactivated BCR-ABL signalling** in every case examined. In 6 of 9 patients, one threonine in the ABL kinase domain, which forms a **critical hydrogen bond with the drug**, was replaced by isoleucine, the mutation now known as **T315I** (threonine-to-isoleucine at position 315). In 3 patients the BCR-ABL gene was **amplified** instead. The cancer was still addicted to its original driver.",
+          "md": "The first clear mechanism came from imatinib in chronic myeloid leukaemia (CML). In 2001 researchers found that relapsing patients had **reactivated BCR-ABL signalling** in every case examined. In 6 of 9 patients, one threonine in the ABL kinase domain, which forms a **critical hydrogen bond with the drug**, was replaced by isoleucine, the mutation now known as **T315I** (threonine-to-isoleucine at position 315). In 3 patients the BCR-ABL gene was **amplified** instead. The cancer was still addicted to its original driver.",
           "cite": [
             3,
             4
@@ -198,7 +198,7 @@
         },
         {
           "type": "text",
-          "md": "Lung cancer followed the same script. In 2005 Pao and colleagues found a second EGFR mutation, **T790M** (threonine to methionine at position 790), in tumours from 2 of 5 patients with acquired resistance to gefitinib or erlotinib; it was not detected in untreated samples. They noted that a mutation analogous to T790M had been seen in other kinases with acquired resistance to imatinib, a hint that the same weak spot recurs across kinases.",
+          "md": "Lung cancer followed the same script. In 2005 researchers found a second EGFR mutation, **T790M** (threonine to methionine at position 790), in tumours from 2 of 5 patients with acquired resistance to gefitinib or erlotinib; it was not detected in untreated samples. They noted that a mutation analogous to T790M had been seen in other kinases with acquired resistance to imatinib, a hint that the same weak spot recurs across kinases.",
           "cite": [
             5
           ]
@@ -213,7 +213,7 @@
         },
         {
           "type": "text",
-          "md": "Then the tumour mutates again. Thress and colleagues tracked blood DNA from 15 patients progressing on it: **6 acquired C797S**, 5 kept T790M without C797S, and 4 lost T790M. Niederst showed the **allelic context** matters: if C797S and T790M sit on different copies of the gene (*trans*), a first- plus third-generation inhibitor combination still works; if on the same copy (*cis*), no EGFR inhibitor alone or combined suppressed it.",
+          "md": "Then the tumour mutates again. Researchers tracked blood DNA from 15 patients progressing on it: **6 acquired C797S**, 5 kept T790M without C797S, and 4 lost T790M. Researchers showed the **allelic context** matters: if C797S and T790M sit on different copies of the gene (*trans*), a first- plus third-generation inhibitor combination still works; if on the same copy (*cis*), no EGFR inhibitor alone or combined suppressed it.",
           "cite": [
             7,
             8
@@ -228,12 +228,12 @@
               {
                 "year": "2001",
                 "label": "T315I explains imatinib relapse",
-                "detail": "Gorre et al.: BCR-ABL T315I or gene amplification in relapsed CML."
+                "detail": "BCR-ABL T315I or gene amplification in relapsed CML."
               },
               {
                 "year": "2005",
                 "label": "EGFR T790M",
-                "detail": "Pao et al.: second-site EGFR mutation in tumours resistant to gefitinib/erlotinib."
+                "detail": "Second-site EGFR mutation in tumours resistant to gefitinib/erlotinib."
               },
               {
                 "year": "2013",
@@ -243,7 +243,7 @@
               {
                 "year": "2015",
                 "label": "EGFR C797S",
-                "detail": "Thress et al. and Niederst et al.: C797S mediates resistance to third-generation EGFR inhibitors."
+                "detail": "C797S mediates resistance to third-generation EGFR inhibitors."
               },
               {
                 "year": "2017",
@@ -263,14 +263,14 @@
         },
         {
           "type": "text",
-          "md": "The same principle works for loss-of-function targets. As module d6 explained, PARP inhibitors kill BRCA2-deficient cells; Edwards and colleagues showed resistant cells can delete the original BRCA2 frameshift and **restore the reading frame**, recovering homologous recombination. Similar reverting mutations appeared in carboplatin-resistant ovarian tumours from carriers.",
+          "md": "The same principle works for loss-of-function targets. As module d6 explained, PARP inhibitors kill BRCA2-deficient cells; researchers showed resistant cells can delete the original BRCA2 frameshift and **restore the reading frame**, recovering homologous recombination. Similar reverting mutations appeared in carboplatin-resistant ovarian tumours from carriers.",
           "cite": [
             20
           ]
         },
         {
           "type": "keyfact",
-          "md": "On-target resistance usually keeps the tumour dependent on its original driver (Gorre: reactivated BCR-ABL in all cases examined), which is why a better drug against the same target can work again.",
+          "md": "On-target resistance usually keeps the tumour dependent on its original driver (reactivated BCR-ABL in all relapses examined), which is why a better drug against the same target can work again.",
           "cite": [
             3
           ]
@@ -302,7 +302,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Tumours can also leave the target alone and **re-route the signal**. Engelman and colleagues (2007) grew a gefitinib-sensitive lung cancer line that became resistant through focal **amplification of MET**, a different receptor tyrosine kinase. MET drove **ERBB3 (HER3)-dependent activation of PI3K**, restoring survival signalling; blocking MET restored gefitinib sensitivity. MET amplification was found in 4 of 18 (22%) resistant patient specimens.",
+          "md": "Tumours can also leave the target alone and **re-route the signal**. Researchers grew a gefitinib-sensitive lung cancer line that became resistant through focal **amplification of MET**, a different receptor tyrosine kinase. MET drove **ERBB3 (HER3)-dependent activation of PI3K**, restoring survival signalling; blocking MET restored gefitinib sensitivity. MET amplification was found in 4 of 18 (22%) resistant patient specimens.",
           "cite": [
             9
           ]
@@ -342,14 +342,14 @@
         },
         {
           "type": "text",
-          "md": "Sometimes the tumour changes its identity. Sequist and colleagues re-biopsied 37 EGFR-mutant lung cancers resistant to EGFR inhibitors: all kept their original EGFR mutation, but **five (14%) had transformed into small cell lung cancer** and responded to standard small-cell treatment (see module c8). In three patients, serial biopsies showed genetic resistance mechanisms were lost once the EGFR inhibitor was stopped, and the cancers responded to a second round of it.",
+          "md": "Sometimes the tumour changes its identity. Researchers re-biopsied 37 EGFR-mutant lung cancers resistant to EGFR inhibitors: all kept their original EGFR mutation, but **five (14%) had transformed into small cell lung cancer** and responded to standard small-cell treatment (see module c8). In three patients, serial biopsies showed genetic resistance mechanisms were lost once the EGFR inhibitor was stopped, and the cancers responded to a second round of it.",
           "cite": [
             11
           ]
         },
         {
           "type": "text",
-          "md": "Cells can also **pump drugs out**. In 1976 Juliano and Ling found that hamster cells selected for colchicine resistance were cross-resistant to many unrelated drugs and carried a 170,000-dalton surface glycoprotein they named **P-glycoprotein**. It belongs to the **ATP-binding cassette (ABC) transporters** (P-gp/MDR1, encoded by *ABCB1*; also MRP1 and ABCG2), which can confer resistance to cytotoxic and targeted drugs. Yet developing MDR1 as a drug target has so far been unsuccessful.",
+          "md": "Cells can also **pump drugs out**. In 1976 researchers found that hamster cells selected for colchicine resistance were cross-resistant to many unrelated drugs and carried a 170,000-dalton surface glycoprotein they named **P-glycoprotein**. It belongs to the **ATP-binding cassette (ABC) transporters** (P-gp/MDR1, encoded by *ABCB1*; also MRP1 and ABCG2), which can confer resistance to cytotoxic and targeted drugs. Yet developing MDR1 as a drug target has so far been unsuccessful.",
           "cite": [
             12,
             13
@@ -357,7 +357,7 @@
         },
         {
           "type": "text",
-          "md": "Finally, not all survivors are mutants. Sharma and colleagues (2010) found that drug-sensitive cancer cell lines consistently contain a small subpopulation of **drug-tolerant 'persister' cells** with over **100-fold reduced sensitivity**. The state is **reversible**, depends on IGF-1 receptor signalling and the histone demethylase **KDM5A**, and could be wiped out by IGF-1 receptor inhibitors or chromatin-modifying drugs in the lab.",
+          "md": "Finally, not all survivors are mutants. Researchers found that drug-sensitive cancer cell lines consistently contain a small subpopulation of **drug-tolerant 'persister' cells** with over **100-fold reduced sensitivity**. The state is **reversible**, depends on IGF-1 receptor signalling and the histone demethylase **KDM5A**, and could be wiped out by IGF-1 receptor inhibitors or chromatin-modifying drugs in the lab.",
           "cite": [
             14
           ]
@@ -392,21 +392,21 @@
       "blocks": [
         {
           "type": "text",
-          "md": "The first answer to resistance was **combining drugs with non-overlapping mechanisms** (polychemotherapy). Vasan and colleagues note that in metastatic cancers, cure by combination therapy remains the exception rather than the rule, and that the Goldie-Coldman idea of alternating drug combinations has not been uniformly borne out in practice.",
+          "md": "The first answer to resistance was **combining drugs with non-overlapping mechanisms** (polychemotherapy). Researchers note that in metastatic cancers, cure by combination therapy remains the exception rather than the rule, and that the Goldie-Coldman idea of alternating drug combinations has not been uniformly borne out in practice.",
           "cite": [
             1
           ]
         },
         {
           "type": "text",
-          "md": "Bozic and colleagues modelled lesions in patients on targeted therapy, starting with 20 melanoma patients on vemurafenib. **Dual therapy** gave long-term control for most patients **provided no single mutation causes cross-resistance to both drugs**; patients with large disease burden needed **triple therapy**. And giving two drugs **simultaneously was much more effective than sequentially**.",
+          "md": "Researchers modelled lesions in patients on targeted therapy, starting with 20 melanoma patients on vemurafenib. **Dual therapy** gave long-term control for most patients **provided no single mutation causes cross-resistance to both drugs**; patients with large disease burden needed **triple therapy**. And giving two drugs **simultaneously was much more effective than sequentially**.",
           "cite": [
             16
           ]
         },
         {
           "type": "text",
-          "md": "**Adaptive therapy** flips the goal from cure to control. Gatenby and colleagues argued that resistant cells are often less fit than sensitive ones, so maximum-dose treatment can remove their competitors and speed their growth. Instead, dosing is modulated to keep tumour burden **stable**, letting sensitive cells survive to suppress resistant ones. Their models and ovarian-cancer mouse experiments with carboplatin supported feasibility.",
+          "md": "**Adaptive therapy** flips the goal from cure to control. Researchers argued that resistant cells are often less fit than sensitive ones, so maximum-dose treatment can remove their competitors and speed their growth. Instead, dosing is modulated to keep tumour burden **stable**, letting sensitive cells survive to suppress resistant ones. Their models and ovarian-cancer mouse experiments with carboplatin supported feasibility.",
           "cite": [
             17
           ]
@@ -544,7 +544,7 @@
     },
     {
       "type": "multi",
-      "q": "Thress et al. followed 15 T790M-positive patients who became resistant to osimertinib (AZD9291). Which resistance patterns did they see? (Select all that apply.)",
+      "q": "Researchers followed 15 T790M-positive patients who became resistant to osimertinib (AZD9291). Which resistance patterns did they see? (Select all that apply.)",
       "options": [
         "Acquired C797S mutation",
         "T790M retained without C797S",
@@ -563,7 +563,7 @@
     },
     {
       "type": "mcq",
-      "q": "A tumour progressing on osimertinib has C797S and T790M on DIFFERENT EGFR alleles (in trans). According to Niederst et al., which option retained activity in cells?",
+      "q": "A tumour progressing on osimertinib has C797S and T790M on DIFFERENT EGFR alleles (in trans). According to researchers, which option retained activity in cells?",
       "options": [
         "A third-generation EGFR inhibitor alone",
         "A combination of first- and third-generation EGFR inhibitors",
@@ -601,7 +601,7 @@
         "Pgp",
         "ABCB1"
       ],
-      "explanation": "Juliano and Ling named it P-glycoprotein; Robey et al. note it is also called MDR1 and is encoded by ABCB1.",
+      "explanation": "Juliano and Ling named it P-glycoprotein; researchers note it is also called MDR1 and is encoded by ABCB1.",
       "cite": [
         12,
         13
@@ -657,10 +657,123 @@
         "Resistance is caused only by efflux pumps, which small tumours lack"
       ],
       "answer": 1,
-      "explanation": "Goldie and Coldman showed the likelihood of at least one resistant cell goes from low to high probability over a short period of a tumour's history; Vasan et al. note the near-universal link between tumour burden and curability.",
+      "explanation": "Goldie and Coldman showed the likelihood of at least one resistant cell goes from low to high probability over a short period of a tumour's history; researchers note the near-universal link between tumour burden and curability.",
       "cite": [
         15,
         1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A lung cancer never shrinks on an EGFR inhibitor despite treatment. This is best called:",
+      "options": [
+        "Primary (intrinsic) resistance",
+        "Acquired resistance",
+        "Adaptive therapy",
+        "A drug-tolerant persister"
+      ],
+      "answer": 0,
+      "explanation": "Primary resistance means the tumour never responds; acquired resistance follows a prolonged response.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does the threonine-to-isoleucine change at ABL position 315 cause imatinib resistance?",
+      "options": [
+        "That threonine forms a critical hydrogen bond with imatinib",
+        "It deletes BCR-ABL",
+        "It increases drug efflux",
+        "It switches the cell to small-cell identity"
+      ],
+      "answer": 0,
+      "explanation": "T315 hydrogen-bonds the drug; substituting isoleucine disrupts binding while kinase signalling is reactivated.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why did ponatinib and osimertinib work after earlier drugs failed?",
+      "options": [
+        "Resistance kept the tumour dependent on the same driver, so a drug that binds the mutant target works again",
+        "They are cytotoxic chemotherapies",
+        "They block P-glycoprotein",
+        "They restore BRCA2"
+      ],
+      "answer": 0,
+      "explanation": "On-target resistance keeps driver dependence; ponatinib hits T315I BCR-ABL and osimertinib hits T790M EGFR.",
+      "cite": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "EGFR-mutant tumours that transformed to small-cell lung cancer kept their original EGFR mutation.",
+      "answer": true,
+      "explanation": "All 37 re-biopsied resistant tumours kept their EGFR mutation; 5 had transformed to small-cell histology.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "MET amplification drives gefitinib resistance by activating which pathway?",
+      "options": [
+        "ERBB3 (HER3)-dependent PI3K signalling",
+        "p53-dependent apoptosis",
+        "Mismatch repair",
+        "P-glycoprotein expression"
+      ],
+      "answer": 0,
+      "explanation": "MET restored survival signalling via ERBB3-dependent PI3K activation; blocking MET restored gefitinib sensitivity.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Cells selected for colchicine resistance were also resistant to many unrelated drugs. What best explains this?",
+      "options": [
+        "A broad-specificity ABC efflux pump (P-glycoprotein) removes many drugs",
+        "Each drug's target mutated simultaneously",
+        "They stopped dividing permanently",
+        "They lost EGFR"
+      ],
+      "answer": 0,
+      "explanation": "P-glycoprotein (MDR1/ABCB1) is an ABC transporter that pumps structurally diverse drugs out, causing multidrug resistance.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Drug-tolerant persister cells carry permanent genetic resistance mutations.",
+      "answer": false,
+      "explanation": "The persister state is reversible and depends on IGF-1R signalling and KDM5A: not a fixed mutation.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the adaptive abiraterone pilot, why was treatment paused when PSA fell below 50% of baseline?",
+      "options": [
+        "To keep drug-sensitive cells alive so they compete with less-fit resistant cells",
+        "Because the patients were cured",
+        "To allow chemotherapy",
+        "Because PSA is toxic"
+      ],
+      "answer": 0,
+      "explanation": "Adaptive therapy aims for stable burden: sensitive cells are retained to suppress resistant ones.",
+      "cite": [
+        17,
+        18
       ]
     }
   ],
@@ -718,8 +831,8 @@
       ]
     },
     {
-      "front": "P-glycoprotein",
-      "back": "ABC efflux pump (MDR1, ABCB1); found by Juliano & Ling 1976.",
+      "front": "Why can one efflux pump cause resistance to many unrelated drugs?",
+      "back": "P-glycoprotein (MDR1/ABCB1) is an ABC transporter with broad substrate range, so it pumps out many structurally different drugs.",
       "cite": [
         12,
         13
@@ -741,8 +854,8 @@
       ]
     },
     {
-      "front": "Simultaneous vs sequential combination",
-      "back": "Simultaneous is much more effective.",
+      "front": "Why give two targeted drugs together rather than one after the other?",
+      "back": "Models showed simultaneous dual therapy is much more effective: sequential use lets cells resistant to the first drug expand before the second is given.",
       "cite": [
         16
       ]

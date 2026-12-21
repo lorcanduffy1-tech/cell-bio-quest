@@ -16,7 +16,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Almost every protein on the cell surface carries **glycans** – chains of sugars added in the endoplasmic reticulum and Golgi. A 2015 study review how glycans take part in cell signalling, cell–matrix interactions, invasion, angiogenesis, immune modulation and metastasis. Changes in glycosylation are not just a side-effect of cancer: they **regulate the development and progression of cancer**, and they provide **biomarkers** and **therapeutic targets**.",
+          "md": "Almost every protein on the cell surface carries **glycans** – chains of sugars added in the endoplasmic reticulum and Golgi. A 2015 review describes how glycans take part in cell signalling, cell–matrix interactions, invasion, angiogenesis, immune modulation and metastasis. Changes in glycosylation are not just a side-effect of cancer: they **regulate the development and progression of cancer**, and they provide **biomarkers** and **therapeutic targets**.",
           "cite": [
             1
           ]
@@ -103,7 +103,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Increased **sialylation** and increased **β1,6-branching** of N-glycans are among the most notable glycan changes associated with neoplastic transformation. Dennis and colleagues (1987) showed that metastatic tumour cells that lost **β1,6-GlcNAc-transferase V** activity (the enzyme now called **MGAT5**) also lost metastatic potential, while increased β1,6-branching in a non-metastatic mammary carcinoma correlated with acquiring metastatic potential.",
+          "md": "Increased **sialylation** and increased **β1,6-branching** of N-glycans are among the most notable glycan changes associated with neoplastic transformation. Researchers showed that metastatic tumour cells that lost **β1,6-GlcNAc-transferase V** activity (the enzyme now called **MGAT5**) also lost metastatic potential, while increased β1,6-branching in a non-metastatic mammary carcinoma correlated with acquiring metastatic potential.",
           "cite": [
             4
           ]
@@ -324,7 +324,7 @@
         },
         {
           "type": "pharma",
-          "md": "Biomarkers like CA19-9 and CA-125 are used in trials to track response, but a low positive predictive value means a marker that is fine for **monitoring** can still fail as a **screening** test. Glycan changes also offer **targets**: Pinho and Reis highlight cancer glycans as specific targets for therapeutic intervention.",
+          "md": "Biomarkers like CA19-9 and CA-125 are used in trials to track response, but a low positive predictive value means a marker that is fine for **monitoring** can still fail as a **screening** test. Glycan changes also offer **targets**: A 2015 review highlights cancer glycans as specific targets for therapeutic intervention.",
           "cite": [
             9,
             1
@@ -363,7 +363,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "A key cancer change is **hypersialylation** – a general increase in sialic acid-capped glycans on the cell surface, caused by altered expression of **sialyltransferases** and **sialidases** (Pearce & Läubli, 2016). Sialic acids are read by **Siglecs** (sialic acid-binding immunoglobulin-like lectins), many of which are **inhibitory receptors** on immune cells. Normally sialic acids act as 'self-associated molecular patterns' that help prevent autoimmunity.",
+          "md": "A key cancer change is **hypersialylation** – a general increase in sialic acid-capped glycans on the cell surface, caused by altered expression of **sialyltransferases** and **sialidases**. Sialic acids are read by **Siglecs** (sialic acid-binding immunoglobulin-like lectins), many of which are **inhibitory receptors** on immune cells. Normally sialic acids act as 'self-associated molecular patterns' that help prevent autoimmunity.",
           "cite": [
             12,
             14
@@ -410,7 +410,7 @@
               {
                 "id": "sialidase",
                 "label": "Antibody–sialidase conjugate",
-                "detail": "αHER2–sialidase strips sialoglycans from tumour cells (preclinical, Gray et al. 2020).",
+                "detail": "αHER2–sialidase strips sialoglycans from tumour cells (preclinical).",
                 "group": "drug"
               }
             ],
@@ -510,7 +510,7 @@
           "Inhibitory sialic acid receptor on immune cells"
         ]
       ],
-      "explanation": "Ju & Cummings 2002; Takada 1993; Partridge 2004; Stanczak 2018.",
+      "explanation": "Tn is the truncated first O-glycan sugar; Cosmc is T-synthase's chaperone; sLeX/sLeA bind E-selectin; MGAT5 makes β1,6 branches; Siglec-9 is an inhibitory receptor on immune cells.",
       "cite": [
         2,
         7,
@@ -572,7 +572,7 @@
         1,
         2
       ],
-      "explanation": "Ju 2008 (Tn/STn), Dennis 1987 (β1,6-branching and sialylation), Pearce & Läubli 2016 (hypersialylation). Cancer cells alter, rather than lose, their glycans.",
+      "explanation": "Truncated O-glycans (Tn/STn), increased β1,6-branching and sialylation, and hypersialylation are all cancer-associated changes. Cancer cells alter, rather than lose, their glycans.",
       "cite": [
         3,
         4,
@@ -601,7 +601,7 @@
         "lattice",
         "galectin lattice"
       ],
-      "explanation": "Partridge et al. 2004 – the galectin lattice balances receptor surface retention against loss by endocytosis.",
+      "explanation": "The galectin lattice balances receptor surface retention against loss by endocytosis.",
       "cite": [
         6
       ]
@@ -646,9 +646,121 @@
         "An E-selectin agonist"
       ],
       "answer": 1,
-      "explanation": "Gray et al. 2020: αHER2–sialidase conjugate enhanced immune infiltration and prolonged survival, dependent on Siglec-E.",
+      "explanation": "αHER2–sialidase conjugate enhanced immune infiltration and prolonged survival, dependent on Siglec-E.",
       "cite": [
         15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does losing Cosmc lead to Tn antigen even though T-synthase is encoded elsewhere?",
+      "options": [
+        "Without its chaperone, T-synthase misfolds and is degraded by the proteasome",
+        "Cosmc makes GalNAc",
+        "Cosmc is a sialidase",
+        "Cosmc removes galactose"
+      ],
+      "answer": 0,
+      "explanation": "T-synthase needs Cosmc; without it, T-synthase misfolds and is sent to the proteasome, so cells display Tn.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How do cancer cells mimic white blood cells to leave the bloodstream?",
+      "options": [
+        "They display sLeX/sLeA that bind E-selectin on activated endothelium",
+        "They express MUC16",
+        "They secrete VEGF",
+        "They lose all glycans"
+      ],
+      "answer": 0,
+      "explanation": "sLeX and sLeA are E-selectin ligands; cancer cell lines adhered to activated endothelium in an E-selectin-dependent way.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A Lewis-negative patient with pancreatic cancer may have a normal CA19-9 level.",
+      "answer": true,
+      "explanation": "Lewis-negative people (5–10%) cannot make the CA19-9 antigen, causing false negatives.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might blocking the sialic acid–Siglec axis help checkpoint therapy?",
+      "options": [
+        "Siglec-9 is often co-expressed with PD-1 on tumour T cells, and blocking sialoglycan–Siglec signalling increased anticancer immunity in models",
+        "Siglecs activate T cells",
+        "Sialic acids are growth factors",
+        "It stops angiogenesis"
+      ],
+      "answer": 0,
+      "explanation": "Siglec-9 was up-regulated on tumour-infiltrating T cells, often with PD-1; blocking the pathway increased immunity in vitro and in mice.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which enzyme's loss removed the metastatic potential of tumour cells in early studies?",
+      "options": [
+        "MGAT5 (β1,6-GlcNAc-transferase V)",
+        "T-synthase",
+        "Sialidase",
+        "FUT8"
+      ],
+      "answer": 0,
+      "explanation": "Metastatic cells that lost β1,6-GlcNAc-transferase V activity lost metastatic potential; Mgat5-null mice had less tumour growth and metastasis.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do sialic acids normally help prevent autoimmunity?",
+      "options": [
+        "They act as 'self-associated molecular patterns' read by inhibitory Siglecs",
+        "They kill T cells",
+        "They block MHC",
+        "They are antibodies"
+      ],
+      "answer": 0,
+      "explanation": "Sialic acids act as self-associated molecular patterns, engaging inhibitory Siglecs on immune cells.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The CA19-9 antigen is a sialylated derivative of the Lewis ___ blood-group antigen.",
+      "accept": [
+        "A",
+        "a"
+      ],
+      "explanation": "CA19-9 is sialyl-Lewis A (sialylated lacto-N-fucopentaose II).",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Rising CA-125 during follow-up of a treated ovarian cancer patient most likely indicates…",
+      "options": [
+        "Possible disease progression, since levels tracked disease course",
+        "A false positive from Lewis status",
+        "Normal ageing",
+        "Successful treatment"
+      ],
+      "answer": 0,
+      "explanation": "CA-125 levels rose and fell with the disease course in 93% of instances, so it is used for monitoring.",
+      "cite": [
+        10
       ]
     }
   ],
@@ -661,8 +773,8 @@
       ]
     },
     {
-      "front": "COSMC",
-      "back": "X-linked (Xq23) chaperone required for active T-synthase; somatic mutations cause Tn/sialyl-Tn in cancers.",
+      "front": "Why can a tumour with a normal T-synthase gene still show Tn antigen?",
+      "back": "T-synthase needs the X-linked chaperone COSMC; somatic COSMC loss makes T-synthase misfold and get degraded.",
       "cite": [
         2,
         3
@@ -677,8 +789,8 @@
       ]
     },
     {
-      "front": "Galectin lattice",
-      "back": "Galectin-3 cross-links branched N-glycans on EGF/TGF-β receptors, delaying endocytosis and sustaining signalling.",
+      "front": "How does the galectin lattice sustain growth signalling?",
+      "back": "Galectin-3 cross-links MGAT5-branched N-glycans on EGF/TGF-β receptors, delaying their endocytosis so they stay at the surface.",
       "cite": [
         6
       ]
@@ -691,10 +803,9 @@
       ]
     },
     {
-      "front": "CA19-9",
-      "back": "Sialyl-Lewis A antigen; pancreatic cancer marker for prognosis/monitoring, not screening; absent in Lewis-negative people.",
+      "front": "Why is CA19-9 useful for monitoring but not screening pancreatic cancer?",
+      "back": "Its positive predictive value in screening is only 0.5–0.9%; false negatives in Lewis-negative people (5–10%) and false positives with obstructive jaundice.",
       "cite": [
-        8,
         9
       ]
     },

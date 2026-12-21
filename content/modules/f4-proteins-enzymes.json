@@ -489,19 +489,139 @@
         7,
         8
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "An enzyme has Km = 5 mM. At [S] = 45 mM, the rate is closest to…",
+      "options": [
+        "90% of Vmax",
+        "50% of Vmax",
+        "10% of Vmax",
+        "Exactly Vmax"
+      ],
+      "answer": 0,
+      "explanation": "v = Vmax·[S]/(Km+[S]) = 45/50 = 0.9 Vmax. The curve approaches but never reaches Vmax.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A competitive inhibitor drug is given. Which change in the kinetics would you see?",
+      "options": [
+        "Apparent Km rises; Vmax unchanged",
+        "Vmax falls; Km unchanged",
+        "Both Km and Vmax fall",
+        "Neither changes"
+      ],
+      "answer": 0,
+      "explanation": "A competitive inhibitor blocks the active site; enough substrate can out-compete it, so Vmax is unchanged but more substrate is needed to reach half-maximal rate.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "An enzyme speeds up a reaction by lowering its activation energy, and it is used up in the process.",
+      "answer": false,
+      "explanation": "Enzymes lower activation energy but are not consumed and do not change ΔG.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "An enzyme from a human cell is heated to 80 °C and loses activity permanently. The most likely reason is…",
+      "options": [
+        "Its 3D shape (active site) was denatured",
+        "Its peptide bonds were all hydrolysed",
+        "Its substrate became a cofactor",
+        "Its Km fell to zero"
+      ],
+      "answer": 0,
+      "explanation": "High heat disrupts the precise shape of the active site (denaturation); the primary sequence usually remains intact.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which comparison best identifies the more efficient enzyme?",
+      "options": [
+        "The one with higher kcat/Km",
+        "The one with higher Km",
+        "The one used at higher concentration",
+        "The one with lower Vmax"
+      ],
+      "answer": 0,
+      "explanation": "kcat/Km, the specificity constant, is regarded as the most informative measure of enzyme efficiency; Vmax depends on how much enzyme is present.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are post-translational modifications? (Select all that apply.)",
+      "options": [
+        "Phosphorylation",
+        "Ubiquitination",
+        "Glycosylation",
+        "Codon reading"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Phosphorylation, ubiquitination and glycosylation are chemical changes made to proteins after translation; codon reading is translation itself.",
+      "cite": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are covalent drugs historically treated with caution?",
+      "options": [
+        "Permanent bonds to the wrong proteins can raise safety concerns",
+        "They cannot inhibit enzymes",
+        "They always lower Km",
+        "They are too large to absorb"
+      ],
+      "answer": 0,
+      "explanation": "Covalent drugs have been successful but were often avoided because of safety concerns; targeted covalent inhibitors aim to keep the benefit and reduce that risk.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "An inorganic helper such as Mg²⁺ or Zn²⁺ that an enzyme needs is a ___.",
+      "accept": [
+        "cofactor",
+        "cofactors"
+      ],
+      "explanation": "Cofactors are inorganic ions; coenzymes are organic helpers often derived from vitamins.",
+      "cite": [
+        2
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Peptide bond",
-      "back": "Covalent bond joining amino acids, formed by dehydration synthesis",
+      "front": "Why can a single amino-acid change wreck a protein (e.g. sickle-cell haemoglobin)?",
+      "back": "Shape is set by R-group interactions; swapping one R group can change folding and therefore function.",
       "cite": [
         1
       ]
     },
     {
-      "front": "Chaperones",
-      "back": "Helper proteins that assist folding and prevent aggregation",
+      "front": "Why do cells need chaperones?",
+      "back": "Folding can go wrong; chaperones assist folding and prevent aggregation of misfolded proteins.",
       "cite": [
         1
       ]
@@ -514,15 +634,16 @@
       ]
     },
     {
-      "front": "Michaelis–Menten equation",
-      "back": "v = Vmax[S]/(Km + [S])",
+      "front": "How can you read Vmax and Km from a Michaelis–Menten curve?",
+      "back": "Vmax is the plateau at saturating [S]; Km is the [S] at which the rate is half of Vmax.",
       "cite": [
-        3
+        3,
+        5
       ]
     },
     {
-      "front": "Km",
-      "back": "Substrate concentration giving half-maximal rate (Vmax/2); constant for a given enzyme",
+      "front": "Why doesn't adding more enzyme change Km?",
+      "back": "Km reflects the enzyme–substrate interaction, not enzyme amount; more enzyme raises Vmax (= kcat × [E]) only.",
       "cite": [
         3,
         5

@@ -606,26 +606,160 @@
       "cite": [
         5
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell line is treated with a drug that blocks ATP production. Which transport process is affected first and most directly?",
+      "options": [
+        "Primary active transport by the Na⁺/K⁺-ATPase",
+        "Simple diffusion of O₂",
+        "Water movement through aquaporins",
+        "CO₂ leaving the cell"
+      ],
+      "answer": 0,
+      "explanation": "Pumps such as the Na⁺/K⁺-ATPase use ATP directly. Diffusion, osmosis through aquaporins and gas exchange need no energy.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Adding more glucose outside a cell increases uptake at first, then uptake stops rising. Why?",
+      "options": [
+        "GLUT carriers saturate: each must bind and change shape, so there is a maximum rate",
+        "The membrane becomes impermeable to glucose",
+        "Glucose switches to simple diffusion",
+        "Glucose uptake is powered directly by ATP"
+      ],
+      "answer": 0,
+      "explanation": "Carrier proteins bind their cargo and change shape, are slower than channels, and can saturate.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Mitochondria are part of the endomembrane system.",
+      "answer": false,
+      "explanation": "The endomembrane system includes the nuclear envelope, ER, Golgi, lysosomes, vesicles and (by interaction) the plasma membrane, but not mitochondria.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A newly made antibody is destined for secretion. Where does it first enter the endomembrane system?",
+      "options": [
+        "The rough ER",
+        "The smooth ER",
+        "The trans face of the Golgi",
+        "A lysosome"
+      ],
+      "answer": 0,
+      "explanation": "Secreted proteins are made on ribosomes of the rough ER, which folds and modifies them; they then travel by vesicle to the Golgi cis face and out from the trans face.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match the organelle to a problem it would cause if it failed.",
+      "pairs": [
+        [
+          "Lysosome",
+          "Worn-out organelles and macromolecules accumulate undigested"
+        ],
+        [
+          "Mitochondrion",
+          "ATP from respiration falls"
+        ],
+        [
+          "Smooth ER",
+          "Lipid synthesis and drug detoxification fall"
+        ],
+        [
+          "Nucleolus",
+          "Ribosomal subunits are not assembled"
+        ]
+      ],
+      "explanation": "Lysosomes digest macromolecules; mitochondria make ATP; the smooth ER makes lipids and detoxifies drugs; the nucleolus assembles ribosomal subunits.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does membrane fluidity rise when fatty-acid tails are unsaturated?",
+      "options": [
+        "Kinks in unsaturated tails keep phospholipids apart",
+        "Unsaturated tails are charged",
+        "Unsaturated tails bond covalently to cholesterol",
+        "They make the bilayer thicker"
+      ],
+      "answer": 0,
+      "explanation": "Double bonds put kinks in the tails, so phospholipids cannot pack tightly and the membrane stays fluid in the cold.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are reasons membrane proteins are such common drug targets? (Select all that apply.)",
+      "options": [
+        "GPCRs and ion channels together account for about half of small-molecule drug effects",
+        "Membrane receptors face the outside, where a drug arrives first",
+        "Membrane transporters can also pump drugs out and cause resistance",
+        "Membrane proteins lack any 3D structure"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "In a 2017 survey, GPCRs and ion channels accounted for 33% and 18% of small-molecule drug effects. ATP-dependent membrane transporters are linked to multidrug resistance. Option 2 follows from membrane topology: receptors exposed at the cell surface are the first thing an extracellular drug meets.",
+      "cite": [
+        9,
+        10,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Vinca alkaloids destabilise microtubules. Which cell activity would fail most visibly?",
+      "options": [
+        "Pulling replicated chromosomes apart in mitosis",
+        "Fat digestion in lysosomes",
+        "Na⁺/K⁺ pumping",
+        "Ribosome assembly"
+      ],
+      "answer": 0,
+      "explanation": "Microtubules pull replicated chromosomes apart; disrupting their dynamics blocks the cell cycle in mitosis and triggers apoptosis.",
+      "cite": [
+        4,
+        11
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Four components common to all cells",
-      "back": "Plasma membrane, cytoplasm, DNA, ribosomes",
+      "front": "Why do even bacteria need ribosomes but not an ER?",
+      "back": "All cells make proteins, so all have ribosomes (plus membrane, cytoplasm, DNA); membrane-bound organelles like the ER are eukaryote-only.",
       "cite": [
         1
       ]
     },
     {
-      "front": "Prokaryote vs eukaryote size",
-      "back": "Prokaryote ≈0.1–5 μm; eukaryote ≈10–100 μm",
+      "front": "Why can't a cell simply keep growing bigger?",
+      "back": "Volume rises faster than surface area, so the falling SA:V ratio means the membrane can't exchange nutrients and wastes fast enough; cells divide, fold membranes or compartmentalise.",
       "cite": [
         1
       ]
     },
     {
-      "front": "Fluid mosaic model",
-      "back": "Singer & Nicolson 1972: proteins float in a fluid phospholipid bilayer",
+      "front": "How are integral proteins held in the fluid mosaic membrane?",
+      "back": "They are amphipathic: polar parts stick out into water, nonpolar parts are buried in the oily bilayer interior, and they float laterally in the fluid lipid.",
       "cite": [
         6
       ]

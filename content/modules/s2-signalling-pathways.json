@@ -237,7 +237,8 @@
                 "from": "s6k",
                 "to": "rtk",
                 "type": "inhibits",
-                "label": "IRS1 degradation (feedback)"
+                "label": "IRS1 degradation (feedback)",
+                "feedback": true
               }
             ]
           },
@@ -596,7 +597,7 @@
         "They have no MAPK pathway"
       ],
       "answer": 0,
-      "explanation": "Prahallad et al. found rapid feedback activation of EGFR after BRAF inhibition in colon cancer cells; melanoma cells express little EGFR.",
+      "explanation": "Researchers found rapid feedback activation of EGFR after BRAF inhibition in colon cancer cells; melanoma cells express little EGFR.",
       "cite": [
         13
       ]
@@ -655,7 +656,7 @@
         "They are evenly split"
       ],
       "answer": 0,
-      "explanation": "cBioPortal analysis summarised by Simanshu et al.: KRAS 85%, NRAS 12%, HRAS 3%.",
+      "explanation": "CBioPortal analysis summarised by researchers: KRAS 85%, NRAS 12%, HRAS 3%.",
       "cite": [
         3
       ]
@@ -689,6 +690,112 @@
       "explanation": "89% of 9,125 tumours; 57% had at least one potentially targetable alteration.",
       "cite": [
         12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A colon cancer carries BRAF V600E. Why might adding an EGFR antibody to a BRAF inhibitor help?",
+      "options": [
+        "It blocks the EGFR feedback activation that rescues growth after BRAF inhibition",
+        "It inhibits PTEN",
+        "It degrades β-catenin",
+        "It activates SMAD4"
+      ],
+      "answer": 0,
+      "explanation": "BRAF inhibition in BRAF V600E colon cancer triggers rapid feedback activation of EGFR; melanoma has little EGFR, so the combination was proposed for colon cancer.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour has activating KRAS G12D. Why would an EGFR inhibitor be expected to do little?",
+      "options": [
+        "The mutation is downstream of EGFR, so the pathway stays on regardless",
+        "EGFR is downstream of KRAS",
+        "KRAS mutations inactivate MEK",
+        "EGFR inhibitors block BRAF"
+      ],
+      "answer": 0,
+      "explanation": "In the MAPK cascade RTK → RAS → RAF → MEK → ERK, a drug acting above a constitutively active node cannot switch it off.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Each Notch receptor signals only once, without second-messenger amplification.",
+      "answer": true,
+      "explanation": "Notch is irreversibly activated by proteolysis and signals once, without amplification.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Vismodegib treats basal-cell carcinoma driven by Hedgehog signalling. Where does it act?",
+      "options": [
+        "It inhibits SMO (Smoothened)",
+        "It inhibits Patched",
+        "It inhibits GLI DNA binding",
+        "It blocks γ-secretase"
+      ],
+      "answer": 0,
+      "explanation": "Vismodegib is a first-in-class SMO inhibitor, the first FDA-approved HH-pathway drug (2012).",
+      "cite": [
+        9,
+        16
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is TGF-β described as context-dependent in cancer?",
+      "options": [
+        "It suppresses pre-malignant cells but can enhance invasion and metastasis in advanced carcinomas",
+        "It is always oncogenic",
+        "It only acts in immune cells",
+        "It is a receptor tyrosine kinase"
+      ],
+      "answer": 0,
+      "explanation": "TGF-β is a powerful tumour suppressor early but an enhancer of invasion and metastasis in more advanced carcinomas.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which changes would increase PI3K–AKT signalling? (Select all that apply.)",
+      "options": [
+        "Activating PIK3CA mutation",
+        "Loss of PTEN",
+        "Inhibition of mTORC1 (relieving S6K1–IRS1 feedback)",
+        "Overexpression of PTEN"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "PIK3CA activation and PTEN loss raise PIP₃; mTORC1/S6K1 inhibition removes negative feedback and can increase PI3K/AKT activity.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Gain-of-function JAK2 mutations underlie which disease group?",
+      "options": [
+        "Myeloproliferative neoplasms",
+        "Basal-cell carcinoma",
+        "T-ALL",
+        "Melanoma"
+      ],
+      "answer": 0,
+      "explanation": "Gain-of-function JAK2 mutations underlie myeloproliferative neoplasms; ruxolitinib was the first JAK inhibitor approved.",
+      "cite": [
+        6
       ]
     }
   ],
@@ -743,8 +850,8 @@
       ]
     },
     {
-      "front": "NF-κB members",
-      "back": "p50, p52, RelA (p65), RelB, c-Rel.",
+      "front": "How is NF-κB held off, and how is it released?",
+      "back": "IκB proteins keep it in the cytoplasm; IKK phosphorylates IκBα, which is ubiquitinated and degraded, freeing NF-κB to enter the nucleus.",
       "cite": [
         11
       ]
@@ -757,8 +864,8 @@
       ]
     },
     {
-      "front": "TCGA pathway stat",
-      "back": "89% of tumours have ≥1 driver alteration in 10 canonical pathways.",
+      "front": "Why do so many tumours have a growth-pathway hit?",
+      "back": "TCGA found 89% of 9,125 tumours had ≥1 driver alteration in 10 canonical pathways; 57% had a potentially targetable one.",
       "cite": [
         12
       ]

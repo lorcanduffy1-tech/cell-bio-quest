@@ -191,7 +191,7 @@
         },
         {
           "type": "pharma",
-          "md": "**Bevacizumab**, an anti-VEGF antibody, was the first big test of Folkman's idea. In a 2004 phase 3 trial in metastatic colorectal cancer, adding bevacizumab to chemotherapy raised median survival from **15.6 to 20.3 months** (hazard ratio 0.66). But across cancers VEGF inhibitors typically extend survival 'of the order of months', and many patients are refractory or acquire resistance.",
+          "md": "**Bevacizumab**, an anti-VEGF antibody, was the first big test of Folkman's idea. In a 2004 phase 3 trial in metastatic colorectal cancer, adding bevacizumab to chemotherapy raised median survival from **15.6 to 20.3 months** (hazard ratio 0.66; an HR below 1 favours the new treatment, see 'Reading clinical trials'). But across cancers VEGF inhibitors typically extend survival 'of the order of months', and many patients are refractory or acquire resistance.",
           "cite": [
             8,
             7
@@ -208,15 +208,19 @@
         {
           "type": "check",
           "question": {
-            "type": "cloze",
-            "q": "In the Hurwitz 2004 trial, adding bevacizumab to IFL chemotherapy increased median overall survival from 15.6 to ___ months.",
-            "accept": [
-              "20.3",
-              "20.3 months"
+            "type": "mcq",
+            "q": "Adding bevacizumab to chemotherapy raised median survival from 15.6 to 20.3 months (HR 0.66). What is the best summary?",
+            "options": [
+              "A real but modest benefit: about 4.7 months longer median survival and a 34% lower hazard of death",
+              "Bevacizumab cured colorectal cancer",
+              "Survival was 66% longer",
+              "The drug increased the risk of death"
             ],
-            "explanation": "Median survival 20.3 vs 15.6 months; HR for death 0.66 (P<0.001).",
+            "answer": 0,
+            "explanation": "HR 0.66 (<1) means a 34% lower hazard; the absolute median gain is 4.7 months, in keeping with VEGF inhibitors extending survival 'of the order of months'.",
             "cite": [
-              8
+              8,
+              7
             ]
           }
         }
@@ -235,7 +239,7 @@
         },
         {
           "type": "text",
-          "md": "To invade, carcinoma cells must first breach the **basement membrane**, mainly using proteases called **matrix metalloproteinases (MMPs)**. Many activate an **epithelial–mesenchymal transition (EMT)**: they dissolve cell junctions and lose polarity, driven by transcription factors such as **Snail, Slug, Twist, ZEB1 and ZEB2**, several of which directly repress **E-cadherin**, the keystone of the epithelial state. A 2009 study note EMT also confers stem cell properties, resistance to apoptosis and senescence, and immunosuppression.",
+          "md": "To invade, carcinoma cells must first breach the **basement membrane**, mainly using proteases called **matrix metalloproteinases (MMPs)**. Many activate an **epithelial–mesenchymal transition (EMT)**: they dissolve cell junctions and lose polarity, driven by transcription factors such as **Snail, Slug, Twist, ZEB1 and ZEB2**, several of which directly repress **E-cadherin**, the keystone of the epithelial state. A 2009 review notes EMT also confers stem cell properties, resistance to apoptosis and senescence, and immunosuppression.",
           "cite": [
             9,
             10
@@ -283,7 +287,7 @@
         },
         {
           "type": "text",
-          "md": "The process is remarkably **inefficient**: fewer than 0.01% of tumour cells entering the circulation go on to form macroscopic metastases (Valastyan & Weinberg). A 1998 study tracked melanoma cells in mouse liver: **80%** survived and extravasated, but only **1 in 40** formed micrometastases, only **1 in 100** micrometastases became macroscopic tumours, and **36%** of cells lingered as solitary, mostly **dormant**, cells.",
+          "md": "The process is remarkably **inefficient**: fewer than 0.01% of tumour cells entering the circulation go on to form macroscopic metastases. A 1998 study tracked melanoma cells in mouse liver: **80%** survived and extravasated, but only **1 in 40** formed micrometastases, only **1 in 100** micrometastases became macroscopic tumours, and **36%** of cells lingered as solitary, mostly **dormant**, cells.",
           "cite": [
             9,
             11
@@ -368,7 +372,7 @@
               {
                 "year": "1998",
                 "label": "Metastatic inefficiency",
-                "detail": "Luzzi et al. quantify losses after extravasation; many cells stay dormant."
+                "detail": "Researchers quantify losses after extravasation; many cells stay dormant."
               },
               {
                 "year": "2004",
@@ -378,7 +382,7 @@
               {
                 "year": "2005",
                 "label": "Pre-metastatic niche",
-                "detail": "Kaplan et al.: VEGFR1+ bone-marrow cells prepare future metastatic sites."
+                "detail": "VEGFR1+ bone-marrow cells prepare future metastatic sites."
               }
             ]
           },
@@ -401,7 +405,7 @@
         },
         {
           "type": "keyfact",
-          "md": "**Seed and soil** (Paget, 1889): metastasis needs the right cell in the right organ. Tumours can prepare the soil (**pre-metastatic niche**), and seeds can sleep (**dormancy**).",
+          "md": "**Seed and soil**: metastasis needs the right cell in the right organ. Tumours can prepare the soil (**pre-metastatic niche**), and seeds can sleep (**dormancy**).",
           "cite": [
             13,
             14,
@@ -464,7 +468,7 @@
           "Disseminated cells survive without growing, sometimes for years"
         ]
       ],
-      "explanation": "Valastyan & Weinberg 2011; Kaplan 2005; Sosa 2014.",
+      "explanation": "Intravasation is entry into vessels and extravasation exit into tissue; EMT dissolves junctions; a pre-metastatic niche is prepared ahead; dormant disseminated cells can survive for years.",
       "cite": [
         9,
         14,
@@ -580,6 +584,122 @@
       "cite": [
         15
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might chemotherapy fail to eliminate dormant disseminated tumour cells?",
+      "options": [
+        "Most chemotherapy targets dividing cells, and dormant cells are not dividing",
+        "Dormant cells lack DNA",
+        "They are in the bloodstream",
+        "They overexpress VEGF"
+      ],
+      "answer": 0,
+      "explanation": "Most chemotherapy targets dividing cells; dormant DTCs can evade therapy for years.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A carcinoma cell loses E-cadherin and becomes motile. Which programme is likely active?",
+      "options": [
+        "EMT, driven by factors such as Snail, Twist or ZEB",
+        "Angiogenic switch",
+        "Apoptosis",
+        "Oxidative phosphorylation"
+      ],
+      "answer": 0,
+      "explanation": "EMT transcription factors (Snail, Slug, Twist, ZEB1/2) repress E-cadherin, dissolving junctions and polarity.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Metastases cause more than 90% of cancer deaths.",
+      "answer": true,
+      "explanation": "Metastases, not the primary tumour, cause more than 90% of cancer deaths.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Blocking VEGFR1 prevented metastasis in mice. What was the proposed mechanism?",
+      "options": [
+        "It stopped bone-marrow cells preparing the pre-metastatic niche",
+        "It killed all circulating tumour cells",
+        "It increased E-cadherin",
+        "It blocked HIF-1 in the primary tumour"
+      ],
+      "answer": 0,
+      "explanation": "VEGFR1+ bone-marrow cells home to future metastatic sites before tumour cells arrive; blocking VEGFR1 or removing these cells prevented metastasis.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might a drug that kills cancer cells in a dish underperform in patients?",
+      "options": [
+        "Stroma such as CAFs shapes the ECM and immune state and can contribute to chemoresistance",
+        "Dishes have more oxygen than tumours only",
+        "Cancer cells in patients lack DNA",
+        "Drugs cannot enter tumours"
+      ],
+      "answer": 0,
+      "explanation": "CAFs build ECM and reprogramme metabolism and immunity, contributing to adaptive chemoresistance; models with stroma are therefore used.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What makes tumour blood vessels a barrier to drug delivery?",
+      "options": [
+        "They are tortuous and leaky, creating high fluid pressure, hypoxia and low pH",
+        "They are perfectly normal",
+        "They have no endothelium",
+        "They carry only lymph"
+      ],
+      "answer": 0,
+      "explanation": "Tumour vessels are abnormal, creating hypoxia, low pH and high fluid pressure that hamper drug delivery.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which enzymes mainly let carcinoma cells breach the basement membrane?",
+      "options": [
+        "Matrix metalloproteinases (MMPs)",
+        "Caspases",
+        "Kinases",
+        "Glycosyltransferases"
+      ],
+      "answer": 0,
+      "explanation": "Carcinoma cells breach the basement membrane mainly using matrix metalloproteinases.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "HIF-1 activity falls quickly when cells return to normal oxygen. Why does that matter for tumours?",
+      "options": [
+        "HIF-driven programmes (e.g. VEGF) are switched on in hypoxic regions and off when oxygen returns",
+        "HIF is permanent",
+        "HIF needs high oxygen",
+        "HIF only acts in blood cells"
+      ],
+      "answer": 0,
+      "explanation": "HIF-1 rose in 1% O₂ and decayed rapidly at 20% O₂; it activates angiogenesis genes like VEGF under hypoxia.",
+      "cite": [
+        3,
+        4
+      ]
     }
   ],
   "flashcards": [
@@ -606,11 +726,10 @@
       ]
     },
     {
-      "front": "VEGF-A",
-      "back": "Main angiogenic factor; up-regulated by HIF; target of bevacizumab.",
+      "front": "Why do anti-VEGF drugs give months rather than cures?",
+      "back": "Tumours become refractory or acquire resistance; vessel normalisation is transient, so gains are 'of the order of months'.",
       "cite": [
-        7,
-        8
+        7
       ]
     },
     {
@@ -630,16 +749,15 @@
       ]
     },
     {
-      "front": "Metastatic inefficiency",
-      "back": "<0.01% of circulating tumour cells form macroscopic metastases; colonisation is usually rate-limiting.",
+      "front": "Why is colonisation, not escape, usually the bottleneck of metastasis?",
+      "back": "In mouse liver ~80% of melanoma cells extravasated but only 1 in 40 formed micrometastases and 1 in 100 of those grew large.",
       "cite": [
-        9,
         11
       ]
     },
     {
-      "front": "Seed and soil",
-      "back": "Paget 1889: metastasis requires compatible cancer cells (seeds) and organ microenvironments (soil).",
+      "front": "Why do breast cancers metastasise to some organs more than others?",
+      "back": "Seed and soil: metastasis needs compatible cancer cells (seeds) and a supportive organ microenvironment (soil).",
       "cite": [
         12,
         13

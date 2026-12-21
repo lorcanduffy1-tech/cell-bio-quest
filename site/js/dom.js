@@ -219,15 +219,18 @@
     toastHeld = !!on;
     if (!toastHeld) toastQueue.splice(0).forEach(([m, i], k) => setTimeout(() => toast(m, i), k * 350));
   }
+  // Results screens take the held notifications and show them inline instead of as toasts.
+  function takeToasts() { return toastQueue.splice(0).map(([msg, icon]) => ({ msg, icon })); }
+  // Compact, bottom-anchored, non-blocking (pointer-events: none) and short-lived.
   function toast(msg, icon) {
     if (toastHeld) { toastQueue.push([msg, icon]); return; }
     let host = document.getElementById('toasts');
-    if (!host) { host = h('div', { id: 'toasts', 'aria-live': 'polite' }); document.body.appendChild(host); }
+    if (!host) { host = h('div', { id: 'toasts', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(host); }
     const t = h('div', { class: 'toast' }, icon ? h('span', { class: 'toast-icon', 'aria-hidden': 'true' }, icon) : null, h('span', null, msg));
     host.appendChild(t);
-    while (host.children.length > 3) host.firstChild.remove();
-    setTimeout(() => t.classList.add('out'), 3200);
-    setTimeout(() => t.remove(), 3700);
+    while (host.children.length > 2) host.firstChild.remove();
+    setTimeout(() => t.classList.add('out'), 2600);
+    setTimeout(() => t.remove(), 3000);
   }
 
   /* ---------- confetti ---------- */
@@ -286,6 +289,7 @@
   // Brief full-screen "Level up" moment (pointer-events: none, auto-dismiss).
   function levelUp(level) {
     sfx('level');
+    if (toastHeld) { toastQueue.push([`Level ${level} reached!`, '⭐']); return; } // shown inline on the results card
     const el = h('div', { class: 'levelup', role: 'status', 'aria-live': 'polite' },
       h('div', { class: 'levelup-badge' }, h('span', { class: 'levelup-star', 'aria-hidden': 'true' }, '⭐'), h('span', { class: 'levelup-l' }, 'Level up!'), h('span', { class: 'levelup-n' }, 'Level ' + level)));
     document.body.appendChild(el);
@@ -313,5 +317,5 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  Object.assign(CBQ, { glossary: GLOSS, glossaryCard, sfx, xpFloat, levelUp, toastHold, h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
+  Object.assign(CBQ, { glossary: GLOSS, glossaryCard, sfx, xpFloat, levelUp, toastHold, takeToasts, h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
 })();

@@ -16,7 +16,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**Chronic myeloid leukaemia (CML)** is driven by **BCR-ABL**, a fusion protein that is a permanently switched-on tyrosine kinase. Because that kinase activity is essential for the cancer, Druker and colleagues reasoned that blocking it should work. In their 2001 phase 1 trial of the oral drug STI571 (now **imatinib**), 53 of 54 patients given 300 mg a day or more had complete blood (haematologic) responses, with minimal side effects.",
+          "md": "**Chronic myeloid leukaemia (CML)** is driven by **BCR-ABL**, a fusion protein that is a permanently switched-on tyrosine kinase. Because that kinase activity is essential for the cancer, researchers reasoned that blocking it should work. In their 2001 phase 1 trial of the oral drug STI571 (now **imatinib**), 53 of 54 patients given 300 mg a day or more had complete blood (haematologic) responses, with minimal side effects.",
           "cite": [
             2
           ]
@@ -30,7 +30,7 @@
         },
         {
           "type": "keyfact",
-          "md": "Druker's trial showed that a drug aimed at *the specific molecular abnormality* in a cancer could work. Over 80% of CML patients treated with imatinib now survive more than 10 years.",
+          "md": "The imatinib trial showed that a drug aimed at *the specific molecular abnormality* in a cancer could work. Over 80% of CML patients treated with imatinib now survive more than 10 years.",
           "cite": [
             2,
             6
@@ -56,7 +56,7 @@
               "It is a DNA repair enzyme"
             ],
             "answer": 1,
-            "explanation": "Druker and colleagues note that BCR-ABL is a constitutively active tyrosine kinase whose activity is essential to its transforming function, so inhibiting it should treat CML.",
+            "explanation": "Researchers note that BCR-ABL is a constitutively active tyrosine kinase whose activity is essential to its transforming function, so inhibiting it should treat CML.",
             "cite": [
               2
             ]
@@ -70,14 +70,14 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Kinases use ATP to phosphorylate proteins. Most kinase drugs are **ATP-competitive**: they sit in the pocket where ATP's adenine binds. Roskoski classifies them by structure: **type I** inhibitors bind the *active* kinase shape (the 'DFG' motif points in); **type II** inhibitors bind an *inactive* 'DFG-out' shape; types III and IV are **allosteric** (they bind elsewhere); and type VI bind **covalently**.",
+          "md": "Kinases use ATP to phosphorylate proteins. Most kinase drugs are **ATP-competitive**: they sit in the pocket where ATP's adenine binds. A widely used scheme classifies them by structure: **type I** inhibitors bind the *active* kinase shape (the 'DFG' motif points in); **type II** inhibitors bind an *inactive* 'DFG-out' shape; types III and IV are **allosteric** (they bind elsewhere); and type VI bind **covalently**.",
           "cite": [
             5
           ]
         },
         {
           "type": "text",
-          "md": "Imatinib is a classic **type II** inhibitor. The 2000 crystal structure by Schindler and colleagues showed it binds ABL only when the activation loop sits in an inactive, unphosphorylated shape that differs even from closely related Src kinases. Liu and Gray describe how type II drugs reach an extra pocket next to the ATP site that only opens in the inactive state.",
+          "md": "Imatinib is a classic **type II** inhibitor. The 2000 crystal structure by researchers showed it binds ABL only when the activation loop sits in an inactive, unphosphorylated shape that differs even from closely related Src kinases. Type II design work explains how type II drugs reach an extra pocket next to the ATP site that only opens in the inactive state.",
           "cite": [
             3,
             4
@@ -164,7 +164,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**EGFR** (epidermal growth factor receptor) inhibitors such as **gefitinib** helped only about 10% of lung cancer patients, but dramatically. In 2004 Lynch and colleagues found why: responders carried **activating mutations in the EGFR kinase domain**, small deletions or substitutions clustered around the ATP pocket, which also made the receptor more sensitive to the drug.",
+          "md": "**EGFR** (epidermal growth factor receptor) inhibitors such as **gefitinib** helped only about 10% of lung cancer patients, but dramatically. In 2004 researchers found why: responders carried **activating mutations in the EGFR kinase domain**, small deletions or substitutions clustered around the ATP pocket, which also made the receptor more sensitive to the drug.",
           "cite": [
             8
           ]
@@ -179,7 +179,7 @@
         },
         {
           "type": "text",
-          "md": "Some melanomas are driven by a mutant **BRAF V600E** kinase. **Vemurafenib** beat dacarbazine in the BRIM-3 trial (response rate 48% vs 5%) but caused skin squamous-cell cancers. Poulikakos showed why: RAF inhibitors block signalling in BRAF-mutant cells but **paradoxically activate** ERK signalling in cells with normal BRAF by transactivating RAF dimers. Adding the **MEK inhibitor** trametinib to dabrafenib improved overall survival over vemurafenib and cut skin cancers to 1%.",
+          "md": "Some melanomas are driven by a mutant **BRAF V600E** kinase. **Vemurafenib** beat dacarbazine in the BRIM-3 trial (response rate 48% vs 5%) but caused skin squamous-cell cancers. Laboratory studies showed why: RAF inhibitors block signalling in BRAF-mutant cells but **paradoxically activate** ERK signalling in cells with normal BRAF by transactivating RAF dimers. Adding the **MEK inhibitor** trametinib to dabrafenib improved overall survival over vemurafenib and cut skin cancers to 1%.",
           "cite": [
             11,
             12,
@@ -188,7 +188,7 @@
         },
         {
           "type": "text",
-          "md": "In 2007 Soda and colleagues found the **EML4-ALK** fusion, made by a small inversion in chromosome 2p, in 6.7% of lung cancers studied, in patients separate from those with EGFR mutations. The ALK inhibitor **crizotinib** gave a 57% response rate in ALK-positive patients, who were found by screening about 1,500 tumours.",
+          "md": "In 2007 researchers found the **EML4-ALK** fusion, made by a small inversion in chromosome 2p, in 6.7% of lung cancers studied, in patients separate from those with EGFR mutations. The ALK inhibitor **crizotinib** gave a 57% response rate in ALK-positive patients, who were found by screening about 1,500 tumours.",
           "cite": [
             15,
             16
@@ -291,12 +291,12 @@
               {
                 "year": "2004",
                 "label": "EGFR mutations explain gefitinib responses",
-                "detail": "Lynch et al. link kinase-domain mutations to response."
+                "detail": "Researchers link kinase-domain mutations to response."
               },
               {
                 "year": "2007",
                 "label": "EML4-ALK discovered",
-                "detail": "Soda et al. identify the fusion in lung cancer."
+                "detail": "Researchers identify the fusion in lung cancer."
               },
               {
                 "year": "2011",
@@ -447,23 +447,18 @@
     },
     {
       "type": "order",
-      "q": "Order these events in the history of targeted kinase therapy.",
+      "q": "Order the logic of biomarker-driven targeted therapy for EGFR-mutant lung cancer.",
       "items": [
-        "Imatinib approved by the FDA",
-        "EGFR mutations linked to gefitinib response",
-        "EML4-ALK fusion discovered",
-        "BRAF V600 companion test approved with vemurafenib",
-        "Alpelisib approved with a PIK3CA test",
-        "Asciminib approved"
+        "Some patients respond dramatically to gefitinib",
+        "Responders are found to carry activating EGFR kinase-domain mutations",
+        "A trial selects patients by EGFR mutation (IPASS) and shows benefit only in mutation carriers",
+        "Resistance (e.g. T790M) leads to a next-generation drug (osimertinib)"
       ],
-      "explanation": "2001, 2004, 2007, 2011, 2019, 2021.",
+      "explanation": "Clinical observation → mechanism (activating mutations) → biomarker-selected trial → resistance mechanism → next-generation inhibitor.",
       "cite": [
-        1,
         8,
-        15,
-        14,
-        20,
-        7
+        9,
+        10
       ]
     },
     {
@@ -521,14 +516,138 @@
         "Targeted drugs must be dosed at the maximum tolerated dose, like chemotherapy",
         "BCR-ABL is not required by CML cells"
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "IPASS found gefitinib worse than chemotherapy in EGFR-wild-type patients (HR for progression 2.85). What does an HR above 1 mean here?",
+      "options": [
+        "Higher hazard of progression with gefitinib",
+        "Lower hazard with gefitinib",
+        "No difference",
+        "2.85 months longer PFS"
+      ],
+      "answer": 0,
+      "explanation": "HR > 1 means a higher event rate in the gefitinib arm; the biomarker matters more than the drug.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do BRAF inhibitors cause skin squamous-cell cancers?",
+      "options": [
+        "They paradoxically activate ERK in BRAF-normal cells by transactivating RAF dimers",
+        "They block DNA repair",
+        "They inhibit MEK in skin",
+        "They cause UV sensitivity only"
+      ],
+      "answer": 0,
+      "explanation": "RAF inhibitors block signalling in BRAF-mutant cells but paradoxically activate ERK in cells with normal BRAF; adding a MEK inhibitor cut skin cancers to 1%.",
+      "cite": [
+        12,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might combining asciminib with an ATP-site ABL inhibitor make sense?",
+      "options": [
+        "They bind different sites, so their resistance mutations do not overlap",
+        "They bind the same pocket more tightly together",
+        "Asciminib activates ABL",
+        "It doubles imatinib's bioavailability"
+      ],
+      "answer": 0,
+      "explanation": "Asciminib binds the myristoyl pocket; its resistance mutations differ from ATP-site drugs, and in mice the combination prevented relapse.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Imatinib is metabolised mainly by CYP3A4, so other drugs affecting CYP3A4 can change its levels.",
+      "answer": true,
+      "explanation": "Imatinib is ~98% orally bioavailable and metabolised mainly by CYP3A4, which matters for drug interactions.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why was screening about 1,500 tumours needed for the crizotinib trial?",
+      "options": [
+        "EML4-ALK fusions occur in only a small fraction of lung cancers",
+        "ALK is in every lung cancer",
+        "Crizotinib targets EGFR",
+        "To find BRAF mutations"
+      ],
+      "answer": 0,
+      "explanation": "EML4-ALK was found in 6.7% of lung cancers studied; ALK-positive patients had to be found by screening.",
+      "cite": [
+        15,
+        16
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Osimertinib was designed to overcome which resistance mechanism to first-generation EGFR drugs?",
+      "options": [
+        "The T790M gatekeeper mutation",
+        "BRAF V600E",
+        "ALK fusion",
+        "PIK3CA mutation"
+      ],
+      "answer": 0,
+      "explanation": "Osimertinib, a third-generation irreversible inhibitor, also blocks T790M; in FLAURA PFS was 18.9 vs 10.2 months.",
+      "cite": [
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does it mean that type II inhibitors bind a 'DFG-out' conformation?",
+      "options": [
+        "They bind an inactive kinase shape, reaching an extra pocket next to the ATP site",
+        "They bind the active kinase",
+        "They bind DNA",
+        "They bind covalently"
+      ],
+      "answer": 0,
+      "explanation": "Type II inhibitors bind an inactive DFG-out shape and reach an extra pocket that opens only in the inactive state.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which drugs act on the PI3K–AKT–mTOR pathway in HR+ breast cancer? (Select all that apply.)",
+      "options": [
+        "Alpelisib",
+        "Everolimus",
+        "Capivasertib",
+        "Crizotinib"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Alpelisib (PI3Kα), everolimus (mTOR) and capivasertib (AKT); crizotinib is an ALK inhibitor.",
+      "cite": [
+        19,
+        21,
+        22,
+        16
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Imatinib FDA approval date",
-      "back": "10 May 2001 (CML).",
+      "front": "Why did imatinib become the template for targeted therapy?",
+      "back": "CML depends on one fusion kinase (BCR-ABL); blocking it gave complete haematological responses in 53 of 54 patients at ≥300 mg: 'one driver, one drug'.",
       "cite": [
-        1
+        2
       ]
     },
     {
@@ -570,9 +689,10 @@
       ]
     },
     {
-      "front": "CDK4/6 inhibitors: approved setting",
-      "back": "HR+/HER2- metastatic breast cancer, with endocrine therapy.",
+      "front": "Why are CDK4/6 inhibitors combined with endocrine therapy in HR+ breast cancer?",
+      "back": "Cyclin D–CDK4/6–RB controls G1→S; combining with endocrine therapy (e.g. letrozole) improved PFS (24.8 vs 14.5 months in PALOMA-2).",
       "cite": [
+        25,
         17
       ]
     },
@@ -584,10 +704,10 @@
       ]
     },
     {
-      "front": "PIK3CA mutation frequency in HR+/HER2- breast cancer",
-      "back": "About 40%.",
+      "front": "Why does the alpelisib label ask for a tissue test after a negative plasma test?",
+      "back": "Plasma tumour-DNA tests can miss mutations (lower sensitivity); a negative result doesn't rule out PIK3CA mutation.",
       "cite": [
-        19
+        20
       ]
     }
   ],

@@ -696,19 +696,150 @@
         1,
         7
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do terminal-galactose-exposed glycoproteins get cleared by the liver?",
+      "options": [
+        "The asialoglycoprotein receptor on hepatocytes binds exposed galactose/GalNAc",
+        "Kidneys filter them",
+        "They lose their N-glycans",
+        "Selectins capture them"
+      ],
+      "answer": 0,
+      "explanation": "ASGPR binds glycoproteins whose terminal galactose is exposed; multivalent GalNAc exploits this to target siRNA to hepatocytes.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How do white blood cells roll along blood-vessel walls?",
+      "options": [
+        "Selectins (C-type lectins) bind sialyl-Lewis X, giving weak, transient adhesion",
+        "Galectins form covalent bonds",
+        "GPI anchors pull them",
+        "GAGs repel them"
+      ],
+      "answer": 0,
+      "explanation": "Selectins, calcium-dependent C-type lectins, bind sialyl-Lewis X to give the weak adhesion that lets leukocytes roll.",
+      "cite": [
+        9,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Somatic PIGA mutations in blood stem cells cause paroxysmal nocturnal haemoglobinuria. What is the mechanistic link?",
+      "options": [
+        "Cells cannot make GPI anchors, so complement regulators CD55 and CD59 are missing",
+        "Cells lose N-glycans",
+        "Cells overproduce sialic acid",
+        "Cells lack mucins"
+      ],
+      "answer": 0,
+      "explanation": "PIGA is needed for GPI-anchor synthesis; GPI-anchored complement regulators CD55 and CD59 are lost.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "About half of all human proteins are estimated to be glycoproteins.",
+      "answer": true,
+      "explanation": "It has been estimated that about half of all human proteins are glycoproteins, most with N-glycans.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Glycosaminoglycans are strongly negatively charged mainly because…",
+      "options": [
+        "They are often heavily sulfated (and contain uronic acids)",
+        "They contain lysine",
+        "They carry phosphate on every sugar",
+        "They are attached to DNA"
+      ],
+      "answer": 0,
+      "explanation": "GAGs are long linear chains of repeating disaccharides, often heavily sulfated and so strongly negative.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Oncogenic KRAS activation in cells increased glycocalyx height in one super-resolution study. Which enzyme was implicated?",
+      "options": [
+        "GALNT7",
+        "OGT",
+        "FUT8",
+        "PMM2"
+      ],
+      "answer": 0,
+      "explanation": "Glycocalyx height increased with oncogenic KRAS activation, traced to the enzyme GALNT7.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each sugar class to an example.",
+      "pairs": [
+        [
+          "Hexose",
+          "Glucose"
+        ],
+        [
+          "N-acetylhexosamine",
+          "GlcNAc"
+        ],
+        [
+          "Deoxyhexose",
+          "Fucose"
+        ],
+        [
+          "Nine-carbon acidic sugar",
+          "Sialic acid"
+        ]
+      ],
+      "explanation": "Glc/Gal/Man are hexoses; GlcNAc/GalNAc N-acetylhexosamines; fucose a deoxyhexose; sialic acids are nine-carbon sugars with a carboxylic acid.",
+      "cite": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A ganglioside is…",
+      "options": [
+        "A glycosphingolipid (glycan on ceramide) that carries sialic acid",
+        "A GPI-anchored protein",
+        "A mucin",
+        "A proteoglycan core protein"
+      ],
+      "answer": 0,
+      "explanation": "Glycosphingolipids are glycans linked to ceramide; those carrying sialic acid are gangliosides.",
+      "cite": [
+        1,
+        6
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Glycosidic bond",
-      "back": "The bond joining two sugars, formed by dehydration; named by α/β orientation and carbons linked (e.g. α1-4).",
+      "front": "Why can we digest starch but not cellulose, though both are glucose polymers?",
+      "back": "Linkage: starch uses α1-4 (and α1-6) bonds, cellulose β1-4; same building block, different bond, different material.",
       "cite": [
         3
       ]
     },
     {
-      "front": "How many monosaccharides build vertebrate glycans?",
-      "back": "Ten: Fuc, Gal, Glc, GalNAc, GlcNAc, GlcA, IdoA, Man, sialic acid, Xyl.",
+      "front": "Why are glycans more structurally diverse than DNA or proteins despite only ten building blocks?",
+      "back": "They branch, and each linkage can be α or β and join different carbons.",
       "cite": [
         1
       ]
@@ -750,15 +881,16 @@
       ]
     },
     {
-      "front": "Glycocalyx",
-      "back": "The glycan coat (glycoproteins, glycolipids, proteoglycans) on the surface of every cell.",
+      "front": "Why are sialic acids often the first thing a microbe or another cell meets?",
+      "back": "They usually sit at the outermost ends of glycans; influenza haemagglutinin, for example, binds sialic acid.",
       "cite": [
-        6
+        6,
+        2
       ]
     },
     {
-      "front": "Lectin",
-      "back": "A glycan-binding protein; ~100 glycan-binding receptors are known in humans.",
+      "front": "Why do many lectins bind glycan clusters much more strongly than single glycans?",
+      "back": "Multivalency: several binding sites engage several glycans at once, strengthening overall binding.",
       "cite": [
         9
       ]

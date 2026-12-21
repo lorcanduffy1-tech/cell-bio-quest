@@ -118,7 +118,9 @@
 
   /* ---------- SM-2 style scheduler ---------- */
   // grade: 0 Again, 1 Hard, 2 Good, 3 Easy
-  function newCard(today) { return { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today, last: null }; }
+  // New items are first reviewed one day after they were learned (not the same day: the learner
+  // has just seen them in the lesson/quiz, so a same-day review is mostly short-term memory).
+  function newCard(today) { return { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today + 1, last: null }; }
   function schedule(card, grade, today) {
     const c = Object.assign({}, card);
     const q = [1, 3, 4, 5][grade]; // SM-2 quality
@@ -501,26 +503,136 @@
   function flowEffects(nodes, edges, toggles) {
     const byId = new Map(nodes.map((n) => [n.id, n]));
     const out = new Map();
+    const why = new Map(); // nodeId -> { from, type, dir, fromState } (first cause found, breadth-first)
     const marks = new Map();
     const add = (id, dir) => { if (!marks.has(id)) marks.set(id, new Set()); const st = marks.get(id); if (st.has(dir)) return false; st.add(dir); return true; };
     const flip = (d) => (d === 'up' ? 'down' : 'up');
+    // Edges tagged `feedback: true` close a loop back up the pathway. Following them in a signed
+    // graph makes every node "mixed", so they are left out here and reported separately.
+    const live = (edges || []).filter((e) => !e.feedback);
     const queue = [];
     Object.keys(toggles || {}).forEach((id) => { if (toggles[id] && byId.has(id)) out.set(id, byId.get(id).group === 'drug' ? 'on' : 'lost'); });
     out.forEach((state, id) => {
-      (edges || []).filter((e) => e.from === id && e.type === 'inhibits' && !out.has(e.to)).forEach((e) => {
+      live.filter((e) => e.from === id && e.type === 'inhibits' && !out.has(e.to)).forEach((e) => {
         const dir = state === 'on' ? 'down' : 'up';
+        if (!why.has(e.to)) why.set(e.to, { from: id, type: e.type, dir, fromState: state });
         if (add(e.to, dir)) queue.push([e.to, dir]);
       });
     });
     while (queue.length) {
       const [id, dir] = queue.shift();
-      (edges || []).filter((e) => e.from === id && !out.has(e.to)).forEach((e) => {
+      live.filter((e) => e.from === id && !out.has(e.to)).forEach((e) => {
         const d = e.type === 'inhibits' ? flip(dir) : POSITIVE.has(e.type) ? dir : null;
-        if (d && add(e.to, d)) queue.push([e.to, d]);
+        if (!d) return;
+        if (!why.has(e.to)) why.set(e.to, { from: id, type: e.type, dir: d, fromState: dir });
+        if (add(e.to, d)) queue.push([e.to, d]);
       });
     }
     marks.forEach((set, id) => out.set(id, set.size > 1 ? 'mixed' : [...set][0]));
+    out.why = why;
+    out.feedback = (edges || []).filter((e) => e.feedback && (marks.has(e.from) || out.has(e.from)));
     return out;
+  }
+  // Plain-English reason for one node's change, e.g. "blocked by venetoclax" or
+  // "its inhibitor BCL-2 is down". labelOf: id -> display label.
+  function flowWhy(fx, id, labelOf) {
+    const w = fx.why && fx.why.get(id);
+    const st = fx.get(id);
+    if (!w) return '';
+    const from = labelOf(w.from);
+    if (w.fromState === 'on') return `blocked by ${from}`;
+    if (w.fromState === 'lost') return `no longer held back by ${from}`;
+    const moved = w.fromState === 'up' ? 'up' : 'down';
+    const base = w.type === 'inhibits' ? `its inhibitor ${from} is ${moved}` : `${from} is ${moved} and ${w.type === 'converts' ? 'feeds into it' : w.type === 'leads' ? 'leads to it' : 'activates it'}`;
+    return st === 'mixed' ? base + ', but another route pushes the other way' : base;
+  }
+
+  /* ---------- boss-quiz draw: fresh questions on a retry ---------- */
+  // pool: [{ key, fromQuiz }]; last: { seen: [key], wrong: [key] } from the previous attempt.
+  // Returns n keys. Missed questions come back (up to a third of the slots, reshuffled by the
+  // caller), then questions NOT seen last time (boss-quiz items before lesson checks), and only
+  // then questions seen last time. rnd: optional seeded random.
+  function quizDraw(pool, n, last, rnd) {
+    const seen = new Set((last && last.seen) || []);
+    const wrong = new Set((last && last.wrong) || []);
+    const sh = (a) => shuffle(a, rnd);
+    const missed = sh(pool.filter((p) => wrong.has(p.key)));
+    const fresh = pool.filter((p) => !seen.has(p.key) && !wrong.has(p.key));
+    const freshQ = sh(fresh.filter((p) => p.fromQuiz)), freshC = sh(fresh.filter((p) => !p.fromQuiz));
+    const seenOK = pool.filter((p) => seen.has(p.key) && !wrong.has(p.key));
+    const seenQ = sh(seenOK.filter((p) => p.fromQuiz)), seenC = sh(seenOK.filter((p) => !p.fromQuiz));
+    const size = Math.min(n, pool.length);
+    const capMissed = last && last.seen && last.seen.length ? Math.max(1, Math.round(size / 3)) : size;
+    const out = missed.slice(0, capMissed);
+    for (const p of freshQ.concat(freshC, seenQ, seenC, missed.slice(capMissed))) { if (out.length >= size) break; if (!out.includes(p)) out.push(p); }
+    return sh(out).map((p) => p.key);
+  }
+
+  /* ---------- interleaved mixed review across modules ---------- */
+  // groups: { moduleId: [itemKey] }. Round-robin across shuffled modules so consecutive questions
+  // come from different modules (interleaving). Returns up to n keys.
+  function mixedDraw(groups, n, rnd) {
+    const mods = shuffle(Object.keys(groups).filter((k) => (groups[k] || []).length), rnd);
+    const qs = Object.fromEntries(mods.map((m) => [m, shuffle(groups[m], rnd)]));
+    const out = [];
+    for (let round = 0; out.length < n; round++) {
+      let any = false;
+      for (const m of mods) { if (out.length >= n) break; if (qs[m][round] != null) { out.push(qs[m][round]); any = true; } }
+      if (!any) break;
+    }
+    return out;
+  }
+
+  /* ---------- axis ticks with round numbers ---------- */
+  function niceStep(raw) {
+    const e = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / e;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e;
+  }
+  // Round-number ticks from 0 covering max: niceTicks(12.4) -> { step: 5, ticks: [0,5,10,15] }.
+  function niceTicks(max, target) {
+    if (!(max > 0)) return { step: 1, ticks: [0, 1] };
+    const step = niceStep(max / (target || 4));
+    const ticks = [];
+    for (let v = 0; v < max + step * 0.999; v += step) ticks.push(+v.toPrecision(12));
+    return { step, ticks };
+  }
+
+  /* ---------- Kaplan–Meier (illustrative, simulated data) ---------- */
+  // Deterministic pseudo-random generator so the simulated trial is the same every time.
+  function seeded(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+  // Simulate one arm: exponential event times with the given median, random drop-out and an
+  // administrative cut-off. Common random numbers (same seed) make a lower HR stretch the same
+  // patients' times, so the curves separate smoothly as the slider moves.
+  function simulateArm(opts) {
+    const o = Object.assign({ n: 60, median: 12, hr: 1, followUp: 36, dropMedian: 80, seed: 7 }, opts);
+    const rnd = seeded(o.seed);
+    const lam = (Math.LN2 / o.median) * o.hr, lamC = Math.LN2 / o.dropMedian;
+    const pts = [];
+    for (let i = 0; i < o.n; i++) {
+      const T = -Math.log(1 - rnd()) / lam, Cd = -Math.log(1 - rnd()) / lamC;
+      const t = Math.min(T, Cd, o.followUp);
+      pts.push({ t: +t.toFixed(3), event: T <= Math.min(Cd, o.followUp) });
+    }
+    return pts.sort((a, b) => a.t - b.t);
+  }
+  // Kaplan–Meier product-limit estimate. pts: [{t, event}]. Returns steps [{t, s}] (s just after t),
+  // censor marks [{t, s}], the median (first t with s <= 0.5, or null) and atRisk(t).
+  function kaplanMeier(pts) {
+    const data = pts.slice().sort((a, b) => a.t - b.t || (b.event ? 1 : 0) - (a.event ? 1 : 0));
+    let s = 1, nRisk = data.length, median = null;
+    const steps = [{ t: 0, s: 1 }], censored = [];
+    for (let i = 0; i < data.length;) {
+      const t = data[i].t;
+      let d = 0, c = 0;
+      while (i < data.length && data[i].t === t) { if (data[i].event) d++; else c++; i++; }
+      if (d) { s *= 1 - d / nRisk; steps.push({ t, s }); if (median == null && s <= 0.5) median = t; }
+      for (let k = 0; k < c; k++) censored.push({ t, s });
+      nRisk -= d + c;
+    }
+    const atRisk = (t) => data.filter((p) => p.t >= t).length;
+    const survAt = (t) => { let v = 1; for (const st of steps) { if (st.t <= t) v = st.s; else break; } return v; };
+    return { steps, censored, median, atRisk, survAt, events: data.filter((p) => p.event).length };
   }
 
   /* ---------- glossary term matching ---------- */
@@ -602,6 +714,6 @@
     shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
     levelFromXp, updateStreak, currentStreak, treeLayout, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
-    flowWalkOrder, flowEffects, flowToggleable, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext,
+    flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext,
   };
 });

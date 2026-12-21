@@ -541,6 +541,120 @@
       "cite": [
         3
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A compound inhibits the target strongly but also blocks hERG. At which stage would chemists most likely fix this?",
+      "options": [
+        "Lead optimisation",
+        "Target identification",
+        "Phase 3",
+        "Marketing authorisation"
+      ],
+      "answer": 0,
+      "explanation": "Lead optimisation keeps good properties while fixing liabilities such as hERG activity.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "An HTS assay has a Z′ factor of 0.2. What should the team conclude?",
+      "options": [
+        "The assay is not robust enough; improve it before screening",
+        "It is ideal",
+        "Z′ measures drug potency, so the compound is weak",
+        "The target is undruggable"
+      ],
+      "answer": 0,
+      "explanation": "Z′ above 0.4 is considered robust (above 0.6 preferred); 0.2 means poor separation of signal from noise.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why are 2D cancer cell lines still widely used despite their limitations?",
+      "options": [
+        "They are cheap and suit large-scale screens",
+        "They perfectly mimic tumour heterogeneity",
+        "They contain a full immune system",
+        "They never drift genetically"
+      ],
+      "answer": 0,
+      "explanation": "Cell lines give throughput but lack heterogeneity and drift with passaging.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Phase 3 trials typically involve 300–3,000 patients to confirm efficacy and monitor adverse reactions.",
+      "answer": true,
+      "explanation": "FDA's phase description: phase 3 has 300–3,000 participants.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A trial's PFS improves but OS does not. Why might regulators still be cautious?",
+      "options": [
+        "PFS is a surrogate-like endpoint; OS directly measures what matters to patients",
+        "PFS is never measured in cancer",
+        "OS includes only cancer deaths",
+        "PFS measures toxicity"
+      ],
+      "answer": 0,
+      "explanation": "FDA calls survival the most reliable cancer endpoint; PFS measures progression or death and may not translate into longer life.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the FDA's 25-year review of oncology accelerated approvals, what was the most common basis for approval?",
+      "options": [
+        "Response rate",
+        "Overall survival",
+        "Quality of life",
+        "Biomarker prevalence"
+      ],
+      "answer": 0,
+      "explanation": "Response rate underpinned 87% of the 93 indications; 72% relied on single-arm trials.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A platform trial differs from a fixed basket trial because:",
+      "options": [
+        "Arms can be dropped and new drugs added during the trial",
+        "It tests only one drug",
+        "It has no control group by definition",
+        "It enrols only healthy volunteers"
+      ],
+      "answer": 0,
+      "explanation": "Platform trials are master protocols that evolve: arms are added or dropped over time.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why did biomarker-selected trials have almost twice the probability of success (10.3% vs 5.5%)?",
+      "options": [
+        "Enrolling patients whose tumours carry the target enriches for those likely to respond",
+        "Biomarker tests are cheaper",
+        "They need fewer phases",
+        "Regulators approve them automatically"
+      ],
+      "answer": 0,
+      "explanation": "Matching drugs to patients with the relevant biomarker raises the chance of a detectable benefit.",
+      "cite": [
+        6
+      ]
     }
   ],
   "flashcards": [
@@ -594,8 +708,8 @@
       ]
     },
     {
-      "front": "Oncology phase 1 to approval success rate (2000–2015)",
-      "back": "3.4% (vs 13.8% for all diseases).",
+      "front": "How much does biomarker selection change oncology trial success?",
+      "back": "Overall success was low (3.4% phase 1 to approval in oncology vs 13.8% for all diseases), but biomarker-selected trials had almost twice the probability of success (10.3% vs 5.5%).",
       "cite": [
         6
       ]
@@ -608,8 +722,8 @@
       ]
     },
     {
-      "front": "FDA IND review clock",
-      "back": "30 days to review the original IND before a trial can start (or be placed on hold).",
+      "front": "Why must a sponsor file an IND before a first-in-human trial?",
+      "back": "The FDA reviews animal/toxicity, manufacturing and protocol data (30-day window) to judge whether it is reasonably safe to give the drug to people.",
       "cite": [
         2
       ]

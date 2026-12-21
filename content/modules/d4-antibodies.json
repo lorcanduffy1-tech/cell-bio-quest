@@ -102,7 +102,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Weiner and colleagues describe antibodies as versatile platforms. Some act through **signalling blockade**: binding a receptor (such as EGFR) or soaking up a growth factor (such as VEGF) so the signal never arrives. Others act through the **immune system**, using their Fc to call in killers.",
+          "md": "Researchers describe antibodies as versatile platforms. Some act through **signalling blockade**: binding a receptor (such as EGFR) or soaking up a growth factor (such as VEGF) so the signal never arrives. Others act through the **immune system**, using their Fc to call in killers.",
           "cite": [
             8
           ]
@@ -263,7 +263,7 @@
         },
         {
           "type": "text",
-          "md": "**Cetuximab** is a chimeric antibody that blocks **EGFR**. It was active in irinotecan-refractory colorectal cancer, alone or with irinotecan. But Karapetis and colleagues showed that patients whose tumours carried **mutated KRAS** got no benefit, while those with **wild-type KRAS** lived longer (median 9.5 vs 4.8 months). KRAS sits downstream of EGFR, so a mutant KRAS keeps the pathway on regardless of the blocked receptor.",
+          "md": "**Cetuximab** is a chimeric antibody that blocks **EGFR**. It was active in irinotecan-refractory colorectal cancer, alone or with irinotecan. Researchers showed that patients whose tumours carried **mutated KRAS** got no benefit, while those with **wild-type KRAS** lived longer (median 9.5 vs 4.8 months). KRAS sits downstream of EGFR, so a mutant KRAS keeps the pathway on regardless of the blocked receptor.",
           "cite": [
             11,
             12
@@ -341,7 +341,7 @@
           "type": "check",
           "question": {
             "type": "mcq",
-            "q": "A patient with metastatic colorectal cancer has a KRAS exon 2 mutation. Based on Karapetis et al., what benefit should you expect from cetuximab?",
+            "q": "A patient with metastatic colorectal cancer has a KRAS exon 2 mutation. Based on the cetuximab–KRAS findings in this lesson, what benefit should you expect from cetuximab?",
             "options": [
               "Large survival benefit",
               "No significant survival benefit",
@@ -363,7 +363,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Every IgG carries an N-linked glycan (a branched sugar chain) on **asparagine 297** in the Fc. Shields and colleagues made IgG1 lacking the **core fucose** sugar on this glycan. Losing fucose did not change binding to FcγRI, C1q or FcRn, but improved binding to **FcγRIIIA** up to **50-fold**, and enhanced ADCC by NK cells and monocytes, especially at low antibody doses.",
+          "md": "Every IgG carries an N-linked glycan (a branched sugar chain) on **asparagine 297** in the Fc. Researchers made IgG1 lacking the **core fucose** sugar on this glycan. Losing fucose did not change binding to FcγRI, C1q or FcRn, but improved binding to **FcγRIIIA** up to **50-fold**, and enhanced ADCC by NK cells and monocytes, especially at low antibody doses.",
           "cite": [
             15
           ]
@@ -405,12 +405,12 @@
               {
                 "year": "2001",
                 "label": "Trastuzumab pivotal trial",
-                "detail": "Slamon et al. show survival benefit in HER2-overexpressing breast cancer."
+                "detail": "Researchers show survival benefit in HER2-overexpressing breast cancer."
               },
               {
                 "year": "2002",
                 "label": "Afucosylation boosts FcγRIIIA binding",
-                "detail": "Shields et al.: up to 50-fold better binding and stronger ADCC."
+                "detail": "Up to 50-fold better binding and stronger ADCC."
               },
               {
                 "year": "2008",
@@ -444,7 +444,7 @@
             "type": "tf",
             "q": "Removing core fucose from the IgG1 Fc glycan mainly improves binding to C1q, boosting complement-dependent cytotoxicity.",
             "answer": false,
-            "explanation": "False. Shields et al. found no effect on C1q binding; the big gain (up to 50-fold) was in binding to FcγRIIIA, which drives ADCC.",
+            "explanation": "False. Researchers found no effect on C1q binding; the big gain (up to 50-fold) was in binding to FcγRIIIA, which drives ADCC.",
             "cite": [
               15
             ]
@@ -613,6 +613,130 @@
       "cite": [
         14
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "An antibody blocks a receptor but is built on IgG4 instead of IgG1. Which mechanism is it LEAST likely to use?",
+      "options": [
+        "ADCC via strong FcγR engagement",
+        "Signal blockade",
+        "Binding its antigen",
+        "Long half-life via FcRn"
+      ],
+      "answer": 0,
+      "explanation": "IgG1 has the highest FcγR affinity (then IgG3, IgG2, IgG4); IgG1 is chosen when immune killing is wanted.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does bevacizumab work without binding the tumour cell?",
+      "options": [
+        "It soaks up the soluble angiogenesis signal VEGF",
+        "It kills tumour cells by ADCC",
+        "It blocks HER2",
+        "It activates complement on tumour cells"
+      ],
+      "answer": 0,
+      "explanation": "Some antibodies act by signalling blockade, e.g. soaking up a growth factor like VEGF so the signal never arrives.",
+      "cite": [
+        8,
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Obinutuzumab plus chlorambucil vs rituximab plus chlorambucil in CLL gave PFS HR 0.39. What does that mean?",
+      "options": [
+        "About 61% lower hazard of progression or death with obinutuzumab",
+        "Obinutuzumab was worse",
+        "PFS was 0.39 months longer",
+        "Response rate was 39%"
+      ],
+      "answer": 0,
+      "explanation": "HR < 1 favours the new treatment; 0.39 means a 61% lower hazard. Complete responses were 20.7% vs 7.0%.",
+      "cite": [
+        16
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Afucosylation of IgG1 improves binding to FcRn and so extends half-life.",
+      "answer": false,
+      "explanation": "Losing core fucose did not change binding to FcγRI, C1q or FcRn; it improved FcγRIIIA binding up to 50-fold.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why must biosimilar developers match glycan profiles closely?",
+      "options": [
+        "Fc glycosylation is a critical quality attribute that can change ADCC",
+        "Glycans set the amino-acid sequence",
+        "Glycans are removed before infusion",
+        "Regulators ignore glycans"
+      ],
+      "answer": 0,
+      "explanation": "A shift in fucosylation could change ADCC, so glycan profiles must be matched and immunogenicity compared with the originator.",
+      "cite": [
+        15,
+        5,
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does 'interchangeable' add to a biosimilar's status in the US?",
+      "options": [
+        "It may be substituted at the pharmacy without the prescriber, depending on state law",
+        "It is identical in every glycan",
+        "It needs no clinical data",
+        "It is a generic small molecule"
+      ],
+      "answer": 0,
+      "explanation": "An interchangeable biosimilar may be substituted at the pharmacy without the prescriber, depending on state law.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Rituximab added to CHOP in elderly DLBCL patients raised complete responses from 63% to 76%. Which target did it hit?",
+      "options": [
+        "CD20 on B cells",
+        "HER2",
+        "EGFR",
+        "VEGF"
+      ],
+      "answer": 0,
+      "explanation": "Rituximab is a chimeric anti-CD20 antibody; adding it to CHOP improved responses and overall survival.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are Fc-dependent killing mechanisms? (Select all that apply.)",
+      "options": [
+        "ADCC",
+        "ADCP",
+        "CDC",
+        "Ligand neutralisation"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "ADCC (NK cells), ADCP (macrophages) and CDC (complement via C1q) use the Fc; ligand neutralisation is Fab-mediated blockade.",
+      "cite": [
+        3,
+        4,
+        9
+      ]
     }
   ],
   "flashcards": [
@@ -625,17 +749,19 @@
       ]
     },
     {
-      "front": "FcRn",
-      "back": "Neonatal Fc receptor; gives IgG its long half-life.",
+      "front": "Why do IgG antibodies last weeks in the blood?",
+      "back": "The Fc binds the neonatal Fc receptor (FcRn), which protects IgG and gives it a long half-life.",
       "cite": [
-        3
+        3,
+        4
       ]
     },
     {
-      "front": "Hybridoma inventors and year",
-      "back": "Köhler and Milstein, 1975.",
+      "front": "Why were early mouse monoclonal antibodies poor drugs?",
+      "back": "Mouse proteins were highly immunogenic, limiting efficacy and causing severe infusion reactions; chimeric → humanised → human formats reduced this.",
       "cite": [
-        1
+        1,
+        5
       ]
     },
     {
@@ -646,9 +772,10 @@
       ]
     },
     {
-      "front": "New WHO antibody stems (2021)",
-      "back": "-tug, -bart, -mig, -ment.",
+      "front": "Why can you no longer tell an antibody's source from new WHO names?",
+      "back": "The source infix was dropped in 2017, and in 2021 -mab was replaced for new antibodies by -tug, -bart, -mig and -ment.",
       "cite": [
+        6,
         7
       ]
     },
@@ -668,8 +795,8 @@
       ]
     },
     {
-      "front": "KRAS mutant colorectal cancer and cetuximab",
-      "back": "No benefit; use requires KRAS wild-type.",
+      "front": "Why does cetuximab fail in KRAS-mutant colorectal cancer?",
+      "back": "KRAS sits downstream of EGFR; mutant KRAS keeps the pathway on even when the receptor is blocked, so testing KRAS spares patients an inactive drug.",
       "cite": [
         12
       ]

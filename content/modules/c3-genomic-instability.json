@@ -30,7 +30,7 @@
         },
         {
           "type": "text",
-          "md": "**CIN** arises from ongoing errors in chromosome segregation during mitosis. It is not just a by-product: in mouse models, Bakhoum and colleagues showed that segregation errors create **micronuclei** whose rupture spills DNA into the cytosol, chronically activating the **cGAS–STING** pathway and promoting **metastasis**; suppressing CIN markedly delayed metastasis.",
+          "md": "**CIN** arises from ongoing errors in chromosome segregation during mitosis. It is not just a by-product: in mouse models, researchers showed that segregation errors create **micronuclei** whose rupture spills DNA into the cytosol, chronically activating the **cGAS–STING** pathway and promoting **metastasis**; suppressing CIN markedly delayed metastasis.",
           "cite": [
             17
           ]
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Le and colleagues hypothesised that tumours with many somatic mutations from **mismatch-repair defects** would carry many 'non-self' antigens and so respond to **immune checkpoint blockade**. In a 2015 phase 2 study of the anti-PD-1 antibody **pembrolizumab**, the immune-related objective response rate was **40% (4/10)** in MMR-deficient colorectal cancer versus **0% (0/18)** in MMR-proficient colorectal cancer.",
+          "md": "Researchers hypothesised that tumours with many somatic mutations from **mismatch-repair defects** would carry many 'non-self' antigens and so respond to **immune checkpoint blockade**. In a 2015 phase 2 study of the anti-PD-1 antibody **pembrolizumab**, the immune-related objective response rate was **40% (4/10)** in MMR-deficient colorectal cancer versus **0% (0/18)** in MMR-proficient colorectal cancer.",
           "cite": [
             3
           ]
@@ -187,14 +187,14 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Every mutational process leaves a characteristic pattern of mutations – a **mutational signature** – in the genome. Alexandrov and colleagues (2013) analysed **4,938,362 mutations from 7,042 cancers** and extracted **more than 20** distinct signatures. Some, such as a signature attributed to the **APOBEC** family of cytidine deaminases, appear across many cancer types; others are linked to age, mutagen exposure or DNA-maintenance defects, but many were of unknown cause.",
+          "md": "Every mutational process leaves a characteristic pattern of mutations – a **mutational signature** – in the genome. Researchers analysed **nearly 5 million mutations from about 7,000 cancers** and extracted **more than 20** distinct signatures. Some, such as a signature attributed to the **APOBEC** family of cytidine deaminases, appear across many cancer types; others are linked to age, mutagen exposure or DNA-maintenance defects, but many were of unknown cause.",
           "cite": [
             8
           ]
         },
         {
           "type": "text",
-          "md": "The 2020 Pan-Cancer Analysis of Whole Genomes (PCAWG) catalogue used **84,729,690** somatic mutations from 4,645 whole genomes and 19,184 exomes and identified **49 single-base-substitution, 11 doublet-base-substitution, 4 clustered-base-substitution and 17 small insertion-and-deletion signatures**.",
+          "md": "The 2020 Pan-Cancer Analysis of Whole Genomes (PCAWG) catalogue used about **85 million** somatic mutations from roughly 4,600 whole genomes and 19,000 exomes and identified **49 single-base-substitution, 11 doublet-base-substitution, 4 clustered-base-substitution and 17 small insertion-and-deletion signatures**.",
           "cite": [
             9
           ]
@@ -203,7 +203,7 @@
           "type": "visual",
           "visual": {
             "kind": "scale",
-            "title": "Mutational signatures identified by PCAWG (Alexandrov 2020)",
+            "title": "Mutational signatures identified by PCAWG",
             "unit": "number of signatures",
             "log": false,
             "items": [
@@ -235,7 +235,7 @@
         },
         {
           "type": "text",
-          "md": "**Tumour mutational burden (TMB)** is the number of mutations per megabase of DNA. Analysing **100,000** cancer genomes, Chalmers et al. showed that a targeted panel covering about **1.1 Mb** of coding genome tracks whole-exome TMB well, and that TMB rises with age. In the **KEYNOTE-158** pembrolizumab study, 'TMB-high' was prespecified as **at least 10 mutations per megabase**, measured with the FoundationOne CDx assay.",
+          "md": "**Tumour mutational burden (TMB)** is the number of mutations per megabase of DNA. Analysing **100,000** cancer genomes, researchers showed that a targeted panel covering about **1.1 Mb** of coding genome tracks whole-exome TMB well, and that TMB rises with age. In the **KEYNOTE-158** pembrolizumab study, 'TMB-high' was prespecified as **at least 10 mutations per megabase**, measured with the FoundationOne CDx assay.",
           "cite": [
             10,
             11
@@ -261,14 +261,18 @@
         {
           "type": "check",
           "question": {
-            "type": "cloze",
-            "q": "In KEYNOTE-158, tissue TMB-high was defined as at least ___ mutations per megabase.",
-            "accept": [
-              "10",
-              "ten"
+            "type": "mcq",
+            "q": "A tumour has 25 mutations per megabase. Why might that predict benefit from PD-1 blockade?",
+            "options": [
+              "More mutations mean more potential neoantigens for T cells to recognise",
+              "High TMB makes tumours grow slower",
+              "TMB measures PD-L1 directly",
+              "High TMB means the tumour has BRCA loss"
             ],
-            "explanation": "A 2020 study: the prespecified definition of tTMB-high was at least 10 mutations per megabase.",
+            "answer": 0,
+            "explanation": "TMB is used as a biomarker of likely benefit from PD-1/PD-L1 blockade because more mutations can generate more neoantigens; KEYNOTE-158 prespecified 'TMB-high' as ≥10 mutations/Mb.",
             "cite": [
+              3,
               11
             ]
           }
@@ -281,7 +285,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "The **TRACERx** study performed multiregion exome sequencing on **327 regions from 100 early-stage non-small-cell lung cancers**. Driver mutations in **EGFR, MET, BRAF and TP53** were almost always **clonal** (in every cell, i.e. early 'trunk' events). But heterogeneous, later 'branch' driver alterations were found in **more than 75%** of tumours, and high copy-number heterogeneity was associated with increased risk of recurrence or death (hazard ratio 4.9).",
+          "md": "The **TRACERx** study performed multiregion exome sequencing on **327 regions from 100 early-stage non-small-cell lung cancers**. Driver mutations in **EGFR, MET, BRAF and TP53** were almost always **clonal** (in every cell, i.e. early 'trunk' events). But heterogeneous, later 'branch' driver alterations were found in **more than 75%** of tumours, and high copy-number heterogeneity was associated with increased risk of recurrence or death (hazard ratio 4.9: an HR above 1 means *higher* risk, here roughly five-fold, see 'Reading clinical trials').",
           "cite": [
             12
           ]
@@ -527,15 +531,15 @@
     },
     {
       "type": "mcq",
-      "q": "In TRACERx, which drivers were almost always clonal?",
+      "q": "A lung tumour's EGFR mutation is clonal (in every cancer cell), while a PIK3CA mutation is found in only one region. Which is the better drug target, and why?",
       "options": [
-        "PIK3CA and NF1",
-        "EGFR, MET, BRAF and TP53",
-        "CDK4 and FOXA1 amplifications only",
-        "Chromatin modifiers"
+        "EGFR, because a trunk driver is present in every cancer cell",
+        "PIK3CA, because subclonal drivers matter most",
+        "Neither, since both are passengers",
+        "PIK3CA, because it appeared later"
       ],
-      "answer": 1,
-      "explanation": "EGFR, MET, BRAF and TP53 driver mutations were almost always clonal; PIK3CA, NF1 and chromatin/DNA-repair genes were common among heterogeneous later drivers.",
+      "answer": 0,
+      "explanation": "In TRACERx, drivers such as EGFR were almost always clonal (trunk), while PIK3CA and others were often later, heterogeneous branch events. A drug aimed at a clonal driver can reach every cancer cell; subclonal drivers offer routes to resistance.",
       "cite": [
         12
       ]
@@ -563,6 +567,127 @@
       "cite": [
         17
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might suppressing chromosomal instability delay metastasis in mouse models?",
+      "options": [
+        "Fewer micronuclei rupture, so less cytosolic DNA chronically activates cGAS–STING",
+        "CIN prevents mitosis",
+        "CIN repairs DNA",
+        "It increases MSI"
+      ],
+      "answer": 0,
+      "explanation": "Segregation errors create micronuclei whose rupture spills DNA, chronically activating cGAS–STING and promoting metastasis; suppressing CIN delayed metastasis.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour has no BRCA mutation but HR-deficiency 'scars'. Which therapy rationale extends to it?",
+      "options": [
+        "PARP inhibition, via BRCAness",
+        "Anti-HER2 antibody",
+        "MEK inhibition",
+        "Aromatase inhibition"
+      ],
+      "answer": 0,
+      "explanation": "BRCAness tumours share features of BRCA-mutant tumours and may respond to the same approaches, such as PARP inhibitors.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Chromothripsis creates tens to hundreds of rearrangements in a single catastrophic event.",
+      "answer": true,
+      "explanation": "Chromothripsis is a one-off catastrophe with tens to hundreds of rearrangements across one or a few chromosomes.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does ecDNA amplification promote heterogeneity more than chromosomal amplification?",
+      "options": [
+        "Circular ecDNA segregates unevenly, so copy number varies more between daughter cells",
+        "ecDNA cannot replicate",
+        "ecDNA is identical in all cells",
+        "ecDNA is found in normal cells"
+      ],
+      "answer": 0,
+      "explanation": "Modelling predicted ecDNA increases oncogene copy number and intratumoural heterogeneity more effectively than chromosomal amplification; ecDNA is almost never in normal cells.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Sporadic MSI colorectal cancers usually arise from MLH1 promoter hypermethylation. What kind of event is this?",
+      "options": [
+        "An epigenetic silencing event, not a germline mutation",
+        "A germline MLH1 mutation",
+        "A BRCA2 deletion",
+        "A KRAS point mutation"
+      ],
+      "answer": 0,
+      "explanation": "About 12% of colorectal cancers are sporadic MSI caused by acquired MLH1 promoter hypermethylation; about 3% are Lynch syndrome.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Signature 'APOBEC' appears in many cancer types. What does a mutational signature tell you?",
+      "options": [
+        "Which mutational process (e.g. a deaminase, mutagen or repair defect) shaped the genome",
+        "Which drug the patient took last week only",
+        "The tumour's size",
+        "The patient's blood type"
+      ],
+      "answer": 0,
+      "explanation": "Each mutational process leaves a characteristic pattern; signatures link mutations to processes such as APOBEC activity, mutagen exposure or DNA-maintenance defects.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In TRACERx, high copy-number heterogeneity had HR 4.9 for recurrence or death. How should you read this?",
+      "options": [
+        "Patients with high heterogeneity had about five times the hazard of recurrence or death",
+        "It lowered risk by 4.9%",
+        "It means 4.9 months longer survival",
+        "It is not interpretable"
+      ],
+      "answer": 0,
+      "explanation": "An HR above 1 indicates higher hazard in the group named first; here high copy-number heterogeneity was associated with increased risk.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which features are typical of MSI colorectal cancers? (Select all that apply.)",
+      "options": [
+        "Proximal colon location",
+        "Lymphocytic infiltrates",
+        "Loss of mismatch repair",
+        "Mostly whole-chromosome gains"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "MSI CRCs tend to be proximal with lymphocytic infiltrates and arise from MMR loss; whole-chromosome changes characterise CIN.",
+      "cite": [
+        2,
+        1
+      ]
     }
   ],
   "flashcards": [
@@ -581,9 +706,10 @@
       ]
     },
     {
-      "front": "First FDA tissue-agnostic approval",
-      "back": "Pembrolizumab for MSI-H/dMMR solid tumours, 23 May 2017.",
+      "front": "Why was the pembrolizumab dMMR approval called 'tissue-agnostic'?",
+      "back": "The biomarker (MSI-H/dMMR), not the organ, defined the indication, because MMR-deficient tumours responded across 12 tumour types.",
       "cite": [
+        4,
         5
       ]
     },
@@ -602,15 +728,16 @@
       ]
     },
     {
-      "front": "TMB-high cut-off in KEYNOTE-158",
-      "back": "≥10 mutations per megabase (FoundationOne CDx).",
+      "front": "Why does high TMB predict benefit from PD-1 blockade?",
+      "back": "More mutations can create more neoantigens for T cells; KEYNOTE-158 defined TMB-high as ≥10 mutations/Mb.",
       "cite": [
+        3,
         11
       ]
     },
     {
-      "front": "TRACERx key finding",
-      "back": "Clonal trunk drivers (EGFR, TP53...) plus subclonal branch drivers in >75% of tumours; CN heterogeneity linked to worse outcome.",
+      "front": "Why do subclonal 'branch' drivers complicate targeted therapy?",
+      "back": "A drug against a trunk driver reaches every cell, but subclonal drivers (in >75% of TRACERx tumours) give ready-made routes to resistance.",
       "cite": [
         12
       ]

@@ -65,7 +65,7 @@
               "GTP is present at far lower concentrations than ATP is"
             ],
             "answer": 0,
-            "explanation": "Ostrem et al. highlight RAS's picomolar affinity for GTP/GDP (plus the lack of known allosteric sites) as the reason direct targeting had failed.",
+            "explanation": "Researchers highlight RAS's picomolar affinity for GTP/GDP (plus the lack of known allosteric sites) as the reason direct targeting had failed.",
             "cite": [
               2
             ]
@@ -79,7 +79,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "In **2013**, Ostrem, Shokat and colleagues reported small molecules that **irreversibly** bind a common mutant, **KRAS G12C** (glycine 12 replaced by cysteine). The compounds form a covalent bond with the mutant cysteine, so they do not affect the wild-type protein. Crystal structures revealed a **new pocket beneath the switch-II region** that is not visible in earlier RAS structures. Binding shifts KRAS G12C to prefer GDP over GTP (trapping it 'off') and impairs binding to RAF.",
+          "md": "In **2013**, researchers reported small molecules that **irreversibly** bind a common mutant, **KRAS G12C** (glycine 12 replaced by cysteine). The compounds form a covalent bond with the mutant cysteine, so they do not affect the wild-type protein. Crystal structures revealed a **new pocket beneath the switch-II region** that is not visible in earlier RAS structures. Binding shifts KRAS G12C to prefer GDP over GTP (trapping it 'off') and impairs binding to RAF.",
           "cite": [
             2
           ]
@@ -467,7 +467,7 @@
         ],
         [
           "Daraxonrasib",
-          "RAS(ON) multi-selective tri-complex inhibitor approved for pancreatic cancer (Aug 2026)"
+          "RAS(ON) multi-selective tri-complex inhibitor approved for pancreatic cancer"
         ],
         [
           "Zoldonrasib",
@@ -503,7 +503,7 @@
         2,
         3
       ],
-      "explanation": "Awad et al. reported on-target KRAS mutations and amplification, bypass mechanisms such as MET amplification, and squamous transformation. The last option was not reported.",
+      "explanation": "Researchers reported on-target KRAS mutations and amplification, bypass mechanisms such as MET amplification, and squamous transformation. The last option was not reported.",
       "cite": [
         7
       ]
@@ -551,7 +551,7 @@
       "type": "order",
       "q": "Put these milestones in chronological order.",
       "items": [
-        "Covalent KRAS G12C compounds reported (Ostrem et al.)",
+        "Covalent KRAS G12C compounds reported",
         "Sotorasib FDA accelerated approval",
         "Adagrasib FDA accelerated approval",
         "RMC-7977 RAS(ON) multi-selective inhibitor published",
@@ -602,7 +602,7 @@
         "G12D sits on the outside of the cell"
       ],
       "answer": 0,
-      "explanation": "Weller et al. describe the low nucleophilicity of aspartate and the high abundance of carboxylic acids as the barriers. Zoldonrasib overcomes them through a cyclophilin A-induced interface.",
+      "explanation": "Researchers describe the low nucleophilicity of aspartate and the high abundance of carboxylic acids as the barriers. Zoldonrasib overcomes them through a cyclophilin A-induced interface.",
       "cite": [
         12
       ]

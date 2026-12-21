@@ -601,7 +601,7 @@
           "Adds core α1-6 fucose; its loss gives afucosylated antibodies"
         ]
       ],
-      "explanation": "Aebi 2013; Moremen et al. 2012; Stanley 2011; Bennett et al. 2012; Yang & Qian 2017; Mimura et al. 2018.",
+      "explanation": "OST transfers the precursor to sequons; UGGT1 is the folding sensor; GlcNAcT-I commits glycans to hybrid/complex; GalNAc-Ts start mucin-type O-glycans; OGT adds O-GlcNAc; FUT8 adds core fucose.",
       "cite": [
         1,
         2,
@@ -656,7 +656,7 @@
         1,
         3
       ],
-      "explanation": "Mimura et al. 2018 describe the biantennary glycan and CQA status; aglycosylated IgG loses FcγR binding but antigen binding, stability and PK stay nearly the same.",
+      "explanation": "Researchers describe the biantennary glycan and CQA status; aglycosylated IgG loses FcγR binding but antigen binding, stability and PK stay nearly the same.",
       "cite": [
         11,
         12
@@ -698,6 +698,127 @@
       "explanation": "Endo H cleaves high-mannose and hybrid N-glycans; complex glycans made in the medial/trans Golgi resist it.",
       "cite": [
         5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A protein sequence contains Asn-Pro-Ser. Will OST glycosylate this Asn?",
+      "options": [
+        "No, because X cannot be proline",
+        "Yes, any Asn is glycosylated",
+        "Only in the Golgi",
+        "Only if O-GlcNAc is present"
+      ],
+      "answer": 0,
+      "explanation": "The sequon is Asn-X-Ser/Thr where X is any amino acid except proline.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A misfolded glycoprotein keeps cycling with calnexin and eventually has mannoses trimmed. What happens next?",
+      "options": [
+        "It is recognised by an ERAD lectin and routed for degradation",
+        "It is secreted immediately",
+        "It gets more glucose permanently",
+        "It becomes a GPI anchor"
+      ],
+      "answer": 0,
+      "explanation": "Mannose trimming marks proteins that fail to fold; ERAD lectins such as Yos9 route them for destruction.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Mucin-type O-glycosylation begins in the Golgi after most folding has happened.",
+      "answer": true,
+      "explanation": "Unlike N-glycosylation, which starts in the ER, mucin-type O-glycosylation begins in the Golgi.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do Fc glycan profiles count as critical quality attributes in antibody manufacturing?",
+      "options": [
+        "Glycoforms change function, e.g. core fucose affects ADCC",
+        "Glycans determine the antibody's antigen",
+        "Glycans set the gene sequence",
+        "Glycans are removed before use"
+      ],
+      "answer": 0,
+      "explanation": "Because glycoforms change function, Fc glycan profiles are CQAs.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Removing the N297 glycan entirely from IgG would mainly…",
+      "options": [
+        "Abolish or severely reduce Fcγ-receptor binding while leaving antigen binding largely intact",
+        "Prevent antigen binding",
+        "Shorten half-life drastically",
+        "Increase ADCC 50-fold"
+      ],
+      "answer": 0,
+      "explanation": "Without the N297 glycan, FcγR binding is abolished or severely compromised, while antigen binding, stability and PK stay nearly the same.",
+      "cite": [
+        11,
+        12
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which inputs are needed to make UDP-GlcNAc via the hexosamine pathway? (Select all that apply.)",
+      "options": [
+        "Glucose",
+        "Glutamine",
+        "Acetyl-CoA",
+        "UTP"
+      ],
+      "answers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "UDP-GlcNAc integrates glucose, glutamine, acetyl-CoA and UTP; GFAT is rate-limiting.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Defects in ER enzymes that build the lipid-linked oligosaccharide (e.g. ALG mannosyltransferases) are linked to…",
+      "options": [
+        "Congenital disorders of glycosylation",
+        "Lynch syndrome",
+        "Xeroderma pigmentosum",
+        "Paroxysmal nocturnal haemoglobinuria only"
+      ],
+      "answer": 0,
+      "explanation": "Building and transferring the precursor involves over a dozen membrane proteins whose defects are linked to CDGs.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What screening test is still the method of choice for N-glycosylation disorders?",
+      "options": [
+        "Serum transferrin isoelectric focusing",
+        "Blood glucose",
+        "Karyotyping",
+        "Endo H digestion of serum"
+      ],
+      "answer": 0,
+      "explanation": "Transferrin IEF is the screening method of choice, with genetic testing confirming.",
+      "cite": [
+        10
       ]
     }
   ],
@@ -746,8 +867,8 @@
       ]
     },
     {
-      "front": "How many human GalNAc-Ts?",
-      "back": "20 (GALNT genes); they initiate mucin-type O-glycans in the Golgi.",
+      "front": "Why are mucin-type O-glycosylation sites hard to predict?",
+      "back": "Twenty GalNAc-Ts with overlapping preferences start them, and there is no simple sequon.",
       "cite": [
         7
       ]
@@ -760,10 +881,9 @@
       ]
     },
     {
-      "front": "Most common CDG",
-      "back": "PMM2-CDG (phosphomannomutase 2), first described 1980.",
+      "front": "How can oral mannose treat MPI-CDG but not every CDG?",
+      "back": "It bypasses the specific missing step (MPI) feeding GDP-mannose; in a 1998 patient symptoms disappeared and transferrin glycoprofile normalised. Other CDGs block different steps.",
       "cite": [
-        9,
         10
       ]
     },
@@ -775,10 +895,12 @@
       ]
     },
     {
-      "front": "Mogamulizumab",
-      "back": "Anti-CCR4 antibody made in FUT8-deficient CHO cells (no core fucose); approved in Japan 2012.",
+      "front": "How do manufacturers make afucosylated antibodies?",
+      "back": "Produce them in FUT8-deficient CHO cells (mogamulizumab) or engineer cells to overexpress GnT-III and Golgi mannosidase II (obinutuzumab).",
       "cite": [
-        11
+        11,
+        14,
+        15
       ]
     }
   ],

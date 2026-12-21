@@ -78,7 +78,7 @@
                 "Antigen-presenting cell linking innate and adaptive immunity"
               ]
             ],
-            "explanation": "Pardoll 2012; Marshall et al. 2018.",
+            "explanation": "Dendritic cells present antigen; CD8+ T cells kill via MHC I recognition; CD28 delivers co-stimulation; innate cells act fast without memory.",
             "cite": [
               2,
               1
@@ -100,37 +100,44 @@
           ]
         },
         {
+          "type": "text",
+          "md": "**How can dendritic cells show tumour peptides on MHC class I?** Recall that MHC I normally displays peptides made *inside* a cell. Dendritic cells break this rule through **cross-presentation**: they take up antigen from outside (such as debris from dying tumour cells) and load it onto MHC class I. Cross-presentation is essential for *starting* CD8 T-cell responses and is carried out mainly by specialised dendritic-cell subsets, which is why the 'presentation' and 'priming' steps of the cycle can generate tumour-specific killer T cells.",
+          "cite": [
+            18
+          ]
+        },
+        {
           "type": "visual",
           "visual": {
             "kind": "cycle",
-            "title": "The cancer-immunity cycle (Chen & Mellman)",
+            "title": "The cancer-immunity cycle",
             "stages": [
               {
-                "label": "1. Antigen release",
+                "label": "Antigen release",
                 "detail": "Dying cancer cells release tumour antigens."
               },
               {
-                "label": "2. Antigen presentation",
-                "detail": "Dendritic cells capture, process and present antigens."
+                "label": "Antigen presentation",
+                "detail": "Dendritic cells capture, process and present tumour antigens, including on MHC class I by cross-presentation."
               },
               {
-                "label": "3. Priming and activation",
+                "label": "Priming and activation",
                 "detail": "Naive T cells are primed and activated (signal 1 + 2). CTLA-4 acts as a brake here."
               },
               {
-                "label": "4. Trafficking",
+                "label": "Trafficking",
                 "detail": "Activated T cells travel through the bloodstream to the tumour."
               },
               {
-                "label": "5. Infiltration",
+                "label": "Infiltration",
                 "detail": "T cells enter the tumour bed – blocked in 'excluded' tumours."
               },
               {
-                "label": "6. Recognition",
+                "label": "Recognition",
                 "detail": "T cells recognise cancer cells via peptide–MHC I."
               },
               {
-                "label": "7. Killing",
+                "label": "Killing",
                 "detail": "Cytotoxic T cells kill cancer cells (e.g. granule exocytosis, Fas/FasL), releasing more antigen. PD-L1/PD-1 can block this step."
               }
             ]
@@ -399,7 +406,7 @@
         1,
         2
       ],
-      "explanation": "Tanaka & Sakaguchi 2017 (Tregs); Gabrilovich & Nagaraj 2009 (MDSCs); Mantovani 2017 (TAMs). CD8+ CTLs are the killers.",
+      "explanation": "Tregs, MDSCs and TAMs all suppress anti-tumour immunity; CD8+ cytotoxic T cells are the killers.",
       "cite": [
         15,
         14,
@@ -448,26 +455,26 @@
     },
     {
       "type": "match",
-      "q": "Match the discovery to its finding.",
+      "q": "Match each finding to what it showed about cancer immunity.",
       "pairs": [
         [
-          "Leach et al. 1996",
-          "CTLA-4 blockade causes tumour rejection in mice"
+          "Blocking CTLA-4 in mice",
+          "Tumour rejection, including established tumours, with immunity to re-challenge"
         ],
         [
-          "Hodi et al. 2010",
-          "Ipilimumab improves survival in metastatic melanoma"
+          "Ipilimumab phase 3 in melanoma",
+          "First survival gain from a checkpoint antibody (median OS 10.1 vs 6.4 months)"
         ],
         [
-          "Le et al. 2015",
-          "Mismatch-repair deficiency predicts PD-1 blockade benefit"
+          "Pembrolizumab in mismatch-repair-deficient tumours",
+          "Many mutations predict benefit from PD-1 blockade"
         ],
         [
-          "Schumacher & Schreiber 2015",
-          "Neoantigens drive immunotherapy responses"
+          "Neoantigen studies",
+          "T cells recognise new peptides from tumour-specific mutations"
         ]
       ],
-      "explanation": "See each primary paper/review.",
+      "explanation": "Preclinical CTLA-4 blockade, the ipilimumab trial, the dMMR pembrolizumab study and neoantigen research form the evidence chain for checkpoint therapy.",
       "cite": [
         12,
         13,
@@ -511,6 +518,124 @@
       "cite": [
         8
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does an anti-PD-1 antibody work best in 'hot' tumours?",
+      "options": [
+        "T cells are already inside the tumour, held back by PD-1 brakes",
+        "Hot tumours lack MHC",
+        "PD-1 blockade creates T cells from nothing",
+        "Hot tumours have no neoantigens"
+      ],
+      "answer": 0,
+      "explanation": "In T-cell-inflamed tumours the problem is the brake; in cold tumours priming or infiltration are rate-limiting.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour has no T cells at all ('immune desert'). Which approach targets the likely rate-limiting step?",
+      "options": [
+        "Improving antigen presentation and priming (turning cold tumours hot)",
+        "PD-1 blockade alone",
+        "More PD-L1",
+        "Depleting dendritic cells"
+      ],
+      "answer": 0,
+      "explanation": "Any cycle step can be rate-limiting; desert tumours need help with priming or infiltration so checkpoint inhibitors can work.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How is cross-presentation relevant to cancer vaccines?",
+      "options": [
+        "Vaccines rely on dendritic cells loading exogenous antigen onto MHC I to prime CD8 T cells",
+        "Vaccines block MHC I",
+        "Vaccines target CTLA-4",
+        "Vaccines deplete Tregs"
+      ],
+      "answer": 0,
+      "explanation": "Cross-presentation is essential for initiating CD8 responses, and strategies use it for immunotherapy.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "CTLA-4 binds CD80/CD86 with higher affinity than CD28 does.",
+      "answer": true,
+      "explanation": "CTLA-4 binds the same ligands as CD28 with much higher affinity and mainly regulates early T-cell activation.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does ipilimumab cause immune-related adverse events?",
+      "options": [
+        "Checkpoints maintain self-tolerance, so releasing them can unleash attacks on normal tissue",
+        "It is directly toxic to the liver",
+        "It kills all T cells",
+        "It blocks MHC"
+      ],
+      "answer": 0,
+      "explanation": "Immune checkpoints maintain self-tolerance and limit tissue damage; grade 3–4 irAEs occurred in 10–15% of patients.",
+      "cite": [
+        2,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "During immunoediting 'escape', which tumour cells grow out?",
+      "options": [
+        "Variants edited to survive in an immunocompetent host",
+        "Cells with the most neoantigens",
+        "Cells with high MHC I",
+        "Normal cells"
+      ],
+      "answer": 0,
+      "explanation": "Immunity selects tumour cells fit to survive; edited variants grow out in the escape phase.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does IFN-γ from T cells sometimes protect the tumour?",
+      "options": [
+        "It induces PD-L1 on tumour cells",
+        "It kills T cells",
+        "It blocks antigen release",
+        "It induces CTLA-4 on tumours"
+      ],
+      "answer": 0,
+      "explanation": "PD-L1 on tumour cells is induced mainly by IFN-γ, an adaptive brake on T cells.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might two patients with the same tumour type need different immunotherapies?",
+      "options": [
+        "The rate-limiting step of their cancer-immunity cycle can differ (e.g. priming vs infiltration vs braking)",
+        "Checkpoints only exist in some people",
+        "T cells cannot recognise tumours",
+        "All tumours are cold"
+      ],
+      "answer": 0,
+      "explanation": "Any step can become rate-limiting, explaining why different patients need different interventions.",
+      "cite": [
+        6
+      ]
     }
   ],
   "flashcards": [
@@ -531,11 +656,11 @@
       ]
     },
     {
-      "front": "Cancer-immunity cycle",
-      "back": "Release → presentation → priming → trafficking → infiltration → recognition → killing.",
+      "front": "Why can any single step of the cancer-immunity cycle limit tumour control?",
+      "back": "The steps run in series (release → presentation → priming → trafficking → infiltration → recognition → killing); a block at one, e.g. infiltration in 'excluded' tumours, stops the whole cycle.",
       "cite": [
         5,
-        7
+        6
       ]
     },
     {
@@ -581,6 +706,13 @@
       "back": "Hot = T-cell inflamed; cold = immune-excluded (T cells at margin) or immune-desert (no T cells).",
       "cite": [
         7
+      ]
+    },
+    {
+      "front": "How do dendritic cells prime CD8 T cells against tumour antigen they did not make?",
+      "back": "Cross-presentation: exogenous antigen is loaded onto MHC class I, essential to initiate CD8 responses.",
+      "cite": [
+        18
       ]
     }
   ],
@@ -719,6 +851,14 @@
       "url": "https://doi.org/10.1038/nature21349",
       "doi": "10.1038/nature21349",
       "pmid": "28102259",
+      "type": "review"
+    },
+    {
+      "id": 18,
+      "citation": "Joffre OP, Segura E, Savina A, Amigorena S. (2012). Cross-presentation by dendritic cells. Nat Rev Immunol 12(8):557–569.",
+      "url": "https://doi.org/10.1038/nri3254",
+      "doi": "10.1038/nri3254",
+      "pmid": "22790179",
       "type": "review"
     }
   ]

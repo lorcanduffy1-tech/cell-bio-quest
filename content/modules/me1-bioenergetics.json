@@ -573,20 +573,138 @@
       "cite": [
         1
       ]
-    }
-  ],
-  "flashcards": [
+    },
     {
-      "front": "Sign of ΔG for a reaction that releases energy",
-      "back": "Negative (exergonic)",
+      "type": "mcq",
+      "q": "Glucose + Pi → glucose-6-phosphate has ΔG°′ = +13.8 kJ/mol. Coupled with ATP hydrolysis (−30.5), the combined ΔG°′ is about…",
+      "options": [
+        "−16.7 kJ/mol",
+        "+44.3 kJ/mol",
+        "−44.3 kJ/mol",
+        "+13.8 kJ/mol"
+      ],
+      "answer": 0,
+      "explanation": "Coupled ΔG°′ = 13.8 − 30.5 = −16.7 kJ/mol, so the overall reaction is favourable.",
       "cite": [
         1
       ]
     },
     {
-      "front": "ΔG°′ of ATP hydrolysis",
-      "back": "≈ −30.5 kJ/mol (−7.3 kcal/mol); ≈ −57 kJ/mol in cells",
+      "type": "mcq",
+      "q": "How is the energy of ATP usually transferred to a pump protein?",
+      "options": [
+        "By moving its terminal phosphate onto the protein (phosphorylation), changing its shape",
+        "By releasing heat that the pump absorbs",
+        "By donating electrons",
+        "By converting ATP to NADPH"
+      ],
+      "answer": 0,
+      "explanation": "The main route is phosphorylation: the terminal phosphate is moved onto another molecule, such as the Na⁺/K⁺ pump, changing its shape or reactivity.",
       "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Catabolism generally requires an input of ATP, while anabolism releases energy.",
+      "answer": false,
+      "explanation": "It is the other way round: catabolism breaks nutrients down and can release energy; anabolism builds macromolecules and requires ATP and often NADPH.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Red blood cells lack mitochondria. Which pathway supplies their NADPH?",
+      "options": [
+        "The oxidative pentose phosphate pathway via G6PD",
+        "The TCA cycle",
+        "The electron transport chain",
+        "β-oxidation"
+      ],
+      "answer": 0,
+      "explanation": "Red cells depend on the oxidative PPP (G6PD) for NADPH to protect against oxidative damage.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "When a cell's energy charge falls (more AMP), glycolysis speeds up. Which mechanism is acting at PFK-1?",
+      "options": [
+        "Allosteric regulation: AMP relieves ATP inhibition",
+        "Synthesis of new PFK-1 protein within seconds",
+        "Covalent addition of glucose",
+        "Feedback inhibition by AMP"
+      ],
+      "answer": 0,
+      "explanation": "High ATP inhibits PFK-1 allosterically, while AMP relieves this, so the pathway speeds up when energy charge falls.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are ways cells control flux through a pathway? (Select all that apply.)",
+      "options": [
+        "Allosteric regulation",
+        "Post-translational modification of enzymes",
+        "Changing the amount of enzyme",
+        "Changing the ΔG°′ of a reaction with an enzyme"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Flux is controlled by substrate availability, enzyme amount, post-translational modification and allostery; enzymes do not change ΔG.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "A molecule that gains electrons is said to be ___.",
+      "accept": [
+        "reduced",
+        "reduction"
+      ],
+      "explanation": "Oxidation is loss of electrons; reduction is gain of electrons.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do cells keep the NADPH/NADP⁺ ratio high?",
+      "options": [
+        "So NADPH is ready to donate electrons for biosynthesis and antioxidant defence",
+        "So NADPH can make ATP",
+        "To inhibit glycolysis",
+        "To store phosphate"
+      ],
+      "answer": 0,
+      "explanation": "Cells maintain a high NADPH/NADP⁺ ratio so NADPH can supply electrons for biosynthesis and antioxidant systems.",
+      "cite": [
+        4
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How can a cell run a reaction with positive ΔG?",
+      "back": "Couple it to a strongly favourable reaction such as ATP hydrolysis so the combined ΔG is negative, or change concentrations.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "front": "Why does ATP hydrolysis release more energy in a cell (~−57 kJ/mol) than under standard conditions (−30.5)?",
+      "back": "Actual ΔG depends on concentrations; cells keep ATP high and ADP low, pushing the reaction further from equilibrium.",
+      "cite": [
+        1,
         2
       ]
     },
@@ -612,9 +730,10 @@
       ]
     },
     {
-      "front": "ATP per NADH / per FADH2 (approx.)",
-      "back": "≈2.5 / ≈1.5",
+      "front": "Why does FADH₂ yield less ATP than NADH (~1.5 vs ~2.5)?",
+      "back": "Its electrons enter the chain later (complex II), bypassing a proton-pumping complex, so fewer protons are pumped.",
       "cite": [
+        1,
         3
       ]
     },
@@ -626,8 +745,8 @@
       ]
     },
     {
-      "front": "Statins inhibit…",
-      "back": "HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis",
+      "front": "Why are rate-limiting enzymes good drug targets?",
+      "back": "Blocking one control step throttles the whole pathway, e.g. statins on HMG-CoA reductase in cholesterol synthesis.",
       "cite": [
         7
       ]

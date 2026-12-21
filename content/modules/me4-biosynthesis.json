@@ -565,7 +565,7 @@
     },
     {
       "type": "mcq",
-      "q": "Why was Farber's 1948 aminopterin study so important?",
+      "q": "Why was the 1948 report of aminopterin remissions in childhood leukaemia so important?",
       "options": [
         "It showed folate antagonists could produce temporary remissions in childhood leukaemia, launching modern chemotherapy",
         "It was the first approval of a kinase inhibitor",
@@ -576,6 +576,126 @@
       "explanation": "The remissions were temporary, but the study showed a rationally chosen antimetabolite could fight cancer.",
       "cite": [
         7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A cell has plenty of malonyl-CoA. What happens to fatty-acid oxidation?",
+      "options": [
+        "It is suppressed because malonyl-CoA inhibits CPT1",
+        "It speeds up",
+        "It moves to the cytosol",
+        "It is unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Malonyl-CoA allosterically inhibits CPT1 so newly made fatty acids are not imported and burned.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why have farnesyl transferase inhibitors been tested against oncogenic Ras?",
+      "options": [
+        "Ras must be farnesylated (prenylated) to anchor to membranes",
+        "Ras is made from cholesterol",
+        "Farnesyl groups activate p53",
+        "They block HMG-CoA reductase"
+      ],
+      "answer": 0,
+      "explanation": "Isoprenoid groups from the mevalonate pathway anchor Ras to membranes, so blocking farnesylation was proposed to block oncogenic Ras.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Cell sterol levels drop. What happens to SREBP?",
+      "options": [
+        "SCAP escorts it to the Golgi where it is activated to switch on cholesterol genes",
+        "INSIG keeps it in the ER",
+        "It is degraded",
+        "It moves to mitochondria"
+      ],
+      "answer": 0,
+      "explanation": "When sterols are low SCAP carries SREBPs to the Golgi for activation; when high, INSIG retains SCAP–SREBP in the ER.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do rapalogs often work less well than hoped?",
+      "options": [
+        "Blocking mTORC1 removes negative feedback on AKT and induces protective autophagy",
+        "They activate mTORC1",
+        "They are not absorbed",
+        "They inhibit glutaminase"
+      ],
+      "answer": 0,
+      "explanation": "mTORC1 inhibition relieves feedback inhibition of AKT and induces autophagy, both of which can help tumour cells survive.",
+      "cite": [
+        6,
+        4
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Purines are built on PRPP, whereas the pyrimidine ring is built first and then attached to PRPP.",
+      "answer": true,
+      "explanation": "Purines are assembled on PRPP leading to IMP; pyrimidines form orotate first, then attach to PRPP to make UMP.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which enzyme makes the deoxyribonucleotides needed for DNA?",
+      "options": [
+        "Ribonucleotide reductase",
+        "DHFR",
+        "Thymidylate synthase only",
+        "PRPP amidotransferase"
+      ],
+      "answer": 0,
+      "explanation": "Ribonucleotide reductase converts ribonucleotides into deoxyribonucleotides.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which processes does active mTORC1 promote? (Select all that apply.)",
+      "options": [
+        "Protein synthesis",
+        "Lipid synthesis via SREBP",
+        "Nucleotide synthesis",
+        "Autophagy"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "mTORC1 drives protein, lipid and nucleotide synthesis and suppresses autophagy.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does one-carbon metabolism link to epigenetics?",
+      "options": [
+        "The methionine cycle makes SAM, the universal methyl donor used for methylation",
+        "It makes histones",
+        "It produces acetyl groups only",
+        "It degrades DNA"
+      ],
+      "answer": 0,
+      "explanation": "1C metabolism supports epigenetic maintenance; the methionine cycle makes SAM, the universal methyl donor.",
+      "cite": [
+        5,
+        3
       ]
     }
   ],
@@ -595,17 +715,18 @@
       ]
     },
     {
-      "front": "Statin target",
-      "back": "HMG-CoA reductase",
+      "front": "How do statins lower LDL cholesterol?",
+      "back": "They inhibit HMG-CoA reductase; falling cell sterol activates SREBP2, inducing LDL receptors that pull LDL from blood (20–40% lower LDL).",
       "cite": [
         1
       ]
     },
     {
-      "front": "Most abundant amino acid in blood",
-      "back": "Glutamine (~500 μM)",
+      "front": "Why do proliferating cells consume so much glutamine?",
+      "back": "It donates nitrogen for purine and pyrimidine synthesis and carbon to the TCA cycle via glutaminolysis (→ α-ketoglutarate).",
       "cite": [
-        4
+        4,
+        3
       ]
     },
     {
@@ -616,15 +737,15 @@
       ]
     },
     {
-      "front": "Methotrexate target",
-      "back": "DHFR (dihydrofolate reductase)",
+      "front": "Why does methotrexate starve dividing cells of DNA building blocks?",
+      "back": "DHFR regenerates THF; without it folate carbon units run out, so thymidylate and purine synthesis stall.",
       "cite": [
         2
       ]
     },
     {
-      "front": "5-FU target",
-      "back": "Thymidylate synthase",
+      "front": "How does 5-FU stop DNA synthesis?",
+      "back": "It inhibits thymidylate synthase, which makes dTMP from dUMP using 5,10-methylene-THF.",
       "cite": [
         2
       ]

@@ -368,7 +368,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "**Alternative splicing** lets one gene produce several mRNAs by including or skipping different exons. Combining RNA sequencing (mRNA-Seq) with older sequence data, Pan and colleagues (2008) estimated that transcripts from about **95% of human multi-exon genes** are alternatively spliced, with about 100,000 intermediate- to high-abundance alternative splicing events across major tissues.",
+          "md": "**Alternative splicing** lets one gene produce several mRNAs by including or skipping different exons. Combining RNA sequencing (mRNA-Seq) with older sequence data, researchers estimated that transcripts from about **95% of human multi-exon genes** are alternatively spliced, with about 100,000 intermediate- to high-abundance alternative splicing events across major tissues.",
           "cite": [
             5
           ]
@@ -582,6 +582,126 @@
       "cite": [
         7
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A gene has a one-nucleotide error at a splice site so one extra base stays in the mRNA. What is the likely consequence?",
+      "options": [
+        "The reading frame shifts downstream of the error",
+        "Only one amino acid changes",
+        "The mRNA is exported faster",
+        "Pol II stops at the TATA box"
+      ],
+      "answer": 0,
+      "explanation": "A one-nucleotide splicing error would shift the reading frame, misreading everything downstream.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "RNA polymerase builds RNA in the 3′→5′ direction.",
+      "answer": false,
+      "explanation": "RNA polymerase builds RNA 5′→3′ while reading the template strand, using U in place of T.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does a liver cell and a neuron express different genes from the same genome?",
+      "options": [
+        "Different combinations of specific transcription factors act on enhancers",
+        "They have different general transcription factors",
+        "Neurons lack RNA polymerase II",
+        "Liver cells lack TATA boxes"
+      ],
+      "answer": 0,
+      "explanation": "Specific transcription factors bound to enhancers (often several per gene, acting combinatorially) set which genes fire and how often; general factors are shared.",
+      "cite": [
+        1,
+        3,
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why must a eukaryotic pre-mRNA be processed before translation?",
+      "options": [
+        "The cap, splicing and poly(A) tail are needed for stability, correct coding sequence and export/translation",
+        "Processing converts RNA to DNA",
+        "Processing adds the TATA box",
+        "Processing removes the start codon"
+      ],
+      "answer": 0,
+      "explanation": "Capping protects and enables translation; splicing removes introns; the tail protects and aids export. Export is coupled to processing.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A bacterial mRNA typically lasts minutes, while a eukaryotic mRNA lasts hours. What does this imply?",
+      "options": [
+        "Bacteria can change protein output quickly by changing transcription",
+        "Eukaryotes cannot regulate genes",
+        "Bacterial mRNAs are capped",
+        "Eukaryotic mRNAs are never degraded"
+      ],
+      "answer": 0,
+      "explanation": "About 80% of E. coli mRNAs have half-lives of 3–8 minutes vs several hours for typical mature eukaryotic mRNAs, so bacterial protein output tracks transcription closely.",
+      "cite": [
+        12,
+        14
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which roles can long non-coding RNAs play? (Select all that apply.)",
+      "options": [
+        "Modulate chromatin",
+        "Organise membraneless nuclear bodies",
+        "Alter stability and translation of cytoplasmic mRNAs",
+        "Serve as the template for DNA replication"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "lncRNAs regulate genes in many ways depending on location: chromatin, nuclear bodies, mRNA stability/translation and signalling.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How does FACT allow Pol II to transcribe through chromatin?",
+      "options": [
+        "It removes histones ahead of the polymerase and replaces them behind it",
+        "It cuts the DNA",
+        "It adds the poly(A) tail",
+        "It binds the TATA box"
+      ],
+      "answer": 0,
+      "explanation": "In the nucleus, FACT removes histones ahead of elongating Pol II and replaces them behind.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "The large RNA–protein machine that removes introns is the ___.",
+      "accept": [
+        "spliceosome",
+        "spliceosomes"
+      ],
+      "explanation": "The spliceosome, made of proteins and snRNAs, cuts out introns and changes composition as it works.",
+      "cite": [
+        2,
+        4
+      ]
     }
   ],
   "flashcards": [
@@ -594,10 +714,11 @@
       ]
     },
     {
-      "front": "TATA box",
-      "back": "TATAAA, ~25–35 bases upstream of +1; bound by TFIID (TBP).",
+      "front": "Why can Pol II not start transcription on its own?",
+      "back": "It needs general factors: TFIID (with TBP) binds the TATA box first, then others assemble the preinitiation complex that recruits Pol II.",
       "cite": [
-        1
+        1,
+        3
       ]
     },
     {
@@ -629,23 +750,23 @@
       ]
     },
     {
-      "front": "Alternative splicing prevalence",
-      "back": "~95% of human multi-exon genes.",
+      "front": "How can ~20,000 genes make far more protein variants?",
+      "back": "Alternative splicing: transcripts from ~95% of human multi-exon genes include or skip different exons.",
       "cite": [
         5
       ]
     },
     {
-      "front": "microRNA",
-      "back": "~22 nt RNA that represses target mRNAs post-transcriptionally; first found: lin-4 (1993).",
+      "front": "How does a microRNA turn a gene down without changing its DNA?",
+      "back": "A ~22-nt miRNA pairs with sites (often in the 3′ UTR) of target mRNAs and represses them post-transcriptionally.",
       "cite": [
         7,
         8
       ]
     },
     {
-      "front": "SF3B1 in MDS",
-      "back": "Splicing-factor gene mutated in ~20% of MDS, ~65% with ring sideroblasts.",
+      "front": "Why did SF3B1 mutations in MDS point to the spliceosome as a target?",
+      "back": "They were recurrent (~20% of MDS, ~65% with ring sideroblasts) and seemed to alter rather than destroy function, implicating abnormal splicing as the mechanism.",
       "cite": [
         10
       ]

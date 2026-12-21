@@ -16,21 +16,21 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Two genes are **synthetic lethal** if a cell can survive losing either one alone, but dies when it loses both. Kaelin pointed out why this matters for cancer: if a tumour has already lost gene A (say, through a mutation), a drug that blocks gene B should kill the tumour cells while sparing normal cells, which still have gene A as a backup.",
+          "md": "Two genes are **synthetic lethal** if a cell can survive losing either one alone, but dies when it loses both. A 2005 review pointed out why this matters for cancer: if a tumour has already lost gene A (say, through a mutation), a drug that blocks gene B should kill the tumour cells while sparing normal cells, which still have gene A as a backup.",
           "cite": [
             2
           ]
         },
         {
           "type": "text",
-          "md": "The idea comes from genetics in model organisms. In 1997 Hartwell and colleagues argued that yeast genetics could be used to find drugs that **selectively kill cells with a particular molecular context** matching that of tumours, and to find new targets whose loss is lethal only in that context.",
+          "md": "The idea comes from genetics in model organisms. In 1997 researchers argued that yeast genetics could be used to find drugs that **selectively kill cells with a particular molecular context** matching that of tumours, and to find new targets whose loss is lethal only in that context.",
           "cite": [
             1
           ]
         },
         {
           "type": "text",
-          "md": "For a long time the concept was hard to exploit because there was no robust way to find synthetic lethal partners in human cells. Kaelin noted in 2005 that this was changing as chemical and genetic tools for switching off genes in human cells became widely available. Later, large CRISPR and RNA interference screens did exactly this (you will meet one, for WRN, in lesson 4).",
+          "md": "For a long time the concept was hard to exploit because there was no robust way to find synthetic lethal partners in human cells. A 2005 review noted that this was changing as chemical and genetic tools for switching off genes in human cells became widely available. Later, large CRISPR and RNA interference screens did exactly this (you will meet one, for WRN, in lesson 4).",
           "cite": [
             2,
             20
@@ -96,7 +96,7 @@
         },
         {
           "type": "text",
-          "md": "Bryant and colleagues proposed the mechanism: without PARP activity, unrepaired single-strand breaks collapse replication forks, and the resulting damage needs HR to fix it. BRCA2-deficient cells cannot do this. Farmer and colleagues found that PARP inhibition in BRCA-deficient cells caused chromosomal instability, cell-cycle arrest and then apoptosis.",
+          "md": "Researchers proposed the mechanism: without PARP activity, unrepaired single-strand breaks collapse replication forks, and the resulting damage needs HR to fix it. BRCA2-deficient cells cannot do this. Researchers found that PARP inhibition in BRCA-deficient cells caused chromosomal instability, cell-cycle arrest and then apoptosis.",
           "cite": [
             3,
             4
@@ -104,14 +104,14 @@
         },
         {
           "type": "text",
-          "md": "Why is this selective in patients? People who inherit one faulty BRCA copy (carriers) have one working copy in normal cells, so those cells can still do HR. Only the tumour, which has lost the second copy, lacks HR. As Bryant noted, killing a tumour with an inhibitor of a DNA repair enzyme alone, without any DNA-damaging drug, was a new concept in cancer treatment.",
+          "md": "Why is this selective in patients? People who inherit one faulty BRCA copy (carriers) have one working copy in normal cells, so those cells can still do HR. Only the tumour, which has lost the second copy, lacks HR. As the discoverers noted, killing a tumour with an inhibitor of a DNA repair enzyme alone, without any DNA-damaging drug, was a new concept in cancer treatment.",
           "cite": [
             3
           ]
         },
         {
           "type": "text",
-          "md": "A later twist: PARP inhibitors do more than block the enzyme. Murai and colleagues showed they **trap** PARP1 and PARP2 on damaged DNA, and the trapped PARP-DNA complexes are more toxic than simply unrepaired breaks. Trapping strength differed widely (niraparib > olaparib >> veliparib) and did not track with how well each drug blocked catalytic activity.",
+          "md": "A later twist: PARP inhibitors do more than block the enzyme. Researchers showed they **trap** PARP1 and PARP2 on damaged DNA, and the trapped PARP-DNA complexes are more toxic than simply unrepaired breaks. Trapping strength differed widely (niraparib > olaparib >> veliparib) and did not track with how well each drug blocked catalytic activity.",
           "cite": [
             5
           ]
@@ -267,7 +267,7 @@
               {
                 "year": "2005",
                 "label": "BRCA-PARP synthetic lethality",
-                "detail": "Bryant et al. and Farmer et al. publish back-to-back in Nature."
+                "detail": "Two studies publish back-to-back in Nature."
               },
               {
                 "year": "2009",
@@ -277,7 +277,7 @@
               {
                 "year": "2012",
                 "label": "PARP trapping",
-                "detail": "Murai et al.: inhibitors trap PARP1/2 on DNA."
+                "detail": "Inhibitors trap PARP1/2 on DNA."
               },
               {
                 "year": "2014",
@@ -342,7 +342,7 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Tumours can escape by **restoring HR**. Edwards and colleagues grew PARP-inhibitor-resistant clones from CAPAN1 pancreatic cancer cells, which carry the truncating BRCA2 mutation c.6174delT. The resistant cells had a new **intragenic deletion** that removed the mutation and restored the reading frame (a **reversion**), bringing back a working BRCA2. Similar reversions were found in carboplatin-resistant ovarian tumours from carriers.",
+          "md": "Tumours can escape by **restoring HR**. Researchers grew PARP-inhibitor-resistant clones from CAPAN1 pancreatic cancer cells, which carry the truncating BRCA2 mutation c.6174delT. The resistant cells had a new **intragenic deletion** that removed the mutation and restored the reading frame (a **reversion**), bringing back a working BRCA2. Similar reversions were found in carboplatin-resistant ovarian tumours from carriers.",
           "cite": [
             13
           ]
@@ -501,22 +501,18 @@
     },
     {
       "type": "order",
-      "q": "Put these PARP inhibitor milestones in chronological order.",
+      "q": "Put the steps by which a PARP inhibitor kills a BRCA-deficient tumour cell in causal order.",
       "items": [
-        "Hartwell proposes using yeast genetics for tumour-selective drug discovery",
-        "BRCA-PARP synthetic lethality reported in Nature",
-        "Olaparib phase 1 trial shows responses only in BRCA carriers",
-        "First FDA approval of olaparib for gBRCAm ovarian cancer",
-        "Niraparib approved as maintenance regardless of gBRCA status"
+        "PARP is inhibited or trapped at a single-strand break",
+        "The unrepaired break collapses a replication fork",
+        "A double-strand break forms that needs homologous recombination",
+        "BRCA-deficient cell cannot repair it by HR",
+        "Chromosomal instability, arrest and apoptosis"
       ],
-      "explanation": "1997 Hartwell; 2005 Bryant/Farmer; 2009 Fong; 19 December 2014 olaparib; 27 March 2017 niraparib.",
+      "explanation": "Without PARP, single-strand breaks persist and collapse forks during replication; the resulting damage needs HR, which BRCA-deficient cells lack, so they accumulate chromosomal instability and die.",
       "cite": [
-        1,
         3,
-        4,
-        7,
-        8,
-        9
+        4
       ]
     },
     {
@@ -553,7 +549,7 @@
         "Upregulation of MTAP"
       ],
       "answer": 1,
-      "explanation": "Edwards and colleagues showed that intragenic deletions removing the c.6174delT mutation restore the BRCA2 reading frame and HR, rescuing cells from PARP inhibitors; similar reversions occurred in platinum-resistant tumours.",
+      "explanation": "Researchers showed that intragenic deletions removing the c.6174delT mutation restore the BRCA2 reading frame and HR, rescuing cells from PARP inhibitors; similar reversions occurred in platinum-resistant tumours.",
       "cite": [
         13
       ]
@@ -609,7 +605,7 @@
         "MTAP deletion"
       ],
       "answer": 1,
-      "explanation": "Chan and colleagues found WRN selectively essential in MSI models (deficient mismatch repair) but dispensable in microsatellite-stable models.",
+      "explanation": "Researchers found WRN selectively essential in MSI models (deficient mismatch repair) but dispensable in microsatellite-stable models.",
       "cite": [
         20
       ]
@@ -618,9 +614,118 @@
       "type": "tf",
       "q": "Novobiocin, a POLθ inhibitor, killed BRCA-deficient cells that had acquired resistance to PARP inhibitors in preclinical models.",
       "answer": true,
-      "explanation": "True. Zhou and colleagues showed BRCA-deficient cells with acquired PARPi resistance were sensitive to novobiocin in vitro and in vivo. This is preclinical evidence, not an approved use.",
+      "explanation": "True. Researchers showed BRCA-deficient cells with acquired PARPi resistance were sensitive to novobiocin in vitro and in vivo. This is preclinical evidence, not an approved use.",
       "cite": [
         15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is synthetic lethality especially useful for tumour suppressor losses?",
+      "options": [
+        "Lost tumour suppressors cannot be drugged 'back on', but their synthetic lethal partner can be inhibited",
+        "Tumour suppressors are always kinases",
+        "It restores the lost gene",
+        "It only works in normal cells"
+      ],
+      "answer": 0,
+      "explanation": "A drug cannot easily replace a deleted gene, but blocking the partner the cancer now depends on exploits the loss.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "PARP1 knockout mice are viable, which suggested that inhibiting PARP alone would be tolerable in normal cells.",
+      "answer": true,
+      "explanation": "Mice lacking PARP1 are viable, so loss of PARP activity is survivable when HR is intact.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Talazoparib, niraparib and olaparib block PARP catalytic activity similarly. Why might they differ in cytotoxicity?",
+      "options": [
+        "They differ in how strongly they trap PARP on DNA",
+        "Only one enters cells",
+        "They bind different DNA bases",
+        "They inhibit BRCA directly"
+      ],
+      "answer": 0,
+      "explanation": "Trapping potency (niraparib > olaparib >> veliparib in the study) did not track catalytic inhibition, and trapped complexes are more toxic.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In SOLO1, olaparib maintenance gave a hazard ratio of 0.30 for progression or death. What does that mean?",
+      "options": [
+        "The risk of progression or death at any time was about 70% lower with olaparib",
+        "70% of patients were cured",
+        "Olaparib patients lived 0.30 years longer",
+        "30% of patients responded"
+      ],
+      "answer": 0,
+      "explanation": "A hazard ratio below 1 means a lower event rate in the treatment arm; 0.30 is roughly a 70% relative reduction. See 'Reading clinical trials'.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A woman has HRD-positive ovarian cancer without a BRCA mutation. Based on PAOLA-1, what would you expect?",
+      "options": [
+        "Olaparib plus bevacizumab maintenance still improved progression-free survival",
+        "No benefit, because only BRCA matters",
+        "Harm from PARP inhibition",
+        "Benefit only if she is HR-proficient"
+      ],
+      "answer": 0,
+      "explanation": "PAOLA-1 found a hazard ratio of 0.43 in HRD-positive tumours without BRCA mutations: the HR defect, not BRCA itself, is what matters.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is MTAP loss a useful synthetic lethal handle even though MTAP is not a driver?",
+      "options": [
+        "It is co-deleted with CDKN2A and leaves MTA that partly inhibits PRMT5, creating a dependency",
+        "MTAP is an oncogene",
+        "MTAP loss activates PARP",
+        "It makes cells MSI-high"
+      ],
+      "answer": 0,
+      "explanation": "MTAP is a passenger deleted alongside CDKN2A; MTA build-up partly inhibits PRMT5, making cells hypersensitive to further PRMT5 or MAT2A inhibition.",
+      "cite": [
+        16,
+        17
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "MTA-cooperative PRMT5 inhibitors bind PRMT5 only when ___ is present, sparing normal cells.",
+      "accept": [
+        "MTA",
+        "methylthioadenosine"
+      ],
+      "explanation": "MRTX1719 binds the PRMT5–MTA complex, giving >70-fold selectivity for MTAP-deleted cells.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "For WRN dependence in MSI cancers, the helicase activity of WRN is required, not its exonuclease activity.",
+      "answer": true,
+      "explanation": "The screens showed helicase activity was required, which guided inhibitor design (e.g., HRO761).",
+      "cite": [
+        20,
+        21
       ]
     }
   ],
@@ -647,8 +752,8 @@
       ]
     },
     {
-      "front": "First FDA PARP inhibitor approval",
-      "back": "Olaparib, 19 December 2014, gBRCAm advanced ovarian cancer after 3+ chemo lines.",
+      "front": "Why did olaparib's first approval need a companion diagnostic?",
+      "back": "Benefit depends on HR deficiency; a germline BRCA test (BRACAnalysis CDx) selects the patients whose tumours have the defect.",
       "cite": [
         8
       ]
@@ -687,6 +792,13 @@
       "back": "Homologous-recombination deficiency; HRD-positive tumours without BRCA mutations still benefited from olaparib in PAOLA-1.",
       "cite": [
         12
+      ]
+    },
+    {
+      "front": "How do trapped PARP complexes differ from simple PARP loss?",
+      "back": "They are physical obstacles on DNA that are more toxic than unrepaired breaks, so PARP inhibitors act partly as poisons.",
+      "cite": [
+        5
       ]
     }
   ],

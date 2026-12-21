@@ -293,7 +293,7 @@
           "type": "check",
           "question": {
             "type": "multi",
-            "q": "Which were listed as 'emerging hallmarks' in Hanahan & Weinberg (2011)? Select all that apply.",
+            "q": "Which were listed as 'emerging hallmarks' in the 2011 hallmarks update? Select all that apply.",
             "options": [
               "Reprogramming of energy metabolism",
               "Evading immune destruction",
@@ -429,7 +429,7 @@
     },
     {
       "type": "multi",
-      "q": "Which of these are among the six core hallmarks in Hanahan & Weinberg (2011)? Select all that apply.",
+      "q": "Which of these are among the six core hallmarks in the 2011 hallmarks update? Select all that apply.",
       "options": [
         "Enabling replicative immortality",
         "Activating invasion and metastasis",
@@ -550,6 +550,125 @@
       "cite": [
         3
       ]
+    },
+    {
+      "type": "mcq",
+      "q": "A tumour responds to a drug, then relapses with a different mutation. Which concept best explains this?",
+      "options": [
+        "Clonal evolution: selection of a resistant subline",
+        "Benign transformation",
+        "Passenger mutations only",
+        "Tumours are genetically uniform"
+      ],
+      "answer": 0,
+      "explanation": "Nowell proposed tumours progress by acquiring variability and selecting more aggressive sublines, and warned therapy could be thwarted by a resistant subline.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why does one mutation rarely cause cancer?",
+      "options": [
+        "Cancer usually needs stepwise accumulation of several driver changes",
+        "Mutations are always repaired",
+        "Only passenger mutations matter",
+        "Cells cannot mutate"
+      ],
+      "answer": 0,
+      "explanation": "Cancer is the end-point of stepwise accumulation of genetic changes; typical tumours carry 2–8 drivers.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which pair are the 2011 enabling characteristics?",
+      "options": [
+        "Genome instability and tumour-promoting inflammation",
+        "Angiogenesis and metastasis",
+        "Metabolism and immune evasion",
+        "Plasticity and senescence"
+      ],
+      "answer": 0,
+      "explanation": "Enabling characteristics help cells acquire hallmarks: genome instability and tumour-promoting inflammation.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Carcinomas, which start in epithelial cells, are the most common type of cancer.",
+      "answer": true,
+      "explanation": "Carcinomas are the most common cancer type.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug starves tumours of new blood vessels. Which hallmark does it target?",
+      "options": [
+        "Inducing angiogenesis",
+        "Enabling replicative immortality",
+        "Evading growth suppressors",
+        "Resisting cell death"
+      ],
+      "answer": 0,
+      "explanation": "Inducing angiogenesis is one of the six core hallmarks; anti-angiogenics map onto it.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why is metastasis the feature that makes cancer so dangerous?",
+      "options": [
+        "Cells spread to other parts of the body, beyond local treatment",
+        "It makes tumours benign",
+        "It stops tumour growth",
+        "It only affects blood cancers"
+      ],
+      "answer": 0,
+      "explanation": "Metastasis, the spread of cancer cells to other parts of the body, is what makes cancer so dangerous.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are listed in the 2022 'new dimensions'? (Select all that apply.)",
+      "options": [
+        "Unlocking phenotypic plasticity",
+        "Nonmutational epigenetic reprogramming",
+        "Polymorphic microbiomes",
+        "Resisting cell death"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Resisting cell death is an original core hallmark; the other three are 2022 additions (with senescent cells).",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Incidence rates differ four- to five-fold between world regions. What does this most suggest?",
+      "options": [
+        "Environmental and lifestyle factors, open to prevention, shape cancer risk",
+        "Cancer is purely inherited",
+        "Data are random",
+        "All cancers are infectious"
+      ],
+      "answer": 0,
+      "explanation": "The GLOBOCAN authors stress prevention (smoking, obesity, infection) and report large regional variation.",
+      "cite": [
+        5
+      ]
     }
   ],
   "flashcards": [
@@ -568,8 +687,8 @@
       ]
     },
     {
-      "front": "Clonal evolution of tumours",
-      "back": "Tumours arise from one cell and progress by acquiring genetic variability and selecting more aggressive sublines.",
+      "front": "Why did Nowell predict drug resistance in 1976?",
+      "back": "Tumours evolve: genetic variability plus selection produce sublines, so a resistant subline can outgrow under therapy.",
       "cite": [
         6
       ]
@@ -582,8 +701,8 @@
       ]
     },
     {
-      "front": "Six core hallmarks (2011)",
-      "back": "Proliferative signalling; evading growth suppressors; resisting cell death; replicative immortality; angiogenesis; invasion and metastasis.",
+      "front": "How do the six core hallmarks map onto drug classes?",
+      "back": "Proliferative signalling → targeted kinase/antibody drugs; evading suppressors → e.g. CDK4/6 inhibitors; resisting death → BH3 mimetics; angiogenesis → anti-VEGF; the framework is a menu of druggable processes.",
       "cite": [
         3
       ]
@@ -596,15 +715,15 @@
       ]
     },
     {
-      "front": "Hallmarks 2022 'new dimensions'",
-      "back": "Phenotypic plasticity; nonmutational epigenetic reprogramming; polymorphic microbiomes; senescent cells.",
+      "front": "What did the 2022 hallmarks update add, and how firm is it?",
+      "back": "Phenotypic plasticity (candidate hallmark), nonmutational epigenetic reprogramming and polymorphic microbiomes (enabling), senescent cells (TME); described as provisional, a heuristic tool.",
       "cite": [
         4
       ]
     },
     {
-      "front": "GLOBOCAN 2022 headline numbers",
-      "back": "~20 million new cases; 9.7 million deaths; lung #1 for cases and deaths.",
+      "front": "Why does prevention matter as much as treatment globally?",
+      "back": "~20 million new cases (2022) projected to reach 35 million by 2050; targeting smoking, obesity and infection could avert millions.",
       "cite": [
         5
       ]
