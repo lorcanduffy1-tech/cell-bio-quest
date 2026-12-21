@@ -56,10 +56,8 @@
       "id": "t0-cancer-drugs-taster",
       "title": "Cancer and drugs in 15 minutes",
       "track": "cancer",
-      "tier": 1,
-      "prereqs": [
-        "f1-chemistry-of-life"
-      ],
+      "tier": 0,
+      "prereqs": [],
       "owner": "A",
       "scope": "Optional big-picture taster: what cancer is, driver mutations, hallmarks, the four main drug strategies (chemotherapy, targeted therapy, immunotherapy, ADCs) and resistance. Not a prerequisite for other modules."
     },
