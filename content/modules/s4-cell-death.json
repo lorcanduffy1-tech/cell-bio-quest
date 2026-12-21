@@ -326,7 +326,23 @@
           "cite": [
             2,
             4
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a death ligand activates caspase-8. Besides activating executioner caspases directly, how can it recruit the mitochondrial pathway?",
+            "options": [
+              "By cleaving BID to tBID",
+              "By phosphorylating RB",
+              "By opening gap junctions",
+              "By inhibiting p53"
+            ],
+            "answer": 0,
+            "explanation": "Caspase-8 cleaves BID to tBID, which engages BAX/BAK and mitochondrial outer-membrane permeabilisation, so the extrinsic and intrinsic routes converge.",
+            "cite": [
+              2,
+              4
+            ]
+          }
         },
         {
           "type": "keyfact",

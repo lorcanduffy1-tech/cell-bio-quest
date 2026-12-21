@@ -498,7 +498,7 @@
         1,
         2
       ],
-      "explanation": "Azacitidine and decitabine (DNMT inhibitors, MDS) per Baylin & Jones 2011; tazemetostat (EZH2 inhibitor) accelerated approval 2020 per FDA. Bevacizumab is anti-VEGF.",
+      "explanation": "Azacitidine and decitabine (DNMT inhibitors) are used in MDS; tazemetostat (EZH2 inhibitor) received FDA accelerated approval in 2020. Bevacizumab is anti-VEGF.",
       "cite": [
         1,
         8,
@@ -566,7 +566,7 @@
       "type": "tf",
       "q": "Phenotypic plasticity and disrupted differentiation have been proposed as a hallmark capability of cancer.",
       "answer": true,
-      "explanation": "Hanahan raised plasticity as a discrete hallmark and non-mutational epigenetic reprogramming as an enabling characteristic.",
+      "explanation": "The 2022 hallmarks update raised plasticity as a discrete hallmark and non-mutational epigenetic reprogramming as an enabling characteristic.",
       "cite": [
         14
       ]

@@ -224,7 +224,23 @@
           "cite": [
             3,
             4
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a tumour deletes CDKN2A, so it makes no p16INK4a. What happens to RB phosphorylation in G1?",
+            "options": [
+              "It increases, because cyclin D–CDK4/6 is no longer restrained",
+              "It decreases",
+              "It is unchanged",
+              "RB is degraded by caspases"
+            ],
+            "answer": 0,
+            "explanation": "p16INK4a specifically inhibits cyclin D–CDK4. Without it, CDK4/6 phosphorylates RB more, releasing E2F and pushing cells towards S phase, which is the logic behind CDK4/6 inhibitors such as palbociclib.",
+            "cite": [
+              3,
+              4
+            ]
+          }
         },
         {
           "type": "text",

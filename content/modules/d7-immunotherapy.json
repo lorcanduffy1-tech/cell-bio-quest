@@ -39,7 +39,7 @@
         },
         {
           "type": "text",
-          "md": "The first clinical proof came with **ipilimumab** (anti-CTLA-4). In a phase 3 trial in previously treated metastatic melanoma, median overall survival was 10.1 months with ipilimumab alone vs 6.4 months with a gp100 vaccine alone (hazard ratio 0.66). The FDA approved it in March 2011. The anti-PD-1 antibody **pembrolizumab** followed on 4 September 2014 (accelerated approval) for melanoma progressing after ipilimumab.",
+          "md": "The first clinical proof came with **ipilimumab** (anti-CTLA-4). In a phase 3 trial in previously treated metastatic melanoma, median overall survival was 10.1 months with ipilimumab alone vs 6.4 months with a gp100 vaccine alone (hazard ratio 0.66). The FDA approved it in 2011. The anti-PD-1 antibody **pembrolizumab** followed in 2014 (accelerated approval) for melanoma progressing after ipilimumab.",
           "cite": [
             6,
             7,
@@ -128,7 +128,7 @@
         },
         {
           "type": "text",
-          "md": "On **23 May 2017** the FDA granted pembrolizumab accelerated approval for any unresectable or metastatic MSI-H or dMMR solid tumour that had progressed after prior treatment, based on 149 patients across 15 cancer types (response rate 39.6%). This was the FDA's **first tissue/site-agnostic approval**: the biomarker, not the organ, defined the indication. On 16 June 2020 pembrolizumab was approved for **tumour mutational burden-high (TMB-H; ≥10 mutations/megabase)** solid tumours (response rate 29%).",
+          "md": "In **2017** the FDA granted pembrolizumab accelerated approval for any unresectable or metastatic MSI-H or dMMR solid tumour that had progressed after prior treatment, based on 149 patients across 15 cancer types (response rate 39.6%). This was the FDA's **first tissue/site-agnostic approval**: the biomarker, not the organ, defined the indication. In 2020 pembrolizumab was approved for **tumour mutational burden-high (TMB-H; ≥10 mutations/megabase)** solid tumours (response rate 29%).",
           "cite": [
             11,
             12
@@ -156,13 +156,13 @@
                 "MSI-H / dMMR",
                 "Defective mismatch repair; many mutations",
                 "Le 2015: 40% vs 0% response in CRC",
-                "First tissue-agnostic approval, 23 May 2017"
+                "First tissue-agnostic approval, 2017"
               ],
               [
                 "TMB-H (≥10 mut/Mb)",
                 "Number of mutations per megabase",
                 "KEYNOTE-158: 29% response",
-                "First TMB-based approval, 16 June 2020"
+                "First TMB-based approval, 2020"
               ]
             ]
           },
@@ -223,7 +223,7 @@
         },
         {
           "type": "text",
-          "md": "**Tisagenlecleucel**, a CD19-directed CAR-T product, was approved on **30 August 2017** for patients up to age 25 with B-cell precursor acute lymphoblastic leukaemia (ALL) that is refractory or in second or later relapse; 82.5% of 63 evaluable patients achieved remission. It was the first genetically engineered adoptive cell therapy approved by the FDA. **Axicabtagene ciloleucel** (axi-cel) followed in October 2017 for large B-cell lymphoma after two or more therapies (response rate 72%, complete remission 51%).",
+          "md": "**Tisagenlecleucel**, a CD19-directed CAR-T product, was approved in **2017** for patients up to age 25 with B-cell precursor acute lymphoblastic leukaemia (ALL) that is refractory or in second or later relapse; 82.5% of 63 evaluable patients achieved remission. It was the first genetically engineered adoptive cell therapy approved by the FDA. **Axicabtagene ciloleucel** (axi-cel) followed later in 2017 for large B-cell lymphoma after two or more therapies (response rate 72%, complete remission 51%).",
           "cite": [
             14,
             21,
@@ -307,21 +307,21 @@
       "blocks": [
         {
           "type": "text",
-          "md": "Another cell therapy uses T cells already inside the tumour, called **tumour-infiltrating lymphocytes (TILs)**. For **lifileucel** (Amtagvi), part of the patient's tumour is removed surgically, its T cells are separated and expanded in manufacturing, and they are returned as a single infusion. The FDA granted accelerated approval on **16 February 2024**, the first cellular therapy approved for melanoma, for disease previously treated with a PD-1 antibody (and a BRAF inhibitor if BRAF V600-mutant). The response rate was 31.5% in 73 patients.",
+          "md": "Another cell therapy uses T cells already inside the tumour, called **tumour-infiltrating lymphocytes (TILs)**. For **lifileucel** (Amtagvi), part of the patient's tumour is removed surgically, its T cells are separated and expanded in manufacturing, and they are returned as a single infusion. The FDA granted accelerated approval in **2024**, the first cellular therapy approved for melanoma, for disease previously treated with a PD-1 antibody (and a BRAF inhibitor if BRAF V600-mutant). The response rate was 31.5% in 73 patients.",
           "cite": [
             18
           ]
         },
         {
           "type": "text",
-          "md": "You do not always need to engineer cells. **Bispecific T-cell engagers** are antibody-like proteins with two arms: one binds CD3 on any T cell, the other a tumour antigen, bridging the two. **Blinatumomab** is a CD19-directed CD3 T-cell engager given accelerated approval on **3 December 2014** for relapsed or refractory Philadelphia chromosome-negative B-cell ALL (complete remission 32%). Like CAR-T, it can cause CRS and neurological events.",
+          "md": "You do not always need to engineer cells. **Bispecific T-cell engagers** are antibody-like proteins with two arms: one binds CD3 on any T cell, the other a tumour antigen, bridging the two. **Blinatumomab** is a CD19-directed CD3 T-cell engager given accelerated approval in **2014** for relapsed or refractory Philadelphia chromosome-negative B-cell ALL (complete remission 32%). Like CAR-T, it can cause CRS and neurological events.",
           "cite": [
             19
           ]
         },
         {
           "type": "text",
-          "md": "In the phase 3 TOWER trial in heavily pretreated adult B-cell ALL, blinatumomab improved median overall survival over chemotherapy (7.7 vs 4.0 months, hazard ratio 0.71). By 2024 it had moved earlier: on 14 June 2024 the FDA approved it in the consolidation phase of treatment, after the E1910 trial in newly diagnosed adults showed that alternating blinatumomab with chemotherapy improved overall survival over chemotherapy alone (hazard ratio 0.42).",
+          "md": "In the phase 3 TOWER trial in heavily pretreated adult B-cell ALL, blinatumomab improved median overall survival over chemotherapy (7.7 vs 4.0 months, hazard ratio 0.71). By 2024 it had moved earlier: in 2024 the FDA approved it in the consolidation phase of treatment, after the E1910 trial in newly diagnosed adults showed that alternating blinatumomab with chemotherapy improved overall survival over chemotherapy alone (hazard ratio 0.42).",
           "cite": [
             20,
             23

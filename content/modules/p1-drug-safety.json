@@ -1,0 +1,993 @@
+{
+  "id": "p1-drug-safety",
+  "title": "Drug safety: toxicity grading and pharmacovigilance",
+  "summary": "How the industry defines, grades, reports and manages drug harms: AEs vs ADRs, seriousness, CTCAE grades, dose-limiting toxicity, signal detection, boxed warnings, REMS and EU risk management plans.",
+  "objectives": [
+    "Distinguish adverse events, adverse drug reactions, 'unexpected' and 'serious' (vs severe)",
+    "Assign a CTCAE grade from a clinical description and explain DLT and MTD",
+    "Explain why safety monitoring continues after approval and how disproportionality analysis detects signals",
+    "Compare boxed warnings, REMS and EU risk management plans, and name the ICH E2 guidelines' topics"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Adverse events, reactions and seriousness",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** No medicine is free of harm. **Pharmacovigilance** is the science of collecting, detecting and assessing adverse events so that a product's safety profile is understood and monitored for as long as it is used. Every pharma role touches it: clinical teams report safety data from trials, and safety teams keep watching after approval. This module starts with the vocabulary, because regulators use these words precisely.",
+          "cite": [
+            16
+          ]
+        },
+        {
+          "type": "text",
+          "md": "An **adverse event (AE)** is *any* untoward medical occurrence in a patient given a medicine, whether or not the medicine caused it. A fall, a cold or a heart attack during a trial are all AEs. An **adverse drug reaction (ADR)** is narrower: a noxious, unintended response where a causal link to the medicine is **at least a reasonable possibility** (it cannot be ruled out). So every ADR is an AE, but not every AE is an ADR.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "An ADR is **unexpected** when its nature or severity is not consistent with the product information (for an investigational drug, the investigator's brochure). Expectedness matters because unexpected, serious reactions trigger the fastest reporting rules.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Serious** and **severe** are *not* synonyms. **Severe** describes intensity: a severe headache can be medically minor. **Serious** is defined by outcome: an event is serious if it results in death, is life-threatening, requires or prolongs hospitalisation, causes persistent or significant disability or incapacity, or is a congenital anomaly or birth defect. Other important medical events can also be judged serious.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Four safety words regulators use precisely (ICH E2A)",
+            "columns": [
+              "Term",
+              "Means",
+              "Question it answers"
+            ],
+            "rows": [
+              [
+                "Adverse event (AE)",
+                "Any untoward occurrence after a medicine, causal or not",
+                "Did something bad happen?"
+              ],
+              [
+                "Adverse drug reaction (ADR)",
+                "Causal link at least a reasonable possibility",
+                "Could the drug have caused it?"
+              ],
+              [
+                "Unexpected",
+                "Not consistent with the product information",
+                "Did we already know about it?"
+              ],
+              [
+                "Serious",
+                "Death, life-threatening, hospitalisation, disability, birth defect (or important medical event)",
+                "How bad was the outcome?"
+              ]
+            ]
+          },
+          "cite": [
+            1
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a trial patient has a *severe* headache that resolves with paracetamol at home. Is it a serious adverse event?",
+            "options": [
+              "Yes: 'severe' and 'serious' mean the same",
+              "No: seriousness depends on outcome criteria such as hospitalisation, not intensity",
+              "Only if the drug caused it"
+            ],
+            "answer": 1,
+            "explanation": "ICH E2A separates intensity (severe) from outcome-based seriousness. A severe headache managed at home meets none of the outcome criteria.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "**AE** = anything bad, causal or not. **ADR** = causality is at least a reasonable possibility. **Serious** = outcome-based (death, life-threatening, hospitalisation, disability, birth defect), not the same as **severe** (intensity).",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Expedited reporting.** In clinical trials, a sponsor must report a **fatal or life-threatening, unexpected** ADR to regulators no later than **7 calendar days** after first knowledge, with a fuller report within 8 more days. Other **serious, unexpected** ADRs are due within **15 calendar days**. A valid report needs at minimum an identifiable patient, a suspect medicine, an identifiable reporter and the event.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "During a trial, a patient dies of liver failure that is not listed in the investigator's brochure, and a link to the drug cannot be ruled out. What is the latest the sponsor may first report it to regulators?",
+            "options": [
+              "7 calendar days",
+              "15 calendar days",
+              "At the end of the trial",
+              "In the annual report"
+            ],
+            "answer": 0,
+            "explanation": "This is a fatal, unexpected ADR, so ICH E2A sets a 7-calendar-day limit for the first report, followed by a fuller report within 8 more days.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Grading toxicity and dose-limiting toxicity",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Oncology trials grade toxicity with the U.S. National Cancer Institute's **Common Terminology Criteria for Adverse Events (CTCAE)**. Version 6.0 was published in July 2025, and NCI targeted its use in its own new studies from January 2026. Each AE term (e.g. diarrhoea, neutropenia) has grade-by-grade definitions built on a common scale from 1 to 5.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Grade 1** is mild (asymptomatic or mild symptoms; intervention not indicated). **Grade 2** is moderate (minimal, local or non-invasive intervention; limits *instrumental* activities of daily living such as cooking, shopping or managing money). **Grade 3** is severe or medically significant but not immediately life-threatening (hospitalisation, disabling, or limits *self-care* such as bathing and dressing). **Grade 4** is life-threatening with urgent intervention indicated. **Grade 5** is death related to the AE.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "CTCAE grades: the general scale",
+            "steps": [
+              {
+                "label": "Grade 1: mild",
+                "detail": "Asymptomatic or mild symptoms; clinical or diagnostic observations only; intervention not indicated."
+              },
+              {
+                "label": "Grade 2: moderate",
+                "detail": "Minimal, local or non-invasive intervention indicated; limits instrumental activities of daily living (e.g. preparing meals, shopping)."
+              },
+              {
+                "label": "Grade 3: severe",
+                "detail": "Severe or medically significant but not immediately life-threatening; hospitalisation or prolonged hospitalisation; disabling; limits self-care (e.g. bathing, dressing)."
+              },
+              {
+                "label": "Grade 4: life-threatening",
+                "detail": "Life-threatening consequences; urgent intervention indicated."
+              },
+              {
+                "label": "Grade 5: death",
+                "detail": "Death related to the adverse event."
+              }
+            ]
+          },
+          "cite": [
+            2
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a patient's diarrhoea stops them dressing and bathing themselves and they are admitted to hospital, but it is not life-threatening. Which CTCAE grade fits the general scale?",
+            "options": [
+              "Grade 1",
+              "Grade 2",
+              "Grade 3",
+              "Grade 4"
+            ],
+            "answer": 2,
+            "explanation": "Hospitalisation and limits on self-care, without immediate threat to life, match the general Grade 3 definition.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "In a first-in-human cancer trial, the protocol defines **dose-limiting toxicities (DLTs)** in advance: drug-related toxic effects judged unacceptable because of their severity or irreversibility. The **maximum tolerated dose (MTD)**, in US trials, is traditionally the highest dose at which no more than about a third of patients have a DLT; target toxicity levels are typically 20–33%. Lesson 1 of the dose-finding module covers how trials walk up to it.",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Real example:** for the menin inhibitor **revumenib**, QT prolongation (a change in the heart's electrical cycle) was the primary dose-limiting adverse effect, with grade 3/4 QT prolongation in 12% of patients in the pivotal study population. Differentiation syndrome, a consequence of the drug's anti-leukaemic action, occurred in 29% (grade 3/4: 13%).",
+          "cite": [
+            14
+          ]
+        },
+        {
+          "type": "text",
+          "md": "High-grade events are not the whole story. FDA's 2024 dose-optimisation guidance asks sponsors to look at **low-grade (grade 1–2) symptomatic toxicities** and dose modifications too, because a drug taken for months or years can be intolerable even if it rarely causes grade 3 events.",
+          "cite": [
+            17
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "CTCAE grades: **1** mild, **2** moderate (instrumental ADL), **3** severe or medically significant (hospitalisation, self-care ADL), **4** life-threatening, **5** death. **DLTs** are pre-defined unacceptable toxicities; the **MTD** traditionally targets about 20–33% DLT.",
+          "cite": [
+            2,
+            3
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "A CTCAE grade 3 event is automatically a 'serious' adverse event under ICH E2A.",
+            "answer": false,
+            "explanation": "Not automatically. CTCAE grades describe severity; ICH seriousness depends on outcome criteria (death, life-threatening, hospitalisation, disability, birth defect). Many grade 3 events involve hospitalisation and would be serious, but the two scales answer different questions.",
+            "cite": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "After approval: signals and pharmacovigilance",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Why safety monitoring continues after approval.** FDA states it is impossible to have complete information about a drug's safety at the time of approval. Less common side effects may go undetected in trials. ICH E2E asks companies to spell out the limits of their pre-approval database: its size, its inclusion/exclusion criteria, and populations that are often under-studied, such as **children, the elderly and pregnant or lactating women**.",
+          "cite": [
+            10,
+            11,
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Phase 4** studies follow several thousand patients with the condition after approval to study safety and efficacy in practice. Alongside them, regulators collect **spontaneous reports**. In the US, MedWatch is the gateway for reporting problems, and **FAERS** (the FDA Adverse Event Reporting System) stores adverse event reports, medication errors and product-quality complaints, coded in **MedDRA** terminology and structured per **ICH E2B**. FDA's **Sentinel** system uses large electronic health databases to monitor approved products.",
+          "cite": [
+            11,
+            12,
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "A **safety signal** is information on a new or known adverse event that may be caused by a medicine and needs further investigation. Signals come from spontaneous reports, clinical studies and the scientific literature. In the EU, EMA, national regulators and marketing-authorisation holders all detect signals, and the **Pharmacovigilance Risk Assessment Committee (PRAC)** prioritises and assesses them and recommends actions, from none to label changes.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "To find signals in millions of reports, safety scientists use **disproportionality analysis**: is this event reported *more often* with this drug than with all other drugs in the database? Common measures are the **proportional reporting ratio (PRR)**, the **reporting odds ratio (ROR)** and the WHO's **information component (IC)**. They broadly agree once about four or more cases of a drug–event pair have been collected.",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "Signal management, from report to action",
+            "steps": [
+              {
+                "label": "Collect",
+                "detail": "Spontaneous reports (e.g. FAERS, EudraVigilance), studies and literature."
+              },
+              {
+                "label": "Detect",
+                "detail": "Screen for drug–event pairs reported disproportionately often (PRR, ROR, IC) or flagged by reviewers."
+              },
+              {
+                "label": "Validate",
+                "detail": "Confirm that the signal is supported well enough to justify a full assessment."
+              },
+              {
+                "label": "Evaluate",
+                "detail": "Assess all evidence to decide whether there is a causal relationship."
+              },
+              {
+                "label": "Act",
+                "detail": "Recommend no action, more data, or regulatory action such as a label update (in the EU, via PRAC)."
+              }
+            ]
+          },
+          "cite": [
+            6,
+            16
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a drug has a high reporting odds ratio for liver injury in a spontaneous-report database. What is the right conclusion?",
+            "options": [
+              "The drug causes liver injury in a known percentage of patients",
+              "There is a signal worth investigating; disproportionality is hypothesis-generating, not proof",
+              "The drug should be withdrawn immediately"
+            ],
+            "answer": 1,
+            "explanation": "Disproportionality measures flag drug–event pairs that are reported more than expected. They generate hypotheses that must be validated and evaluated; they are not incidence rates or proof of causation.",
+            "cite": [
+              4,
+              16
+            ]
+          }
+        },
+        {
+          "type": "keyfact",
+          "md": "Spontaneous reports + **disproportionality** (PRR, ROR, IC) find **signals**; signals are hypotheses that are then validated and evaluated for causality before any regulatory action.",
+          "cite": [
+            4,
+            5,
+            6,
+            16
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Disproportionality analyses remain unmatched for **timely detection of rare and unpredictable** adverse reactions, but reviewers warn about biases such as duplicate reports and masking, and debate whether their results can be read as risk measures. Their strength is hypothesis generation, to be combined with other evidence.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which are recognised limits of pre-approval safety data, as listed in ICH E2E? Select all that apply.",
+            "options": [
+              "The size of the study population",
+              "Inclusion/exclusion criteria",
+              "Under-studied populations such as children, the elderly and pregnant women",
+              "Trials always over-report rare adverse reactions"
+            ],
+            "answers": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "ICH E2E asks sponsors to discuss database size, inclusion/exclusion criteria and under-studied populations. The last option is invented.",
+            "cite": [
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Managing known risks: labels, boxed warnings, REMS and RMPs",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "When a risk is known, regulators have a ladder of tools. The simplest is the **label** (prescribing information): FDA can add cautions to dosage or usage information. For risks that may lead to **death or serious injury**, FDA can require a **boxed warning** ('black-box warning'): an upper-case heading containing the word **WARNING**, a brief explanation of the risk, and a pointer to the detailed Warnings section. In the Highlights of the label, the boxed-warning summary may not exceed **20 lines**.",
+          "cite": [
+            9,
+            11
+          ]
+        },
+        {
+          "type": "text",
+          "md": "For a few medicines with serious safety concerns, FDA can require a **Risk Evaluation and Mitigation Strategy (REMS)**: a drug safety programme that helps ensure benefits outweigh risks by informing, educating and reinforcing safe-use actions. FDA's example is an injectable that may only be given in certified facilities, with patients observed for at least three hours afterwards.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In the EU, every new marketing-authorisation application must include a **risk management plan (RMP)**. It describes the safety profile, how risks will be prevented or minimised, plans for further safety and efficacy studies, and how the effectiveness of risk-minimisation measures will be measured. RMPs are updated throughout the medicine's life. They build on the ICH E2E concepts of a **safety specification** (important identified risks, important potential risks and missing information) and a **pharmacovigilance plan** based on it.",
+          "cite": [
+            8,
+            10
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Risk-management tools you will meet",
+            "columns": [
+              "Tool",
+              "Region",
+              "What it is"
+            ],
+            "rows": [
+              [
+                "Label update",
+                "US/EU",
+                "Add or change cautions in the prescribing information"
+              ],
+              [
+                "Boxed warning",
+                "US",
+                "Boxed WARNING for risks that may lead to death or serious injury"
+              ],
+              [
+                "REMS",
+                "US",
+                "Required safety programme for a few drugs with serious risks"
+              ],
+              [
+                "Risk management plan",
+                "EU",
+                "Required with every new application; updated over the product's life"
+              ],
+              [
+                "Safety specification + PV plan",
+                "ICH E2E",
+                "Lists identified/potential risks and missing information, and the activities to study them"
+              ]
+            ]
+          },
+          "cite": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: an injectable antipsychotic must be given only in certified facilities with patients observed for three hours. Which tool is that?",
+            "options": [
+              "A boxed warning",
+              "A REMS",
+              "A Phase 1 trial",
+              "A PSUR"
+            ],
+            "answer": 1,
+            "explanation": "This is FDA's own example of a REMS, a required safety programme built around specific safe-use actions.",
+            "cite": [
+              7
+            ]
+          }
+        },
+        {
+          "type": "pharma",
+          "md": "**Doses change after approval too.** Because many targeted cancer drugs were developed with the MTD approach borrowed from cytotoxic chemotherapy, some labelled doses were later modified post-marketing, for example for ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel and gemtuzumab ozogamicin. This history motivated FDA's dose-optimisation push (next module).",
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**US:** label changes, **boxed warning** (serious/fatal risk), **REMS** (few drugs). **EU:** a **risk management plan** for every new application. **ICH E2E:** safety specification + pharmacovigilance plan. **ICH E2A:** definitions and expedited reporting; **E2B:** the electronic case-report format.",
+          "cite": [
+            1,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "match",
+            "q": "Match each ICH E2 guideline to its topic.",
+            "pairs": [
+              [
+                "E2A",
+                "Definitions and expedited reporting of clinical safety data"
+              ],
+              [
+                "E2B",
+                "Data structure for electronic individual case safety reports"
+              ],
+              [
+                "E2E",
+                "Pharmacovigilance planning"
+              ]
+            ],
+            "explanation": "E2A defines AE/ADR/serious and the 7/15-day rules; FAERS data follow the E2B reporting structure; E2E covers the safety specification and pharmacovigilance plan.",
+            "cite": [
+              1,
+              10,
+              12
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "Which statement best distinguishes an adverse event from an adverse drug reaction?",
+      "options": [
+        "An AE is always caused by the drug",
+        "An ADR requires that a causal link is at least a reasonable possibility; an AE does not",
+        "An ADR is always serious",
+        "They are synonyms"
+      ],
+      "answer": 1,
+      "explanation": "ICH E2A: an AE need not be causally related; an ADR implies a causal relationship that is at least a reasonable possibility.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which outcomes make an adverse event 'serious' under ICH E2A? Select all that apply.",
+      "options": [
+        "Results in death",
+        "Requires inpatient hospitalisation",
+        "Causes a congenital anomaly",
+        "Is rated 'severe' by the patient"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Seriousness is outcome-based; intensity ('severe') alone does not qualify.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "An unexpected adverse reaction is one whose nature or severity is not consistent with the product information.",
+      "answer": true,
+      "explanation": "That is the ICH E2A definition.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "cloze",
+      "q": "Other serious, unexpected ADRs in a trial must be reported no later than ___ calendar days after first knowledge.",
+      "accept": [
+        "15",
+        "fifteen"
+      ],
+      "explanation": "ICH E2A: 15 days, versus 7 days for fatal or life-threatening unexpected ADRs.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A patient's neuropathy limits buttoning clothes and bathing but needs no hospital admission. Which CTCAE general grade fits best?",
+      "options": [
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4"
+      ],
+      "answer": 2,
+      "explanation": "Limiting self-care activities of daily living (bathing, dressing) is part of the Grade 3 general definition; limiting *instrumental* ADL is Grade 2.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Put the CTCAE general grades in order of increasing severity.",
+      "items": [
+        "Mild",
+        "Moderate",
+        "Severe or medically significant",
+        "Life-threatening",
+        "Death related to the AE"
+      ],
+      "explanation": "Grades 1–5 run from mild to death.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why might a well-run 3,000-patient programme still miss an adverse reaction?",
+      "options": [
+        "Trials are designed to hide side effects",
+        "Rare reactions and under-studied populations (e.g. elderly, pregnant women) may not be represented",
+        "Regulators forbid recording rare events",
+        "Phase 3 trials have no safety monitoring"
+      ],
+      "answer": 1,
+      "explanation": "FDA notes less common side effects can go undetected; ICH E2E highlights database size and excluded populations.",
+      "cite": [
+        10,
+        15
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does a disproportionality measure such as the PRR compare?",
+      "options": [
+        "How often an event is reported with one drug versus all other drugs in the database",
+        "The incidence of an event in a randomised trial",
+        "The drug's price versus its benefit",
+        "Plasma concentrations across doses"
+      ],
+      "answer": 0,
+      "explanation": "Disproportionality asks whether a drug–event pair is reported more often than expected relative to the rest of the database.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A high reporting odds ratio in FAERS proves that the drug causes the event.",
+      "answer": false,
+      "explanation": "Disproportionality is hypothesis-generating; signals must be validated and evaluated for causality.",
+      "cite": [
+        4,
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the EU, which body prioritises and assesses safety signals and recommends regulatory action?",
+      "options": [
+        "PRAC",
+        "CHMP's statistics unit",
+        "The WHO",
+        "The trial sponsor alone"
+      ],
+      "answer": 0,
+      "explanation": "EMA states that the Pharmacovigilance Risk Assessment Committee (PRAC) prioritises and assesses signals.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A new drug can cause fatal liver injury. Which label feature is designed for this kind of risk in the US?",
+      "options": [
+        "A boxed warning",
+        "A Phase 4 trial",
+        "A MedDRA code",
+        "An RMP"
+      ],
+      "answer": 0,
+      "explanation": "FDA can require serious warnings, especially those that may lead to death or serious injury, to appear in a box.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which statement about a REMS is correct?",
+      "options": [
+        "Every approved drug has one",
+        "FDA can require one for certain drugs with serious safety concerns to help ensure benefits outweigh risks",
+        "It is an EU requirement",
+        "It replaces the label"
+      ],
+      "answer": 1,
+      "explanation": "FDA says only a few medications require a REMS.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which belong in an EU risk management plan? Select all that apply.",
+      "options": [
+        "The medicine's safety profile",
+        "How risks will be prevented or minimised",
+        "Plans for further studies",
+        "Measuring the effectiveness of risk-minimisation measures"
+      ],
+      "answers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "EMA lists all four.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each risk tool to its description.",
+      "pairs": [
+        [
+          "Boxed warning",
+          "US label box for risks that may lead to death or serious injury"
+        ],
+        [
+          "REMS",
+          "US-required safety programme for a few drugs with serious risks"
+        ],
+        [
+          "Risk management plan",
+          "EU plan submitted with every new marketing application"
+        ]
+      ],
+      "explanation": "See FDA's REMS page, 21 CFR 201.57 and EMA's RMP page.",
+      "cite": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: in a phase 1 cohort of six at a dose level, two patients have pre-defined grade 3 toxicities. Under the classic 3+3 rules, what happens?",
+      "options": [
+        "Escalate to the next dose",
+        "Stop escalating: this dose exceeds the MTD",
+        "Ignore toxicities below grade 4",
+        "Add three more patients at the same dose"
+      ],
+      "answer": 1,
+      "explanation": "Escalation stops when at least two of three to six patients at a level have DLTs; the MTD/recommended dose is the level below.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "FDA's 2024 dose-optimisation guidance says low-grade (grade 1–2) symptomatic toxicities are relevant to choosing a dose.",
+      "answer": true,
+      "explanation": "The guidance highlights low-grade symptomatic toxicities and dose modifications as data to consider.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why did differentiation syndrome occur with revumenib?",
+      "options": [
+        "It is an infusion reaction to the antibody backbone",
+        "It is related to the drug's anti-leukaemic effect of releasing the differentiation block",
+        "It reflects QT prolongation",
+        "It is caused by tumour lysis"
+      ],
+      "answer": 1,
+      "explanation": "The review describes differentiation syndrome as related to revumenib's antileukemic effect.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which data source is described as using large electronic health databases to monitor approved products in real time?",
+      "options": [
+        "Sentinel",
+        "MedWatch",
+        "FAERS",
+        "CTCAE"
+      ],
+      "answer": 0,
+      "explanation": "FDA describes Sentinel this way; MedWatch is the reporting gateway and FAERS the report database.",
+      "cite": [
+        11,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which cancer drugs does the 2023 review cite as having doses modified after marketing?",
+      "options": [
+        "Ceritinib, dasatinib and niraparib (among others)",
+        "Aspirin and paracetamol",
+        "Only monoclonal antibodies",
+        "None: oncology doses never change"
+      ],
+      "answer": 0,
+      "explanation": "The review lists ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel and gemtuzumab ozogamicin.",
+      "cite": [
+        13
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Why is every ADR an AE but not every AE an ADR?",
+      "back": "An AE is any untoward event after a medicine; an ADR additionally needs a causal link that is at least a reasonable possibility.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why is a 'severe headache' usually not 'serious'?",
+      "back": "Severity is intensity; seriousness is outcome-based (death, life-threatening, hospitalisation, disability, birth defect).",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "How do CTCAE grades 2 and 3 differ in daily life?",
+      "back": "Grade 2 limits instrumental ADL (cooking, shopping); grade 3 limits self-care ADL (bathing, dressing) or needs hospitalisation.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Why do trials miss some adverse reactions?",
+      "back": "Limited size and duration, plus excluded or under-studied groups (children, elderly, pregnant women), so rare effects surface after approval.",
+      "cite": [
+        10,
+        15
+      ]
+    },
+    {
+      "front": "How does disproportionality analysis find a signal?",
+      "back": "It asks whether a drug–event pair is reported more often than with other drugs (PRR, ROR, IC); it flags hypotheses, not proof.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "front": "What happens to a signal after detection?",
+      "back": "It is validated, then evaluated for causality; in the EU PRAC recommends no action, more data or regulatory action.",
+      "cite": [
+        6,
+        16
+      ]
+    },
+    {
+      "front": "Why are low-grade toxicities important for chronic cancer drugs?",
+      "back": "Grade 1–2 symptoms taken daily for months can force dose changes or stopping, so FDA asks for them in dose selection.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "front": "How do a boxed warning and a REMS differ?",
+      "back": "A boxed warning is label text for risks of death or serious injury; a REMS is a required safety programme of actions (e.g. certified settings).",
+      "cite": [
+        7,
+        9
+      ]
+    },
+    {
+      "front": "What does an EU risk management plan contain?",
+      "back": "Safety profile, risk minimisation, further studies, and measures of how well risk minimisation works; updated over the product's life.",
+      "cite": [
+        8
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "International Council for Harmonisation (ICH). E2A: Clinical Safety Data Management: Definitions and Standards for Expedited Reporting (Step 4 guideline).",
+      "url": "https://database.ich.org/sites/default/files/E2A_Guideline.pdf",
+      "doi": null,
+      "pmid": null,
+      "type": "guideline"
+    },
+    {
+      "id": 2,
+      "citation": "National Cancer Institute. (2025). Common Terminology Criteria for Adverse Events (CTCAE) v6.0 (22 July 2025).",
+      "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf",
+      "doi": null,
+      "pmid": null,
+      "type": "guideline"
+    },
+    {
+      "id": 3,
+      "citation": "Le Tourneau C, Lee JJ, Siu LL. (2009). Dose escalation methods in phase I cancer clinical trials. J Natl Cancer Inst 101(10):708-720.",
+      "url": "https://doi.org/10.1093/jnci/djp079",
+      "doi": "10.1093/jnci/djp079",
+      "pmid": "19436029",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "Fusaroli M, Raschi E, Poluzzi E, Hauben M. (2024). The evolving role of disproportionality analysis in pharmacovigilance. Expert Opin Drug Saf 23(8):981-994.",
+      "url": "https://doi.org/10.1080/14740338.2024.2368817",
+      "doi": "10.1080/14740338.2024.2368817",
+      "pmid": "38913869",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "van Puijenbroek EP, Bate A, Leufkens HGM, et al. (2002). A comparison of measures of disproportionality for signal detection in spontaneous reporting systems for adverse drug reactions. Pharmacoepidemiol Drug Saf 11(1):3-10.",
+      "url": "https://doi.org/10.1002/pds.668",
+      "doi": "10.1002/pds.668",
+      "pmid": "11998548",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "European Medicines Agency. Signal management (accessed Dec 2026).",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/pharmacovigilance-post-authorisation/signal-management",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 7,
+      "citation": "U.S. Food and Drug Administration. Risk Evaluation and Mitigation Strategies (REMS) (accessed Dec 2026).",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/risk-evaluation-and-mitigation-strategies-rems",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 8,
+      "citation": "European Medicines Agency. Risk management plans (accessed Dec 2026).",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation/pharmacovigilance-marketing-authorisation/risk-management/risk-management-plans",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 9,
+      "citation": "U.S. Code of Federal Regulations. 21 CFR 201.57: Specific requirements on content and format of labeling for human prescription drug and biological products (boxed warning: paragraphs (a)(4) and (c)(1)).",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-B/section-201.57",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 10,
+      "citation": "International Council for Harmonisation (ICH). (2004). E2E: Pharmacovigilance Planning (Step 4, 18 November 2004).",
+      "url": "https://database.ich.org/sites/default/files/E2E_Guideline.pdf",
+      "doi": null,
+      "pmid": null,
+      "type": "guideline"
+    },
+    {
+      "id": 11,
+      "citation": "U.S. Food and Drug Administration. The Drug Development Process, Step 5: FDA Post-Market Drug Safety Monitoring (accessed Dec 2026).",
+      "url": "https://www.fda.gov/patients/drug-development-process/step-5-fda-post-market-drug-safety-monitoring",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 12,
+      "citation": "U.S. Food and Drug Administration. Questions and Answers on FDA's Adverse Event Reporting System (FAERS) (accessed Dec 2026).",
+      "url": "https://www.fda.gov/drugs/surveillance/questions-and-answers-fdas-adverse-event-reporting-system-faers",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 13,
+      "citation": "Papachristos A, Patel J, Vasileiou M, Patrinos GP. (2023). Dose optimization in oncology drug development: the emerging role of pharmacogenomics, pharmacokinetics, and pharmacodynamics. Cancers 15(12):3233.",
+      "url": "https://doi.org/10.3390/cancers15123233",
+      "doi": "10.3390/cancers15123233",
+      "pmid": "37370844",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Lynch EJ, Faro SJE, Lindstrom AM, et al. (2025). Revumenib for relapsed or refractory acute leukemia with a KMT2A translocation. Ann Pharmacother 59(12):1108-1118.",
+      "url": "https://doi.org/10.1177/10600280251341279",
+      "doi": "10.1177/10600280251341279",
+      "pmid": "40437770",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "U.S. Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (accessed Dec 2026).",
+      "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 16,
+      "citation": "Warner J, Prada Jardim A, Albera C. (2025). Artificial intelligence: applications in pharmacovigilance signal management. Pharmaceut Med 39(3):183-198.",
+      "url": "https://doi.org/10.1007/s40290-025-00561-2",
+      "doi": "10.1007/s40290-025-00561-2",
+      "pmid": "40257538",
+      "type": "review"
+    },
+    {
+      "id": 17,
+      "citation": "U.S. Food and Drug Administration. (2024). Optimizing the Dosage of Human Prescription Drugs and Biological Products for the Treatment of Oncologic Diseases: Guidance for Industry (August 2024).",
+      "url": "https://www.fda.gov/media/164555/download",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    }
+  ]
+}

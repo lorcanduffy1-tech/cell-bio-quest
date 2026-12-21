@@ -257,14 +257,66 @@
         if (a.track !== b.track) return a.track - b.track;
         return a.i - b.i;
       });
-      const rowW = (items.length - 1) * o.colW;
-      const x0 = width / 2 - rowW / 2;
-      items.forEach((it, k) => { pos[it.m.id] = { x: x0 + k * o.colW, y: o.padY + row * o.rowH, tier: it.m.tier || 0, row }; });
+      // Snap every row to one shared column grid (so the gaps between columns form clear vertical
+      // channels for edge routing), placing each module as close to its prerequisites as order allows.
+      const n = items.length, start = Math.floor((maxCount - n) / 2);
+      const slot = [];
+      items.forEach((it, k) => {
+        const want = it.bary != null ? Math.round((it.bary - o.padX) / o.colW) : start + k;
+        slot[k] = Math.max(want, k ? slot[k - 1] + 1 : 0);
+      });
+      for (let k = n - 1; k >= 0; k--) slot[k] = Math.min(slot[k], maxCount - n + k);
+      items.forEach((it, k) => { pos[it.m.id] = { x: o.padX + slot[k] * o.colW, y: o.padY + row * o.rowH, tier: it.m.tier || 0, row }; });
     });
     const edges = [];
     curriculum.modules.forEach((m) => (m.prereqs || []).forEach((p) => { if (pos[p]) edges.push({ from: p, to: m.id }); }));
     return { pos, edges, width, height: o.padY * 2 + Math.max(0, next - 1) * o.rowH, rows: next,
       tiers: tierKeys.map((t) => ({ tier: t, y: o.padY + tierStart.get(t) * o.rowH })) };
+  }
+
+  /* ---------- skill-tree edge routing ----------
+   * Orthogonal routes that never cross a node or its label: leave the source straight down into the
+   * gap below its row, run sideways inside that gap, drop down the empty channel between two columns,
+   * then run sideways in the gap above the target's row and drop into the target. Edges from one source
+   * share a lane (they read as one bundled trunk), so a module with many dependants draws one line.
+   * o: { colW, rowH, top (badge top offset above y), bottom (label bottom offset below y), r }. */
+  function treeRoutes(lay, opts) {
+    const o = Object.assign({ colW: 150, rowH: 170, top: 36, bottom: 92, r: 8 }, opts);
+    const gapTop = o.bottom + 6, gapH = Math.max(8, o.rowH - o.top - o.bottom - 12);
+    const srcs = [...new Set(lay.edges.map((e) => e.from))];
+    const tgts = [...new Set(lay.edges.map((e) => e.to))];
+    const LANES = 5;
+    const laneY = (row, k) => lay.pos[srcs[0]].y - lay.pos[srcs[0]].row * o.rowH + row * o.rowH + gapTop + ((k % LANES) + 0.5) * gapH / LANES;
+    const chOff = (k) => ((k % 5) - 2) * 4;
+    const rounded = (pts) => {
+      const q = pts.filter((p, i) => !i || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
+      let d = `M${q[0][0]},${q[0][1]}`;
+      for (let i = 1; i < q.length; i++) {
+        const [x, y] = q[i];
+        if (i === q.length - 1) { d += ` L${x},${y}`; break; }
+        const [px, py] = q[i - 1], [nx, ny] = q[i + 1];
+        const r1 = Math.min(o.r, Math.hypot(x - px, y - py) / 2), r2 = Math.min(o.r, Math.hypot(nx - x, ny - y) / 2);
+        const ux = Math.sign(x - px), uy = Math.sign(y - py), vx = Math.sign(nx - x), vy = Math.sign(ny - y);
+        d += ` L${x - ux * r1},${y - uy * r1} Q${x},${y} ${x + vx * r2},${y + vy * r2}`;
+      }
+      return d;
+    };
+    return lay.edges.map((e) => {
+      const a = lay.pos[e.from], b = lay.pos[e.to];
+      const si = srcs.indexOf(e.from), ti = tgts.indexOf(e.to);
+      const y0 = a.y + o.bottom, y3 = b.y - o.top;
+      let pts;
+      if (b.row === a.row + 1) {
+        const yh = laneY(a.row, si);
+        pts = a.x === b.x ? [[a.x, y0], [b.x, y3]] : [[a.x, y0], [a.x, yh], [b.x, yh], [b.x, y3]];
+      } else {
+        const side = a.x < b.x ? -1 : a.x > b.x ? 1 : (si % 2 ? 1 : -1);
+        const cx = b.x + side * o.colW / 2 + chOff(si);
+        const y1 = laneY(a.row, si), y2 = laneY(b.row - 1, ti + 2);
+        pts = [[a.x, y0], [a.x, y1], [cx, y1], [cx, y2], [b.x, y2], [b.x, y3]];
+      }
+      return { from: e.from, to: e.to, d: rounded(pts) };
+    });
   }
 
   /* ---------- flow (DAG) layout: longest-path layering ---------- */
@@ -432,8 +484,8 @@
   /* ---------- achievements ---------- */
   const ACHIEVEMENTS = [
     { id: 'first-lesson', name: 'First steps', desc: 'Complete your first lesson', icon: '👣' },
-    { id: 'first-module', name: 'Module master', desc: 'Pass your first boss quiz', icon: '🏆' },
-    { id: 'perfect', name: 'Flawless', desc: 'Score 100% on a boss quiz', icon: '💎' },
+    { id: 'first-module', name: 'Module master', desc: 'Pass your first module quiz', icon: '🏆' },
+    { id: 'perfect', name: 'Flawless', desc: 'Score 100% on a module quiz', icon: '💎' },
     { id: 'streak-3', name: 'Warming up', desc: 'Reach a 3-day streak', icon: '🔥' },
     { id: 'streak-5', name: 'On fire', desc: 'Reach a 5-day streak', icon: '🌋' },
     { id: 'streak-30', name: 'Unstoppable', desc: 'Reach a 30-day streak', icon: '☄️' },
@@ -712,7 +764,7 @@
   return {
     PASS_MARK, MATURE_DAYS, dayNumber, hash, itemId, questionKey, normalize, clozeMatches, checkAnswer, correctAnswerText,
     shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
-    levelFromXp, updateStreak, currentStreak, treeLayout, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
+    levelFromXp, updateStreak, currentStreak, treeLayout, treeRoutes, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
     flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext,
   };

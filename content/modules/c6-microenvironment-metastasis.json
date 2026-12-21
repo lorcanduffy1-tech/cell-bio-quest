@@ -184,7 +184,7 @@
         },
         {
           "type": "text",
-          "md": "Tumour vessels are **abnormal in almost every respect**: heterogeneous, tortuous and chaotically branched. This creates a hostile milieu of **hypoxia, low pH and high fluid pressure** that also hampers drug delivery. Carmeliet and Jain proposed **vessel normalisation** as a therapeutic idea, though in mice and patients it is transient.",
+          "md": "Tumour vessels are **abnormal in almost every respect**: heterogeneous, tortuous and chaotically branched. This creates a hostile milieu of **hypoxia, low pH and high fluid pressure** that also hampers drug delivery. One proposed therapeutic idea is **vessel normalisation**, though in mice and patients it is transient.",
           "cite": [
             7
           ]
@@ -314,7 +314,7 @@
               "Extravasation",
               "Metastatic colonisation"
             ],
-            "explanation": "Valastyan & Weinberg describe this sequence; colonisation is often the rate-limiting step.",
+            "explanation": "This is the standard sequence of the invasion–metastasis cascade; colonisation is often the rate-limiting step.",
             "cite": [
               9
             ]
@@ -489,7 +489,7 @@
         1,
         2
       ],
-      "explanation": "Valastyan & Weinberg list Slug, Snail, Twist, ZEB1 and ZEB2; several directly repress E-cadherin. ARNT is a HIF-1 subunit.",
+      "explanation": "The EMT transcription factors include Slug, Snail, Twist, ZEB1 and ZEB2; several directly repress E-cadherin. ARNT is a HIF-1 subunit.",
       "cite": [
         9,
         3
@@ -565,7 +565,7 @@
       "type": "tf",
       "q": "VEGF inhibitors typically extend survival of responsive cancer patients by years rather than months.",
       "answer": false,
-      "explanation": "Carmeliet & Jain: survival benefit is generally of the order of months, and resistance is common.",
+      "explanation": "Survival benefit from anti-angiogenic drugs is generally of the order of months, and resistance is common.",
       "cite": [
         7
       ]

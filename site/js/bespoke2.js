@@ -388,7 +388,7 @@
       mts.classList.toggle('hit', i >= 4);
       cell.classList.toggle('dying', i >= 4);
       neigh.classList.toggle('dying', i >= 5);
-    });
+    }, (i) => [330, 330, 330, 440, 440, 440][i]);
     st.go(0);
     return wrap(svg, st.controls, st.panel, h('p', { class: 'muted small' }, 'Schematic. Example: trastuzumab emtansine (T-DM1) links the anti-HER2 antibody trastuzumab to a maytansinoid microtubule inhibitor.'));
   };
@@ -432,7 +432,7 @@
       poi.classList.toggle('gone', i >= 3);
       frags.classList.toggle('on', i >= 3);
       poi2.style.opacity = i === 4 ? 1 : 0;
-    });
+    }, (i) => [330, 300, 300, 520, 330][i]);
     st.go(0);
     return wrap(svg, st.controls, st.panel, h('p', { class: 'muted small' }, 'Schematic, not to scale. Molecular glue degraders (e.g. thalidomide analogues acting on cereblon) use the same machinery with a single small molecule.'));
   };
@@ -543,7 +543,7 @@
       icons.forEach((g, k) => { g.classList.toggle('active', k === i); g.classList.toggle('past', k < i); });
       scene.classList.toggle('kill', i === 4);
       scene.style.opacity = i === 4 ? 1 : 0.35;
-    });
+    }, (i) => icons[i]);
     stp.go(0);
     return wrap(svg, stp.controls, stp.panel, panel);
   };

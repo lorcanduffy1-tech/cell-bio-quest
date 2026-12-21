@@ -1,0 +1,885 @@
+{
+  "id": "p2-dose-finding-and-evidence",
+  "title": "Dose finding and weighing the evidence",
+  "summary": "How a cancer drug's dose is found (3+3, CRM, BOIN), why FDA's Project Optimus moved beyond the maximum tolerated dose, and how to turn trial results into absolute benefit, NNT and benefit–risk.",
+  "objectives": [
+    "Apply the 3+3 rules and explain their weaknesses",
+    "Contrast rule-based and model-based dose-finding designs",
+    "Explain why the MTD may be wrong for targeted drugs and what Project Optimus asks for",
+    "Convert risks into absolute risk reduction and NNT/NNTH, and weigh benefit against harm"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Walking up the doses: the 3+3 design",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** The first trial of a new cancer drug must answer: *what dose do we take forward?* Too low and patients get a sub-therapeutic drug; too high and they get needless toxicity. The guiding principle of phase 1 escalation is to avoid giving too many patients sub-therapeutic doses while keeping them safe and enrolling quickly. The recommended phase 2 dose (RP2D) is the output.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The classic **3+3 design** is *rule-based*. Treat 3 patients at a dose. If **0 of 3** have a dose-limiting toxicity (DLT), escalate to the next dose. If **1 of 3** has a DLT, add 3 more at the same dose. Escalation stops when **at least 2 of 3–6** patients at a level have DLTs; the dose just below is recommended. In US trials the maximum tolerated dose (MTD) is the highest dose at which **≤33%** of patients have a DLT.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "steps",
+            "title": "The 3+3 rules, one cohort at a time",
+            "steps": [
+              {
+                "label": "Treat 3 patients at dose level n",
+                "detail": "Watch them for DLTs over the pre-defined DLT window."
+              },
+              {
+                "label": "0 of 3 DLTs",
+                "detail": "Escalate: the next 3 patients get dose level n + 1."
+              },
+              {
+                "label": "1 of 3 DLTs",
+                "detail": "Expand: treat 3 more at the same dose (6 in total)."
+              },
+              {
+                "label": "≥2 of 3–6 DLTs",
+                "detail": "Stop escalating: this dose is too toxic. The dose below is the MTD / recommended dose."
+              }
+            ]
+          },
+          "cite": [
+            1
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: at dose level 4, one of the first three patients has a DLT. What do the 3+3 rules say?",
+            "options": [
+              "Escalate to level 5",
+              "Treat 3 more patients at level 4",
+              "Stop the trial",
+              "Drop to level 1"
+            ],
+            "answer": 1,
+            "explanation": "One DLT in three means expand the cohort to six at the same dose before deciding.",
+            "cite": [
+              1
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "The 3+3 is simple and needs no statistician, which explains its long dominance. But it uses an **excessive number of escalation steps**, so many patients get potentially sub-therapeutic doses and few are treated near the eventual phase 2 dose. It also does not reliably hit a specific target toxicity rate; target DLT rates in phase 1 are typically **20–33%**.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "3+3: **0/3 → escalate; 1/3 → expand to 6; ≥2/3–6 → stop**, take the dose below. Simple, but slow and imprecise; many patients get low doses.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "In the 3+3 design, the dose at which 2 of 6 patients had DLTs is generally declared too toxic.",
+            "answer": true,
+            "explanation": "Escalation stops when at least two of three to six patients at a level have DLTs; the recommended dose is the level below.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Model-based designs: CRM and BOIN",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Model-based designs** fit a dose–toxicity curve to *all* patients treated so far. The best known is the **continual reassessment method (CRM)**, a Bayesian design. Its advantages: it uses all available information, gives a confidence interval around the recommended dose, and can escalate faster. Its drawbacks: if the pre-specified model is wrong it can expose patients to toxic doses, and it needs real-time biostatistical support.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **Bayesian optimal interval (BOIN)** design is a middle way. Like the 3+3 it can be written as a simple table of escalate/stay/de-escalate rules before the trial starts, but the target toxicity rate and cohort size are flexible. In simulations it was more likely than the 3+3 to pick the true MTD and treated more patients at the MTD, with lower overdosing risk than the related mTPI design. The 3+3 is a special case of BOIN.",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Three ways to find a dose",
+            "columns": [
+              "",
+              "3+3",
+              "CRM",
+              "BOIN"
+            ],
+            "rows": [
+              [
+                "Type",
+                "Rule-based",
+                "Model-based (Bayesian)",
+                "Model-assisted; rules tabulated in advance"
+              ],
+              [
+                "Uses data from",
+                "Current cohort only",
+                "All patients so far",
+                "Observed DLT rate at the current dose"
+              ],
+              [
+                "Target DLT rate",
+                "Implicit (≈ ≤33%)",
+                "Chosen (e.g. 20–33%)",
+                "Chosen"
+              ],
+              [
+                "Main strength",
+                "Simple, familiar",
+                "Efficient; uses all data",
+                "Simple and well-performing"
+              ],
+              [
+                "Main weakness",
+                "Slow, imprecise, many low-dose patients",
+                "Needs statistician; model misspecification",
+                "Still toxicity-focused"
+              ]
+            ]
+          },
+          "cite": [
+            1,
+            2
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a sponsor wants a design that is as easy to run as the 3+3 but more likely to find the true MTD. Which fits best?",
+            "options": [
+              "CRM",
+              "BOIN",
+              "Two-stage phase 2",
+              "Non-inferiority trial"
+            ],
+            "answer": 1,
+            "explanation": "BOIN's decision rules can be tabulated in advance like the 3+3, and in simulations it outperformed the 3+3 at selecting the MTD.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "**Late toxicities** complicate every design. With targeted drugs and immunotherapies, toxicities often appear after the usual DLT window. Extensions such as **TITE-BOIN** and TITE-CRM let new patients be dosed while earlier patients' toxicity data are still pending.",
+          "cite": [
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**CRM** = Bayesian model, uses all data, efficient but needs a statistician. **BOIN** = simple pre-tabulated rules with a chosen target, better than 3+3 at finding the MTD.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Which is a recognised drawback of the CRM?",
+            "options": [
+              "It ignores earlier patients' data",
+              "It can expose patients to toxic doses if the prior model is wrong",
+              "It cannot give a confidence interval",
+              "It is the same as 3+3"
+            ],
+            "answer": 1,
+            "explanation": "Le Tourneau and colleagues list model misspecification and the need for real-time biostatistics as CRM drawbacks.",
+            "cite": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Project Optimus: beyond the maximum tolerated dose",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Why the MTD can be the wrong target.** The MTD paradigm was developed for cytotoxic chemotherapy, where more drug generally means more tumour kill. For targeted therapies, FDA says doses **below the MTD may have similar activity with fewer toxicities**, and using the MTD can lead to a labelled dosage that is **unnecessarily high**. Targeted drugs can saturate their target, so the efficacy curve flattens while toxicity keeps rising.",
+          "cite": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "dose-response",
+            "caption": "Illustrative only: slide EC50 and Emax. For a targeted drug that saturates its target, response plateaus; pushing the dose higher mainly adds toxicity."
+          },
+          "cite": [
+            4,
+            5
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a kinase inhibitor fully inhibits its target at 200 mg; the MTD is 800 mg. What is the most likely effect of 800 mg vs 200 mg?",
+            "options": [
+              "Four times the efficacy",
+              "Similar efficacy with more toxicity",
+              "No toxicity at either dose",
+              "Lower plasma levels"
+            ],
+            "answer": 1,
+            "explanation": "Once the target is saturated, extra drug adds little activity but more toxicity, which is exactly the problem FDA's guidance describes.",
+            "cite": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "FDA's Oncology Center of Excellence launched **Project Optimus** in 2021 to reform dose selection and optimisation. The final guidance, *Optimizing the Dosage of Human Prescription Drugs and Biological Products for the Treatment of Oncologic Diseases*, followed in **August 2024**. Its key recommendation: compare **multiple dosages**, ideally in a **randomised, parallel dose-response trial**, before registration trials, and engage FDA early.",
+          "cite": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "text",
+          "md": "Dose selection should weigh **pharmacokinetics (PK), pharmacodynamics (PD), safety, tolerability, convenience and activity**, plus dose- and exposure-response relationships. The guidance flags **low-grade symptomatic toxicities** and **dose modifications** (interruptions, reductions, discontinuations) as data that matter, and suggests **patient-reported outcomes (PROs)** to assess tolerability.",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "md": "It is not easy. Reviewers point to the multidimensional nature of the problem, patient heterogeneity, the need to look at long-term tolerability beyond DLTs and the lack of reliable biomarkers of long-term efficacy, and argue for **model-informed drug development** that integrates all the data. Combinations make it harder still.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "pharma",
+          "md": "**Dosing tricks for T-cell engagers.** Many approved bispecific antibodies use **step-up dosing**. For example, teclistamab was given weekly at 1.5 mg/kg after step-up doses of 0.06 and 0.3 mg/kg; cytokine release syndrome occurred in 72.1% of patients but was grade 3 in only 0.6%. Venetoclax used a weekly ramp-up after early tumour lysis syndrome: no clinical tumour lysis occurred in the 60-patient expansion cohort.",
+          "cite": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Project Optimus** (FDA, 2021; final guidance Aug 2024): don't default to the MTD; **randomise several doses**, weigh PK/PD, exposure-response, low-grade toxicity, dose modifications and PROs.",
+          "cite": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which kinds of data does FDA's 2024 guidance ask sponsors to weigh when selecting a dosage? Select all that apply.",
+            "options": [
+              "Pharmacokinetics and pharmacodynamics",
+              "Low-grade symptomatic toxicities",
+              "Dose modifications",
+              "Only the number of grade 4 events"
+            ],
+            "answers": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "The guidance looks well beyond high-grade toxicity.",
+            "cite": [
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Absolute vs relative risk, NNT and benefit–risk",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Once a trial reads out, someone has to say whether the benefit is *worth* the harm. Start with the two ways of stating an effect. A **relative** measure (risk ratio, relative risk reduction, hazard ratio) says how much the treatment changes risk in proportion. An **absolute** measure (the **absolute risk reduction**, ARR, also called the risk difference) says how many percentage points it changes. Relative measures **do not reflect baseline risk**, so on their own they cannot tell a large effect from a small one.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The **number needed to treat (NNT)** is the inverse of the absolute risk reduction: NNT = 1 / ARR. It is the number of patients who need the treatment instead of the comparator for one extra patient to benefit over a stated time. The same idea for harms is the **number needed to harm (NNTH)**. An NNT is only interpretable with its **baseline risk, outcome, time horizon and confidence interval**.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "Worked example: same relative effect, different absolute benefit (illustrative numbers)",
+            "columns": [
+              "Baseline risk of event",
+              "Risk on treatment",
+              "Relative risk reduction",
+              "Absolute risk reduction",
+              "NNT"
+            ],
+            "rows": [
+              [
+                "40%",
+                "20%",
+                "50%",
+                "20 points",
+                "5"
+              ],
+              [
+                "10%",
+                "5%",
+                "50%",
+                "5 points",
+                "20"
+              ],
+              [
+                "2%",
+                "1%",
+                "50%",
+                "1 point",
+                "100"
+              ]
+            ]
+          },
+          "cite": [
+            7
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a drug halves the risk of an event (relative risk reduction 50%) in patients whose baseline risk is 2%. What is the NNT?",
+            "options": [
+              "2",
+              "50",
+              "100",
+              "200"
+            ],
+            "answer": 2,
+            "explanation": "ARR = 2% − 1% = 1 percentage point = 0.01; NNT = 1/0.01 = 100. The relative effect sounds large, but the absolute benefit is small at low baseline risk.",
+            "cite": [
+              7
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "**A real benefit, in absolute terms.** In the ADMIRAL trial in relapsed or refractory FLT3-mutated acute myeloid leukaemia, complete remission with full or partial blood-count recovery occurred in **34.0%** with gilteritinib versus **15.3%** with salvage chemotherapy: a risk difference of **18.6 percentage points** (95% CI 9.8 to 27.4). That is an NNT of about 6 for one extra remission. Median overall survival was 9.3 vs 5.6 months (hazard ratio 0.64).",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Putting harm beside benefit.** In VIALE-A, adding venetoclax to azacitidine in older or unfit patients with newly diagnosed AML improved median overall survival from 9.6 to **14.7 months** (hazard ratio 0.66; 95% CI 0.52–0.85). Grade ≥3 neutropenia was more frequent (42% vs 28%): a 14-point difference, or roughly one extra case for every 7 patients treated. Benefit–risk judgement weighs the survival gain against such harms, in the context of the disease and the alternatives.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**ARR** (risk difference) → **NNT = 1/ARR**. Always ask: baseline risk? outcome? time horizon? confidence interval? Pair it with the **NNTH** for the main harm.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "cloze",
+            "q": "If the absolute risk reduction is 25 percentage points, the NNT is ___.",
+            "accept": [
+              "4",
+              "four"
+            ],
+            "explanation": "NNT = 1 / 0.25 = 4.",
+            "cite": [
+              7
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "In a 3+3 trial, 0 of 3 patients at dose level 2 have a DLT. What next?",
+      "options": [
+        "Expand to 6 at level 2",
+        "Escalate to level 3",
+        "Stop: MTD reached",
+        "Drop to level 1"
+      ],
+      "answer": 1,
+      "explanation": "0/3 DLTs means escalate.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In US 3+3 trials the MTD is usually defined as the highest dose at which…",
+      "options": [
+        "no patient has any adverse event",
+        "≤33% of patients have a DLT",
+        "50% of patients respond",
+        "the drug reaches its EC50"
+      ],
+      "answer": 1,
+      "explanation": "Le Tourneau and colleagues give this definition.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A key weakness of the 3+3 design is that many patients are treated at potentially sub-therapeutic doses.",
+      "answer": true,
+      "explanation": "Its many escalation steps leave many patients at low doses.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What does the CRM use to choose the next dose?",
+      "options": [
+        "Only the last three patients",
+        "A dose–toxicity model updated with all patients' data",
+        "Random allocation",
+        "The investigator's preference"
+      ],
+      "answer": 1,
+      "explanation": "CRM is a Bayesian model updated with toxicity data from all enrolled patients.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are true of the BOIN design? Select all that apply.",
+      "options": [
+        "Its rules can be tabulated before the trial",
+        "It allows a flexible target toxicity rate",
+        "In simulations it outperformed 3+3 at selecting the MTD",
+        "It requires no definition of DLT"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "BOIN still relies on DLTs; the other three statements come from the BOIN paper.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do late-onset toxicities cause trouble for standard dose escalation?",
+      "options": [
+        "They never occur with targeted drugs",
+        "Decisions for new patients must wait until earlier patients' toxicity data are complete",
+        "They make drugs more effective",
+        "They are not graded"
+      ],
+      "answer": 1,
+      "explanation": "Time-to-event designs like TITE-BOIN address this logistic problem.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "According to FDA's 2024 guidance, why can the MTD be a poor choice for targeted therapies?",
+      "options": [
+        "Targeted drugs are never toxic",
+        "Doses below the MTD may have similar activity with fewer toxicities",
+        "The MTD cannot be measured",
+        "FDA bans dose escalation"
+      ],
+      "answer": 1,
+      "explanation": "The guidance says this directly and warns labelled doses may be unnecessarily high.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which trial design does the guidance recommend for comparing dosages?",
+      "options": [
+        "A randomised, parallel dose-response trial",
+        "A single-arm trial at the MTD",
+        "A crossover bioequivalence study",
+        "An observational registry"
+      ],
+      "answer": 0,
+      "explanation": "Quoted from the guidance.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Project Optimus was launched by FDA's Oncology Center of Excellence in 2021.",
+      "answer": true,
+      "explanation": "The 2023 review dates the launch to 2021; FDA describes it as an OCE initiative.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: two doses of a kinase inhibitor give the same response rate, but the higher dose causes twice as many dose interruptions from grade 2 diarrhoea. What would Project Optimus point you towards?",
+      "options": [
+        "The higher dose, because it is the MTD",
+        "The lower dose, given similar activity and better tolerability, ideally confirmed in a randomised comparison",
+        "Neither: grade 2 events do not matter",
+        "A new 3+3 trial at higher doses"
+      ],
+      "answer": 1,
+      "explanation": "The guidance stresses low-grade toxicity and dose modifications, and randomised comparisons of multiple dosages.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which cancer drugs had their doses modified after marketing, according to the 2023 review?",
+      "options": [
+        "Ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel, gemtuzumab ozogamicin",
+        "Imatinib only",
+        "Only antibodies",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "The review gives these examples as motivation for dose optimisation.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do many T-cell-engaging bispecifics use step-up dosing?",
+      "options": [
+        "To save drug",
+        "To reduce the severity of cytokine release syndrome when starting treatment",
+        "Because they are oral",
+        "To avoid needing a full dose"
+      ],
+      "answer": 1,
+      "explanation": "Step-up doses are a common strategy across approved bispecifics; with teclistamab CRS was common but rarely grade 3.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "A drug reduces an event from 20% to 15%. What is the absolute risk reduction and NNT?",
+      "options": [
+        "5 points; NNT 20",
+        "25%; NNT 4",
+        "5 points; NNT 5",
+        "15 points; NNT 7"
+      ],
+      "answer": 0,
+      "explanation": "ARR = 0.05; NNT = 1/0.05 = 20. (Relative risk reduction is 25%.)",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "A relative risk reduction tells you the baseline risk of the patients.",
+      "answer": false,
+      "explanation": "Relative measures do not reflect baseline risk.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "What should accompany an NNT for it to be interpretable? Select all that apply.",
+      "options": [
+        "Baseline risk",
+        "Time horizon",
+        "Confidence interval",
+        "The drug's molecular weight"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Mendes and colleagues list baseline risk, a clearly defined outcome, time horizon and CI.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In ADMIRAL, the CR/CRh rate was 34.0% with gilteritinib vs 15.3% with chemotherapy. Roughly how many patients must be treated with gilteritinib for one extra remission?",
+      "options": [
+        "2",
+        "6",
+        "19",
+        "34"
+      ],
+      "answer": 1,
+      "explanation": "Risk difference 18.6 points → NNT ≈ 1/0.186 ≈ 5.4, rounded up to 6.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In VIALE-A, grade ≥3 neutropenia was 42% with azacitidine–venetoclax vs 28% with azacitidine–placebo. What is the approximate number needed to harm?",
+      "options": [
+        "About 3",
+        "About 7",
+        "About 14",
+        "About 42"
+      ],
+      "answer": 1,
+      "explanation": "Difference 14 points → 1/0.14 ≈ 7.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each measure to what it expresses.",
+      "pairs": [
+        [
+          "Hazard ratio",
+          "Relative rate of an event over time between arms"
+        ],
+        [
+          "Absolute risk reduction",
+          "Difference in event risk, in percentage points"
+        ],
+        [
+          "NNT",
+          "Patients treated for one extra to benefit"
+        ],
+        [
+          "NNTH",
+          "Patients treated for one extra to be harmed"
+        ]
+      ],
+      "explanation": "Relative vs absolute measures answer different questions; NNT and NNTH are inverses of absolute differences.",
+      "cite": [
+        7
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What are the three 3+3 decision rules?",
+      "back": "0/3 DLT → escalate; 1/3 → expand to 6; ≥2 of 3–6 → stop and take the dose below.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why is the 3+3 inefficient?",
+      "back": "Many small escalation steps leave many patients at low doses, and it does not target a specific toxicity rate precisely.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "How does the CRM differ from the 3+3?",
+      "back": "It fits a Bayesian dose–toxicity model to all patients so far, rather than applying fixed cohort rules.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "front": "Why is BOIN popular?",
+      "back": "Rules can be tabulated in advance like the 3+3, but it targets a chosen DLT rate and finds the MTD more reliably.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Why can the MTD overdose patients on targeted drugs?",
+      "back": "Once the target is saturated, more drug adds toxicity but little activity, so a lower dose may work as well.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "front": "What is Project Optimus asking sponsors to do?",
+      "back": "Compare multiple doses (ideally randomised) early, using PK/PD, exposure-response, low-grade toxicity, dose modifications and PROs.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "front": "Why can a 50% relative risk reduction be unimpressive?",
+      "back": "If baseline risk is low (e.g. 2%), the absolute reduction is tiny (1 point) and the NNT large (100).",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "How do you turn a risk difference into an NNT?",
+      "back": "NNT = 1 / absolute risk reduction (as a proportion); report it with baseline risk, time horizon and CI.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "front": "How do you frame benefit–risk from one trial?",
+      "back": "Put the absolute benefit (e.g. NNT, survival gain) beside the absolute harm (NNTH) in the context of the disease and alternatives.",
+      "cite": [
+        7,
+        9
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Le Tourneau C, Lee JJ, Siu LL. (2009). Dose escalation methods in phase I cancer clinical trials. J Natl Cancer Inst 101(10):708-720.",
+      "url": "https://doi.org/10.1093/jnci/djp079",
+      "doi": "10.1093/jnci/djp079",
+      "pmid": "19436029",
+      "type": "review"
+    },
+    {
+      "id": 2,
+      "citation": "Yuan Y, Hess KR, Hilsenbeck SG, Gilbert MR. (2016). Bayesian optimal interval design: a simple and well-performing design for phase I oncology trials. Clin Cancer Res 22(17):4291-4301.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-16-0592",
+      "doi": "10.1158/1078-0432.CCR-16-0592",
+      "pmid": "27407096",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "U.S. Food and Drug Administration, Oncology Center of Excellence. Project Optimus (accessed Dec 2026).",
+      "url": "https://www.fda.gov/about-fda/oncology-center-excellence/project-optimus",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 4,
+      "citation": "U.S. Food and Drug Administration. (2024). Optimizing the Dosage of Human Prescription Drugs and Biological Products for the Treatment of Oncologic Diseases: Guidance for Industry (August 2024).",
+      "url": "https://www.fda.gov/media/164555/download",
+      "doi": null,
+      "pmid": null,
+      "type": "regulatory"
+    },
+    {
+      "id": 5,
+      "citation": "Papachristos A, Patel J, Vasileiou M, Patrinos GP. (2023). Dose optimization in oncology drug development: the emerging role of pharmacogenomics, pharmacokinetics, and pharmacodynamics. Cancers 15(12):3233.",
+      "url": "https://doi.org/10.3390/cancers15123233",
+      "doi": "10.3390/cancers15123233",
+      "pmid": "37370844",
+      "type": "review"
+    },
+    {
+      "id": 6,
+      "citation": "Gao W, Liu J, Shtylla B, et al. (2024). Realizing the promise of Project Optimus: challenges and emerging opportunities for dose optimization in oncology drug development. CPT Pharmacometrics Syst Pharmacol 13(5):691-709.",
+      "url": "https://doi.org/10.1002/psp4.13079",
+      "doi": "10.1002/psp4.13079",
+      "pmid": "37969061",
+      "type": "review"
+    },
+    {
+      "id": 7,
+      "citation": "Mendes D, Alves C, Batel-Marques F. (2017). Number needed to treat (NNT) in clinical literature: an appraisal. BMC Med 15(1):112.",
+      "url": "https://doi.org/10.1186/s12916-017-0875-8",
+      "doi": "10.1186/s12916-017-0875-8",
+      "pmid": "28571585",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Perl AE, Martinelli G, Cortes JE, et al. (2019). Gilteritinib or chemotherapy for relapsed or refractory FLT3-mutated AML. N Engl J Med 381(18):1728-1740.",
+      "url": "https://doi.org/10.1056/NEJMoa1902688",
+      "doi": "10.1056/NEJMoa1902688",
+      "pmid": "31665578",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "DiNardo CD, Jonas BA, Pullarkat V, et al. (2020). Azacitidine and venetoclax in previously untreated acute myeloid leukemia. N Engl J Med 383(7):617-629.",
+      "url": "https://doi.org/10.1056/NEJMoa2012971",
+      "doi": "10.1056/NEJMoa2012971",
+      "pmid": "32786187",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Lim K, Zhu XS, Zhou D, Ren S, Phipps A. (2024). Clinical pharmacology strategies for bispecific antibody development: learnings from FDA-approved bispecific antibodies in oncology. Clin Pharmacol Ther 116(2):315-327.",
+      "url": "https://doi.org/10.1002/cpt.3308",
+      "doi": "10.1002/cpt.3308",
+      "pmid": "38825990",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Moreau P, Garfall AL, van de Donk NWCJ, et al. (2022). Teclistamab in relapsed or refractory multiple myeloma. N Engl J Med 387(6):495-505.",
+      "url": "https://doi.org/10.1056/NEJMoa2203478",
+      "doi": "10.1056/NEJMoa2203478",
+      "pmid": "35661166",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Yuan Y, Lin R, Li D, Nie L, Warren KE. (2018). Time-to-event Bayesian optimal interval design to accelerate phase I trials. Clin Cancer Res 24(20):4921-4930.",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-18-0246",
+      "doi": "10.1158/1078-0432.CCR-18-0246",
+      "pmid": "29769209",
+      "type": "primary"
+    },
+    {
+      "id": 12,
+      "citation": "Roberts AW, Davids MS, Pagel JM, et al. (2016). Targeting BCL2 with venetoclax in relapsed chronic lymphocytic leukemia. N Engl J Med 374(4):311-322.",
+      "url": "https://doi.org/10.1056/NEJMoa1513257",
+      "doi": "10.1056/NEJMoa1513257",
+      "pmid": "26639348",
+      "type": "primary"
+    }
+  ]
+}

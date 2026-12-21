@@ -102,6 +102,7 @@
         svg.style.minWidth = need + 'px'; svg.style.maxHeight = 'none';
       }
       edges();
+      fig.querySelectorAll('.b-info').forEach((p) => { if (p._follow) p._follow(); });
     }
     fig._readable = apply;
     readables.add(fig);

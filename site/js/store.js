@@ -7,7 +7,7 @@
 
   const blank = () => ({
     version: 1, xp: 0, xpByDay: {}, streak: { count: 0, lastDay: null, best: 0 }, dailyGoal: 50,
-    modules: {}, srs: {}, reviews: 0, achievements: {}, settings: { theme: 'auto', motion: 'auto', sound: 'off' }, created: Date.now(),
+    modules: {}, srs: {}, reviews: 0, achievements: {}, settings: { theme: 'auto', motion: 'auto', sound: 'off', celebrate: 'off' }, notes: {}, created: Date.now(),
   });
 
   let state = load();
@@ -26,7 +26,7 @@
     const out = Object.assign(b, obj);
     out.settings = Object.assign(blank().settings, obj.settings || {});
     out.streak = Object.assign(blank().streak, obj.streak || {});
-    for (const k of ['modules', 'srs', 'xpByDay', 'achievements']) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
+    for (const k of ['modules', 'srs', 'xpByDay', 'achievements', 'notes']) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
     out.xp = Number(out.xp) || 0;
     return out;
   }

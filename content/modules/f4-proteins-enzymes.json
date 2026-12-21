@@ -268,7 +268,23 @@
           "cite": [
             2,
             5
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: an inhibitor binds an allosteric site on the enzyme, away from the active site (non-competitive). Can you overcome it by adding lots of substrate?",
+            "options": [
+              "Yes, substrate outcompetes it",
+              "No: Vmax is lowered whatever the substrate level",
+              "Only at low temperature",
+              "Only if it is covalent"
+            ],
+            "answer": 1,
+            "explanation": "A non-competitive inhibitor lowers Vmax without changing apparent Km, so extra substrate cannot restore full activity.",
+            "cite": [
+              2,
+              5
+            ]
+          }
         },
         {
           "type": "text",

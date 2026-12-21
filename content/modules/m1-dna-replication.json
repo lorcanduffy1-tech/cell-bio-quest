@@ -64,7 +64,23 @@
           "cite": [
             1,
             2
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: if DNA replication were *conservative* (the old double helix stays intact), what would the first ¹⁴N generation show on the density gradient?",
+            "options": [
+              "One band at intermediate density",
+              "Two bands: one heavy, one light",
+              "One heavy band only",
+              "No DNA"
+            ],
+            "answer": 1,
+            "explanation": "A conservative copy would leave one fully heavy parent helix and one fully light new helix. Meselson and Stahl instead saw a single intermediate band, ruling this model out.",
+            "cite": [
+              1,
+              2
+            ]
+          }
         },
         {
           "type": "text",

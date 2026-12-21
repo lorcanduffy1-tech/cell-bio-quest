@@ -345,7 +345,22 @@
           },
           "cite": [
             2
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a drug inhibits phosphodiesterase in a cell whose GPCR is active. What happens to cAMP and PKA activity?",
+            "options": [
+              "Both fall",
+              "Both rise, because cAMP is no longer broken down to AMP",
+              "cAMP rises but PKA falls",
+              "No change"
+            ],
+            "answer": 1,
+            "explanation": "Phosphodiesterase degrades cAMP to AMP. Blocking it lets cAMP accumulate, and cAMP activates PKA.",
+            "cite": [
+              2
+            ]
+          }
         },
         {
           "type": "text",

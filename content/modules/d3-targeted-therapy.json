@@ -135,7 +135,26 @@
             4,
             6,
             10
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: imatinib reaches into the back pocket next to the ATP site. Which kinase conformation must it bind?",
+            "options": [
+              "Active, DFG-in",
+              "Inactive, DFG-out",
+              "Any conformation",
+              "Only the covalently modified kinase"
+            ],
+            "answer": 1,
+            "explanation": "Type II inhibitors such as imatinib bind the ATP pocket plus the adjacent back pocket in the inactive DFG-out shape.",
+            "cite": [
+              5,
+              3,
+              4,
+              6,
+              10
+            ]
+          }
         },
         {
           "type": "keyfact",

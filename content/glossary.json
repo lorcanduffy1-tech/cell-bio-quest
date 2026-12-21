@@ -2715,5 +2715,359 @@
     "aliases": [],
     "definition": "An AI system that predicts protein structures from sequence.",
     "module": "x6-precision-oncology-future"
+  },
+  {
+    "term": "Adverse event",
+    "aliases": [
+      "adverse events",
+      "AE",
+      "AEs"
+    ],
+    "definition": "Any untoward medical occurrence in a patient given a medicine, whether or not the medicine caused it.",
+    "module": "p1-drug-safety",
+    "cite": [
+      1
+    ]
+  },
+  {
+    "term": "Adverse drug reaction",
+    "aliases": [
+      "adverse drug reactions",
+      "ADR",
+      "ADRs"
+    ],
+    "definition": "A harmful, unintended response to a medicine where a causal link is at least a reasonable possibility.",
+    "module": "p1-drug-safety",
+    "cite": [
+      1
+    ]
+  },
+  {
+    "term": "Serious adverse event",
+    "aliases": [
+      "SAE",
+      "SAEs",
+      "serious adverse events"
+    ],
+    "definition": "An event that results in death, is life-threatening, requires or prolongs hospitalisation, causes significant disability or is a birth defect (outcome-based, not intensity).",
+    "module": "p1-drug-safety",
+    "cite": [
+      1
+    ]
+  },
+  {
+    "term": "CTCAE",
+    "aliases": [
+      "Common Terminology Criteria for Adverse Events"
+    ],
+    "definition": "NCI's grading system for adverse events in cancer trials: grade 1 mild to grade 5 death (v6.0, 2025).",
+    "module": "p1-drug-safety",
+    "cite": [
+      2
+    ]
+  },
+  {
+    "term": "Dose-limiting toxicity",
+    "aliases": [
+      "DLT",
+      "DLTs",
+      "dose-limiting toxicities"
+    ],
+    "definition": "A pre-defined, drug-related toxicity judged unacceptable in a dose-escalation trial.",
+    "module": "p1-drug-safety",
+    "cite": [
+      3
+    ]
+  },
+  {
+    "term": "Maximum tolerated dose",
+    "aliases": [
+      "MTD"
+    ],
+    "definition": "Traditionally the highest dose at which no more than about a third of patients have a dose-limiting toxicity.",
+    "module": "p1-drug-safety",
+    "cite": [
+      3
+    ]
+  },
+  {
+    "term": "Pharmacovigilance",
+    "aliases": [
+      "drug safety surveillance"
+    ],
+    "definition": "The science of collecting, detecting and assessing adverse events to monitor a medicine's safety profile.",
+    "module": "p1-drug-safety",
+    "cite": [
+      16
+    ]
+  },
+  {
+    "term": "Safety signal",
+    "aliases": [
+      "signal detection",
+      "safety signals"
+    ],
+    "definition": "Information on a new or known adverse event that may be caused by a medicine and needs further investigation.",
+    "module": "p1-drug-safety",
+    "cite": [
+      6
+    ]
+  },
+  {
+    "term": "Disproportionality analysis",
+    "aliases": [
+      "ROR",
+      "proportional reporting ratio",
+      "reporting odds ratio"
+    ],
+    "definition": "Screening spontaneous reports for drug–event pairs reported more often than expected; hypothesis-generating.",
+    "module": "p1-drug-safety",
+    "cite": [
+      4,
+      5
+    ]
+  },
+  {
+    "term": "FAERS",
+    "aliases": [
+      "FDA Adverse Event Reporting System"
+    ],
+    "definition": "FDA's database of adverse event reports, medication errors and product-quality complaints.",
+    "module": "p1-drug-safety",
+    "cite": [
+      12
+    ]
+  },
+  {
+    "term": "Boxed warning",
+    "aliases": [
+      "black-box warning",
+      "boxed warnings"
+    ],
+    "definition": "A boxed WARNING in US labelling for serious risks, especially those that may lead to death or serious injury.",
+    "module": "p1-drug-safety",
+    "cite": [
+      9
+    ]
+  },
+  {
+    "term": "REMS",
+    "aliases": [
+      "Risk Evaluation and Mitigation Strategy"
+    ],
+    "definition": "A safety programme FDA can require for certain drugs with serious safety concerns.",
+    "module": "p1-drug-safety",
+    "cite": [
+      7
+    ]
+  },
+  {
+    "term": "Risk management plan",
+    "aliases": [
+      "RMP",
+      "RMPs"
+    ],
+    "definition": "The EU document, required with each new application, describing a medicine's risks and how they are studied and minimised.",
+    "module": "p1-drug-safety",
+    "cite": [
+      8
+    ]
+  },
+  {
+    "term": "3+3 design",
+    "aliases": [
+      "3 + 3 design"
+    ],
+    "definition": "A rule-based dose-escalation design using cohorts of three patients.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      1
+    ]
+  },
+  {
+    "term": "Continual reassessment method",
+    "aliases": [
+      "CRM"
+    ],
+    "definition": "A Bayesian, model-based dose-finding design that uses all patients' toxicity data.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      1
+    ]
+  },
+  {
+    "term": "BOIN",
+    "aliases": [
+      "Bayesian optimal interval design"
+    ],
+    "definition": "A dose-finding design with simple pre-tabulated rules and a chosen target toxicity rate.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      2
+    ]
+  },
+  {
+    "term": "Project Optimus",
+    "aliases": [],
+    "definition": "FDA Oncology Center of Excellence initiative to reform dose selection and optimisation in cancer drug development.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      3
+    ]
+  },
+  {
+    "term": "Number needed to treat",
+    "aliases": [
+      "NNT",
+      "NNTs"
+    ],
+    "definition": "1 ÷ absolute risk reduction: patients treated for one extra to benefit over a stated time.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      7
+    ]
+  },
+  {
+    "term": "Number needed to harm",
+    "aliases": [
+      "NNTH",
+      "NNH"
+    ],
+    "definition": "1 ÷ absolute risk increase of a harm: patients treated for one extra to be harmed.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      7
+    ]
+  },
+  {
+    "term": "Absolute risk reduction",
+    "aliases": [
+      "ARR",
+      "risk difference"
+    ],
+    "definition": "The difference in event risk between arms, in percentage points.",
+    "module": "p2-dose-finding-and-evidence",
+    "cite": [
+      7
+    ]
+  },
+  {
+    "term": "BTK",
+    "aliases": [
+      "Bruton's tyrosine kinase",
+      "BTK inhibitor",
+      "BTK inhibitors"
+    ],
+    "definition": "A kinase relaying B-cell receptor signals; covalent inhibitors such as ibrutinib bind its C481 residue.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      2,
+      3
+    ]
+  },
+  {
+    "term": "Venetoclax",
+    "aliases": [],
+    "definition": "An oral BH3 mimetic that binds BCL-2 to trigger apoptosis; used in CLL and AML.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      6
+    ]
+  },
+  {
+    "term": "FLT3",
+    "aliases": [
+      "FLT3-ITD"
+    ],
+    "definition": "A receptor tyrosine kinase mutated in some AML (ITD or TKD); targeted by midostaurin and gilteritinib.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      8,
+      9
+    ]
+  },
+  {
+    "term": "Menin inhibitor",
+    "aliases": [
+      "menin inhibitors",
+      "menin"
+    ],
+    "definition": "A drug that breaks the menin–KMT2A interaction in KMT2A-rearranged or NPM1-mutated leukaemia (e.g. revumenib).",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      10,
+      11
+    ]
+  },
+  {
+    "term": "Differentiation syndrome",
+    "aliases": [],
+    "definition": "An inflammatory complication when many leukaemic blasts mature at once, e.g. with menin inhibitors.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      11
+    ]
+  },
+  {
+    "term": "Tumour lysis syndrome",
+    "aliases": [
+      "TLS",
+      "tumor lysis syndrome"
+    ],
+    "definition": "Metabolic emergency from rapid, massive cancer-cell death releasing cell contents into the blood.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      6
+    ]
+  },
+  {
+    "term": "IMiD",
+    "aliases": [
+      "IMiDs",
+      "immunomodulatory drug",
+      "immunomodulatory drugs"
+    ],
+    "definition": "Thalidomide-class drugs such as lenalidomide that redirect cereblon (CRBN) to degrade IKZF1/IKZF3.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      16
+    ]
+  },
+  {
+    "term": "BCMA",
+    "aliases": [
+      "B-cell maturation antigen"
+    ],
+    "definition": "A surface protein on myeloma cells targeted by bispecifics (teclistamab) and CAR-T (ide-cel).",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      17,
+      18
+    ]
+  },
+  {
+    "term": "CLL",
+    "aliases": [
+      "chronic lymphocytic leukaemia",
+      "chronic lymphocytic leukemia"
+    ],
+    "definition": "A cancer of mature B cells that depends on B-cell receptor signalling and BCL-2.",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      4,
+      6
+    ]
+  },
+  {
+    "term": "AML",
+    "aliases": [
+      "acute myeloid leukaemia",
+      "acute myeloid leukemia"
+    ],
+    "definition": "An aggressive cancer of immature myeloid cells (blasts).",
+    "module": "p3-haematological-malignancy-drugs",
+    "cite": [
+      8
+    ]
   }
 ]

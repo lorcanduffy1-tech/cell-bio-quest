@@ -47,8 +47,23 @@
     return b;
   }
   // Prev/next stepper used by process diagrams. steps: [{title, text}], onStep(i)
-  function stepper(steps, onStep) {
+  // Keep the active step's highlighted element in view when the diagram sits in a phone pan
+  // (.b-pan, see visuals.js). target: an SVG element, or an x in the SVG's viewBox units.
+  function followPan(anchor, target, instant) {
+    const fig = anchor.closest && anchor.closest('figure');
+    const pan = fig && fig.querySelector('.b-pan');
+    if (!pan || target == null || pan.scrollWidth <= pan.clientWidth + 4) return;
+    const svg = pan.querySelector('svg');
+    const pr = pan.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    let cx;
+    if (typeof target === 'number') cx = sr.left - pr.left + pan.scrollLeft + target * sr.width / svg.viewBox.baseVal.width;
+    else { const r = target.getBoundingClientRect(); if (!r.width && !r.height) return; cx = r.left - pr.left + pan.scrollLeft + r.width / 2; }
+    const left = Math.max(0, Math.min(pan.scrollWidth - pan.clientWidth, cx - pan.clientWidth / 2));
+    pan.scrollTo({ left, behavior: instant || CBQ.reducedMotion() ? 'auto' : 'smooth' });
+  }
+  function stepper(steps, onStep, focusOf) {
     let i = 0, timer = null;
+    const focus = (k) => (focusOf ? focusOf(k) : steps[k].focus != null ? steps[k].focus : (steps[k].hl || [])[0]);
     const panel = h('div', { class: 'b-info', 'aria-live': 'polite' });
     const count = h('span', { class: 'muted small' });
     const prev = h('button', { class: 'btn btn-ghost', type: 'button' }, '← Prev');
@@ -60,6 +75,7 @@
       clear(panel); panel.append(h('h4', null, `${i + 1}. ${steps[i].title}`), h('p', null, steps[i].text));
       prev.disabled = i === 0; next.disabled = i === steps.length - 1;
       onStep(i);
+      requestAnimationFrame(() => followPan(panel, focus(i)));
     };
     const stop = () => { if (timer) clearInterval(timer); timer = null; play.textContent = '▶ Play'; play.setAttribute('aria-pressed', 'false'); };
     prev.addEventListener('click', () => { stop(); go(i - 1); });
@@ -71,6 +87,7 @@
       timer = CBQ.registerTimer(setInterval(() => { if (i >= steps.length - 1) stop(); else go(i + 1); }, 3200));
     });
     const controls = h('div', { class: 'visual-controls' }, prev, play, next, count);
+    panel._follow = () => followPan(panel, focus(i), true); // re-centred when the pan is (re)built
     return { controls, panel, go };
   }
   const wrap = (...kids) => h('div', { class: 'bespoke' }, ...kids);

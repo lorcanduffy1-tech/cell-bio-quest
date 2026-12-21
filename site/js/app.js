@@ -16,6 +16,8 @@
   const titleOf = (id) => (metaOf(id) || { title: id }).title;
   const stateOf = (id) => L.moduleState(id, cur, contentIds, store.get());
   const crownsOf = (id) => (MODS[id] ? L.mastery(store.get().modules[id], store.moduleCards(MODS[id]), store.today()) : 0);
+  // A starting module nothing else builds on (the T0 taster): optional, can be done any time.
+  const isOptional = (id) => { const m = metaOf(id); return !!m && !(m.prereqs || []).length && !cur.modules.some((x) => (x.prereqs || []).includes(id)); };
   const STATE_LABEL = { locked: 'Locked', available: 'Ready to start', inprogress: 'In progress', completed: 'Completed', soon: 'Coming soon' };
   const previewOK = new Set();
 
@@ -45,16 +47,25 @@
   // Achievements / level-ups / daily goal earned during a session, shown inline on its results card.
   function heldNotices() {
     const got = CBQ.takeToasts();
-    if (!got.length) return null;
+    if (!got.length || !CBQ.celebrate()) return null;
     return h('ul', { class: 'unlocks-inline', 'aria-label': 'Unlocked this session' }, got.map((g, k) => h('li', { class: CBQ.reducedMotion() ? '' : 'anim', style: { animationDelay: 0.25 + k * 0.15 + 's' } }, g.icon ? h('span', { 'aria-hidden': 'true' }, g.icon) : null, g.msg)));
   }
   // Level / daily-goal / streak strip for "done" screens.
   function progressStrip() {
+    if (!CBQ.celebrate()) return studyStrip();
     const p = store.get(), lv = L.levelFromXp(p.xp), xpT = store.xpToday(), streak = L.currentStreak(p.streak, store.today());
     return h('div', { class: 'done-strip' },
       h('div', { class: 'ds-item' }, h('span', { class: 'ds-ic', 'aria-hidden': 'true' }, '⭐'), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, `Level ${lv.level}`), progressBar(lv.into / lv.needed, `Level progress ${lv.into} of ${lv.needed} XP`), h('div', { class: 'ds-s' }, `${lv.needed - lv.into} XP to level ${lv.level + 1}`))),
       h('div', { class: 'ds-item' }, ring(xpT / p.dailyGoal, 40, 5, `Daily goal ${xpT} of ${p.dailyGoal} XP`), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, xpT >= p.dailyGoal ? 'Daily goal done!' : 'Daily goal'), h('div', { class: 'ds-s' }, `${Math.min(xpT, 9999)} / ${p.dailyGoal} XP today`))),
       h('div', { class: 'ds-item' + (streak ? ' ds-flame' : '') }, h('span', { class: 'ds-ic', 'aria-hidden': 'true' }, '🔥'), h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, plural(streak, 'day')), h('div', { class: 'ds-s' }, 'streak'))));
+  }
+
+  // Calm (default) version of the strip: course progress and what is due for review.
+  function studyStrip() {
+    const p = store.get(), passed = [...contentIds].filter((id) => (p.modules[id] || {}).passed).length, due = dueIds().length;
+    return h('div', { class: 'done-strip study-strip' },
+      h('div', { class: 'ds-item' }, h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, `${passed} of ${contentIds.size} modules passed`), progressBar(passed / Math.max(1, contentIds.size), 'Course progress'))),
+      link('#/review', { class: 'ds-item' }, h('div', { class: 'ds-main' }, h('div', { class: 'ds-l' }, due ? `${plural(due, 'card')} due for review` : 'Review: all caught up'), h('div', { class: 'ds-s' }, 'Spaced repetition keeps facts fresh →'))));
   }
 
   /* ---------- review item index ---------- */
@@ -76,7 +87,7 @@
   /* ---------- achievements / goal ---------- */
   // silent: record without notifying (used on page load, so nothing pops up over the page).
   function checkAchievements(silent) {
-    const note = silent ? () => {} : toast;
+    const note = silent || !CBQ.celebrate() ? () => {} : toast;
     const p = store.get();
     const today = store.today();
     let changed = false;
@@ -127,6 +138,7 @@
     const root = document.documentElement;
     if (st.theme === 'light' || st.theme === 'dark') root.setAttribute('data-theme', st.theme); else root.removeAttribute('data-theme');
     root.classList.toggle('reduce-motion', st.motion === 'reduce');
+    root.classList.toggle('calm', st.celebrate !== 'on');
     const tb = document.getElementById('theme-btn');
     if (tb) {
       const dark = st.theme === 'dark' || (st.theme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -139,6 +151,7 @@
    * Skill tree
    * ===================================================================== */
   function statsPanel() {
+    if (!CBQ.celebrate()) return studyPanel();
     const p = store.get();
     const lv = L.levelFromXp(p.xp);
     const streak = L.currentStreak(p.streak, store.today());
@@ -152,6 +165,16 @@
       h('div', { class: 'stat' }, h('div', { class: 'stat-ring' }, ring(xpT / p.dailyGoal, 46, 6, `Daily goal ${xpT} of ${p.dailyGoal} XP`)), h('div', null, h('div', { class: 'stat-val' }, `${Math.min(xpT, 9999)} / ${p.dailyGoal} XP`), h('div', { class: 'stat-sub' }, xpT >= p.dailyGoal ? 'Daily goal done 🎉' : 'Daily goal'))),
       link('#/review', { class: 'stat stat-link' + (due ? ' has-due' : '') }, h('div', { class: 'stat-icon', 'aria-hidden': 'true' }, '🧠'), h('div', null, h('div', { class: 'stat-val' }, due ? `${due} due` : 'All caught up'), h('div', { class: 'stat-sub' }, 'Daily review →'))),
       link('#/progress', { class: 'stat stat-link' }, h('div', { class: 'stat-icon', 'aria-hidden': 'true' }, '🏆'), h('div', null, h('div', { class: 'stat-val' }, `${passed} / ${contentIds.size} modules`), h('div', { class: 'stat-sub' }, `${Object.keys(p.achievements).length} achievements →`))));
+  }
+  function studyPanel() {
+    const p = store.get(), due = dueIds().length;
+    const passed = [...contentIds].filter((id) => (p.modules[id] || {}).passed).length;
+    const lessonsTotal = [...contentIds].reduce((n, id) => n + MODS[id].lessons.length, 0);
+    const lessonsDone = [...contentIds].reduce((n, id) => n + ((p.modules[id] || {}).lessonsDone || []).length, 0);
+    return h('section', { class: 'stats stats-calm', 'aria-label': 'Your progress' },
+      h('div', { class: 'stat' }, h('div', null, h('div', { class: 'stat-val' }, `${passed} / ${contentIds.size} modules`), h('div', { class: 'stat-sub' }, 'passed'), progressBar(passed / Math.max(1, contentIds.size), 'Modules passed'))),
+      h('div', { class: 'stat' }, h('div', null, h('div', { class: 'stat-val' }, `${lessonsDone} / ${lessonsTotal} lessons`), h('div', { class: 'stat-sub' }, 'read'), progressBar(lessonsDone / Math.max(1, lessonsTotal), 'Lessons read'))),
+      link('#/review', { class: 'stat stat-link' + (due ? ' has-due' : '') }, h('div', { class: 'stat-icon', 'aria-hidden': 'true' }, '🧠'), h('div', null, h('div', { class: 'stat-val' }, due ? `${due} due` : 'All caught up'), h('div', { class: 'stat-sub' }, 'Spaced review →'))));
   }
   // "What next" guidance: resume an unfinished lesson, or the recommended next module.
   const recommended = () => L.recommendNext(cur, contentIds, store.get());
@@ -180,13 +203,13 @@
       h('div', { class: 'nextup-main' }, h('p', { class: 'eyebrow' }, rec.reason === 'continue' ? 'Continue your current module' : 'Recommended next'),
         h('p', { class: 'nextup-title' }, mod.title || m.title), h('p', { class: 'muted small' }, why)),
       h('div', { class: 'row' }, link('#/module/' + rec.id, { class: 'btn btn-ghost' }, 'Overview'),
-        link(href, { class: 'btn btn-primary btn-lg' }, nl >= 0 ? (done.size ? `▶ Lesson ${nl + 1}` : '▶ Start') : '⚔️ Boss quiz')));
+        link(href, { class: 'btn btn-primary btn-lg' }, nl >= 0 ? (done.size ? `▶ Lesson ${nl + 1}` : '▶ Start') : '📝 Module quiz')));
   }
   let treeFilter = null;
   function treeMode() { try { return localStorage.getItem('cbq.treeMode') || (window.innerWidth < 720 ? 'list' : 'tree'); } catch (e) { return 'tree'; } }
   function viewTree() {
     const page = h('div', { class: 'page page-tree' });
-    page.append(pageHead(cur.title || 'Cell Bio Quest', 'From atoms to cutting-edge cancer drugs. Complete a module’s boss quiz (80%) to unlock what builds on it.'));
+    page.append(pageHead(cur.title || 'Cell Bio Quest', 'From atoms to cutting-edge cancer drugs. Each module builds on the ones above it: read the short lessons, then pass the module quiz (80%) to open what comes next.'));
     if (!contentIds.size) page.append(h('p', { class: 'notice' }, 'No module content has been built yet. Run node scripts/build.mjs.'));
     const nu = nextUpCard();
     if (nu) page.append(nu);
@@ -225,21 +248,24 @@
   }
   function nodeLabel(id, st) {
     const m = metaOf(id);
-    return `${code(id)}: ${m.title}. ${STATE_LABEL[st]}.` + (MODS[id] && st === 'completed' ? ` Mastery ${crownsOf(id)} of 3.` : '') + (st === 'locked' ? ' Activate to see prerequisites.' : '');
+    return `${code(id)}: ${m.title}.` + (isOptional(id) ? ' Optional taster, no prerequisites.' : '') + ` ${STATE_LABEL[st]}.` + (MODS[id] && st === 'completed' ? ` Mastery ${crownsOf(id)} of 3.` : '') + (st === 'locked' ? ' Activate to see prerequisites.' : '');
   }
+  const TREE = { colW: 156, rowH: 176, padX: 100, padY: 70 };
   function treeGraph() {
-    const lay = L.treeLayout(cur, { colW: 150, rowH: 172, padX: 100, padY: 70 });
+    const lay = L.treeLayout(cur, TREE);
     const canvas = h('div', { class: 'tree-canvas', style: { width: lay.width + 'px', height: lay.height + 90 + 'px' } });
     const svg = s('svg', { class: 'tree-edges', width: lay.width, height: lay.height + 90, 'aria-hidden': 'true' });
     canvas.appendChild(svg);
     const inF = (id) => !treeFilter || metaOf(id).track === treeFilter;
     lay.tiers.forEach((t) => canvas.appendChild(h('div', { class: 'tier-label', style: { top: t.y - 64 + 'px' } }, `Tier ${t.tier}`)));
     const edgeEls = [];
-    lay.edges.forEach((e) => {
-      const a = lay.pos[e.from], b = lay.pos[e.to];
-      const done = (store.get().modules[e.from] || {}).passed;
-      const y1 = a.y + 84, y2 = b.y - 36, my = (y1 + y2) / 2;
-      const p = s('path', { d: `M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2}`, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') });
+    // Routed orthogonally through the gaps between rows and columns, so no line crosses a node or label.
+    const routes = L.treeRoutes(lay, { colW: TREE.colW, rowH: TREE.rowH, top: 36, bottom: 96 });
+    const isDone = (e) => !!(store.get().modules[e.from] || {}).passed;
+    routes.sort((x, y) => isDone(x) - isDone(y)).forEach((e) => {
+      const done = isDone(e);
+      const p = s('path', { d: e.d, class: 'tedge' + (done ? ' done' : '') + (inF(e.from) && inF(e.to) ? '' : ' dim') });
+      p.dataset.e = e.from + '>' + e.to;
       if (done) p.style.stroke = trackOf(metaOf(e.from).track).color;
       svg.appendChild(p);
       edgeEls.push({ e, p });
@@ -256,11 +282,11 @@
       const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : ''), style: { left: pos.x - 66 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (isRec ? 'Recommended next. ' : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
         isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
         h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : code(m.id)), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
-        st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? 'start' : ''),
+        st === 'completed' ? stars(cr) : h('span', { class: 'tnode-state', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : st === 'inprogress' ? 'in progress' : st === 'available' ? (isOptional(m.id) ? 'optional taster' : 'start') : ''),
         h('span', { class: 'tnode-title', 'aria-hidden': 'true' }, m.title));
       node.title = `${code(m.id)} · ${m.title}`;
       node.addEventListener('click', () => onNode(m.id, node));
-      const hl = (on) => edgeEls.forEach(({ e, p }) => p.classList.toggle('hl', on && (e.to === m.id || e.from === m.id)));
+      const hl = (on) => edgeEls.forEach(({ e, p }) => { const x = on && (e.to === m.id || e.from === m.id); p.classList.toggle('hl', x); if (x) svg.appendChild(p); });
       node.addEventListener('mouseenter', () => hl(true)); node.addEventListener('mouseleave', () => hl(false));
       node.addEventListener('focus', () => hl(true)); node.addEventListener('blur', () => hl(false));
       if (isRec) firstOpen = pos;
@@ -285,7 +311,7 @@
           h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : code(m.id), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
           h('span', { class: 'mcard-main', 'aria-hidden': 'true' },
             h('span', { class: 'mcard-title' }, m.title, isRec ? h('span', { class: 'next-pill' }, 'Next') : null),
-            h('span', { class: 'mcard-meta' }, trackOf(m.track).name, ' · ', STATE_LABEL[st], st === 'completed' ? stars(crownsOf(m.id)) : null),
+            h('span', { class: 'mcard-meta' }, trackOf(m.track).name, isOptional(m.id) ? ' · Optional taster' : '', ' · ', STATE_LABEL[st], st === 'completed' ? stars(crownsOf(m.id)) : null),
             missing.length ? h('span', { class: 'mcard-req' }, 'Needs: ' + missing.map(code).join(', ')) : null));
         b.addEventListener('click', () => onNode(m.id, b));
         return h('li', null, b);
@@ -323,10 +349,10 @@
     if (st === 'locked' && !previewOK.has(id)) {
       const missing = L.missingPrereqs(id, cur, store.get());
       page.append(h('section', { class: 'card lock-card' }, h('h2', null, '🔒 Locked'),
-        h('p', null, 'Pass these modules’ boss quizzes first:'),
+        h('p', null, 'Pass these modules’ quizzes first:'),
         h('ul', null, missing.map((pid) => h('li', null, link('#/module/' + pid, null, `${code(pid)} · ${titleOf(pid)}`), contentIds.has(pid) ? '' : ' (coming soon)'))),
         h('p', { class: 'muted small' }, 'You can preview the lessons, but the skill tree only unlocks in order.'),
-        btn('Preview anyway', () => { previewOK.add(id); render(); }, 'btn-ghost')), rel);
+        h('div', { class: 'row' }, btn('Preview anyway', () => { previewOK.add(id); render(); }, 'btn-ghost'), link(`#/module/${id}/summary`, { class: 'btn btn-ghost' }, '📄 Study summary'))), rel);
       return page;
     }
     const done = new Set(p.lessonsDone || []);
@@ -338,15 +364,45 @@
         h('span', { class: 'lesson-num', 'aria-hidden': 'true' }, done.has(i) ? '✓' : String(i + 1)),
         h('span', { class: 'lesson-title' }, l.title, h('span', { class: 'sr-only' }, done.has(i) ? ' (completed)' : '')),
         h('span', { class: 'lesson-meta' }, plural(l.blocks.length, 'card')))))),
-      h('div', { class: 'row' }, nextLesson >= 0 ? link(`#/module/${id}/lesson/${nextLesson}`, { class: 'btn btn-primary' }, done.size ? 'Continue lesson ' + (nextLesson + 1) : 'Start lesson 1') : null)));
-    page.append(h('section', { class: 'card quiz-card' }, h('h2', null, '⚔️ Boss quiz'),
+      h('div', { class: 'row' }, nextLesson >= 0 ? link(`#/module/${id}/lesson/${nextLesson}`, { class: 'btn btn-primary' }, done.size ? 'Continue lesson ' + (nextLesson + 1) : 'Start lesson 1') : null,
+        link(`#/module/${id}/summary`, { class: 'btn btn-ghost' }, '📄 Study summary'))));
+    page.append(h('section', { class: 'card quiz-card' }, h('h2', null, '📝 Module quiz'),
       h('p', null, `${plural(mod.quiz.length, 'question')} · pass mark ${Math.round(L.PASS_MARK * 100)}%` + (p.attempts ? ` · best ${Math.round((p.bestScore || 0) * 100)}% · ${plural(p.attempts, 'attempt')}` : '')),
       p.passed ? h('p', { class: 'ok' }, '✓ Passed — its flashcards and questions are in your daily review.') : h('p', { class: 'muted small' }, `Passing adds ${plural((mod.flashcards || []).length, 'flashcard')} and ${plural(mod.quiz.length, 'question')} to your spaced-repetition review and unlocks the modules that build on this one.`),
-      h('div', { class: 'row' }, allDone ? link(`#/module/${id}/quiz`, { class: 'btn btn-primary' }, p.passed ? 'Retake quiz' : 'Start boss quiz')
+      h('div', { class: 'row' }, allDone ? link(`#/module/${id}/quiz`, { class: 'btn btn-primary' }, p.passed ? 'Retake quiz' : 'Start module quiz')
         : [link(`#/module/${id}/quiz`, { class: 'btn btn-ghost' }, 'Skip ahead to the quiz'), h('span', { class: 'muted small' }, ' Recommended: finish the lessons first.')])));
     page.append(rel);
     page.append(h('details', { class: 'card sources-card' }, h('summary', null, h('h2', null, `Sources (${(mod.sources || []).length})`)),
       h('ol', { class: 'src-list' }, (mod.sources || []).map((src) => h('li', { value: String(src.id) }, sourceDetails(src))))));
+    return page;
+  }
+
+  /* =====================================================================
+   * Module summary: a calm, printable revision sheet (key facts, drug links, flashcards, notes, sources)
+   * ===================================================================== */
+  function viewSummary(id) {
+    const m = metaOf(id), mod = MODS[id];
+    if (!m || !mod) return viewModule(id);
+    const S = mod.sources || [];
+    const page = h('div', { class: 'page page-summary', style: { '--c': trackOf(m.track).color } });
+    page.append(h('nav', { class: 'crumbs no-print', 'aria-label': 'Breadcrumb' }, link('#/tree', null, 'Skill tree'), ' › ', link('#/module/' + id, null, `${code(id)} ${m.title}`)),
+      h('header', { class: 'page-head' }, h('p', { class: 'eyebrow' }, `${code(id)} · ${trackOf(m.track).name} · study summary`), h('h1', { tabindex: '-1', class: 'page-title' }, mod.title || m.title),
+        mod.summary ? h('p', { class: 'lead' }, mod.summary) : null,
+        h('div', { class: 'row no-print' }, btn('🖨 Print / save as PDF', () => window.print(), 'btn-ghost'), link('#/module/' + id, { class: 'btn btn-ghost' }, 'Back to module'))));
+    if ((mod.objectives || []).length) page.append(h('section', { class: 'sum-sec' }, h('h2', null, 'Learning objectives'), h('ul', null, mod.objectives.map((o) => h('li', null, md(o, { inline: true }))))));
+    mod.lessons.forEach((l, i) => {
+      const facts = l.blocks.filter((b) => b.type === 'keyfact' || b.type === 'pharma');
+      const note = noteOf(id, i).trim();
+      if (!facts.length && !note) return;
+      page.append(h('section', { class: 'sum-sec' }, h('h2', null, `Lesson ${i + 1}: ${l.title}`),
+        facts.length ? h('ul', { class: 'sum-facts' }, facts.map((b) => h('li', { class: b.type === 'pharma' ? 'sum-pharma' : '' }, b.type === 'pharma' ? h('span', { class: 'sum-tag' }, 'Drug connection') : null, mdCite(b.md, b.cite, S)))) : null,
+        note ? h('div', { class: 'sum-note' }, h('strong', null, 'My notes'), h('p', null, note)) : null,
+        h('p', { class: 'no-print small' }, link(`#/module/${id}/lesson/${i}`, null, 'Open lesson →'))));
+    });
+    if ((mod.flashcards || []).length) page.append(h('section', { class: 'sum-sec' }, h('h2', null, `Flashcards (${mod.flashcards.length})`),
+      h('p', { class: 'muted small no-print' }, 'Cover the right-hand side and test yourself. Passing the module quiz adds these to your spaced review.'),
+      h('dl', { class: 'sum-cards' }, mod.flashcards.map((f) => [h('dt', null, md(f.front, { inline: true })), h('dd', null, md(f.back, { inline: true }), ' ', citeChips(f.cite, S))]))));
+    page.append(h('section', { class: 'sum-sec' }, h('h2', null, `Sources (${S.length})`), h('ol', { class: 'src-list' }, S.map((src) => h('li', { value: String(src.id) }, sourceDetails(src))))));
     return page;
   }
 
@@ -461,6 +517,25 @@
       }
     };
   }
+  /* ---------- personal notes per lesson (saved in this browser; shown on the module summary) ---------- */
+  const noteKey = (id, n) => `${id}/${n}`;
+  const noteOf = (id, n) => (store.get().notes || {})[noteKey(id, n)] || '';
+  function notesPanel(id, n) {
+    const has = () => !!noteOf(id, n).trim();
+    const ta = h('textarea', { class: 'input notes-ta', rows: '4', id: 'notes-' + n, placeholder: 'Your own notes for this lesson: questions, mnemonics, links to work… Saved automatically in this browser and shown on the module summary.' });
+    ta.value = noteOf(id, n);
+    const status = h('span', { class: 'muted small', 'aria-live': 'polite' });
+    let t = null;
+    ta.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => { const p = store.get(); p.notes = p.notes || {}; if (ta.value.trim()) p.notes[noteKey(id, n)] = ta.value; else delete p.notes[noteKey(id, n)]; store.save(); status.textContent = 'Saved'; tog.classList.toggle('has-notes', has()); }, 400);
+    });
+    const body = h('div', { class: 'notes-body', hidden: true }, h('label', { for: 'notes-' + n, class: 'sr-only' }, 'Lesson notes'), ta, status);
+    const tog = h('button', { type: 'button', class: 'btn btn-ghost sm notes-tog' + (has() ? ' has-notes' : ''), 'aria-expanded': 'false', 'aria-controls': 'notes-body-' + n }, '✎ My notes');
+    body.id = 'notes-body-' + n;
+    tog.addEventListener('click', () => { const open = body.hidden; body.hidden = !open; tog.setAttribute('aria-expanded', String(open)); if (open) ta.focus(); });
+    return h('div', { class: 'notes' }, tog, body);
+  }
   const kbdHint = () => h('span', { class: 'kbd-hint muted small', 'aria-hidden': 'true' }, h('kbd', null, '1'), '–', h('kbd', null, '4'), ' choose · ', h('kbd', null, 'Enter'), ' check / continue');
   function viewLesson(id, n) {
     const mod = MODS[id];
@@ -469,6 +544,7 @@
     const pm = store.mod(id);
     if (!pm.started) { pm.started = true; store.save(); }
     const sh = playerShell('#/module/' + id, `${mod.title}: ${lesson.title}`);
+    sh.page.querySelector('.player-top').after(notesPanel(id, n));
     const blocks = lesson.blocks;
     const answered = new Set();
     const firstTry = {}; // block index -> correct on the first attempt
@@ -524,14 +600,14 @@
       const asked = Object.keys(firstTry).length, right = Object.values(firstTry).filter(Boolean).length;
       const perfect = asked > 0 && right === asked;
       sh.stage.append(h('div', { class: 'done-card' + (CBQ.reducedMotion() ? '' : ' pop') },
-        h('div', { class: 'done-icon', 'aria-hidden': 'true' }, perfect ? '🌟' : '✓'),
-        h('h2', { tabindex: '-1' }, perfect ? 'Perfect lesson!' : 'Lesson complete!'),
+        h('div', { class: 'done-icon', 'aria-hidden': 'true' }, '✓'),
+        h('h2', { tabindex: '-1' }, 'Lesson complete'),
         asked ? h('p', { class: 'done-acc' }, h('strong', null, `${right} of ${asked}`), ` questions right first time` + (perfect ? ' — flawless.' : '.')) : null,
-        h('p', { class: 'xp-gain' }, first ? '+10 XP' : 'Reviewed (XP is awarded on first completion)'),
+        CBQ.celebrate() ? h('p', { class: 'xp-gain' }, first ? '+10 XP' : 'Reviewed (XP is awarded on first completion)') : null,
         notices,
         progressStrip(),
         h('div', { class: 'row center' },
-          nextIdx >= 0 ? link(`#/module/${id}/lesson/${nextIdx}`, { class: 'btn btn-primary btn-lg' }, `${nextIdx === n + 1 ? 'Next' : 'Next unfinished'}: Lesson ${nextIdx + 1} · ${mod.lessons[nextIdx].title}`) : link(`#/module/${id}/quiz`, { class: 'btn btn-primary btn-lg' }, '⚔️ Take the boss quiz'),
+          nextIdx >= 0 ? link(`#/module/${id}/lesson/${nextIdx}`, { class: 'btn btn-primary btn-lg' }, `${nextIdx === n + 1 ? 'Next' : 'Next unfinished'}: Lesson ${nextIdx + 1} · ${mod.lessons[nextIdx].title}`) : link(`#/module/${id}/quiz`, { class: 'btn btn-primary btn-lg' }, '📝 Take the module quiz'),
           link('#/module/' + id, { class: 'btn btn-ghost' }, 'Module overview'))));
       const hd = sh.stage.querySelector('h2'); if (hd) hd.focus();
     }
@@ -566,7 +642,7 @@
     const qs = keys.map((k) => L.permuteOptions(byKey.get(k).q));
     const missedBefore = new Set((lastQuiz && lastQuiz.wrong) || []);
     const results = [];
-    const sh = playerShell('#/module/' + id, `${mod.title}: boss quiz`);
+    const sh = playerShell('#/module/' + id, `${mod.title}: module quiz`);
     let i = 0;
     const next = btn('Next', () => (i === qs.length - 1 ? finish() : show(i + 1)), 'btn-primary btn-lg');
     const hint = h('span', { class: 'muted small foot-hint' });
@@ -576,7 +652,7 @@
       i = k; closePopover();
       clear(sh.stage);
       const q = CBQ.renderQuestion(qs[i], { sources: mod.sources, onResult: (res, resp) => { results[i] = { q: qs[i], res, resp }; sh.combo(res.correct); next.disabled = false; hint.textContent = ''; next.focus({ preventScroll: true }); } });
-      const card = h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('p', { class: 'eyebrow' }, `⚔️ ${code(id)} boss quiz · question ${i + 1} of ${qs.length}`, missedBefore.has(keys[i]) ? h('span', { class: 'tag tag-again' }, '↻ missed last time') : null), q.el);
+      const card = h('div', { class: 'lcard lc-quiz ' + (CBQ.reducedMotion() ? 'no-anim' : 'slide-in') }, h('p', { class: 'eyebrow' }, `${code(id)} module quiz · question ${i + 1} of ${qs.length}`, missedBefore.has(keys[i]) ? h('span', { class: 'tag tag-again' }, '↻ missed last time') : null), q.el);
       sh.stage.append(card);
       next.disabled = true; hint.textContent = 'Check your answer to continue';
       next.textContent = i === qs.length - 1 ? 'See results' : 'Next question';
@@ -604,7 +680,7 @@
       }
       setPlayerKeys(null);
       store.addXp(xp); store.save(); checkAchievements();
-      if (pass) { confetti(); CBQ.sfx('level'); }
+      if (pass && CBQ.celebrate()) { confetti(); CBQ.sfx('level'); }
       const notices = heldNotices();
       sh.release();
       clear(sh.stage); clear(sh.foot);
@@ -612,9 +688,9 @@
       const wrong = results.filter((r) => r && !r.res.correct);
       sh.stage.append(h('div', { class: 'result' + (CBQ.reducedMotion() ? '' : ' pop') },
         h('div', { class: 'result-ring' }, ring(score, 120, 12, `Score ${Math.round(score * 100)}%`), h('span', { class: 'result-pct' }, Math.round(score * 100) + '%')),
-        h('h2', { tabindex: '-1' }, pass ? (score === 1 ? 'Flawless victory! 💎' : 'Boss defeated! 🏆') : 'Not quite — keep going! 💪'),
+        h('h2', { tabindex: '-1' }, pass ? (score === 1 ? 'Passed with full marks' : 'Passed') : 'Not passed yet'),
         h('p', null, `${correct} of ${qs.length} correct · pass mark ${Math.round(L.PASS_MARK * 100)}%`),
-        h('p', { class: 'xp-gain' }, `+${xp} XP`),
+        CBQ.celebrate() ? h('p', { class: 'xp-gain' }, `+${xp} XP`) : null,
         notices,
         pass && added ? h('p', null, `🧠 ${plural(added, 'item')} added to your daily review.`) : null,
         !pass ? h('p', { class: 'muted' }, `Read the explanations below first. Your retry brings back the ${plural(p.lastQuiz.wrong.length, 'question')} you missed (reshuffled) and swaps the rest for questions you have not just seen.`) : null,
@@ -760,7 +836,7 @@
     const ids = passedModules();
     return h('section', { class: 'card center mixed-card' }, h('h2', null, '🔀 Mixed review quiz'),
       h('p', { class: 'muted' }, ids.length >= 2 ? `12 questions shuffled across your ${ids.length} passed modules. Mixing topics (interleaving) makes you pick the right idea, not just recall the last lesson.`
-        : 'Pass at least two modules’ boss quizzes to unlock a quiz that mixes questions across them.'),
+        : 'Pass at least two module quizzes to unlock a quiz that mixes questions across them.'),
       ids.length >= 2 ? link('#/mixed', { class: 'btn btn-primary' }, 'Start mixed quiz') : null);
   }
   function viewMixed() {
@@ -854,7 +930,7 @@
     page.append(
       h('section', { class: 'card' }, h('h2', null, 'How it works'),
         h('ul', null,
-          h('li', null, 'Modules are arranged as a skill tree. Each module has short lessons with quick checks, then a boss quiz; scoring 80% or more unlocks the modules that build on it.'),
+          h('li', null, 'Modules are arranged as a skill tree. Each module has short lessons with quick checks, then a module quiz; scoring 80% or more unlocks the modules that build on it.'),
           h('li', null, 'Passing a module adds its flashcards and quiz questions to a daily spaced-repetition review (an SM-2 style scheduler), so you keep what you learn.'),
           h('li', null, 'Mastery stars: 1 for passing, 1 for a best quiz score of 90% or more, and 1 when most of the module’s review items are well established (interval of 10 days or more).'),
           h('li', null, 'Your progress is stored only in this browser (localStorage). Use Progress → Export to back it up or move it to another device.'))),
@@ -915,16 +991,17 @@
     const lv = L.levelFromXp(p.xp);
     const page = h('div', { class: 'page page-progress' });
     page.append(pageHead('Your progress'), statsPanel());
-    page.append(h('section', { class: 'card' }, h('h2', null, 'Achievements'),
+    if (CBQ.celebrate()) page.append(h('section', { class: 'card' }, h('h2', null, 'Achievements'),
       h('ul', { class: 'ach-grid' }, L.ACHIEVEMENTS.map((a) => {
         const got = p.achievements[a.id];
         return h('li', { class: 'ach' + (got ? ' got' : '') }, h('span', { class: 'ach-icon', 'aria-hidden': 'true' }, got ? a.icon : '🔒'),
           h('span', { class: 'ach-name' }, a.name), h('span', { class: 'ach-desc' }, a.desc), h('span', { class: 'sr-only' }, got ? ' (earned)' : ' (not yet earned)'));
       }))));
     page.append(h('section', { class: 'card' }, h('h2', null, 'Stats'), h('ul', { class: 'kv' },
-      h('li', null, h('span', null, 'Total XP'), h('strong', null, String(p.xp))),
-      h('li', null, h('span', null, 'Level'), h('strong', null, String(lv.level))),
-      h('li', null, h('span', null, 'Best streak'), h('strong', null, plural((p.streak || {}).best || 0, 'day'))),
+      CBQ.celebrate() ? [h('li', null, h('span', null, 'Total XP'), h('strong', null, String(p.xp))),
+        h('li', null, h('span', null, 'Level'), h('strong', null, String(lv.level))),
+        h('li', null, h('span', null, 'Best streak'), h('strong', null, plural((p.streak || {}).best || 0, 'day')))] : null,
+      h('li', null, h('span', null, 'Lessons read'), h('strong', null, String(Object.values(p.modules).reduce((n, m) => n + (m.lessonsDone || []).length, 0)))),
       h('li', null, h('span', null, 'Reviews completed'), h('strong', null, String(p.reviews || 0))),
       h('li', null, h('span', null, 'Items in review'), h('strong', null, String(Object.keys(p.srs).filter((id) => items().has(id)).length))))));
     const sel = (label, value, opts, onChange) => {
@@ -935,9 +1012,10 @@
       return h('div', { class: 'field' }, h('label', { for: id }, label), el);
     };
     page.append(h('section', { class: 'card' }, h('h2', null, 'Settings'),
-      sel('Daily XP goal', p.dailyGoal, [[20, '20 XP · casual'], [50, '50 XP · regular'], [100, '100 XP · serious'], [200, '200 XP · intense']], (v) => { p.dailyGoal = Number(v); store.save(); }),
+      CBQ.celebrate() && sel('Daily XP goal', p.dailyGoal, [[20, '20 XP · casual'], [50, '50 XP · regular'], [100, '100 XP · serious'], [200, '200 XP · intense']], (v) => { p.dailyGoal = Number(v); store.save(); }),
       sel('Theme', p.settings.theme, [['auto', 'Match system'], ['light', 'Light'], ['dark', 'Dark']], (v) => { p.settings.theme = v; store.save(); applySettings(); }),
       sel('Motion', p.settings.motion, [['auto', 'Match system'], ['reduce', 'Reduce motion']], (v) => { p.settings.motion = v; store.save(); applySettings(); }),
+      sel('Game-style extras (XP, level, streak, confetti)', p.settings.celebrate || 'off', [['off', 'Off · calm study mode'], ['on', 'On']], (v) => { p.settings.celebrate = v; store.save(); applySettings(); render(); }),
       sel('Sound effects', p.settings.sound || 'off', [['off', 'Off'], ['on', 'On']], (v) => { p.settings.sound = v; store.save(); CBQ.sfx('tap'); })));
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'import-file' });
     file.addEventListener('change', () => {
@@ -999,7 +1077,7 @@
     page.append(pageHead('More'));
     const item = (href, icon, label, sub) => h('li', null, link(href, { class: 'more-item' }, h('span', { class: 'more-ic', 'aria-hidden': 'true' }, icon), h('span', null, h('strong', null, label), h('span', { class: 'muted small more-sub' }, sub))));
     page.append(h('ul', { class: 'more-list card' },
-      item('#/progress', '🏆', 'Progress & settings', 'Stats, achievements, sound, theme, backup'),
+      item('#/progress', '📈', 'Progress & settings', 'Stats, theme, study mode, backup'),
       item('#/glossary', '📖', 'Glossary', 'Every key term and acronym, A–Z'),
       item('#/search', '🔎', 'Search', 'Search lessons, diagrams and flashcards'),
       item('#/sources', '📚', 'Sources', 'Every reference cited in the course'),
@@ -1030,7 +1108,8 @@
         case 'tree': view = viewTree(); title = 'Skill tree'; break;
         case 'module':
           if (parts[2] === 'lesson') { view = viewLesson(parts[1], Number(parts[3]) || 0); title = 'Lesson'; }
-          else if (parts[2] === 'quiz') { view = viewQuiz(parts[1]); title = 'Boss quiz'; }
+          else if (parts[2] === 'quiz') { view = viewQuiz(parts[1]); title = 'Module quiz'; }
+          else if (parts[2] === 'summary') { view = viewSummary(parts[1]); title = 'Study summary · ' + titleOf(parts[1]); }
           else { view = viewModule(parts[1]); title = titleOf(parts[1]); }
           nav = 'tree';
           break;

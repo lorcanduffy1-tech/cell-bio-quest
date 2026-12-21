@@ -74,7 +74,7 @@
               "Have no effect, because B is not mutated"
             ],
             "answer": 1,
-            "explanation": "Loss of either gene alone is tolerated, so normal cells (with A intact) survive B inhibition. Tumour cells, already lacking A, die when B is also lost. This is the selectivity Kaelin described.",
+            "explanation": "Loss of either gene alone is tolerated, so normal cells (with A intact) survive B inhibition. Tumour cells, already lacking A, die when B is also lost. This is the source of synthetic lethality's tumour selectivity.",
             "cite": [
               2
             ]

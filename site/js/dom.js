@@ -279,8 +279,11 @@
     } catch (e) { /* sound is optional */ }
   }
   // Small floating "+2 XP" near an element; purely decorative, never blocks clicks.
+  // Celebrations (XP pop-ups, level-up, confetti, streak/level badges) are off by default: this is a
+  // study tool first. Progress → Settings → "Game-style extras" turns them back on.
+  const celebrate = () => { try { return CBQ.store.get().settings.celebrate === 'on'; } catch (e) { return false; } };
   function xpFloat(anchor, text) {
-    if (!anchor || reducedMotion()) return;
+    if (!anchor || reducedMotion() || !celebrate()) return;
     const r = anchor.getBoundingClientRect();
     const f = h('span', { class: 'xp-float', 'aria-hidden': 'true', style: { left: r.left + r.width / 2 + window.scrollX + 'px', top: r.top + window.scrollY + 'px' } }, text);
     document.body.appendChild(f);
@@ -288,6 +291,7 @@
   }
   // Brief full-screen "Level up" moment (pointer-events: none, auto-dismiss).
   function levelUp(level) {
+    if (!celebrate()) return;
     sfx('level');
     if (toastHeld) { toastQueue.push([`Level ${level} reached!`, '⭐']); return; } // shown inline on the results card
     const el = h('div', { class: 'levelup', role: 'status', 'aria-live': 'polite' },
@@ -317,5 +321,5 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  Object.assign(CBQ, { glossary: GLOSS, glossaryCard, sfx, xpFloat, levelUp, toastHold, takeToasts, h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
+  Object.assign(CBQ, { celebrate, glossary: GLOSS, glossaryCard, sfx, xpFloat, levelUp, toastHold, takeToasts, h, s, clear, md, citeChips, sourceDetails, showPopover, closePopover, modal, closeModal, toast, confetti, ring, progressBar, reducedMotion, download, safeUrl });
 })();

@@ -566,6 +566,42 @@
       ],
       "owner": "E",
       "scope": "Next-generation sequencing panels, tissue-agnostic approvals (larotrectinib NTRK, pembrolizumab MSI-H), liquid biopsy and ctDNA (MRD detection), personalised mRNA neoantigen vaccines (e.g. mRNA-4157/V940 with pembrolizumab), radioligand therapy (Lu-177 PSMA-617, Lu-177 dotatate), AI in drug discovery and structure prediction (AlphaFold), spatial and single-cell omics."
+    },
+    {
+      "id": "p1-drug-safety",
+      "title": "Drug safety: toxicity grading and pharmacovigilance",
+      "track": "pharma",
+      "tier": 3,
+      "prereqs": [
+        "d1-pharmacology-basics",
+        "x0-clinical-trial-stats"
+      ],
+      "owner": "P",
+      "scope": "Adverse events vs adverse drug reactions, unexpected and serious (vs severe) per ICH E2A, expedited 7/15-day reporting, CTCAE v6 grading, dose-limiting toxicity and MTD, why safety monitoring continues after approval (phase 4, FAERS, Sentinel), signal detection by disproportionality (PRR, ROR, IC) and EU signal management (PRAC), boxed warnings, REMS, EU risk management plans, ICH E2E safety specification and pharmacovigilance plan."
+    },
+    {
+      "id": "p2-dose-finding-and-evidence",
+      "title": "Dose finding and weighing the evidence",
+      "track": "pharma",
+      "tier": 4,
+      "prereqs": [
+        "x0-clinical-trial-stats",
+        "p1-drug-safety"
+      ],
+      "owner": "P",
+      "scope": "3+3 rule-based escalation vs model-based designs (CRM, BOIN), DLT/MTD and their limits for targeted drugs, FDA Project Optimus and the 2024 dosage-optimisation guidance (randomised dose comparison, PK/PD, exposure-response, low-grade toxicity, PROs), absolute vs relative risk, number needed to treat (and to harm), reading benefit–risk from a trial."
+    },
+    {
+      "id": "p3-haematological-malignancy-drugs",
+      "title": "Drugs for blood cancers",
+      "track": "pharma",
+      "tier": 5,
+      "prereqs": [
+        "d3-targeted-therapy",
+        "s4-cell-death"
+      ],
+      "owner": "P",
+      "scope": "BTK inhibitors in CLL (covalent C481 binding, ibrutinib, acalabrutinib selectivity, C481S resistance, non-covalent pirtobrutinib), venetoclax as a BCL-2 BH3 mimetic (CLL; azacitidine combination in AML; tumour lysis ramp-up), FLT3 inhibitors in AML (midostaurin, gilteritinib), menin inhibitors (revumenib, ziftomenib; status as of 2025–2026 sources), myeloma: proteasome inhibitors (bortezomib), IMiDs (lenalidomide degrading IKZF1/3), and pointers to BCMA bispecifics (teclistamab) and CAR-T (ide-cel)."
     }
   ]
 }

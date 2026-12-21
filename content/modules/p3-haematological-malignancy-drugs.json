@@ -1,0 +1,1038 @@
+{
+  "id": "p3-haematological-malignancy-drugs",
+  "title": "Drugs for blood cancers",
+  "summary": "Targeted and immune drugs in leukaemia, lymphoma and myeloma: BTK inhibitors, venetoclax, FLT3 and menin inhibitors, proteasome inhibitors and IMiDs, with pointers to BCMA bispecifics and CAR-T.",
+  "objectives": [
+    "Explain how BTK inhibitors work in CLL and how C481S and PLCγ2 mutations cause resistance",
+    "Describe venetoclax's mechanism and how tumour lysis risk is managed",
+    "Compare FLT3 and menin inhibitors in AML and state menin-inhibitor status as of the source dates",
+    "Explain why proteasome inhibitors and IMiDs work in myeloma and name BCMA-directed options"
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "CLL and BTK inhibitors",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Big picture.** Blood cancers have been a proving ground for targeted drugs because their driving dependencies are often clear: a signalling pathway, a survival protein or a transcription complex the cancer cannot live without. This module tours four families a pharma newcomer will hear about constantly: **BTK inhibitors**, **BCL-2 inhibition**, **FLT3 and menin inhibitors** in acute myeloid leukaemia (AML), and the **myeloma** toolkit.",
+          "cite": [
+            4,
+            10,
+            14
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In **chronic lymphocytic leukaemia (CLL)**, a cancer of mature B cells, signalling through the **B-cell receptor (BCR)** is critical to the disease. **Bruton's tyrosine kinase (BTK)** relays that signal, and **PLCγ2** sits immediately downstream of it. **Ibrutinib** binds BTK *covalently* (irreversibly) at cysteine **C481**, as do the later drugs acalabrutinib and zanubrutinib.",
+          "cite": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "B-cell receptor signalling in CLL and where ibrutinib acts",
+            "nodes": [
+              {
+                "id": "bcr",
+                "label": "B-cell receptor",
+                "detail": "Signalling through the BCR is critical to CLL cells.",
+                "group": "receptor"
+              },
+              {
+                "id": "btk",
+                "label": "BTK",
+                "detail": "Bruton's tyrosine kinase relays the BCR signal; covalent inhibitors bind its C481 residue.",
+                "group": "kinase"
+              },
+              {
+                "id": "plc",
+                "label": "PLCγ2",
+                "detail": "Immediately downstream of BTK; gain-of-function PLCγ2 mutations can give BTK-independent BCR activity.",
+                "group": "kinase"
+              },
+              {
+                "id": "surv",
+                "label": "CLL cell survival and growth",
+                "detail": "The outcome the drug aims to shut down.",
+                "group": "outcome"
+              },
+              {
+                "id": "ibr",
+                "label": "Ibrutinib",
+                "detail": "Covalent BTK inhibitor (binds C481).",
+                "group": "drug"
+              }
+            ],
+            "edges": [
+              {
+                "from": "bcr",
+                "to": "btk",
+                "label": "activates",
+                "type": "activates"
+              },
+              {
+                "from": "btk",
+                "to": "plc",
+                "label": "activates",
+                "type": "activates"
+              },
+              {
+                "from": "plc",
+                "to": "surv",
+                "label": "drives",
+                "type": "activates"
+              },
+              {
+                "from": "ibr",
+                "to": "btk",
+                "label": "covalently inhibits",
+                "type": "inhibits"
+              }
+            ]
+          },
+          "cite": [
+            2,
+            4
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: the CLL cells acquire a cysteine-to-serine change at BTK residue 481. What happens to ibrutinib's effect?",
+            "options": [
+              "It strengthens, because serine binds better",
+              "It weakens: ibrutinib can now inhibit BTK only reversibly",
+              "Nothing: ibrutinib binds elsewhere",
+              "BTK is destroyed"
+            ],
+            "answer": 1,
+            "explanation": "Ibrutinib forms a covalent bond with cysteine 481. In patients relapsing on ibrutinib, C481S produced a protein that ibrutinib inhibits only reversibly.",
+            "cite": [
+              2
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "In the phase 3 RESONATE trial in previously treated CLL, ibrutinib beat the anti-CD20 antibody ofatumumab: hazard ratio for progression or death **0.22**, hazard ratio for death **0.43**, and response rate 42.6% vs 4.1%. Resistance followed. Sequencing of relapsing patients found the **BTK C481S** mutation in five of six patients and gain-of-function **PLCγ2** mutations in two.",
+          "cite": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Selectivity matters for safety.** Acalabrutinib is more selective for BTK than ibrutinib. In the first head-to-head phase 3 trial, its progression-free survival was non-inferior (median 38.4 months in both arms), while atrial fibrillation/flutter was less frequent (9.4% vs 16.0%). The non-covalent inhibitor **pirtobrutinib** binds BTK differently and overcomes C481S, but variant (non-C481) BTK mutations are now being described with it.",
+          "cite": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**BTK inhibitors** block BCR signalling in CLL. Covalent drugs (ibrutinib, acalabrutinib, zanubrutinib) bind **C481**; **C481S** causes resistance; non-covalent **pirtobrutinib** overcomes it. Greater selectivity (acalabrutinib) meant less atrial fibrillation at equal efficacy.",
+          "cite": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why might a PLCγ2 gain-of-function mutation cause resistance to a BTK inhibitor even when BTK itself is fully inhibited?",
+            "options": [
+              "PLCγ2 pumps the drug out",
+              "PLCγ2 is downstream of BTK, so an activated PLCγ2 can drive BCR signalling without BTK",
+              "PLCγ2 binds C481",
+              "It increases drug absorption"
+            ],
+            "answer": 1,
+            "explanation": "Woyach and colleagues describe the PLCγ2 mutations as potentially gain-of-function, leading to autonomous BCR activity downstream of BTK.",
+            "cite": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Releasing the brake: venetoclax",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**BCL-2** is a survival protein that holds back apoptosis. **Venetoclax** is a **BH3 mimetic**: it binds BCL-2 and mimics the natural BH3-only proteins that trigger cell death (see the cell-death module). CLL cells depend heavily on BCL-2, which made CLL the first target.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "text",
+          "md": "In the first-in-human study in relapsed or refractory CLL, venetoclax was active at every dose. **79%** of 116 patients responded and **20%** had complete remission, including patients with poor-prognosis features such as 17p deletion. A **maximum tolerated dose was not identified**: a nice example for the dose-finding module of a drug where toxicity did not set the dose.",
+          "cite": [
+            6
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "bespoke",
+            "name": "apoptosis",
+            "caption": "Venetoclax mimics BH3-only proteins: by occupying BCL-2 it frees the pro-death machinery, letting mitochondria release cytochrome c."
+          },
+          "cite": [
+            6
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: in early dosing, venetoclax killed CLL cells very fast in some patients. What danger does rapid, massive cancer-cell death create?",
+            "options": [
+              "Tumour lysis syndrome, from cell contents flooding the blood",
+              "Hair loss",
+              "Antibody formation",
+              "Hypertension"
+            ],
+            "answer": 0,
+            "explanation": "Clinical tumour lysis syndrome occurred in 3 of 56 patients in dose escalation, with one death. After a weekly stepwise ramp-up, it did not occur in the 60-patient expansion cohort.",
+            "cite": [
+              6
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "Venetoclax then moved into **AML**. In the phase 3 **VIALE-A** trial, older or unfit patients with newly diagnosed AML received azacitidine (a hypomethylating agent) plus venetoclax or placebo. Median overall survival was **14.7 vs 9.6 months** (hazard ratio 0.66), and composite complete remission **66.4% vs 28.3%**. Grade ≥3 thrombocytopenia and neutropenia were more frequent with the combination.",
+          "cite": [
+            7
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "**Venetoclax** = BH3 mimetic that binds **BCL-2**. CLL: high response rates; **tumour lysis** risk managed with a **weekly ramp-up**. AML: with azacitidine, OS 14.7 vs 9.6 months in VIALE-A.",
+          "cite": [
+            6,
+            7
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "tf",
+            "q": "The venetoclax CLL phase 1 study identified a clear maximum tolerated dose.",
+            "answer": false,
+            "explanation": "A maximum tolerated dose was not identified; the main early risk, tumour lysis syndrome, was managed by changing the ramp-up schedule.",
+            "cite": [
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "AML: FLT3 and menin inhibitors",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**FLT3** (FMS-like tyrosine kinase 3) is a receptor tyrosine kinase that can be mutated in AML, by **internal tandem duplications (ITD)** or point mutations in the **tyrosine kinase domain (TKD)**, and FLT3-mutated AML has poor outcomes. In the phase 3 **RATIFY** trial, 3,277 newly diagnosed patients aged 18–59 were screened and 717 with FLT3 mutations randomised. Adding the multikinase inhibitor **midostaurin** to standard chemotherapy improved overall survival (hazard ratio 0.78).",
+          "cite": [
+            8
+          ]
+        },
+        {
+          "type": "text",
+          "md": "For relapsed or refractory FLT3-mutated AML, the potent, selective oral FLT3 inhibitor **gilteritinib** beat salvage chemotherapy in **ADMIRAL**: median overall survival 9.3 vs 5.6 months (hazard ratio 0.64), and complete remission with full or partial blood-count recovery 34.0% vs 15.3%.",
+          "cite": [
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Menin inhibitors** attack a transcription complex, not a kinase. In leukaemias with **KMT2A rearrangements**, **NPM1 mutations** or **NUP98 rearrangements**, the oncoproteins depend on the interaction between **menin** and KMT2A to keep a HOX-driven gene programme switched on (e.g. HOXA9 and MEIS1), which blocks differentiation. Small molecules that break the menin–KMT2A contact switch the programme off, and leukaemia cells differentiate.",
+          "cite": [
+            10,
+            12,
+            19
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "flow",
+            "title": "How a menin inhibitor releases the differentiation block",
+            "nodes": [
+              {
+                "id": "onc",
+                "label": "KMT2A fusion or mutant NPM1",
+                "detail": "Oncogenic drivers in HOX-high acute leukaemias.",
+                "group": "tf"
+              },
+              {
+                "id": "men",
+                "label": "Menin–KMT2A complex",
+                "detail": "The protein–protein interaction these leukaemias depend on.",
+                "group": "tf"
+              },
+              {
+                "id": "hox",
+                "label": "HOXA9 / MEIS1 programme",
+                "detail": "Leukaemogenic gene expression maintained by the complex.",
+                "group": "process"
+              },
+              {
+                "id": "block",
+                "label": "Differentiation block → leukaemia",
+                "detail": "Immature blasts keep proliferating instead of maturing.",
+                "group": "outcome"
+              },
+              {
+                "id": "rev",
+                "label": "Revumenib",
+                "detail": "Oral inhibitor of the menin–KMT2A interaction.",
+                "group": "drug"
+              }
+            ],
+            "edges": [
+              {
+                "from": "onc",
+                "to": "men",
+                "label": "depends on",
+                "type": "activates"
+              },
+              {
+                "from": "men",
+                "to": "hox",
+                "label": "maintains",
+                "type": "activates"
+              },
+              {
+                "from": "hox",
+                "to": "block",
+                "label": "drives",
+                "type": "activates"
+              },
+              {
+                "from": "rev",
+                "to": "men",
+                "label": "breaks interaction",
+                "type": "inhibits"
+              }
+            ]
+          },
+          "cite": [
+            10,
+            11,
+            12
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: if the menin inhibitor works, which side effect follows *from its intended action*?",
+            "options": [
+              "Differentiation syndrome, as many blasts mature at once",
+              "Hair loss from DNA damage",
+              "Allergic reaction to an antibody",
+              "Hyperglycaemia"
+            ],
+            "answer": 0,
+            "explanation": "Differentiation syndrome is related to revumenib's antileukaemic effect; it was seen in 29% of patients (grade 3/4 in 13%).",
+            "cite": [
+              11
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "md": "**Status (as of the 2025–2026 sources).** **Revumenib** received FDA approval in **November 2024** for relapsed or refractory acute leukaemia with a KMT2A translocation, based on a phase 2 study in adult and paediatric patients in which complete remission (or complete remission with partial blood recovery) occurred in **22.8%** of 57 patients. Grade 3/4 QT prolongation (12%) was the primary dose-limiting effect. A 2026 paper reports that **ziftomenib** has received FDA approval for adults with NPM1-mutated AML. Combination trials with chemotherapy and other targeted drugs are ongoing.",
+          "cite": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Resistance arrives fast.** Mutations in **MEN1** (the gene for menin) that reduce drug binding have appeared, in some patients after as few as two treatment cycles. Some MEN1 mutants that resist revumenib remain sensitive to ziftomenib in the lab, while others resist both.",
+          "cite": [
+            10,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "AML targets: **FLT3** (midostaurin with chemo, RATIFY; gilteritinib in relapse, ADMIRAL) and **menin–KMT2A** (revumenib, FDA Nov 2024, KMT2A-rearranged; ziftomenib, NPM1-mutated). Watch for **differentiation syndrome**, **QT prolongation** and **MEN1** resistance mutations.",
+          "cite": [
+            8,
+            9,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "multi",
+            "q": "Which leukaemia subtypes depend on the menin–KMT2A interaction? Select all that apply.",
+            "options": [
+              "KMT2A-rearranged",
+              "NPM1-mutated",
+              "NUP98-rearranged",
+              "BCR-ABL1-positive CML"
+            ],
+            "answers": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "The reviews list KMT2A rearrangements, NPM1 mutations and NUP98 rearrangements as HOX-driven, menin-dependent leukaemias.",
+            "cite": [
+              10,
+              19
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Myeloma: proteasome inhibitors, IMiDs and BCMA",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Multiple myeloma** is a cancer of plasma cells, the antibody factories of the immune system. Their huge output of immunoglobulin leaves myeloma cells heavily reliant on the survival arm of the **unfolded protein response (UPR)**, the stress system of the endoplasmic reticulum. That is the rationale for **proteasome inhibitors**: block protein disposal and the cell drowns in misfolded protein.",
+          "cite": [
+            14
+          ]
+        },
+        {
+          "type": "text",
+          "md": "The proteasome inhibitor **bortezomib** beat high-dose dexamethasone in relapsed myeloma (APEX trial): response 38% vs 18%, median time to progression 6.22 vs 3.49 months (hazard ratio 0.55), and better survival (hazard ratio 0.57). Grade 3–4 adverse events were also more frequent (75% vs 60%).",
+          "cite": [
+            15
+          ]
+        },
+        {
+          "type": "text",
+          "md": "**Lenalidomide** (an immunomodulatory drug, IMiD) works by a mechanism that was unknown until a 2014 proteomics study. It hijacks the **CRBN–CRL4 E3 ubiquitin ligase** to tag the lymphoid transcription factors **IKZF1 and IKZF3** for degradation; these are essential in myeloma. A single amino-acid change in IKZF3 made cells resistant. This 'molecular glue' idea now drives a whole field (see Targeted protein degradation).",
+          "cite": [
+            16
+          ]
+        },
+        {
+          "type": "visual",
+          "visual": {
+            "kind": "compare",
+            "title": "The myeloma toolkit",
+            "columns": [
+              "Class",
+              "Example",
+              "How it works",
+              "Key evidence"
+            ],
+            "rows": [
+              [
+                "Proteasome inhibitor",
+                "Bortezomib",
+                "Blocks protein disposal in Ig-overloaded plasma cells",
+                "APEX: TTP HR 0.55 vs dexamethasone"
+              ],
+              [
+                "IMiD",
+                "Lenalidomide",
+                "CRBN–CRL4 degrades IKZF1/IKZF3",
+                "Mechanism: proteomics, 2014"
+              ],
+              [
+                "BCMA×CD3 bispecific",
+                "Teclistamab",
+                "Redirects T cells to BCMA on myeloma cells",
+                "Response 63.0% in heavily pretreated patients"
+              ],
+              [
+                "BCMA CAR-T",
+                "Idecabtagene vicleucel",
+                "Engineered T cells recognise BCMA",
+                "Response 73%; CRS 84% (grade ≥3: 5%)"
+              ]
+            ]
+          },
+          "cite": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: myeloma cells acquire a single amino-acid change in IKZF3 that stops lenalidomide-induced degradation. What happens?",
+            "options": [
+              "They become resistant to lenalidomide",
+              "They become more sensitive",
+              "Nothing, because IKZF3 is not needed",
+              "They become resistant to bortezomib"
+            ],
+            "answer": 0,
+            "explanation": "In the 2014 study a single substitution in IKZF3 conferred resistance to degradation and rescued growth inhibition.",
+            "cite": [
+              16
+            ]
+          }
+        },
+        {
+          "type": "pharma",
+          "md": "**Pointers to immune therapies.** Patients who are 'triple-class exposed' (an IMiD, a proteasome inhibitor and an anti-CD38 antibody) now have BCMA-directed options. **Teclistamab**, a BCMA×CD3 T-cell-redirecting bispecific, gave a 63.0% response rate in patients with a median of five prior lines; cytokine release syndrome occurred in 72.1% (grade 3 in 0.6%) and infections were frequent. **Ide-cel**, a BCMA CAR-T, gave a 73% response rate. Their engineering is covered in the immunotherapy and ADC/bispecific modules.",
+          "cite": [
+            17,
+            18
+          ]
+        },
+        {
+          "type": "keyfact",
+          "md": "Myeloma: **proteasome inhibitors** exploit Ig/UPR stress; **IMiDs** (lenalidomide) degrade **IKZF1/3** via **cereblon**; **BCMA** is the target for bispecifics (teclistamab) and CAR-T (ide-cel).",
+          "cite": [
+            14,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "type": "mcq",
+            "q": "Why are myeloma cells particularly vulnerable to proteasome inhibitors?",
+            "options": [
+              "They have no proteasomes",
+              "Their high immunoglobulin production makes them dependent on handling misfolded protein",
+              "They lack BCL-2",
+              "They express BTK"
+            ],
+            "answer": 1,
+            "explanation": "Elevated immunoglobulin production leaves myeloma cells heavily reliant on the UPR, so disrupting protein homeostasis is lethal.",
+            "cite": [
+              14
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "q": "Which residue do ibrutinib, acalabrutinib and zanubrutinib bind covalently?",
+      "options": [
+        "BTK T315",
+        "BTK C481",
+        "BCL-2 G101",
+        "FLT3 D835"
+      ],
+      "answer": 1,
+      "explanation": "All three covalent BTK inhibitors bind C481.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which mutation was found in five of six patients relapsing on ibrutinib in the 2014 study?",
+      "options": [
+        "BTK C481S",
+        "EGFR T790M",
+        "BCR-ABL T315I",
+        "KRAS G12C"
+      ],
+      "answer": 0,
+      "explanation": "BTK C481S at the ibrutinib binding site.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "Pirtobrutinib is a non-covalent BTK inhibitor that can overcome C481S resistance.",
+      "answer": true,
+      "explanation": "Non-covalent BTKis overcome C481S but select for variant BTK mutations.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In the head-to-head phase 3 trial of acalabrutinib vs ibrutinib, what was the main difference?",
+      "options": [
+        "Acalabrutinib had much longer PFS",
+        "PFS was non-inferior, with less atrial fibrillation/flutter on acalabrutinib",
+        "Ibrutinib had fewer cardiac events",
+        "Neither drug worked"
+      ],
+      "answer": 1,
+      "explanation": "Median PFS 38.4 months in both arms; AF/flutter 9.4% vs 16.0%.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Program-team case: a selective BTK inhibitor matches ibrutinib's PFS but with fewer cardiac events. Why is that commercially and clinically important for a drug taken continuously?",
+      "options": [
+        "Continuous therapy makes tolerability decisive; fewer cardiac events and discontinuations favour long-term use",
+        "Efficacy no longer matters",
+        "It allows a shorter trial",
+        "It removes the need for safety monitoring"
+      ],
+      "answer": 0,
+      "explanation": "The trial hypothesised that greater selectivity would improve continuous-therapy tolerability; discontinuations for AEs were 14.7% vs 21.3%.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Venetoclax is best described as…",
+      "options": [
+        "A covalent BTK inhibitor",
+        "A BH3 mimetic that binds BCL-2",
+        "A proteasome inhibitor",
+        "A FLT3 inhibitor"
+      ],
+      "answer": 1,
+      "explanation": "It targets BCL-2 by mimicking BH3-only proteins.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "How was tumour lysis syndrome with venetoclax brought under control in CLL?",
+      "options": [
+        "By stopping the drug",
+        "By a weekly stepwise dose ramp-up",
+        "By adding ibrutinib",
+        "By intravenous dosing"
+      ],
+      "answer": 1,
+      "explanation": "After the ramp-up was adjusted, clinical TLS did not occur in the 60-patient expansion cohort.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "In VIALE-A, adding venetoclax to azacitidine changed median overall survival from…",
+      "options": [
+        "9.6 to 14.7 months",
+        "5.6 to 9.3 months",
+        "8.1 months to not reached",
+        "3.5 to 6.2 months"
+      ],
+      "answer": 0,
+      "explanation": "HR 0.66 (95% CI 0.52–0.85).",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "RATIFY added which drug to standard chemotherapy in FLT3-mutated AML?",
+      "options": [
+        "Gilteritinib",
+        "Midostaurin",
+        "Venetoclax",
+        "Revumenib"
+      ],
+      "answer": 1,
+      "explanation": "Midostaurin plus chemotherapy improved overall survival (HR 0.78).",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "type": "match",
+      "q": "Match each AML drug to its target.",
+      "pairs": [
+        [
+          "Midostaurin",
+          "FLT3 (multikinase)"
+        ],
+        [
+          "Gilteritinib",
+          "FLT3 (selective)"
+        ],
+        [
+          "Venetoclax",
+          "BCL-2"
+        ],
+        [
+          "Revumenib",
+          "Menin–KMT2A interaction"
+        ]
+      ],
+      "explanation": "Four different dependencies in one disease.",
+      "cite": [
+        6,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "type": "order",
+      "q": "Order the menin-inhibitor story from cause to drug effect.",
+      "items": [
+        "KMT2A fusion or mutant NPM1 depends on menin–KMT2A",
+        "HOXA9/MEIS1 programme stays on",
+        "Blasts are blocked from differentiating",
+        "Menin inhibitor breaks the interaction",
+        "Blasts differentiate (risk: differentiation syndrome)"
+      ],
+      "explanation": "Breaking the complex switches off the HOX programme and releases the differentiation block.",
+      "cite": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "What was revumenib's FDA-approved indication in November 2024 (per the 2025 reviews)?",
+      "options": [
+        "Relapsed or refractory acute leukaemia with a KMT2A translocation",
+        "First-line CLL",
+        "Multiple myeloma",
+        "FLT3-mutated AML"
+      ],
+      "answer": 0,
+      "explanation": "Approval was based on a phase 2 study with a CR/CRh rate of 22.8%.",
+      "cite": [
+        10,
+        11
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "QT prolongation was the primary dose-limiting adverse effect of revumenib.",
+      "answer": true,
+      "explanation": "Grade 3/4 QT prolongation occurred in 12%.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which resistance mechanism to menin inhibitors has been seen clinically?",
+      "options": [
+        "MEN1 mutations that reduce drug binding",
+        "Loss of BCL-2",
+        "BTK C481S",
+        "ABC transporter loss"
+      ],
+      "answer": 0,
+      "explanation": "MEN1 mutations emerged, sometimes after two cycles.",
+      "cite": [
+        10,
+        13
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Why do proteasome inhibitors work particularly well in myeloma?",
+      "options": [
+        "Myeloma cells have high immunoglobulin output and rely on the UPR",
+        "Myeloma cells lack DNA repair",
+        "Myeloma cells express FLT3",
+        "Myeloma cells divide fastest of all cancers"
+      ],
+      "answer": 0,
+      "explanation": "Their reliance on the survival arm of the UPR makes protein-disposal blockade lethal.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Lenalidomide kills myeloma cells mainly by…",
+      "options": [
+        "Inhibiting the proteasome",
+        "Causing CRBN–CRL4 to degrade IKZF1 and IKZF3",
+        "Blocking BCL-2",
+        "Binding CD38"
+      ],
+      "answer": 1,
+      "explanation": "Quantitative proteomics showed selective ubiquitination and degradation of IKZF1 and IKZF3.",
+      "cite": [
+        16
+      ]
+    },
+    {
+      "type": "multi",
+      "q": "Which are BCMA-directed therapies? Select all that apply.",
+      "options": [
+        "Teclistamab",
+        "Idecabtagene vicleucel",
+        "Bortezomib",
+        "Lenalidomide"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Teclistamab is a BCMA×CD3 bispecific; ide-cel is a BCMA CAR-T.",
+      "cite": [
+        17,
+        18
+      ]
+    },
+    {
+      "type": "mcq",
+      "q": "Which toxicity was most common with ide-cel in KarMMa?",
+      "options": [
+        "Cytokine release syndrome (84%), mostly low grade",
+        "QT prolongation",
+        "Atrial fibrillation",
+        "Tumour lysis syndrome"
+      ],
+      "answer": 0,
+      "explanation": "CRS in 84%, grade ≥3 in 5%; cytopenias were also very common.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "type": "tf",
+      "q": "In the bortezomib APEX trial, grade 3–4 adverse events were more frequent with bortezomib than with dexamethasone.",
+      "answer": true,
+      "explanation": "75% vs 60%: benefit came with more toxicity.",
+      "cite": [
+        15
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Why does BTK C481S cause ibrutinib resistance?",
+      "back": "Ibrutinib bonds covalently to cysteine 481; serine there means only reversible, weaker inhibition.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "How can a PLCγ2 mutation bypass BTK inhibition?",
+      "back": "PLCγ2 is just downstream of BTK; gain-of-function mutants drive BCR signalling on their own.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "front": "Why did a more selective BTK inhibitor matter?",
+      "back": "Same PFS as ibrutinib but less atrial fibrillation and fewer discontinuations for a drug taken continuously.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "front": "How does venetoclax kill CLL cells?",
+      "back": "As a BH3 mimetic it binds BCL-2, releasing the apoptosis machinery in BCL-2-dependent cells.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "Why is venetoclax started with a ramp-up?",
+      "back": "Rapid cell kill can cause tumour lysis syndrome; a weekly stepwise ramp-up prevented it in the expansion cohort.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "front": "How does a menin inhibitor treat leukaemia?",
+      "back": "It breaks the menin–KMT2A interaction that keeps a HOXA9/MEIS1 programme on, so blasts differentiate.",
+      "cite": [
+        10,
+        12
+      ]
+    },
+    {
+      "front": "Why does differentiation syndrome occur with menin inhibitors?",
+      "back": "It follows from the intended effect: many blasts maturing at once.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "front": "Why are myeloma cells sensitive to proteasome inhibitors?",
+      "back": "Massive immunoglobulin production makes them reliant on the UPR and protein disposal.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "front": "How does lenalidomide act as a 'molecular glue'?",
+      "back": "It redirects the CRBN–CRL4 E3 ligase to ubiquitinate IKZF1/IKZF3, which are then degraded.",
+      "cite": [
+        16
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "citation": "Byrd JC, Brown JR, O'Brien S, et al. (2014). Ibrutinib versus ofatumumab in previously treated chronic lymphoid leukemia. N Engl J Med 371(3):213-223.",
+      "url": "https://doi.org/10.1056/NEJMoa1400376",
+      "doi": "10.1056/NEJMoa1400376",
+      "pmid": "24881631",
+      "type": "primary"
+    },
+    {
+      "id": 2,
+      "citation": "Woyach JA, Furman RR, Liu TM, et al. (2014). Resistance mechanisms for the Bruton's tyrosine kinase inhibitor ibrutinib. N Engl J Med 370(24):2286-2294.",
+      "url": "https://doi.org/10.1056/NEJMoa1400029",
+      "doi": "10.1056/NEJMoa1400029",
+      "pmid": "24869598",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "citation": "Tam CS, et al. (2025). Novel mechanisms of resistance in CLL: variant BTK mutations in second-generation and noncovalent BTK inhibitors. Blood 145(10):1005-1009.",
+      "url": "https://doi.org/10.1182/blood.2024026672",
+      "doi": "10.1182/blood.2024026672",
+      "pmid": "39808800",
+      "type": "review"
+    },
+    {
+      "id": 4,
+      "citation": "De Novellis D, et al. (2021). The TKI era in chronic leukemias. Pharmaceutics 13(12):2201.",
+      "url": "https://doi.org/10.3390/pharmaceutics13122201",
+      "doi": "10.3390/pharmaceutics13122201",
+      "pmid": "34959482",
+      "type": "review"
+    },
+    {
+      "id": 5,
+      "citation": "Byrd JC, Hillmen P, Ghia P, et al. (2021). Acalabrutinib versus ibrutinib in previously treated chronic lymphocytic leukemia: results of the first randomized phase III trial. J Clin Oncol 39(31):3441-3452.",
+      "url": "https://doi.org/10.1200/JCO.21.01210",
+      "doi": "10.1200/JCO.21.01210",
+      "pmid": "34310172",
+      "type": "primary"
+    },
+    {
+      "id": 6,
+      "citation": "Roberts AW, Davids MS, Pagel JM, et al. (2016). Targeting BCL2 with venetoclax in relapsed chronic lymphocytic leukemia. N Engl J Med 374(4):311-322.",
+      "url": "https://doi.org/10.1056/NEJMoa1513257",
+      "doi": "10.1056/NEJMoa1513257",
+      "pmid": "26639348",
+      "type": "primary"
+    },
+    {
+      "id": 7,
+      "citation": "DiNardo CD, Jonas BA, Pullarkat V, et al. (2020). Azacitidine and venetoclax in previously untreated acute myeloid leukemia. N Engl J Med 383(7):617-629.",
+      "url": "https://doi.org/10.1056/NEJMoa2012971",
+      "doi": "10.1056/NEJMoa2012971",
+      "pmid": "32786187",
+      "type": "primary"
+    },
+    {
+      "id": 8,
+      "citation": "Stone RM, Mandrekar SJ, Sanford BL, et al. (2017). Midostaurin plus chemotherapy for acute myeloid leukemia with a FLT3 mutation. N Engl J Med 377(5):454-464.",
+      "url": "https://doi.org/10.1056/NEJMoa1614359",
+      "doi": "10.1056/NEJMoa1614359",
+      "pmid": "28644114",
+      "type": "primary"
+    },
+    {
+      "id": 9,
+      "citation": "Perl AE, Martinelli G, Cortes JE, et al. (2019). Gilteritinib or chemotherapy for relapsed or refractory FLT3-mutated AML. N Engl J Med 381(18):1728-1740.",
+      "url": "https://doi.org/10.1056/NEJMoa1902688",
+      "doi": "10.1056/NEJMoa1902688",
+      "pmid": "31665578",
+      "type": "primary"
+    },
+    {
+      "id": 10,
+      "citation": "Wenge DV, Armstrong SA. (2025). Menin inhibition for the treatment of acute leukemia. Semin Hematol 62(3):187-195.",
+      "url": "https://doi.org/10.1053/j.seminhematol.2025.08.001",
+      "doi": "10.1053/j.seminhematol.2025.08.001",
+      "pmid": "40940237",
+      "type": "review"
+    },
+    {
+      "id": 11,
+      "citation": "Lynch EJ, Faro SJE, Lindstrom AM, et al. (2025). Revumenib for relapsed or refractory acute leukemia with a KMT2A translocation. Ann Pharmacother 59(12):1108-1118.",
+      "url": "https://doi.org/10.1177/10600280251341279",
+      "doi": "10.1177/10600280251341279",
+      "pmid": "40437770",
+      "type": "review"
+    },
+    {
+      "id": 12,
+      "citation": "Miao H, Wu T, Purohit T, et al. (2026). Discovery and preclinical activity of the menin-KMT2A inhibitor ziftomenib in acute leukemia models. Blood 148(6):751-766.",
+      "url": "https://doi.org/10.1182/blood.2025031201",
+      "doi": "10.1182/blood.2025031201",
+      "pmid": "41849234",
+      "type": "primary"
+    },
+    {
+      "id": 13,
+      "citation": "Al Dali S, Al-Mashdali AF, Kalfah A, Mohamed SF. (2025). Menin inhibitors in KMT2A-rearranged and NPM1-mutated acute leukemia: a scoping review of safety and efficacy. Crit Rev Oncol Hematol 213:104783.",
+      "url": "https://doi.org/10.1016/j.critrevonc.2025.104783",
+      "doi": "10.1016/j.critrevonc.2025.104783",
+      "pmid": "40441466",
+      "type": "review"
+    },
+    {
+      "id": 14,
+      "citation": "Serrano-Del Valle A, Anel A, Naval J, Marzo I. (2019). Immunogenic cell death and immunotherapy of multiple myeloma. Front Cell Dev Biol 7:50.",
+      "url": "https://doi.org/10.3389/fcell.2019.00050",
+      "doi": "10.3389/fcell.2019.00050",
+      "pmid": "31041312",
+      "type": "review"
+    },
+    {
+      "id": 15,
+      "citation": "Richardson PG, Sonneveld P, Schuster MW, et al. (2005). Bortezomib or high-dose dexamethasone for relapsed multiple myeloma. N Engl J Med 352(24):2487-2498.",
+      "url": "https://doi.org/10.1056/NEJMoa043445",
+      "doi": "10.1056/NEJMoa043445",
+      "pmid": "15958804",
+      "type": "primary"
+    },
+    {
+      "id": 16,
+      "citation": "Krönke J, Udeshi ND, Narla A, et al. (2014). Lenalidomide causes selective degradation of IKZF1 and IKZF3 in multiple myeloma cells. Science 343(6168):301-305.",
+      "url": "https://doi.org/10.1126/science.1244851",
+      "doi": "10.1126/science.1244851",
+      "pmid": "24292625",
+      "type": "primary"
+    },
+    {
+      "id": 17,
+      "citation": "Moreau P, Garfall AL, van de Donk NWCJ, et al. (2022). Teclistamab in relapsed or refractory multiple myeloma. N Engl J Med 387(6):495-505.",
+      "url": "https://doi.org/10.1056/NEJMoa2203478",
+      "doi": "10.1056/NEJMoa2203478",
+      "pmid": "35661166",
+      "type": "primary"
+    },
+    {
+      "id": 18,
+      "citation": "Munshi NC, Anderson LD Jr, Shah N, et al. (2021). Idecabtagene vicleucel in relapsed and refractory multiple myeloma. N Engl J Med 384(8):705-716.",
+      "url": "https://doi.org/10.1056/NEJMoa2024850",
+      "doi": "10.1056/NEJMoa2024850",
+      "pmid": "33626253",
+      "type": "primary"
+    },
+    {
+      "id": 19,
+      "citation": "Boussi L, Cai SF, Stein EM. (2025). Advances in menin inhibition in acute myeloid leukemia. Trends Cancer 11(9):889-900.",
+      "url": "https://doi.org/10.1016/j.trecan.2025.06.002",
+      "doi": "10.1016/j.trecan.2025.06.002",
+      "pmid": "40615295",
+      "type": "review"
+    }
+  ]
+}

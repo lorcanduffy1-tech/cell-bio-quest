@@ -325,7 +325,23 @@
           "cite": [
             13,
             21
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: a tumour loses both copies of PTEN. What happens to PIP3 and downstream AKT signalling?",
+            "options": [
+              "PIP3 rises and AKT signalling increases",
+              "PIP3 falls",
+              "PIP3 is unchanged but AKT falls",
+              "Both disappear"
+            ],
+            "answer": 0,
+            "explanation": "PTEN removes the 3-phosphate from PIP3, opposing PI3K. Without PTEN, PIP3 accumulates and keeps growth signalling on.",
+            "cite": [
+              13,
+              21
+            ]
+          }
         },
         {
           "type": "pharma",

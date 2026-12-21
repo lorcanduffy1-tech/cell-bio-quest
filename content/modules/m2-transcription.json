@@ -87,7 +87,23 @@
           "cite": [
             1,
             13
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: the death-cap mushroom toxin α-amanitin mainly shuts down the making of which RNAs?",
+            "options": [
+              "Ribosomal RNAs from Pol I",
+              "Protein-coding pre-mRNAs from Pol II",
+              "tRNAs from Pol III",
+              "Mitochondrial RNAs"
+            ],
+            "answer": 1,
+            "explanation": "Pol II, which makes all protein-coding pre-mRNAs, is extremely sensitive to α-amanitin; Pol I is insensitive and Pol III moderately sensitive.",
+            "cite": [
+              1,
+              13
+            ]
+          }
         },
         {
           "type": "keyfact",

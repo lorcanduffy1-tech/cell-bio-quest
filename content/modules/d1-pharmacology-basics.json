@@ -189,7 +189,23 @@
           "cite": [
             11,
             12
-          ]
+          ],
+          "predict": {
+            "type": "mcq",
+            "q": "Predict: you add a competitive inhibitor. On the Michaelis–Menten plot, what happens to Km and Vmax?",
+            "options": [
+              "Km rises; Vmax unchanged",
+              "Km unchanged; Vmax falls",
+              "Both fall",
+              "Both rise"
+            ],
+            "answer": 0,
+            "explanation": "A competitive inhibitor raises the apparent Km (the curve rises more slowly) but enough substrate still reaches the same Vmax.",
+            "cite": [
+              11,
+              12
+            ]
+          }
         },
         {
           "type": "text",
