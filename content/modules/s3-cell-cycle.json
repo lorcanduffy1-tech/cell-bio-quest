@@ -38,10 +38,10 @@
             "type": "mcq",
             "q": "Prediction: a cell loses RB. What happens at the restriction point?",
             "options": [
-              "The cell can no longer enter S phase",
+              "The cell can no longer enter S phase, because E2F needs RB to activate its target genes",
               "E2F is free, so the cell passes into S phase without proper growth-factor control",
-              "It arrests in M phase",
-              "Nothing"
+              "It arrests in M phase at the spindle assembly checkpoint",
+              "Nothing changes, since RB acts only in mitosis"
             ],
             "answer": 1,
             "explanation": "RB holds E2F in check until CDK4/6–cyclin D phosphorylates it; without RB, the restriction point no longer gates entry to S phase.",
@@ -230,9 +230,9 @@
             "q": "Predict: a tumour deletes CDKN2A, so it makes no p16INK4a. What happens to RB phosphorylation in G1?",
             "options": [
               "It increases, because cyclin D–CDK4/6 is no longer restrained",
-              "It decreases",
-              "It is unchanged",
-              "RB is degraded by caspases"
+              "It decreases, because p16 normally activates CDK4/6",
+              "It is unchanged, since p16 acts only on CDK2",
+              "RB is degraded by caspases instead of being phosphorylated by CDKs"
             ],
             "answer": 0,
             "explanation": "p16INK4a specifically inhibits cyclin D–CDK4. Without it, CDK4/6 phosphorylates RB more, releasing E2F and pushing cells towards S phase, which is the logic behind CDK4/6 inhibitors such as palbociclib.",
@@ -275,9 +275,9 @@
             "q": "A breast tumour has lost RB entirely. Why would a CDK4/6 inhibitor be expected to fail?",
             "options": [
               "The drug works by keeping RB unphosphorylated, so without RB there is nothing to restore the E2F brake",
-              "Without RB, CDK4/6 cannot bind the drug",
-              "RB loss makes cells stop dividing",
-              "RB is the drug's metabolising enzyme"
+              "Without RB, CDK4/6 changes shape and can no longer bind the drug at its ATP pocket",
+              "RB loss makes the cells stop dividing permanently, so there is no cell cycle left to block",
+              "RB is the enzyme that activates the drug, so without RB the drug stays inactive inside the tumour cells"
             ],
             "answer": 0,
             "explanation": "CDK4/6 inhibitors arrest cells by preventing RB phosphorylation, so RB keeps E2F repressed. If RB is absent, E2F is free regardless, and RB inactivation confers profound resistance.",
@@ -505,9 +505,9 @@
       "q": "Which cyclin–CDK pair first phosphorylates RB in mid-G1 after growth factor stimulation?",
       "options": [
         "Cyclin D–CDK4/6",
-        "Cyclin B–CDK1",
+        "Cyclin B–CDK1 (MPF)",
         "Cyclin A–CDK1",
-        "Cyclin E–CDK1"
+        "Cyclin E–CDK1 complex"
       ],
       "answer": 0,
       "explanation": "Mitogens induce D-type cyclins; cyclin D–CDK4/6 phosphorylates RB in mid-G1, before cyclin E/A–CDK2 is activated.",
@@ -565,9 +565,9 @@
       "q": "DNA damage activates p53. How does this stop the cell cycle?",
       "options": [
         "p53 induces p21, which inhibits CDK–cyclin complexes and keeps RB–E2F repressive",
-        "p53 directly degrades cyclin D",
-        "p53 phosphorylates RB",
-        "p53 activates CDK1"
+        "p53 directly binds and degrades cyclin D at the restriction point",
+        "p53 phosphorylates RB, which then releases E2F to stop the cycle",
+        "p53 activates CDK1 to force the damaged cell straight into mitosis, where it dies"
       ],
       "answer": 0,
       "explanation": "p53 transcriptionally activates CDKN1A (p21); p21 inhibits CDKs so RB stays unphosphorylated and bound to E2F.",
@@ -581,9 +581,9 @@
       "q": "A drug prevents kinetochores from attaching to microtubules. At which point will cells most likely arrest?",
       "options": [
         "In mitosis, before anaphase, held by the spindle assembly checkpoint",
-        "G1",
-        "S phase",
-        "Cytokinesis"
+        "In G1, at the restriction point controlled by RB and E2F",
+        "In S phase, at the replication checkpoint",
+        "At cytokinesis, after the chromosomes have fully separated"
       ],
       "answer": 0,
       "explanation": "The spindle assembly checkpoint blocks progression to anaphase until all kinetochores are attached to opposite poles.",
@@ -623,9 +623,9 @@
       "type": "mcq",
       "q": "Palbociclib blocks CDK4/6. In which tumour would you expect it to fail, and why?",
       "options": [
-        "A tumour that has lost RB, because CDK4/6 drives the cycle by phosphorylating RB, so there is nothing left for the drug to keep in check",
-        "A tumour with high cyclin D, because cyclin D blocks the drug",
-        "An ER-positive breast cancer, because ER blocks CDK4/6",
+        "A tumour that has lost RB: CDK4/6 drives the cycle by phosphorylating RB, so the drug has nothing left to keep in check",
+        "A tumour with high cyclin D, because excess cyclin D binds the drug and neutralises it before it can reach CDK4/6",
+        "An ER-positive breast cancer, because oestrogen receptor signalling blocks the drug from binding CDK4/6",
         "Any tumour with intact p53"
       ],
       "answer": 0,
@@ -666,9 +666,9 @@
       "q": "A tumour has deleted CDKN2A (p16INK4a). What is the direct consequence?",
       "options": [
         "Cyclin D–CDK4/6 is no longer restrained, so RB is phosphorylated more readily",
-        "RB cannot be phosphorylated",
-        "p53 is lost",
-        "Cohesin is not removed"
+        "RB can no longer be phosphorylated, so cells arrest in G1",
+        "p53 is lost, so DNA damage no longer stops the cycle",
+        "Cohesin is not removed, so sister chromatids cannot separate at anaphase"
       ],
       "answer": 0,
       "explanation": "p16INK4a binds and inhibits cyclin D–CDK4; losing it releases the brake on RB phosphorylation.",
@@ -682,9 +682,9 @@
       "q": "Why is cyclin D synthesis described as the link between mitogens and the cell cycle?",
       "options": [
         "D-type cyclins are made in response to growth factors and activate CDK4/6",
-        "Cyclin D is made only in S phase",
-        "Cyclin D inhibits CDK1",
-        "Cyclin D degrades RB"
+        "Cyclin D is made only in S phase, after DNA replication has begun",
+        "Cyclin D inhibits CDK1, so growth factors delay the cell's entry into mitosis",
+        "Cyclin D directly degrades RB, releasing E2F without any kinase"
       ],
       "answer": 0,
       "explanation": "In G1, CDK4 and CDK6 are activated by D-type cyclins made in response to extracellular signals such as growth factors.",
@@ -708,9 +708,9 @@
       "q": "Replication forks stall after a drug blocks DNA synthesis. Which events follow?",
       "options": [
         "RPA coats single-stranded DNA, recruiting ATR; ATR–CHK1 arrest the cycle and suppress new origin firing",
-        "Cohesin is cleaved",
-        "Cyclin D is degraded only",
-        "The cell skips to mitosis"
+        "Cohesin is cleaved by separase, so the cell enters anaphase early",
+        "Cyclin D is degraded only, with no other checkpoint signalling at all",
+        "The cell skips straight to mitosis, dividing before replication is finished, with no checkpoint signalling"
       ],
       "answer": 0,
       "explanation": "The intra-S checkpoint: RPA-coated ssDNA recruits ATR; ATR–CHK1 arrest the cycle, suppress origin firing and stabilise forks.",
@@ -723,8 +723,8 @@
       "q": "What would happen if a cell left mitosis before every kinetochore was attached?",
       "options": [
         "Daughter cells could gain or lose whole chromosomes",
-        "Cells would become tetraploid by S phase",
-        "Nothing, since kinetochores are optional",
+        "Cells would become tetraploid by the next S phase every time",
+        "Nothing, since kinetochores are optional for chromosome movement",
         "Cohesin would remain bound forever"
       ],
       "answer": 0,

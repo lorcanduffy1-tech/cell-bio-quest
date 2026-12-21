@@ -413,9 +413,9 @@
       "type": "mcq",
       "q": "Why does a phospholipid spontaneously form a bilayer in water?",
       "options": [
-        "Its tails form covalent bonds with each other",
+        "Its tails form covalent bonds with each other, locking the two layers together",
         "Its hydrophilic head faces water while its hydrophobic tails are pushed together away from water",
-        "Ionic bonds between phosphate groups pull the tails inward",
+        "Ionic bonds between neighbouring phosphate groups pull the fatty-acid tails inward",
         "Water molecules covalently bind the fatty acid tails"
       ],
       "answer": 1,
@@ -500,10 +500,10 @@
       "type": "mcq",
       "q": "Starch and cellulose are both polymers of glucose, yet humans digest only starch. Why?",
       "options": [
-        "Cellulose contains nitrogen",
+        "Cellulose contains nitrogen atoms in its rings, which human enzymes cannot cut",
         "They differ in the α versus β orientation of their glycosidic linkages",
         "Cellulose is a lipid",
-        "Starch is joined by peptide bonds"
+        "Starch is joined by peptide bonds, which human proteases can break down"
       ],
       "answer": 1,
       "explanation": "Starch has α linkages and cellulose has β linkages, giving different structures; humans can digest starch but not cellulose.",
@@ -583,10 +583,10 @@
       "type": "mcq",
       "q": "Which pairing would be geometrically wrong in a DNA double helix?",
       "options": [
-        "A with T",
-        "G with C",
+        "A with T (a purine with a pyrimidine)",
+        "G with C (a purine with a pyrimidine)",
         "A with G (two purines)",
-        "C with G"
+        "C with G (a pyrimidine with a purine)"
       ],
       "answer": 2,
       "explanation": "Each base pair is one two-ring purine plus one one-ring pyrimidine (A–T, G–C). Two purines would be too wide for the helix.",
@@ -634,9 +634,9 @@
       "type": "mcq",
       "q": "Table salt dissolves readily in water but olive oil does not. The best explanation is that…",
       "options": [
-        "Water forms hydration shells around the charged Na⁺ and Cl⁻ ions, but cannot interact favourably with nonpolar oil",
-        "Oil is denser than water",
-        "Salt forms covalent bonds with water",
+        "Water forms hydration shells around Na⁺ and Cl⁻ ions but cannot interact favourably with nonpolar oil",
+        "Oil is denser than water, so it sinks and cannot mix, whereas salt crystals are light enough to stay suspended",
+        "Salt forms covalent bonds with water molecules, while oil's hydrogen bonds to water are too weak to dissolve it",
         "Oil is a polymer and salt is a monomer"
       ],
       "answer": 0,

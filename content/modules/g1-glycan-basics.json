@@ -57,10 +57,10 @@
             "type": "mcq",
             "q": "Starch and cellulose are both polymers of glucose. Why are they so different?",
             "options": [
-              "Cellulose contains galactose instead of glucose",
+              "Cellulose contains galactose units in place of most of its glucose units",
               "Their glucose units are joined by α versus β glycosidic linkages",
               "Starch is attached to protein and cellulose is not",
-              "Cellulose glucose units are joined by peptide bonds"
+              "Cellulose glucose units are joined by peptide bonds rather than sugar links"
             ],
             "answer": 1,
             "explanation": "Starch uses α1-4 (and α1-6 branch) glycosidic bonds, whereas cellulose uses β1-4 bonds. The linkage, not the sugar, makes the difference — the same idea that makes glycan structures so diverse.",
@@ -534,8 +534,8 @@
             "options": [
               "Attach sialyl-Lewis X so selectins carry it into hepatocytes",
               "Attach a multivalent GalNAc ligand that binds the asialoglycoprotein receptor",
-              "Attach a GPI anchor so it inserts into the liver cell membrane",
-              "Attach heparan sulfate so it binds the glycocalyx of every cell"
+              "Attach a GPI anchor so it inserts directly into the plasma membrane of liver cells",
+              "Attach heparan sulfate so it binds the glycocalyx of hepatocytes more than any other cell"
             ],
             "answer": 1,
             "explanation": "Hepatocytes express the asialoglycoprotein receptor, which binds GalNAc; tris-GalNAc conjugates cause rapid endocytosis into hepatocytes.",
@@ -612,10 +612,10 @@
       "type": "mcq",
       "q": "Two batches of the same therapeutic glycoprotein are made in two different cell lines. Why might their glycans differ even though the gene is identical?",
       "options": [
-        "Glycans are encoded in introns that differ between cell lines",
+        "Glycans are encoded in introns of the gene, and intron splicing differs between the two cell lines",
         "Glycan structures depend on the glycosylation enzymes, their localisation and sugar donor supply in each cell",
-        "Glycans are copied from a glycan template that each cell line inherits",
-        "Glycans never differ; only protein sequences can"
+        "Glycans are copied from a glycan template that each cell line inherits, like DNA replication",
+        "Glycans never differ between cell lines; only the protein sequence can vary between batches"
       ],
       "answer": 1,
       "explanation": "Glycans are not template-encoded. The biosynthetic potential of a cell depends on enzyme abundance and localisation, substrate trafficking and sugar donor availability.",
@@ -655,10 +655,10 @@
       "type": "mcq",
       "q": "A protein has no transmembrane segment but stays on the outer surface of the plasma membrane. Biochemists find that a phosphatidylinositol-containing glycan is attached to its C-terminus. What is it?",
       "options": [
-        "A proteoglycan",
+        "A transmembrane proteoglycan",
         "A GPI-anchored protein",
-        "A ganglioside",
-        "A mucin"
+        "A sialylated ganglioside",
+        "A secreted mucin"
       ],
       "answer": 1,
       "explanation": "GPI-anchored proteins have GPI attached to their C-terminus and are anchored to the outer leaflet via the fatty chains of phosphatidylinositol.",
@@ -718,9 +718,9 @@
       "q": "Why do terminal-galactose-exposed glycoproteins get cleared by the liver?",
       "options": [
         "The asialoglycoprotein receptor on hepatocytes binds exposed galactose/GalNAc",
-        "Kidneys filter them",
-        "They lose their N-glycans",
-        "Selectins capture them"
+        "The kidneys filter out any glycoprotein that has lost its sialic acid caps",
+        "They lose all their N-glycans and are then degraded by circulating proteases",
+        "Selectins on blood vessels capture them and carry them to the liver for storage"
       ],
       "answer": 0,
       "explanation": "ASGPR binds glycoproteins whose terminal galactose is exposed; multivalent GalNAc exploits this to target siRNA to hepatocytes.",
@@ -734,9 +734,9 @@
       "q": "How do white blood cells roll along blood-vessel walls?",
       "options": [
         "Selectins (C-type lectins) bind sialyl-Lewis X, giving weak, transient adhesion",
-        "Galectins form covalent bonds",
-        "GPI anchors pull them",
-        "GAGs repel them"
+        "Galectins on the vessel wall form covalent bonds with their surface glycoproteins",
+        "GPI anchors on endothelial cells pull them along the vessel wall like cables",
+        "Negatively charged GAGs repel them, pushing them along the vessel wall in the flow"
       ],
       "answer": 0,
       "explanation": "Selectins, calcium-dependent C-type lectins, bind sialyl-Lewis X to give the weak adhesion that lets leukocytes roll.",
@@ -750,9 +750,9 @@
       "q": "Somatic PIGA mutations in blood stem cells cause paroxysmal nocturnal haemoglobinuria. What is the mechanistic link?",
       "options": [
         "Cells cannot make GPI anchors, so complement regulators CD55 and CD59 are missing",
-        "Cells lose N-glycans",
-        "Cells overproduce sialic acid",
-        "Cells lack mucins"
+        "Cells lose all their N-glycans, so red cells are cleared by the liver",
+        "Cells overproduce sialic acid, which activates complement on red cells",
+        "Cells lack mucins, so red cells are not protected from shear stress at night"
       ],
       "answer": 0,
       "explanation": "PIGA is needed for GPI-anchor synthesis; GPI-anchored complement regulators CD55 and CD59 are lost.",
@@ -774,8 +774,8 @@
       "q": "Glycosaminoglycans are strongly negatively charged mainly because…",
       "options": [
         "They are often heavily sulfated (and contain uronic acids)",
-        "They contain lysine",
-        "They carry phosphate on every sugar",
+        "They contain many lysine residues in their sugar chains",
+        "They carry a phosphate group on every sugar residue in the chain",
         "They are attached to DNA"
       ],
       "answer": 0,
@@ -833,9 +833,9 @@
       "q": "A ganglioside is…",
       "options": [
         "A glycosphingolipid (glycan on ceramide) that carries sialic acid",
-        "A GPI-anchored protein",
-        "A mucin",
-        "A proteoglycan core protein"
+        "A GPI-anchored protein whose glycan carries sialic acid",
+        "A heavily O-glycosylated secreted mucin",
+        "A proteoglycan core protein carrying chondroitin sulfate"
       ],
       "answer": 0,
       "explanation": "Glycosphingolipids are glycans linked to ceramide; those carrying sialic acid are gangliosides.",

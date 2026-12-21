@@ -47,10 +47,10 @@
             "type": "mcq",
             "q": "Prediction: a cell's lysosomes stop working. Which job fails first?",
             "options": [
-              "Making ATP",
+              "Making ATP by oxidative phosphorylation",
               "Breaking down worn-out organelles and engulfed material",
-              "Copying DNA",
-              "Making ribosomes"
+              "Copying DNA before the cell divides in two",
+              "Making ribosomes in the nucleolus for protein synthesis"
             ],
             "answer": 1,
             "explanation": "Lysosomes contain digestive enzymes that break down macromolecules, engulfed material and worn-out organelles.",
@@ -168,9 +168,9 @@
             "type": "mcq",
             "q": "In the fluid mosaic model, how is an integral membrane protein oriented?",
             "options": [
-              "Entirely in the cytoplasm, tethered by a sugar",
+              "Entirely in the cytoplasm, tethered to the bilayer surface only by a sugar chain",
               "Polar/charged parts face water; nonpolar parts are buried in the bilayer interior",
-              "Nonpolar parts face water; polar parts face the lipid tails",
+              "Nonpolar parts face the water on each side; polar parts face the lipid tails inside",
               "It is covalently bonded to every neighbouring phospholipid"
             ],
             "answer": 1,
@@ -500,10 +500,10 @@
       "type": "mcq",
       "q": "A cell doubles in diameter. What happens to its surface-area-to-volume ratio and why does it matter?",
       "options": [
-        "It rises, so the cell takes up nutrients faster",
+        "It rises, so the cell takes up nutrients faster for its larger volume",
         "It falls, so the membrane supplies the larger volume less efficiently",
         "It is unchanged because both scale equally",
-        "It falls, which speeds up diffusion"
+        "It falls, which speeds up diffusion across the membrane into the cell"
       ],
       "answer": 1,
       "explanation": "Volume grows faster than surface area, so the ratio falls and exchange becomes less efficient; cells respond by dividing, folding membranes or compartmentalising.",
@@ -524,9 +524,9 @@
       "type": "mcq",
       "q": "A drug blocks the Na⁺/K⁺-ATPase. Which process would fail next, even though it does not use ATP itself?",
       "options": [
-        "Simple diffusion of CO₂",
+        "Simple diffusion of CO₂ out of the cell across the bilayer",
         "Na⁺-coupled uptake of glucose (secondary active transport)",
-        "Water flow through aquaporins",
+        "Water flow through aquaporin channels in the plasma membrane",
         "Diffusion of O₂"
       ],
       "answer": 1,
@@ -603,9 +603,9 @@
       "type": "mcq",
       "q": "Paclitaxel (a taxane) kills dividing cancer cells mainly by…",
       "options": [
-        "Dissolving the plasma membrane",
+        "Dissolving the lipid bilayer of the plasma membrane",
         "Disrupting microtubule dynamics needed for mitosis",
-        "Blocking the Na⁺/K⁺-ATPase",
+        "Blocking the Na⁺/K⁺-ATPase so the cells swell and burst",
         "Inhibiting peroxisomes"
       ],
       "answer": 1,
@@ -628,8 +628,8 @@
       "q": "A cell line is treated with a drug that blocks ATP production. Which transport process is affected first and most directly?",
       "options": [
         "Primary active transport by the Na⁺/K⁺-ATPase",
-        "Simple diffusion of O₂",
-        "Water movement through aquaporins",
+        "Simple diffusion of O₂ into the cell across the bilayer",
+        "Water movement through aquaporin channels",
         "CO₂ leaving the cell"
       ],
       "answer": 0,
@@ -644,9 +644,9 @@
       "q": "Adding more glucose outside a cell increases uptake at first, then uptake stops rising. Why?",
       "options": [
         "GLUT carriers saturate: each must bind and change shape, so there is a maximum rate",
-        "The membrane becomes impermeable to glucose",
-        "Glucose switches to simple diffusion",
-        "Glucose uptake is powered directly by ATP"
+        "The membrane becomes impermeable to glucose once the cell has taken up enough",
+        "Glucose switches to simple diffusion, which is slower than carrier-mediated uptake",
+        "Glucose uptake is powered directly by ATP, which runs out at high glucose levels"
       ],
       "answer": 0,
       "explanation": "Carrier proteins bind their cargo and change shape, are slower than channels, and can saturate.",
@@ -710,9 +710,9 @@
       "q": "Why does membrane fluidity rise when fatty-acid tails are unsaturated?",
       "options": [
         "Kinks in unsaturated tails keep phospholipids apart",
-        "Unsaturated tails are charged",
+        "Unsaturated tails carry a negative charge that repels neighbours",
         "Unsaturated tails bond covalently to cholesterol",
-        "They make the bilayer thicker"
+        "They make the bilayer thicker, so lipids have more room to move"
       ],
       "answer": 0,
       "explanation": "Double bonds put kinks in the tails, so phospholipids cannot pack tightly and the membrane stays fluid in the cold.",
@@ -746,9 +746,9 @@
       "q": "Vinca alkaloids destabilise microtubules. Which cell activity would fail most visibly?",
       "options": [
         "Pulling replicated chromosomes apart in mitosis",
-        "Fat digestion in lysosomes",
-        "Na⁺/K⁺ pumping",
-        "Ribosome assembly"
+        "Digestion of fats and worn-out organelles in lysosomes",
+        "Na⁺/K⁺ pumping across the plasma membrane",
+        "Ribosome assembly in the nucleolus"
       ],
       "answer": 0,
       "explanation": "Microtubules pull replicated chromosomes apart; disrupting their dynamics blocks the cell cycle in mitosis and triggers apoptosis.",

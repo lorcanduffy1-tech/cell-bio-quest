@@ -380,10 +380,10 @@
             "type": "mcq",
             "q": "Prediction: a cell runs short of NADPH. Which process is hit hardest?",
             "options": [
-              "ATP production by the electron transport chain",
+              "ATP production by the electron transport chain in the mitochondria",
               "Reductive biosynthesis (anabolism), such as fatty-acid synthesis",
               "Glucose uptake",
-              "Protein degradation"
+              "Protein degradation by the proteasome and lysosomes"
             ],
             "answer": 1,
             "explanation": "Catabolism yields NADH for ATP and NADPH for reductive biosynthesis; NADPH shortage limits anabolism.",
@@ -502,9 +502,9 @@
       "q": "Which statement about catabolism and anabolism is correct?",
       "options": [
         "Catabolism breaks nutrients down and can release energy; anabolism builds macromolecules and requires energy",
-        "Catabolism requires NADPH; anabolism produces NADH",
+        "Catabolism requires NADPH to build molecules; anabolism produces NADH as it breaks them down",
         "Anabolism always releases heat and ATP",
-        "They are the same pathways running at different speeds"
+        "They are the same pathways running at different speeds, so one enzyme set controls both directions"
       ],
       "answer": 0,
       "explanation": "Catabolism breaks down; anabolism builds up and consumes ATP (and often NADPH).",
@@ -534,8 +534,8 @@
       "options": [
         "Glycolysis speeds up when energy is low (AMP high) and slows when energy is plentiful (ATP high)",
         "AMP is a substrate that PFK-1 converts into ATP",
-        "ATP is a competitive inhibitor at the glucose-binding site of hexokinase",
-        "PFK-1 catalyses a freely reversible step so it cannot be regulated"
+        "ATP is a competitive inhibitor at the glucose-binding site of hexokinase, and AMP displaces it from there",
+        "PFK-1 catalyses a freely reversible step, so ATP and AMP simply shift the equilibrium back and forth"
       ],
       "answer": 0,
       "explanation": "PFK-1 catalyses an irreversible, regulated step. High ATP signals plenty of energy (inhibit); rising AMP signals low energy (activate).",
@@ -556,10 +556,10 @@
       "type": "mcq",
       "q": "A patient with G6PD deficiency develops haemolytic anaemia after taking a particular drug. Which mechanism best explains this?",
       "options": [
-        "Their red cells cannot make enough NADPH via the oxidative pentose phosphate pathway to withstand oxidative stress",
-        "Their red cells cannot make ATP by oxidative phosphorylation",
+        "Their red cells can't make enough NADPH via the oxidative pentose phosphate pathway to resist oxidative stress",
+        "Their red cells cannot make ATP by oxidative phosphorylation, so the drug-induced energy drain makes the membrane rupture",
         "Their liver cannot perform gluconeogenesis",
-        "The drug blocks ATP hydrolysis by the sodium–potassium pump"
+        "The drug blocks ATP hydrolysis by the sodium–potassium pump, so red cells swell with water and burst in the circulation"
       ],
       "answer": 0,
       "explanation": "Red cells lack mitochondria and rely on the oxidative PPP (G6PD) for NADPH, which keeps antioxidant systems such as glutathione reduced. Certain drugs can trigger haemolysis in G6PD deficiency.",
@@ -609,8 +609,8 @@
       "q": "How is the energy of ATP usually transferred to a pump protein?",
       "options": [
         "By moving its terminal phosphate onto the protein (phosphorylation), changing its shape",
-        "By releasing heat that the pump absorbs",
-        "By donating electrons",
+        "By releasing heat as ATP is hydrolysed, which the pump absorbs to change its shape",
+        "By donating high-energy electrons directly to the pump's transmembrane helices",
         "By converting ATP to NADPH"
       ],
       "answer": 0,
@@ -633,9 +633,9 @@
       "q": "Red blood cells lack mitochondria. Which pathway supplies their NADPH?",
       "options": [
         "The oxidative pentose phosphate pathway via G6PD",
-        "The TCA cycle",
-        "The electron transport chain",
-        "β-oxidation"
+        "The TCA cycle in the cytosol",
+        "The electron transport chain on the plasma membrane",
+        "β-oxidation of fatty acids"
       ],
       "answer": 0,
       "explanation": "Red cells depend on the oxidative PPP (G6PD) for NADPH to protect against oxidative damage.",
@@ -695,9 +695,9 @@
       "q": "Why do cells keep the NADPH/NADP⁺ ratio high?",
       "options": [
         "So NADPH is ready to donate electrons for biosynthesis and antioxidant defence",
-        "So NADPH can make ATP",
-        "To inhibit glycolysis",
-        "To store phosphate"
+        "So that NADPH can be oxidised directly by ATP synthase to make ATP",
+        "To inhibit glycolysis, so that glucose is stored as glycogen instead",
+        "To store phosphate groups for later use in phosphorylating proteins"
       ],
       "answer": 0,
       "explanation": "Cells maintain a high NADPH/NADP⁺ ratio so NADPH can supply electrons for biosynthesis and antioxidant systems.",

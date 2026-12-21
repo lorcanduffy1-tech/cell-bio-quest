@@ -32,10 +32,10 @@
             "type": "mcq",
             "q": "Prediction: a drug blocks mRNA export from the nucleus. What happens to protein production from new transcripts?",
             "options": [
-              "It increases",
+              "It increases, because mRNAs accumulate in the nucleus",
               "It falls, because translation happens in the cytoplasm",
-              "It is unchanged",
-              "DNA is translated directly instead"
+              "It is unchanged, as ribosomes also work in the nucleus",
+              "DNA is translated directly instead of mRNA"
             ],
             "answer": 1,
             "explanation": "Processed mRNA must be exported to the cytoplasm to be translated by ribosomes.",
@@ -92,10 +92,10 @@
             "type": "mcq",
             "q": "Predict: the death-cap mushroom toxin α-amanitin mainly shuts down the making of which RNAs?",
             "options": [
-              "Ribosomal RNAs from Pol I",
+              "Ribosomal RNAs made by RNA Pol I",
               "Protein-coding pre-mRNAs from Pol II",
-              "tRNAs from Pol III",
-              "Mitochondrial RNAs"
+              "Transfer RNAs made by RNA Pol III",
+              "Mitochondrial RNAs from mtDNA"
             ],
             "answer": 1,
             "explanation": "Pol II, which makes all protein-coding pre-mRNAs, is extremely sensitive to α-amanitin; Pol I is insensitive and Pol III moderately sensitive.",
@@ -119,10 +119,10 @@
             "type": "mcq",
             "q": "A cell is treated with a low dose of α-amanitin that blocks only the most sensitive polymerase. Which RNA class stops being made first?",
             "options": [
-              "rRNA (except 5S)",
+              "rRNA (except 5S) from Pol I",
               "Protein-coding pre-mRNA",
-              "tRNA",
-              "5S rRNA"
+              "tRNA from Pol III",
+              "5S rRNA from Pol III"
             ],
             "answer": 1,
             "explanation": "Pol II, which makes protein-coding pre-mRNAs, is extremely sensitive to α-amanitin; Pol III is only moderately sensitive and Pol I is insensitive.",
@@ -604,9 +604,9 @@
       "q": "A gene has a one-nucleotide error at a splice site so one extra base stays in the mRNA. What is the likely consequence?",
       "options": [
         "The reading frame shifts downstream of the error",
-        "Only one amino acid changes",
-        "The mRNA is exported faster",
-        "Pol II stops at the TATA box"
+        "Only one amino acid changes in the protein",
+        "The mRNA is exported from the nucleus faster",
+        "Pol II stops transcribing at the TATA box"
       ],
       "answer": 0,
       "explanation": "A one-nucleotide splicing error would shift the reading frame, misreading everything downstream.",
@@ -628,8 +628,8 @@
       "q": "Why does a liver cell and a neuron express different genes from the same genome?",
       "options": [
         "Different combinations of specific transcription factors act on enhancers",
-        "They have different general transcription factors",
-        "Neurons lack RNA polymerase II",
+        "They use different general transcription factors at every core promoter",
+        "Neurons lack RNA polymerase II, so they use Pol III to make their mRNAs",
         "Liver cells lack TATA boxes"
       ],
       "answer": 0,
@@ -644,9 +644,9 @@
       "type": "mcq",
       "q": "Why must a eukaryotic pre-mRNA be processed before translation?",
       "options": [
-        "The cap, splicing and poly(A) tail are needed for stability, correct coding sequence and export/translation",
-        "Processing converts RNA to DNA",
-        "Processing adds the TATA box",
+        "Cap, splicing and poly(A) tail give stability, the correct coding sequence and export/translation",
+        "Processing converts the RNA back into DNA so that ribosomes can read it in the cytoplasm",
+        "Processing adds the TATA box to the RNA, which ribosomes need to find the start codon",
         "Processing removes the start codon"
       ],
       "answer": 0,
@@ -661,9 +661,9 @@
       "q": "A bacterial mRNA typically lasts minutes, while a eukaryotic mRNA lasts hours. What does this imply?",
       "options": [
         "Bacteria can change protein output quickly by changing transcription",
-        "Eukaryotes cannot regulate genes",
-        "Bacterial mRNAs are capped",
-        "Eukaryotic mRNAs are never degraded"
+        "Eukaryotes cannot regulate their genes at the level of transcription",
+        "Bacterial mRNAs are capped and polyadenylated, so they are unstable",
+        "Eukaryotic mRNAs are never degraded once they reach the cytoplasm"
       ],
       "answer": 0,
       "explanation": "About 80% of E. coli mRNAs have half-lives of 3–8 minutes vs several hours for typical mature eukaryotic mRNAs, so bacterial protein output tracks transcription closely.",
@@ -696,9 +696,9 @@
       "q": "How does FACT allow Pol II to transcribe through chromatin?",
       "options": [
         "It removes histones ahead of the polymerase and replaces them behind it",
-        "It cuts the DNA",
-        "It adds the poly(A) tail",
-        "It binds the TATA box"
+        "It cuts the DNA ahead of the polymerase to relieve the strain",
+        "It adds the poly(A) tail as soon as transcription begins",
+        "It binds the TATA box and recruits TFIID to every promoter"
       ],
       "answer": 0,
       "explanation": "In the nucleus, FACT removes histones ahead of elongating Pol II and replaces them behind.",

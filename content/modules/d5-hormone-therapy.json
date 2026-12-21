@@ -173,10 +173,10 @@
             "type": "mcq",
             "q": "In the crystal structure of the oestrogen receptor bound to 4-hydroxytamoxifen, what blocks gene activation?",
             "options": [
-              "The drug cleaves the receptor",
+              "The drug cleaves the receptor's DNA-binding domain off",
               "Helix 12 occupies the coactivator-binding groove",
               "The receptor cannot enter the cell",
-              "The drug binds DNA directly"
+              "The drug binds oestrogen-response elements in DNA directly"
             ],
             "answer": 1,
             "explanation": "Researchers showed that with 4-hydroxytamoxifen bound, helix 12 folds into the coactivator recognition groove, mimicking the coactivator and blocking its binding.",
@@ -277,9 +277,9 @@
             "type": "mcq",
             "q": "Prediction: a premenopausal woman with ER-positive breast cancer is given an aromatase inhibitor on its own. Why is that not enough?",
             "options": [
-              "Aromatase inhibitors do not work in ER-positive disease",
+              "Aromatase inhibitors do not work in ER-positive disease, whatever the menopausal status",
               "Her ovaries still make oestrogen, so ovarian suppression (e.g. a GnRH agonist) is also needed",
-              "Aromatase inhibitors degrade the receptor too strongly",
+              "Aromatase inhibitors degrade the oestrogen receptor too strongly for premenopausal women to tolerate",
               "She should be given fulvestrant instead of any endocrine therapy"
             ],
             "answer": 1,
@@ -357,9 +357,9 @@
             "type": "mcq",
             "q": "Why do ESR1 ligand-binding domain mutations cause resistance to aromatase inhibitors?",
             "options": [
-              "They destroy the receptor",
+              "They destroy the receptor protein entirely",
               "They let ER drive growth without oestrogen",
-              "They increase aromatase expression",
+              "They increase aromatase expression in the tumour",
               "They block tamoxifen uptake"
             ],
             "answer": 1,
@@ -467,10 +467,10 @@
             "type": "mcq",
             "q": "A man starting leuprolide reports worse bone pain in week 1. Which drug class would avoid this?",
             "options": [
-              "First-generation AR antagonist alone",
+              "A first-generation AR antagonist such as bicalutamide alone, with no ADT",
               "GnRH (LHRH) antagonist such as relugolix or degarelix",
-              "Aromatase inhibitor",
-              "SERD"
+              "An aromatase inhibitor such as anastrozole",
+              "A SERD such as fulvestrant"
             ],
             "answer": 1,
             "explanation": "LHRH agonists briefly increase LH and testosterone (flare), which can worsen bone pain. LHRH antagonists do not cause a testosterone flare.",
@@ -549,10 +549,10 @@
       "type": "mcq",
       "q": "Which test was approved as companion diagnostic for elacestrant?",
       "options": [
-        "BRACAnalysis CDx",
+        "BRACAnalysis CDx (germline BRCA test)",
         "Guardant360 CDx (circulating tumour DNA)",
-        "Oncotype DX",
-        "PD-L1 IHC 22C3"
+        "Oncotype DX (tumour gene-expression assay)",
+        "PD-L1 IHC 22C3 pharmDx"
       ],
       "answer": 1,
       "explanation": "The FDA approved Guardant360 CDx, a blood-based ctDNA test detecting ESR1 missense mutations in the ligand-binding domain, alongside elacestrant on 27 January 2023.",
@@ -612,9 +612,9 @@
       "type": "mcq",
       "q": "Enzalutamide was developed to overcome which feature of castration-resistant prostate cancer?",
       "options": [
-        "Loss of AR expression",
+        "Complete loss of AR expression, so the tumour no longer needs androgens",
         "Elevated AR expression that makes older antiandrogens ineffective",
-        "Overactive aromatase",
+        "Overactive aromatase converting androgens into oestrogens in the prostate",
         "BRCA2 mutation"
       ],
       "answer": 1,
@@ -627,10 +627,10 @@
       "type": "mcq",
       "q": "In COU-AA-301, why was prednisone given alongside abiraterone, and what side effects were more common?",
       "options": [
-        "To boost testosterone; nausea",
-        "Background therapy in both arms; mineralocorticoid effects such as fluid retention, hypertension and hypokalaemia were more common with abiraterone",
-        "To prevent flare; bone pain",
-        "To treat seizures; seizures"
+        "To boost testosterone production so that abiraterone has more substrate to block; nausea and vomiting were more common",
+        "Background therapy in both arms; mineralocorticoid effects (fluid retention, hypertension, hypokalaemia) were more common with abiraterone",
+        "To prevent the testosterone flare seen with LHRH agonists; bone pain and urinary obstruction were more common",
+        "To treat seizures caused by abiraterone crossing the blood–brain barrier; seizures were more common"
       ],
       "answer": 1,
       "explanation": "Both arms received prednisone 5 mg twice daily. Mineralocorticoid-related adverse events (fluid retention, hypertension, hypokalaemia) were more frequent with abiraterone.",
@@ -652,8 +652,8 @@
       "q": "Why does tamoxifen protect bone in postmenopausal women but block breast cancer growth?",
       "options": [
         "As a SERM it acts like oestrogen in bone and blocks ER in breast",
-        "It destroys ER everywhere",
-        "It inhibits aromatase",
+        "It destroys ER everywhere, but bone is protected by calcium supplements",
+        "It inhibits aromatase in fat tissue but not in bone or breast",
         "It blocks AR"
       ],
       "answer": 0,
@@ -668,8 +668,8 @@
       "q": "A prostate cancer expresses AR-V7. Why might enzalutamide fail?",
       "options": [
         "AR-V7 lacks the ligand-binding domain that enzalutamide binds, yet is always active",
-        "AR-V7 is not a receptor",
-        "Enzalutamide degrades AR-V7",
+        "AR-V7 is not a receptor at all, so the tumour no longer depends on AR signalling",
+        "Enzalutamide degrades AR-V7 too quickly, so the drug is used up before it can act",
         "AR-V7 needs more testosterone"
       ],
       "answer": 0,
@@ -684,9 +684,9 @@
       "q": "In EMERALD, elacestrant's PFS HR was 0.70 overall and 0.55 in ESR1-mutated patients. What does this show?",
       "options": [
         "Benefit was greater in the biomarker-defined subgroup",
-        "The drug harmed ESR1-mutated patients",
-        "The drug had no effect",
-        "OS doubled"
+        "The drug harmed ESR1-mutated patients compared with the control",
+        "The drug had no effect in either group of patients",
+        "Overall survival doubled in all patients enrolled"
       ],
       "answer": 0,
       "explanation": "Lower HR = larger relative benefit; the ESR1-mutated group benefited more, supporting a mutation-defined approval.",
@@ -709,8 +709,8 @@
       "q": "Why do LHRH antagonists not cause a testosterone flare?",
       "options": [
         "They block the receptor immediately rather than first over-stimulating it",
-        "They act on the adrenal gland",
-        "They are AR antagonists",
+        "They act on the adrenal gland, not the pituitary, so the testes are bypassed",
+        "They are AR antagonists that block testosterone at the tumour, not its production",
         "They degrade testosterone"
       ],
       "answer": 0,
@@ -725,9 +725,9 @@
       "q": "Why is ER status called a predictive biomarker for tamoxifen?",
       "options": [
         "It predicts who benefits: large benefit in ER-positive, little or none in ER-negative disease",
-        "It predicts age",
-        "It predicts blood clots",
-        "It predicts AI resistance only"
+        "It predicts the patient's age at diagnosis and therefore her overall prognosis",
+        "It predicts who will develop blood clots on tamoxifen, so high-risk women can avoid it",
+        "It predicts aromatase-inhibitor resistance only, and says nothing about tamoxifen benefit"
       ],
       "answer": 0,
       "explanation": "In the EBCTCG meta-analysis ER status was the only recorded factor that importantly predicted benefit.",
@@ -740,9 +740,9 @@
       "q": "A postmenopausal woman chooses between 5 years of an AI and 5 years of tamoxifen. What did the meta-analysis show?",
       "options": [
         "Somewhat lower 10-year breast-cancer mortality with the AI (12.1% vs 14.2%)",
-        "Tamoxifen was clearly better",
-        "No difference",
-        "AIs only work in men"
+        "Tamoxifen was clearly better, roughly halving breast-cancer mortality",
+        "No difference in breast-cancer recurrence or mortality at 10 years",
+        "Aromatase inhibitors only work in men and in premenopausal women"
       ],
       "answer": 0,
       "explanation": "In 31,920 postmenopausal women, AIs gave lower 10-year breast-cancer mortality than tamoxifen.",

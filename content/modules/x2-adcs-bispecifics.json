@@ -46,10 +46,10 @@
             "type": "mcq",
             "q": "Prediction: an ADC's linker is unstable in the blood and releases payload early. What would you expect?",
             "options": [
-              "Better tumour selectivity",
+              "Better tumour selectivity, because free payload enters tumours faster",
               "More off-target toxicity and less payload delivered to the tumour",
-              "No change",
-              "A higher DAR"
+              "No change, since the antibody still binds its target",
+              "A higher DAR as the payload rebinds to the antibody"
             ],
             "answer": 1,
             "explanation": "The linker must keep the payload attached in circulation and release it in the target cell; premature release spreads the toxin systemically.",
@@ -166,10 +166,10 @@
             "type": "mcq",
             "q": "A tumour has patchy HER2 expression: half the cells are HER2-negative. Which property of an anti-HER2 ADC best helps kill the HER2-negative cells?",
             "options": [
-              "A higher-affinity antibody",
-              "A non-cleavable linker",
+              "A higher-affinity antibody that binds even very low levels of HER2",
+              "A non-cleavable linker that keeps the payload attached inside cells",
               "A membrane-permeable payload that can diffuse to neighbouring cells",
-              "A lower DAR"
+              "A lower DAR, so less payload is wasted on HER2-positive cells"
             ],
             "answer": 2,
             "explanation": "The bystander effect needs a payload that can leave the target cell and enter neighbours. DXd has this property; the T-DM1 metabolite does not.",
@@ -437,10 +437,10 @@
             "type": "mcq",
             "q": "Why can only HLA-A*02:01-positive patients receive tebentafusp?",
             "options": [
-              "It is metabolised by an HLA-dependent enzyme",
+              "It is metabolised by an HLA-dependent liver enzyme that only these patients express",
               "Its T-cell receptor arm recognises a gp100 peptide presented by HLA-A*02:01",
               "HLA-A*02:01 is the CD3 binding site",
-              "It targets DLL3, which is only expressed with HLA-A*02:01"
+              "It targets DLL3, which tumours only express together with HLA-A*02:01 on their surface"
             ],
             "answer": 1,
             "explanation": "Tebentafusp is a gp100 peptide–HLA-directed CD3 T-cell engager; it only sees its target when gp100 is presented on HLA-A*02:01.",
@@ -473,10 +473,10 @@
       "type": "mcq",
       "q": "T-DM1 uses a non-cleavable SMCC linker. How is its active payload released?",
       "options": [
-        "Acid hydrolysis in the endosome",
-        "Glutathione reduction in the cytoplasm",
+        "Acid hydrolysis of the linker in the early endosome",
+        "Glutathione reduction of a disulfide linker in the cytoplasm",
         "Complete proteolytic digestion of the antibody in the lysosome",
-        "Cathepsin B cleavage of a valine-citrulline peptide"
+        "Cathepsin B cleavage of a valine-citrulline peptide in the lysosome"
       ],
       "answer": 2,
       "explanation": "Non-cleavable linkers need lysosomal digestion of trastuzumab, releasing a lysine-MCC-DM1 metabolite.",
@@ -517,9 +517,9 @@
       "type": "mcq",
       "q": "A patient's breast cancer is HER2 IHC 2+ with negative in situ hybridisation. Which statement is correct based on DESTINY-Breast04?",
       "options": [
-        "The tumour is HER2-positive, so T-DM1 is the standard",
+        "The tumour counts as HER2-positive, so T-DM1 is the standard next treatment",
         "The tumour is HER2-low and T-DXd improved survival versus chemotherapy",
-        "HER2-directed ADCs cannot work because HER2 is not amplified",
+        "HER2-directed ADCs cannot work in this tumour because HER2 is not amplified",
         "Only HER2 IHC 0 tumours benefit from T-DXd"
       ],
       "answer": 1,
@@ -584,10 +584,10 @@
       "type": "mcq",
       "q": "What is the main advantage of conjugating payloads to the conserved Fc N-glycan rather than to random lysines?",
       "options": [
-        "It increases the DAR to above 20",
+        "It increases the DAR to above 20 payloads per antibody, raising potency without any loss of stability",
         "It gives a homogeneous, site-specific product with the payload away from the antigen-binding Fab",
-        "It removes the need for a linker",
-        "It makes the antibody bispecific"
+        "It removes the need for any linker, so the payload is attached straight to the sugar and never released",
+        "It makes the antibody bispecific, because the glycan acts as a second binding site for tumour cells"
       ],
       "answer": 1,
       "explanation": "Glycan remodelling at N297 yields homogeneous site-specific ADCs, keeping payloads away from the Fab; GlycoConnect showed improved stability and therapeutic index preclinically.",
@@ -611,9 +611,9 @@
       "q": "Why does T-DM1 show little bystander killing, unlike trastuzumab deruxtecan?",
       "options": [
         "Its released metabolite (Lys-SMCC-DM1) crosses membranes poorly, so it stays in the target cell",
-        "It does not bind HER2",
-        "It is never internalised",
-        "Its payload is a topoisomerase I inhibitor"
+        "It does not bind HER2 strongly enough to be internalised by tumour cells",
+        "It is never internalised, so its payload stays outside the HER2-positive cells",
+        "Its payload is a topoisomerase I inhibitor that only kills cells that are dividing fast"
       ],
       "answer": 0,
       "explanation": "The DS-8201a study found DXd highly membrane-permeable, whereas the T-DM1 metabolite Lys-SMCC-DM1 was poorly permeable, so T-DM1 killed only HER2-positive cells.",
@@ -625,10 +625,10 @@
       "type": "mcq",
       "q": "Why do site-specific conjugation methods matter for ADC manufacturing?",
       "options": [
-        "Random lysine/cysteine coupling gives mixtures with different DARs; site-specific methods give uniform products",
-        "They remove the need for a linker",
-        "They make the antibody smaller",
-        "They turn a non-cleavable linker into a cleavable one"
+        "Random lysine/cysteine coupling gives mixtures of DARs; site-specific methods give uniform products",
+        "They remove the need for a linker, so the payload can never be released early in the blood",
+        "They make the antibody smaller, so it penetrates solid tumours faster and more evenly",
+        "They turn a non-cleavable linker into a cleavable one, so the payload can reach neighbouring cells"
       ],
       "answer": 0,
       "explanation": "Early ADCs attached payloads to random lysines or cysteines, giving heterogeneous DAR mixtures; site-specific methods such as glycan remodelling give uniform products.",
@@ -651,9 +651,9 @@
       "q": "In tarlatamab's phase 2 trial, why did the 10-mg dose look more attractive than 100 mg?",
       "options": [
         "Grade 3 cytokine-release syndrome was less common at 10 mg (1% vs 6%)",
-        "Only 10 mg crossed the blood–brain barrier",
-        "100 mg did not bind DLL3",
-        "10 mg was the only oral dose"
+        "Only the 10-mg dose crossed the blood–brain barrier to reach brain metastases",
+        "The 100-mg dose saturated CD3 and so no longer bound DLL3 on tumour cells",
+        "10 mg was the only dose that could be given orally rather than intravenously"
       ],
       "answer": 0,
       "explanation": "Grade 3 CRS occurred in 1% at 10 mg vs 6% at 100 mg, which helped favour the lower dose; 10 mg gave a 40% response rate.",
@@ -665,10 +665,10 @@
       "type": "mcq",
       "q": "What makes a bispecific antibody 'obligate'?",
       "options": [
-        "Linking the two binding sites creates an activity that a mixture of the two parent antibodies cannot, e.g. tethering a T cell to a tumour cell",
-        "It must be given with chemotherapy",
-        "It binds the same epitope twice",
-        "It carries a cytotoxic payload"
+        "Joining the two binding sites creates an activity a mixture of the parent antibodies lacks, e.g. tethering a T cell to a tumour cell",
+        "It must always be given together with chemotherapy, because on its own it cannot kill tumour cells by any mechanism",
+        "It binds the same epitope twice with two identical arms, so it grips its single target much more tightly than an IgG",
+        "It carries a cytotoxic payload on each of its two arms, so it delivers twice as much drug as a standard ADC does"
       ],
       "answer": 0,
       "explanation": "Obligate bispecifics have functions that exist only because the two binding sites are physically linked, such as bridging an immune effector cell to a target cell.",
@@ -681,9 +681,9 @@
       "q": "Program-team case: your target is an intracellular tumour protein, but its peptide is displayed on HLA-A*02:01. Which format from this module could reach it?",
       "options": [
         "A TCR-based CD3 engager like tebentafusp",
-        "A standard anti-HER2 ADC",
-        "A DLL3 × CD3 antibody",
-        "Any IgG against the whole protein"
+        "A standard anti-HER2 ADC with a cleavable linker",
+        "A DLL3 × CD3 bispecific T-cell engager",
+        "Any IgG antibody raised against the whole protein"
       ],
       "answer": 0,
       "explanation": "Antibodies bind surface proteins; tebentafusp uses an affinity-enhanced T-cell receptor that reads a peptide presented on HLA-A*02:01, so it can target peptides from inside the cell, at the cost of HLA-restricted eligibility.",
@@ -696,9 +696,9 @@
       "q": "Why was DESTINY-Breast04 a turning point?",
       "options": [
         "It showed an ADC working in HER2-low disease, where earlier HER2 drugs did not, creating a new treatable group",
-        "It showed T-DXd was safer than chemotherapy for the lungs",
-        "It proved HER2 is not needed for T-DXd at all",
-        "It was the first ADC approval"
+        "It showed T-DXd was far safer than chemotherapy for the lungs, removing the risk of interstitial lung disease",
+        "It proved HER2 is not needed for T-DXd at all, so the drug can be given to any breast cancer patient",
+        "It was the first ADC ever approved for any cancer, ending decades of failed ADC programmes"
       ],
       "answer": 0,
       "explanation": "In HER2-low breast cancer (IHC 1+ or 2+/ISH-negative), T-DXd improved PFS (9.9 vs 5.1 months) and OS (23.4 vs 16.8 months) vs chemotherapy.",
@@ -711,9 +711,9 @@
       "q": "In EV-302, what was enfortumab vedotin combined with, and what was the outcome?",
       "options": [
         "Pembrolizumab; overall survival nearly doubled vs platinum chemotherapy",
-        "Trastuzumab; no survival benefit",
-        "Cisplatin; less toxicity only",
-        "Tarlatamab; higher response rate only"
+        "Trastuzumab; no survival benefit over platinum chemotherapy",
+        "Cisplatin; less toxicity than the standard, but similar survival",
+        "Tarlatamab; a higher response rate only, with no survival gain"
       ],
       "answer": 0,
       "explanation": "Enfortumab vedotin plus pembrolizumab gave median OS 31.5 vs 16.1 months vs platinum chemotherapy in untreated advanced urothelial cancer.",

@@ -86,10 +86,10 @@
             "type": "mcq",
             "q": "Prediction: a PROTAC is given at a very high concentration. Why might degradation fall?",
             "options": [
-              "The PROTAC is used up after one round",
+              "The PROTAC is used up after a single round of degradation, so extra molecules are wasted on the proteasome",
               "Separate binary complexes (PROTAC–target and PROTAC–E3) outcompete the ternary complex (the hook effect)",
-              "High doses inhibit the proteasome",
-              "The target gains a mutation"
+              "High doses of the PROTAC inhibit the proteasome directly, so ubiquitinated proteins are no longer destroyed",
+              "The target quickly gains a resistance mutation at high doses, so the PROTAC can no longer bind it"
             ],
             "answer": 1,
             "explanation": "Degradation needs the ternary complex. At very high concentrations, each PROTAC binds only one partner, so ternary complexes, and degradation, fall.",
@@ -131,9 +131,9 @@
             "type": "mcq",
             "q": "Increasing a PROTAC's concentration tenfold makes target degradation *decrease*. What is the best explanation?",
             "options": [
-              "The proteasome is saturated with substrate",
+              "The proteasome is saturated with substrate, so it cannot keep up with the extra ubiquitinated target",
               "Binary PROTAC–target and PROTAC–E3 complexes outcompete the productive ternary complex",
-              "The PROTAC has been covalently consumed",
+              "The PROTAC has been covalently consumed in the first round, so less active drug remains in the cells",
               "The E3 ligase is degraded by the PROTAC"
             ],
             "answer": 1,
@@ -263,10 +263,10 @@
             "type": "mcq",
             "q": "Prediction: myeloma cells carry a single amino-acid change in IKZF3 that stops cereblon recognising it. What happens with lenalidomide?",
             "options": [
-              "The cells become more sensitive",
+              "The cells become more sensitive, as IKZF3 accumulates and is toxic",
               "The cells resist lenalidomide, because IKZF3 is no longer degraded",
-              "Lenalidomide switches to inhibiting a kinase",
-              "Cereblon is degraded instead"
+              "Lenalidomide switches to inhibiting a kinase that drives myeloma growth instead",
+              "Cereblon itself is degraded instead of IKZF3"
             ],
             "answer": 1,
             "explanation": "Lenalidomide works by making CRBN–CRL4 degrade IKZF1/3; a single amino-acid change in IKZF3 made cells resistant.",
@@ -397,10 +397,10 @@
             "type": "mcq",
             "q": "Which statement about VERITAC-2 is correct?",
             "options": [
-              "Vepdegestrant improved PFS in all randomised patients",
+              "Vepdegestrant improved PFS significantly in all randomised patients, whatever their ESR1 status",
               "Vepdegestrant improved PFS in ESR1-mutated patients but not significantly in the overall population",
-              "Vepdegestrant was compared with placebo",
-              "The primary endpoint was overall survival"
+              "Vepdegestrant was compared with placebo in patients who had no previous endocrine therapy",
+              "The primary endpoint was overall survival, which was significantly longer in all patients"
             ],
             "answer": 1,
             "explanation": "In ESR1-mutated patients PFS was 5.0 vs 2.1 months (HR 0.58, P<0.001); in all patients 3.8 vs 3.6 months (P=0.07). The comparator was fulvestrant and the primary endpoint was PFS.",
@@ -443,10 +443,10 @@
       "type": "mcq",
       "q": "Why can a PROTAC act at sub-stoichiometric concentrations, unlike a classic inhibitor?",
       "options": [
-        "It binds covalently and irreversibly",
+        "It binds the target covalently and irreversibly, so each molecule permanently blocks many enzyme active sites",
         "It is catalytic: after the target is ubiquitinated, the PROTAC is released to act on another target molecule",
-        "It inhibits the proteasome",
-        "It increases transcription of the E3 ligase"
+        "It inhibits the proteasome, so ubiquitinated proteins build up and poison the cell at low PROTAC doses",
+        "It increases transcription of the E3 ligase gene, so the cell makes far more ligase than PROTAC molecules"
       ],
       "answer": 1,
       "explanation": "PROTACs use event-driven, catalytic pharmacology; one molecule can act iteratively.",
@@ -479,10 +479,10 @@
       "type": "mcq",
       "q": "Lenalidomide kills myeloma cells mainly by:",
       "options": [
-        "Inhibiting the proteasome",
-        "Blocking cereblon's ligase activity entirely",
+        "Inhibiting the 26S proteasome's catalytic core",
+        "Blocking cereblon's ubiquitin ligase activity entirely",
         "Inducing CRBN-CRL4-mediated degradation of IKZF1 and IKZF3",
-        "Binding DNA"
+        "Binding DNA and blocking IKZF1 and IKZF3 transcription"
       ],
       "answer": 2,
       "explanation": "Lenalidomide changes CRBN's substrate selection so IKZF1/IKZF3, essential myeloma transcription factors, are degraded.",
@@ -515,10 +515,10 @@
       "type": "mcq",
       "q": "LYTACs send their targets to the lysosome by engaging which receptor?",
       "options": [
-        "Cereblon",
-        "VHL",
+        "Cereblon (the CRL4 substrate receptor)",
+        "VHL (von Hippel–Lindau E3 ligase)",
         "Cation-independent mannose-6-phosphate receptor",
-        "CD3"
+        "CD3 on T cells"
       ],
       "answer": 2,
       "explanation": "LYTACs carry glycopeptide ligands that are agonists of the CI-M6PR, a lysosome-shuttling receptor.",
@@ -531,9 +531,9 @@
       "q": "Myeloma cells became resistant to lenalidomide when IKZF3 carried a single amino-acid change. What does that tell you?",
       "options": [
         "Degrading IKZF3 is necessary for the drug's anti-myeloma effect",
-        "Lenalidomide inhibits IKZF3's enzyme activity",
-        "CRBN is not involved",
-        "The proteasome is the drug's direct target"
+        "Lenalidomide works by inhibiting IKZF3's enzyme activity, which the change blocks",
+        "CRBN is not involved in the drug's effect on myeloma cells at all",
+        "The proteasome is the drug's direct target, and IKZF3 protects it"
       ],
       "answer": 0,
       "explanation": "A single amino-acid substitution in IKZF3 conferred resistance to lenalidomide-induced degradation, linking degradation of these factors to the drug's effect.",
@@ -562,9 +562,9 @@
       "q": "Why is the E3 ligase, rather than E1 or E2, the key to degrader selectivity?",
       "options": [
         "The E3 decides which protein gets tagged, and humans have more than 600 of them",
-        "E3s are the only enzymes that bind ubiquitin",
-        "E1 and E2 are absent from cancer cells",
-        "The E3 is part of the proteasome core"
+        "E3s are the only enzymes in the cascade that can bind ubiquitin at all",
+        "E1 and E2 enzymes are absent from cancer cells, so only E3s are available",
+        "The E3 is part of the proteasome's catalytic core, so it controls destruction"
       ],
       "answer": 0,
       "explanation": "E1 activates ubiquitin and E2 carries it; the E3 catalyses transfer to a specific substrate. The >600 human E3s are the specificity layer.",
@@ -616,9 +616,9 @@
       "q": "A target protein acts as a scaffold, so a drug blocking its active site has little effect. Why might a degrader do better?",
       "options": [
         "Degradation removes the whole protein, including scaffolding functions an inhibitor merely blocks",
-        "Degraders bind more tightly than any inhibitor",
-        "Degraders work only outside cells",
-        "Degraders inhibit the proteasome"
+        "Degraders always bind more tightly than any inhibitor can, so they block the active site better",
+        "Degraders work only outside cells, where scaffold proteins are exposed and easy to reach",
+        "Degraders inhibit the proteasome, so the scaffold protein builds up and becomes toxic"
       ],
       "answer": 0,
       "explanation": "PROTACs can remove scaffolding functions and resistance-mutant proteins that an inhibitor only blocks.",
@@ -632,9 +632,9 @@
       "q": "A degrader's dose–response curve rises, then falls at high doses. What should the dose-finding team conclude?",
       "options": [
         "The curve is bell-shaped (hook effect), so the highest dose is not necessarily the best",
-        "The drug is inactive",
-        "The proteasome has been destroyed",
-        "They should always use the maximum tolerated dose"
+        "The drug is inactive, and the curve only reflects assay noise",
+        "The proteasome has been destroyed at the highest doses tested",
+        "They should always use the maximum tolerated dose, as with chemotherapy, to be safe"
       ],
       "answer": 0,
       "explanation": "The hook effect makes degradation curves bell-shaped; 'more is not always better' and the curve must be mapped carefully.",
@@ -648,9 +648,9 @@
       "q": "Program-team case: your target is a membrane receptor with no cytosolic domain to grab. Which degrader modality from this module fits?",
       "options": [
         "A LYTAC that routes it to the lysosome via the CI-M6P receptor",
-        "A CRBN-recruiting PROTAC",
-        "A molecular glue for CRBN",
-        "A K48 ubiquitin chain"
+        "A CRBN-recruiting PROTAC that needs a cytosolic handle",
+        "A molecular glue that redirects cereblon to new substrates",
+        "A K48-linked ubiquitin chain delivered as a drug"
       ],
       "answer": 0,
       "explanation": "PROTACs and glues need a cytosolic handle; LYTACs bind extracellular targets and the CI-M6PR to deliver them to lysosomes (EGFR, CD71, PD-L1 degraded in cells).",

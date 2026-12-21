@@ -58,10 +58,10 @@
             "type": "mcq",
             "q": "Predict: at dose level 4, one of the first three patients has a DLT. What do the 3+3 rules say?",
             "options": [
-              "Escalate to level 5",
+              "Escalate to dose level 5",
               "Treat 3 more patients at level 4",
-              "Stop the trial",
-              "Drop to level 1"
+              "Stop the whole trial at once",
+              "Drop back to dose level 1"
             ],
             "answer": 1,
             "explanation": "One DLT in three means expand the cohort to six at the same dose before deciding.",
@@ -202,10 +202,10 @@
             "type": "mcq",
             "q": "Which is a recognised drawback of the CRM?",
             "options": [
-              "It ignores earlier patients' data",
+              "It ignores earlier patients' data and uses only the latest cohort",
               "It can expose patients to toxic doses if the prior model is wrong",
-              "It cannot give a confidence interval",
-              "It is the same as 3+3"
+              "It cannot give any estimate of the dose's toxicity probability",
+              "It is identical to the 3+3 design, just with a different name"
             ],
             "answer": 1,
             "explanation": "Le Tourneau and colleagues list model misspecification and the need for real-time biostatistics as CRM drawbacks.",
@@ -243,10 +243,10 @@
             "type": "mcq",
             "q": "Predict: a kinase inhibitor fully inhibits its target at 200 mg; the MTD is 800 mg. What is the most likely effect of 800 mg vs 200 mg?",
             "options": [
-              "Four times the efficacy",
+              "Four times the efficacy of 200 mg",
               "Similar efficacy with more toxicity",
-              "No toxicity at either dose",
-              "Lower plasma levels"
+              "No toxicity at either of the two doses",
+              "Lower plasma levels than at 200 mg"
             ],
             "answer": 1,
             "explanation": "Once the target is saturated, extra drug adds little activity but more toxicity, which is exactly the problem FDA's guidance describes.",
@@ -477,10 +477,10 @@
       "type": "mcq",
       "q": "What does the CRM use to choose the next dose?",
       "options": [
-        "Only the last three patients",
+        "Only the toxicity results of the last three patients",
         "A dose–toxicity model updated with all patients' data",
-        "Random allocation",
-        "The investigator's preference"
+        "Random allocation of each patient to any dose level",
+        "The investigator's preference after reviewing each patient"
       ],
       "answer": 1,
       "explanation": "CRM is a Bayesian model updated with toxicity data from all enrolled patients.",
@@ -511,10 +511,10 @@
       "type": "mcq",
       "q": "Why do late-onset toxicities cause trouble for standard dose escalation?",
       "options": [
-        "They never occur with targeted drugs",
+        "They never occur with targeted drugs, so escalation rules simply ignore them",
         "Decisions for new patients must wait until earlier patients' toxicity data are complete",
-        "They make drugs more effective",
-        "They are not graded"
+        "They make drugs more effective, so doses are escalated too slowly to find the MTD",
+        "They are not graded by CTCAE, so they cannot count as dose-limiting toxicities"
       ],
       "answer": 1,
       "explanation": "Time-to-event designs like TITE-BOIN address this logistic problem.",
@@ -526,10 +526,10 @@
       "type": "mcq",
       "q": "According to FDA's 2024 guidance, why can the MTD be a poor choice for targeted therapies?",
       "options": [
-        "Targeted drugs are never toxic",
+        "Targeted drugs are never toxic, so no maximum dose exists",
         "Doses below the MTD may have similar activity with fewer toxicities",
-        "The MTD cannot be measured",
-        "FDA bans dose escalation"
+        "The MTD cannot be measured for oral drugs taken daily",
+        "FDA has banned dose escalation in all new oncology trials"
       ],
       "answer": 1,
       "explanation": "The guidance says this directly and warns labelled doses may be unnecessarily high.",
@@ -542,8 +542,8 @@
       "q": "Which trial design does the guidance recommend for comparing dosages?",
       "options": [
         "A randomised, parallel dose-response trial",
-        "A single-arm trial at the MTD",
-        "A crossover bioequivalence study",
+        "A single-arm trial at the MTD only",
+        "A crossover bioequivalence study in healthy volunteers",
         "An observational registry"
       ],
       "answer": 0,
@@ -566,10 +566,10 @@
       "type": "mcq",
       "q": "Program-team case: two doses of a kinase inhibitor give the same response rate, but the higher dose causes twice as many dose interruptions from grade 2 diarrhoea. What would Project Optimus point you towards?",
       "options": [
-        "The higher dose, because it is the MTD",
+        "The higher dose, because it is the MTD and higher doses always give the most durable benefit",
         "The lower dose, given similar activity and better tolerability, ideally confirmed in a randomised comparison",
-        "Neither: grade 2 events do not matter",
-        "A new 3+3 trial at higher doses"
+        "Neither: grade 2 events do not matter, so the choice should be left until after approval",
+        "A new 3+3 trial at even higher doses, to find out whether the response rate keeps rising"
       ],
       "answer": 1,
       "explanation": "The guidance stresses low-grade toxicity and dose modifications, and randomised comparisons of multiple dosages.",
@@ -581,10 +581,10 @@
       "type": "mcq",
       "q": "Several targeted cancer drugs had their doses modified after marketing. What lesson does this history teach for planning a new dose-finding programme?",
       "options": [
-        "Pick the MTD from a 3+3 trial and move straight to phase 3",
+        "Pick the MTD from a 3+3 trial and move straight to phase 3, since post-marketing changes can fix any dosing problems",
         "Compare more than one dose early, using activity, low-grade toxicity and dose modifications, rather than assuming the highest tolerated dose is best",
-        "Dose never matters for targeted drugs",
-        "Leave dose selection until after approval"
+        "Dose never matters for targeted drugs, because any dose that inhibits the target gives identical benefit and toxicity",
+        "Leave dose selection until after approval, when real-world data from many more patients can be used to set the dose"
       ],
       "answer": 1,
       "explanation": "Post-marketing dose changes (e.g. ceritinib, dasatinib, niraparib) showed the MTD was not always optimal, motivating FDA guidance that stresses low-grade toxicity, dose modifications and randomised comparison of multiple dosages.",
@@ -597,10 +597,10 @@
       "type": "mcq",
       "q": "Why do many T-cell-engaging bispecifics use step-up dosing?",
       "options": [
-        "To save drug",
+        "To save drug when supplies are short",
         "To reduce the severity of cytokine release syndrome when starting treatment",
-        "Because they are oral",
-        "To avoid needing a full dose"
+        "Because they are oral tablets that come in fixed strengths",
+        "To avoid ever needing to give the full target dose"
       ],
       "answer": 1,
       "explanation": "Step-up doses are a common strategy across approved bispecifics; with teclistamab CRS was common but rarely grade 3.",

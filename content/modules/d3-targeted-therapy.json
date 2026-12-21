@@ -50,10 +50,10 @@
             "type": "mcq",
             "q": "What made BCR-ABL an attractive drug target in CML?",
             "options": [
-              "It is found in all human cells",
+              "It is found in all human cells, so drugs reach it easily in any tissue",
               "Its tyrosine kinase activity is essential for the leukaemia's transforming function",
-              "It is a cell-surface receptor that antibodies can reach",
-              "It is a DNA repair enzyme"
+              "It is a cell-surface receptor that therapeutic antibodies can easily reach",
+              "It is a DNA repair enzyme that CML cells depend on to survive their own mutations"
             ],
             "answer": 1,
             "explanation": "Researchers note that BCR-ABL is a constitutively active tyrosine kinase whose activity is essential to its transforming function, so inhibiting it should treat CML.",
@@ -246,8 +246,8 @@
             "options": [
               "Better progression-free survival than with chemotherapy",
               "Worse progression-free survival than with carboplatin-paclitaxel",
-              "The same outcome as EGFR-mutant patients",
-              "Cure in most patients"
+              "The same outcome as EGFR-mutant patients, because histology predicts response",
+              "Cure in most patients, as targeted drugs work in all adenocarcinomas"
             ],
             "answer": 1,
             "explanation": "In mutation-negative patients, progression-free survival was significantly longer with carboplatin-paclitaxel (hazard ratio 2.85 for gefitinib).",
@@ -421,10 +421,10 @@
       "type": "mcq",
       "q": "Why do BRAF inhibitors alone cause squamous skin cancers, and what fixes much of this?",
       "options": [
-        "They damage DNA; adding a PARP inhibitor",
+        "They damage DNA in skin cells directly; adding a PARP inhibitor to block repair",
         "They paradoxically activate ERK in BRAF-normal cells via RAF dimers; adding a MEK inhibitor",
-        "They block p53; adding chemotherapy",
-        "They suppress the immune system; adding steroids"
+        "They block p53 in keratinocytes; adding cytotoxic chemotherapy to clear the skin lesions",
+        "They suppress immune surveillance in the skin; adding systemic steroids to calm it"
       ],
       "answer": 1,
       "explanation": "RAF inhibitors transactivate RAF dimers in wild-type BRAF cells. With dabrafenib plus trametinib (MEK), cutaneous squamous-cell carcinoma fell to 1%.",
@@ -485,9 +485,9 @@
       "q": "A woman has HR-positive, HER2-negative metastatic breast cancer that progressed on an aromatase inhibitor; tissue testing finds a PIK3CA mutation. Which option is directly supported by a phase 3 trial in this setting?",
       "options": [
         "Alpelisib plus fulvestrant",
-        "Imatinib",
-        "Crizotinib",
-        "Vemurafenib"
+        "Imatinib plus letrozole",
+        "Crizotinib plus anastrozole",
+        "Vemurafenib monotherapy"
       ],
       "answer": 0,
       "explanation": "SOLAR-1 showed alpelisib plus fulvestrant improved progression-free survival (11.0 vs 5.7 months) in PIK3CA-mutated HR+/HER2- disease after endocrine therapy.",
@@ -532,7 +532,7 @@
       "options": [
         "A drug selective for a cancer-specific target can have a wide therapeutic window",
         "The drug was inactive",
-        "Targeted drugs must be dosed at the maximum tolerated dose, like chemotherapy",
+        "Targeted drugs must always be dosed at the maximum tolerated dose, exactly like chemotherapy",
         "BCR-ABL is not required by CML cells"
       ]
     },
@@ -541,9 +541,9 @@
       "q": "IPASS found gefitinib worse than chemotherapy in EGFR-wild-type patients (HR for progression 2.85). What does an HR above 1 mean here?",
       "options": [
         "Higher hazard of progression with gefitinib",
-        "Lower hazard with gefitinib",
-        "No difference",
-        "2.85 months longer PFS"
+        "Lower hazard of progression with gefitinib than chemotherapy",
+        "No real difference between the two treatment arms",
+        "2.85 months longer PFS with gefitinib"
       ],
       "answer": 0,
       "explanation": "HR > 1 means a higher event rate in the gefitinib arm; the biomarker matters more than the drug.",
@@ -556,9 +556,9 @@
       "q": "Why do BRAF inhibitors cause skin squamous-cell cancers?",
       "options": [
         "They paradoxically activate ERK in BRAF-normal cells by transactivating RAF dimers",
-        "They block DNA repair",
-        "They inhibit MEK in skin",
-        "They cause UV sensitivity only"
+        "They block DNA repair in keratinocytes, so UV damage accumulates",
+        "They inhibit MEK in skin, which removes a brake on squamous growth",
+        "They make skin cells sensitive to UV light only, with no effect on any skin-cell signalling"
       ],
       "answer": 0,
       "explanation": "RAF inhibitors block signalling in BRAF-mutant cells but paradoxically activate ERK in cells with normal BRAF; adding a MEK inhibitor cut skin cancers to 1%.",
@@ -572,8 +572,8 @@
       "q": "Why might combining asciminib with an ATP-site ABL inhibitor make sense?",
       "options": [
         "They bind different sites, so their resistance mutations do not overlap",
-        "They bind the same pocket more tightly together",
-        "Asciminib activates ABL",
+        "They bind the same pocket and grip it more tightly together",
+        "Asciminib activates ABL slightly, offsetting the toxicity of the other inhibitor",
         "It doubles imatinib's bioavailability"
       ],
       "answer": 0,
@@ -596,9 +596,9 @@
       "q": "Why was screening about 1,500 tumours needed for the crizotinib trial?",
       "options": [
         "EML4-ALK fusions occur in only a small fraction of lung cancers",
-        "ALK is in every lung cancer",
-        "Crizotinib targets EGFR",
-        "To find BRAF mutations"
+        "ALK is present in every lung cancer, so all patients had to be enrolled",
+        "Crizotinib targets EGFR, so EGFR-mutant tumours had to be found first",
+        "To find BRAF V600E mutations, which crizotinib was designed to block"
       ],
       "answer": 0,
       "explanation": "EML4-ALK was found in 6.7% of lung cancers studied; ALK-positive patients had to be found by screening.",
@@ -612,9 +612,9 @@
       "q": "Osimertinib was designed to overcome which resistance mechanism to first-generation EGFR drugs?",
       "options": [
         "The T790M gatekeeper mutation",
-        "BRAF V600E",
-        "ALK fusion",
-        "PIK3CA mutation"
+        "BRAF V600E bypass-pathway signalling",
+        "EML4-ALK fusion acquisition",
+        "An activating PIK3CA kinase mutation"
       ],
       "answer": 0,
       "explanation": "Osimertinib, a third-generation irreversible inhibitor, also blocks T790M; in FLAURA PFS was 18.9 vs 10.2 months.",
@@ -626,10 +626,10 @@
       "type": "mcq",
       "q": "What does it mean that type II inhibitors bind a 'DFG-out' conformation?",
       "options": [
-        "They bind an inactive kinase shape, reaching an extra pocket next to the ATP site",
-        "They bind the active kinase",
-        "They bind DNA",
-        "They bind covalently"
+        "They bind an inactive kinase shape, reaching an extra pocket beside the ATP site",
+        "They bind the fully active kinase shape, competing directly with ATP only",
+        "They bind DNA next to the kinase gene and block its transcription",
+        "They bind covalently to a cysteine in the active site, so the inhibition is irreversible"
       ],
       "answer": 0,
       "explanation": "Type II inhibitors bind an inactive DFG-out shape and reach an extra pocket that opens only in the inactive state.",

@@ -78,10 +78,10 @@
             "type": "mcq",
             "q": "Prediction: a high-throughput assay has a Z′ of 0.1. What should the team do before screening?",
             "options": [
-              "Screen immediately",
+              "Screen immediately, since any positive Z′ is acceptable",
               "Improve the assay, because Z′ above 0.4 is needed for a robust screen",
-              "Skip to lead optimisation",
-              "Choose a clinical candidate"
+              "Skip straight to lead optimisation of known compounds",
+              "Choose a clinical candidate from the existing compound library"
             ],
             "answer": 1,
             "explanation": "Assay quality is judged by Z′; values above 0.4 are considered robust. A poor assay produces unreliable hits.",
@@ -103,10 +103,10 @@
             "type": "mcq",
             "q": "A compound shows inhibition in the primary screen but is inactive when the same assay is repeated. What is it?",
             "options": [
-              "A hit",
-              "A lead",
+              "A hit, since one active result in the primary screen is enough",
+              "A lead, ready for medicinal-chemistry optimisation",
               "Not a hit: activity must be confirmed on retest",
-              "A clinical candidate"
+              "A clinical candidate ready for IND-enabling studies"
             ],
             "answer": 2,
             "explanation": "By definition a hit has the desired activity in a screen **and** that activity is confirmed when retested. An unconfirmed active is a false positive.",
@@ -175,10 +175,10 @@
             "type": "mcq",
             "q": "Prediction: you want to test a new PD-1 antibody before human trials. Why is a patient-derived xenograft (PDX) model a poor choice?",
             "options": [
-              "PDX tumours lose all heterogeneity",
+              "PDX tumours lose all of the patient's tumour heterogeneity within the first passage in mice",
               "The host mice are immunodeficient, so there are no normal T cells for the antibody to act on",
-              "PDX models are grown on plastic",
-              "PDX models cannot be treated with antibodies"
+              "PDX models are grown on plastic dishes rather than in mice, so there is no tumour environment",
+              "PDX models cannot be treated with antibodies at all, because mice clear human IgG within minutes"
             ],
             "answer": 1,
             "explanation": "PDX tumours grow in immunodeficient mice, which makes them poor for studying immunotherapy; GEMMs keep an intact immune system.",
@@ -546,10 +546,10 @@
       "type": "mcq",
       "q": "Why is overall survival considered the most reliable cancer endpoint?",
       "options": [
-        "It can be measured in a single-arm study",
+        "It can be measured reliably in a single-arm study without a control group",
         "Death is unambiguous, so measurement is precise and not subject to assessment bias",
-        "It is always the fastest endpoint to read out",
-        "It only counts deaths caused by the cancer"
+        "It is always the fastest endpoint to read out, so trials finish sooner and cost less",
+        "It only counts deaths caused by the cancer, excluding deaths from other causes"
       ],
       "answer": 1,
       "explanation": "The FDA guidance describes survival as precise and easy to measure, with no bias in its measurement. OS counts death from any cause, not only cancer deaths.",
@@ -577,8 +577,8 @@
       "q": "An HTS assay has a Z′ factor of 0.2. What should the team conclude?",
       "options": [
         "The assay is not robust enough; improve it before screening",
-        "It is ideal",
-        "Z′ measures drug potency, so the compound is weak",
+        "It is ideal for screening, since anything above zero is excellent",
+        "Z′ measures drug potency, so the compound being screened is weak",
         "The target is undruggable"
       ],
       "answer": 0,
@@ -592,8 +592,8 @@
       "q": "Why are 2D cancer cell lines still widely used despite their limitations?",
       "options": [
         "They are cheap and suit large-scale screens",
-        "They perfectly mimic tumour heterogeneity",
-        "They contain a full immune system",
+        "They perfectly mimic the heterogeneity of patient tumours",
+        "They contain a full immune system and tumour stroma",
         "They never drift genetically"
       ],
       "answer": 0,
@@ -616,9 +616,9 @@
       "q": "A trial's PFS improves but OS does not. Why might regulators still be cautious?",
       "options": [
         "PFS is a surrogate-like endpoint; OS directly measures what matters to patients",
-        "PFS is never measured in cancer",
-        "OS includes only cancer deaths",
-        "PFS measures toxicity"
+        "PFS is never measured in cancer trials, so it cannot support approval",
+        "OS includes only cancer deaths, so it underestimates the drug's benefit",
+        "PFS measures toxicity rather than efficacy, so an improvement means fewer side effects"
       ],
       "answer": 0,
       "explanation": "FDA calls survival the most reliable cancer endpoint; PFS measures progression or death and may not translate into longer life.",
@@ -646,8 +646,8 @@
       "q": "A platform trial differs from a fixed basket trial because:",
       "options": [
         "Arms can be dropped and new drugs added during the trial",
-        "It tests only one drug",
-        "It has no control group by definition",
+        "It tests only one drug in one tumour type at a time",
+        "It has no control group by definition, so every arm is single-arm",
         "It enrols only healthy volunteers"
       ],
       "answer": 0,
@@ -661,9 +661,9 @@
       "q": "Why did biomarker-selected trials have almost twice the probability of success (10.3% vs 5.5%)?",
       "options": [
         "Enrolling patients whose tumours carry the target enriches for those likely to respond",
-        "Biomarker tests are cheaper",
-        "They need fewer phases",
-        "Regulators approve them automatically"
+        "Biomarker tests are cheaper, so these trials can enrol many more patients",
+        "They need fewer phases, because biomarker trials can skip phase 2 entirely",
+        "Regulators approve them automatically once the biomarker has been validated"
       ],
       "answer": 0,
       "explanation": "Matching drugs to patients with the relevant biomarker raises the chance of a detectable benefit.",

@@ -309,10 +309,10 @@
             "type": "mcq",
             "q": "Prediction: DNA ligase is inactivated during replication. Which strand is left in pieces?",
             "options": [
-              "The leading strand",
+              "The leading strand, as one long unjoined piece",
               "The lagging strand, as unjoined Okazaki fragments",
-              "Both equally",
-              "Neither"
+              "Both strands equally, as short fragments",
+              "Neither strand, since polymerase seals the gaps"
             ],
             "answer": 1,
             "explanation": "The leading strand is made continuously; the lagging strand is made as Okazaki fragments that ligase joins.",
@@ -459,10 +459,10 @@
             "type": "mcq",
             "q": "Why does telomerase need its own RNA component?",
             "options": [
-              "To act as a primer for Pol α",
+              "To act as the primer that Pol α extends at chromosome ends",
               "To serve as the template for the repeat sequence it adds",
-              "To degrade the old telomere",
-              "To recruit ligase"
+              "To degrade the old telomere before new repeats are added",
+              "To recruit DNA ligase to seal the final Okazaki fragment"
             ],
             "answer": 1,
             "explanation": "Telomerase has a built-in RNA template; its reverse-transcriptase activity copies that RNA into telomeric DNA repeats on the chromosome's 3′ end.",
@@ -480,10 +480,10 @@
       "type": "mcq",
       "q": "In the Meselson–Stahl experiment, what result after TWO generations in ¹⁴N ruled out the dispersive model?",
       "options": [
-        "A single intermediate band",
+        "A single intermediate band only",
         "One intermediate band and one light band",
-        "A single heavy band",
-        "One heavy and one light band"
+        "A single heavy band only",
+        "One heavy band and one light band"
       ],
       "answer": 1,
       "explanation": "Dispersive replication would give a single band that gets progressively lighter. Two distinct bands (intermediate + light) fit only semi-conservative replication.",
@@ -573,10 +573,10 @@
       "type": "mcq",
       "q": "A drug-discovery team stabilises CDT1 throughout S and G2 phase in cancer cells. What is the most likely direct consequence?",
       "options": [
-        "Cells stop replicating entirely",
+        "Cells stop replicating their DNA entirely",
         "Origins re-license and some DNA is re-replicated",
-        "Telomeres lengthen",
-        "Okazaki fragments are no longer made"
+        "Telomeres lengthen in every S phase",
+        "Okazaki fragments are no longer made on the lagging strand"
       ],
       "answer": 1,
       "explanation": "CDT1 destruction and geminin inhibition prevent re-licensing. If CDT1 is stabilised (e.g. by overexpression or the neddylation inhibitor MLN4924), re-replication can occur.",
@@ -628,10 +628,10 @@
       "type": "mcq",
       "q": "Highly recurrent TERT promoter mutations in melanoma increase telomerase expression mainly by…",
       "options": [
-        "Deleting the TERT gene's stop codon",
+        "Deleting the TERT gene's stop codon so the protein is longer",
         "Creating new binding motifs for ETS transcription factors",
-        "Amplifying chromosome ends",
-        "Inactivating geminin"
+        "Amplifying chromosome ends so more telomere template is available",
+        "Inactivating geminin, which normally represses the TERT gene"
       ],
       "answer": 1,
       "explanation": "A 2013 study found the two mutations generate de novo ETS-binding motifs and raise TERT promoter activity two- to fourfold in reporter assays.",
@@ -680,9 +680,9 @@
       "q": "Why can't DNA polymerase finish the very end of the lagging strand?",
       "options": [
         "The last RNA primer cannot be replaced with DNA, as there is no upstream 3′ end to extend from",
-        "Helicase cannot reach the chromosome end",
-        "Ligase does not work near telomeres",
-        "The leading strand blocks it"
+        "Helicase cannot reach the very end of the chromosome, so the last stretch stays unwound and unread",
+        "Ligase does not work near telomeres, so the last fragment cannot be joined to the rest of the strand",
+        "The leading strand physically blocks the polymerase from the end"
       ],
       "answer": 0,
       "explanation": "Polymerases need a primer and only extend 3′ ends; once the final primer is removed, nothing can fill the gap, so chromosome ends shorten each division.",
@@ -696,9 +696,9 @@
       "q": "A drug inhibits topoisomerase in a dividing cell. What problem builds up at the replication fork?",
       "options": [
         "Over-twisting (supercoiling) of DNA ahead of the fork",
-        "Loss of RNA primers",
-        "Failure of mismatch repair",
-        "Telomere lengthening"
+        "Loss of RNA primers on the lagging strand",
+        "Failure of mismatch repair behind the fork",
+        "Telomere lengthening at the chromosome ends"
       ],
       "answer": 0,
       "explanation": "Unwinding over-twists the DNA ahead of the fork; topoisomerases relieve this strain with transient nicks (topo I) or double-strand breaks (topo II).",
@@ -748,9 +748,9 @@
       "q": "Why did the Meselson–Stahl result after ONE generation rule out the conservative model?",
       "options": [
         "Conservative replication would give one heavy and one light band, not a single intermediate band",
-        "Conservative replication predicts no DNA at all",
-        "It predicts a single heavy band",
-        "It predicts three bands"
+        "Conservative replication predicts that no new DNA is made at all after one generation in ¹⁴N",
+        "It predicts a single heavy band after one generation, with all new DNA lost",
+        "It predicts three distinct bands: heavy, intermediate and light"
       ],
       "answer": 0,
       "explanation": "After one generation a single band halfway between heavy and light appeared. Conservative replication would keep an intact heavy helix and make a wholly light one: two bands.",

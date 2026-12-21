@@ -60,9 +60,9 @@
             "q": "Why could researchers not simply design a nucleotide-competitive RAS inhibitor, as they did for ATP-competitive kinase inhibitors?",
             "options": [
               "RAS binds GTP/GDP with picomolar affinity, so a drug cannot realistically out-compete the nucleotide",
-              "RAS has no nucleotide-binding site",
+              "RAS has no nucleotide-binding site at all, so there is no pocket in which a competitive drug could sit",
               "RAS is only found outside the cell",
-              "GTP is present at far lower concentrations than ATP is"
+              "GTP is present in cells at far lower concentrations than ATP, so any inhibitor would bind too weakly to matter"
             ],
             "answer": 0,
             "explanation": "Researchers highlight RAS's picomolar affinity for GTP/GDP (plus the lack of known allosteric sites) as the reason direct targeting had failed.",
@@ -156,10 +156,10 @@
             "type": "mcq",
             "q": "Prediction: sotorasib binds only the GDP-bound (off) form of KRAS G12C. What would speed up nucleotide exchange to GTP do to drug engagement?",
             "options": [
-              "Increase it",
+              "Increase it, because GTP loading opens the switch-II pocket wider",
               "Reduce it, because less KRAS sits in the drug-binding off state",
-              "Have no effect",
-              "Make the drug bind wild-type KRAS"
+              "Have no effect, since the drug binds both states equally",
+              "Make the drug bind wild-type KRAS instead of the mutant"
             ],
             "answer": 1,
             "explanation": "G12C inhibitors covalently trap the inactive GDP state under switch II; anything shifting KRAS towards GTP leaves less target available.",
@@ -315,9 +315,9 @@
             "type": "mcq",
             "q": "What is the key mechanistic difference between daraxonrasib and sotorasib?",
             "options": [
-              "Daraxonrasib binds active GTP-bound RAS (mutant and wild-type) via a cyclophilin A tri-complex; sotorasib covalently traps inactive KRAS G12C",
-              "Daraxonrasib is an antibody; sotorasib is a small molecule",
-              "Daraxonrasib degrades RAS through the proteasome; sotorasib blocks transcription",
+              "Daraxonrasib binds active GTP-bound RAS (mutant and wild-type) via a cyclophilin A tri-complex; sotorasib covalently traps inactive G12C",
+              "Daraxonrasib is a monoclonal antibody against the RAS–RAF interface; sotorasib is an oral small molecule binding that same interface",
+              "Daraxonrasib degrades RAS by recruiting cereblon and the proteasome; sotorasib blocks transcription of the KRAS gene in tumour cells",
               "There is no difference; both bind only KRAS G12C"
             ],
             "answer": 0,
@@ -408,10 +408,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour carries KRAS G12D rather than G12C. Would a G12C OFF-state inhibitor such as sotorasib be expected to bind?",
             "options": [
-              "Yes, it binds any KRAS mutant",
+              "Yes, it binds any KRAS mutant at codon 12 equally well",
               "No; it bonds covalently to the cysteine at position 12, which G12D lacks",
-              "Yes, but only to the GTP-bound form",
-              "No, because G12D is not in RAS"
+              "Yes, but only to the active GTP-bound form of KRAS G12D",
+              "No, because G12D is a mutation found only in BRAF, never in the RAS genes"
             ],
             "answer": 1,
             "explanation": "G12C inhibitors bond covalently to the mutant Cys12 in the switch-II pocket of GDP-bound KRAS. G12D has aspartate there, so a different approach is needed (zoldonrasib, for example, targets Asp12).",
@@ -459,9 +459,9 @@
       "q": "Where do the Ostrem/Shokat compounds bind on KRAS G12C?",
       "options": [
         "In a newly revealed pocket beneath the switch-II region",
-        "In the GTP-binding site, competing with GTP",
-        "On the membrane-anchoring tail",
-        "On RAF, the downstream effector"
+        "In the GTP-binding site itself, competing directly with GTP",
+        "On the farnesylated membrane-anchoring C-terminal tail",
+        "On RAF, the downstream effector, not on KRAS itself"
       ],
       "answer": 0,
       "explanation": "Crystallography revealed a new pocket beneath the effector-binding switch-II region that had not been seen in earlier RAS structures.",
@@ -568,9 +568,9 @@
       "q": "Which structural finding made the first covalent KRAS G12C inhibitors possible?",
       "options": [
         "A previously unseen pocket beneath switch II, next to the mutant cysteine 12",
-        "A deep ATP pocket like a kinase's",
-        "Weak GTP binding by mutant KRAS",
-        "A pocket in the RAF kinase domain"
+        "A deep ATP pocket like a kinase's, next to the nucleotide site",
+        "Weak GTP binding by mutant KRAS, letting drugs displace GTP",
+        "A pocket in the RAF kinase domain through which KRAS G12C binds its effector"
       ],
       "answer": 0,
       "explanation": "Crystal structures revealed a new pocket beneath switch II, invisible in earlier structures, where compounds bonded covalently to Cys12.",
@@ -583,9 +583,9 @@
       "q": "A patient's pancreatic tumour carries KRAS G12D. Based on the evidence in this module, which approved direct RAS inhibitor is relevant (as of late 2026)?",
       "options": [
         "Daraxonrasib, in the previously treated metastatic setting",
-        "Sotorasib",
-        "Adagrasib",
-        "None: no direct RAS inhibitor can act on G12D"
+        "Sotorasib, the first approved KRAS inhibitor",
+        "Adagrasib, a covalent G12C inhibitor",
+        "None: no direct RAS inhibitor of any kind can act on a G12D tumour"
       ],
       "answer": 0,
       "explanation": "Sotorasib and adagrasib need cysteine 12, so they cannot act on G12D. Daraxonrasib inhibits active mutant and wild-type RAS and is FDA-approved for previously treated metastatic pancreatic adenocarcinoma.",
@@ -609,9 +609,9 @@
       "q": "Why is KRAS G12D harder to target covalently than G12C?",
       "options": [
         "Aspartate is a weak nucleophile and carboxylic acids are highly abundant across the proteome",
-        "G12D is extremely rare",
-        "G12D KRAS is always GDP-bound",
-        "G12D sits on the outside of the cell"
+        "G12D is extremely rare in human cancers, so few patients could be treated",
+        "G12D KRAS is always GDP-bound, so the switch-II pocket never opens wide enough for a warhead",
+        "G12D sits on the outside of the cell, beyond the reach of small molecules"
       ],
       "answer": 0,
       "explanation": "Researchers describe the low nucleophilicity of aspartate and the high abundance of carboxylic acids as the barriers. Zoldonrasib overcomes them through a cyclophilin A-induced interface.",
@@ -624,9 +624,9 @@
       "q": "How do oncogenic mutations at codons 12, 13 or 61 switch RAS on?",
       "options": [
         "They impair GTP hydrolysis, so more RAS stays GTP-bound and signalling",
-        "They block GTP binding",
-        "They delete the RAS gene",
-        "They make RAS bind GDP more tightly"
+        "They block GTP binding, so RAS signals without nucleotide",
+        "They delete the RAS gene, removing its negative feedback",
+        "They make RAS bind GDP more tightly, which keeps RAF permanently engaged"
       ],
       "answer": 0,
       "explanation": "Oncogenic mutations impair GTP hydrolysis, so more of the protein sits in the active GTP-bound state, signalling to RAF.",
@@ -660,9 +660,9 @@
       "q": "Which state do covalent G12C inhibitors trap KRAS in?",
       "options": [
         "The inactive, GDP-bound 'off' state",
-        "The active, GTP-bound 'on' state",
-        "A RAF-bound state",
-        "A membrane-free state"
+        "The active, GTP-bound 'on' signalling state",
+        "A RAF-bound signalling state",
+        "A membrane-free cytosolic state"
       ],
       "answer": 0,
       "explanation": "Binding shifts KRAS G12C to prefer GDP over GTP and impairs RAF binding.",
@@ -684,9 +684,9 @@
       "q": "Daraxonrasib resistance often involves amplification of mutant KRAS. What did preclinical work suggest might avert it?",
       "options": [
         "Combining it with the G12D-selective drug zoldonrasib",
-        "Lowering the dose",
-        "Switching to sotorasib",
-        "Stopping treatment for a month"
+        "Lowering the daraxonrasib dose to reduce selective pressure",
+        "Switching to sotorasib, a G12C inhibitor",
+        "Stopping treatment for a month to resensitise"
       ],
       "answer": 0,
       "explanation": "Combinations, for example with zoldonrasib, averted resistance in preclinical models.",
@@ -699,9 +699,9 @@
       "q": "What is OMO-103?",
       "options": [
         "An Omomyc-based miniprotein that targets MYC, tested in a phase 1 trial",
-        "A covalent KRAS G12C inhibitor",
-        "A cyclophilin A inhibitor",
-        "An antibody against RAS"
+        "A covalent KRAS G12C inhibitor being tested in phase 3 lung cancer trials",
+        "A cyclophilin A inhibitor used with daraxonrasib",
+        "A monoclonal antibody against extracellular RAS"
       ],
       "answer": 0,
       "explanation": "OMO-103 is a 91-amino-acid Omomyc-based miniprotein; in phase 1 (22 patients) the main side effects were grade 1 infusion reactions and 8 of 12 assessed had stable disease.",
@@ -723,9 +723,9 @@
       "q": "Program-team case: your new target has a shallow surface and a mutant cysteine near a cryptic pocket. Which lesson from the RAS story most applies?",
       "options": [
         "A covalent warhead on a selective ligand can exploit the mutant cysteine, as with KRAS G12C",
-        "Only antibodies can reach shallow targets",
-        "Mutant-selective drugs are impossible",
-        "Out-compete the natural ligand at the active site"
+        "Only antibodies can reach shallow targets, so a small molecule should not be attempted",
+        "Mutant-selective drugs are impossible, so the team should target the wild-type protein",
+        "Out-compete the natural ligand at the active site, just as ATP-competitive kinase inhibitors do"
       ],
       "answer": 0,
       "explanation": "The RAS story shows routes in through a covalently targetable mutant residue and hidden pockets; KRAS G12C inhibitors validated electrophile-first covalent approaches.",

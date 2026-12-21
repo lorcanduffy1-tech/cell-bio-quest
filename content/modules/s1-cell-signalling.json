@@ -153,10 +153,10 @@
             "type": "mcq",
             "q": "Prediction: a mutation stops an RTK from dimerising. What happens when growth factor arrives?",
             "options": [
-              "Normal signalling",
+              "Normal signalling, since one receptor alone can autophosphorylate",
               "No trans-phosphorylation, so adaptors are not recruited and RAS is not switched on",
-              "RAS is switched on anyway",
-              "The receptor is degraded instantly"
+              "RAS is switched on anyway, because growth factor activates RAS directly at the membrane",
+              "The receptor is degraded instantly by the proteasome before any ligand can bind"
             ],
             "answer": 1,
             "explanation": "Ligand-induced dimerisation lets the kinase domains trans-phosphorylate each other, creating docking sites for adaptors that activate RAS.",
@@ -350,10 +350,10 @@
             "type": "mcq",
             "q": "Predict: a drug inhibits phosphodiesterase in a cell whose GPCR is active. What happens to cAMP and PKA activity?",
             "options": [
-              "Both fall",
+              "Both fall, because cAMP builds up and inhibits PKA",
               "Both rise, because cAMP is no longer broken down to AMP",
-              "cAMP rises but PKA falls",
-              "No change"
+              "cAMP rises but PKA activity falls, as PKA is desensitised",
+              "No change, since the GPCR controls both directly"
             ],
             "answer": 1,
             "explanation": "Phosphodiesterase degrades cAMP to AMP. Blocking it lets cAMP accumulate, and cAMP activates PKA.",
@@ -497,8 +497,8 @@
       "q": "A mutation makes the Gα subunit unable to hydrolyse GTP. What happens to signalling?",
       "options": [
         "The G protein stays active and signalling persists",
-        "The G protein can never be activated",
-        "The receptor is degraded immediately",
+        "The G protein can never be activated by the receptor at all",
+        "The receptor is degraded immediately after the first ligand binds",
         "cAMP can no longer be made"
       ],
       "answer": 0,
@@ -614,8 +614,8 @@
       "q": "Which statement about steroid hormone signalling is correct?",
       "options": [
         "The receptor is a ligand-activated transcription factor",
-        "The hormone binds a GPCR on the cell surface",
-        "The hormone works through JAK kinases",
+        "The hormone binds a GPCR on the cell surface to make cAMP",
+        "The hormone works through JAK kinases and STAT proteins",
         "It requires adenylyl cyclase"
       ],
       "answer": 0,
@@ -654,8 +654,8 @@
       "q": "Why is signal amplification useful?",
       "options": [
         "A few ligand molecules can trigger a large cellular response",
-        "It prevents any response to low hormone levels",
-        "It makes signals last forever",
+        "It prevents any response to low hormone levels, filtering out noise",
+        "It makes signals last forever, so cells never need to re-signal",
         "It removes the need for receptors"
       ],
       "answer": 0,
@@ -669,9 +669,9 @@
       "q": "Cholera toxin keeps a G protein permanently active. Why does this cause massive fluid loss?",
       "options": [
         "The G protein keeps signalling, holding a chloride channel open",
-        "It blocks all GPCRs",
-        "It destroys cAMP",
-        "It makes RAS inactive"
+        "It blocks all GPCRs in gut cells, so water absorption stops",
+        "It destroys cAMP in intestinal cells, so chloride floods in",
+        "It makes RAS inactive, so gut cells stop dividing and leak fluid"
       ],
       "answer": 0,
       "explanation": "Cholera toxin modifies a G protein so it stays active, keeping a chloride channel open and causing fluid loss.",
@@ -684,8 +684,8 @@
       "q": "A drug inhibits phosphodiesterase. What happens to cAMP signalling?",
       "options": [
         "It is prolonged, because cAMP is not broken down",
-        "It is blocked at the receptor",
-        "IP₃ is no longer made",
+        "It is blocked at the receptor, so no cAMP forms",
+        "IP₃ is no longer made, so cAMP cannot act",
         "PKC is inhibited"
       ],
       "answer": 0,
@@ -699,9 +699,9 @@
       "q": "Why does Notch signalling only work between neighbouring cells?",
       "options": [
         "Its ligand is membrane-bound on the adjacent cell (juxtacrine)",
-        "It is carried in blood",
-        "It uses gap junctions only",
-        "Its ligand is a steroid"
+        "It is carried in the blood but degraded within seconds",
+        "It uses gap junctions only, which link adjacent cells",
+        "Its ligand is a steroid that cannot diffuse far in tissue"
       ],
       "answer": 0,
       "explanation": "Notch is activated by a ligand presented on a neighbouring cell, making it a short-range, contact-dependent system.",
@@ -739,9 +739,9 @@
       "q": "Oncogenic RAS mutations at G12, G13 or Q61 mainly…",
       "options": [
         "Slow GTP hydrolysis so RAS stays GTP-bound (on)",
-        "Stop RAS binding GTP",
-        "Make RAS a GEF",
-        "Delete RAS"
+        "Stop RAS binding GTP, locking it in the off state",
+        "Turn RAS itself into a GEF for other GTPases",
+        "Delete the RAS gene from one chromosome copy"
       ],
       "answer": 0,
       "explanation": "These mutations slow GTP hydrolysis so much that most RAS sits in the active GTP-bound state.",

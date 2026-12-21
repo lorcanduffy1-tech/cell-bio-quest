@@ -59,9 +59,9 @@
             "q": "What do 5-fluorouracil and methotrexate have in common?",
             "options": [
               "Both cause thymidylate deficiency, impairing DNA replication and repair",
-              "Both break down asparagine in the blood",
-              "Both inhibit mutant IDH1",
-              "Both are antibodies against a glycolipid"
+              "Both break down asparagine in the blood, starving leukaemia cells",
+              "Both inhibit mutant IDH1 and lower 2-HG levels",
+              "Both are antibodies against a glycolipid on the tumour cell surface"
             ],
             "answer": 0,
             "explanation": "Fluoropyrimidines and antifolates both cause thymidylate deficiency and nucleotide imbalance, which damages DNA replication and repair.",
@@ -415,10 +415,10 @@
             "type": "mcq",
             "q": "Prediction: why could a CAR-T cell aimed at Tn-MUC1, rather than MUC1 protein alone, better distinguish tumour from normal tissue?",
             "options": [
-              "MUC1 is never made by normal cells",
-              "Many adenocarcinomas display truncated O-glycans (the Tn antigen) on MUC1, a glycoform typical of the tumour",
-              "Tn is a protein mutation",
-              "CAR-T cells cannot recognise proteins"
+              "MUC1 protein is never made by any normal epithelial cell, so a MUC1-only CAR would already be completely tumour-specific",
+              "Many adenocarcinomas display truncated O-glycans (Tn antigen) on MUC1, a glycoform typical of tumours",
+              "Tn is a point mutation in the MUC1 protein sequence, so it is a neoantigen found only in the tumour's genome",
+              "CAR-T cells cannot recognise proteins at all, only sugars, so the glycan is the only thing they could ever target"
             ],
             "answer": 1,
             "explanation": "Many adenocarcinomas display the truncated Tn O-glycan; targeting MUC1 carrying Tn lets the CAR focus on the tumour glycoform.",
@@ -451,9 +451,9 @@
             "q": "Why is GD2 described as a glycolipid target?",
             "options": [
               "It is a ganglioside made of lipid and carbohydrate on the tumour cell surface",
-              "It is an intracellular enzyme in glycolysis",
-              "It is a sugar found only in the blood",
-              "It is a protein kinase with a sugar-binding pocket"
+              "It is an intracellular enzyme in glycolysis that tumour cells overexpress",
+              "It is a free sugar found only in the blood of patients with neuroblastoma",
+              "It is a protein kinase with a sugar-binding pocket on the cell surface"
             ],
             "answer": 0,
             "explanation": "GD2 is a disialoganglioside, a glycolipid made of lipid and carbohydrate on neuroblastoma cells. Dinutuximab binds it.",
@@ -472,8 +472,8 @@
       "q": "What new activity do cancer-associated IDH1 R132 mutations give the enzyme?",
       "options": [
         "NADPH-dependent reduction of α-ketoglutarate to 2-hydroxyglutarate",
-        "Faster conversion of isocitrate to α-ketoglutarate",
-        "Hydrolysis of asparagine to aspartate",
+        "Faster NADP⁺-dependent conversion of isocitrate to α-ketoglutarate",
+        "Hydrolysis of asparagine to aspartate and ammonia",
         "Removal of sialic acid from glycans"
       ],
       "answer": 0,
@@ -496,9 +496,9 @@
       "q": "Why was vorasidenib well suited to grade 2 IDH-mutant glioma?",
       "options": [
         "It is brain-penetrant and blocks the mutant IDH1/2 enzymes that drive these tumours",
-        "It is an antibody that clears glioma cells",
-        "It destroys asparagine in the brain",
-        "It works only in wild-type IDH tumours"
+        "It is an antibody that clears glioma cells by recruiting NK cells",
+        "It destroys asparagine in the brain, starving the glioma cells",
+        "It works only in IDH wild-type tumours, which most grade 2 gliomas are"
       ],
       "answer": 0,
       "explanation": "Vorasidenib is a brain-penetrant IDH1/2 inhibitor; INDIGO showed a large PFS benefit (HR 0.39), and FDA called it the first systemic therapy for this population.",
@@ -533,10 +533,10 @@
       "type": "mcq",
       "q": "What is the main lesson of the CANTATA trial?",
       "options": [
-        "Strong preclinical synergy with glutaminase inhibition did not translate into clinical benefit (PFS 9.2 vs 9.3 months)",
-        "Glutaminase inhibitors cure kidney cancer",
-        "Telaglenastat was too toxic to give",
-        "Cabozantinib does not work in kidney cancer"
+        "Strong preclinical synergy with glutaminase inhibition did not translate into benefit (PFS 9.2 vs 9.3 months)",
+        "Glutaminase inhibitors cure metastatic kidney cancer when added to cabozantinib, as predicted in mice",
+        "Telaglenastat was too toxic to give at an active dose, so the trial was stopped before any efficacy readout",
+        "Cabozantinib does not work in kidney cancer, so the glutaminase inhibitor provided all of the observed benefit"
       ],
       "answer": 0,
       "explanation": "Telaglenastat plus cabozantinib was well tolerated but did not improve efficacy over cabozantinib plus placebo.",
@@ -560,9 +560,9 @@
       "q": "What reasoning led to the first antifolate leukaemia treatments?",
       "options": [
         "Folic acid seemed to speed up leukaemia, so folate antagonists might slow it",
-        "Folic acid was known to be toxic to all cells",
-        "Leukaemia cells lacked folate receptors",
-        "Folate was needed only by normal cells"
+        "Folic acid was known to be directly toxic to all dividing cells",
+        "Leukaemia cells were known to lack folate receptors entirely",
+        "Folate was thought to be needed only by normal cells, not by leukaemia"
       ],
       "answer": 0,
       "explanation": "Farber noticed folic acid seemed to accelerate leukaemia and reasoned antagonists such as aminopterin might slow it; they produced temporary remissions in 1948.",
@@ -613,9 +613,9 @@
       "q": "What does an ¹⁸F-FDG PET scan actually exploit?",
       "options": [
         "Increased glucose uptake by many tumours (the Warburg effect)",
-        "Tumour production of 2-hydroxyglutarate",
-        "Loss of asparagine synthetase",
-        "Sialic acid on tumour glycans"
+        "Tumour production of the oncometabolite 2-hydroxyglutarate",
+        "Loss of asparagine synthetase in leukaemia cells",
+        "Sialic acid on tumour glycans binding the tracer"
       ],
       "answer": 0,
       "explanation": "FDG is a radiolabelled glucose analogue that accumulates in tissues with high glucose uptake, which is the basis of FDG-PET.",
@@ -628,10 +628,10 @@
       "type": "mcq",
       "q": "Why is mutant IDH close to an ideal drug target?",
       "options": [
-        "Only the mutant makes 2-HG (selectivity), the mutation test is a companion diagnostic, and 2-HG levels are a built-in biomarker",
-        "It is mutated in every cancer",
-        "It is on the cell surface",
-        "Normal cells do not have IDH"
+        "Only the mutant makes 2-HG (selectivity), the mutation test acts as a companion diagnostic, and 2-HG is a built-in biomarker",
+        "It is mutated in every type of cancer, so a single drug could treat all patients regardless of their tumour's origin",
+        "It is on the cell surface, so antibodies and ADCs can reach it easily without needing to enter the tumour cells",
+        "Normal cells do not have any IDH enzymes at all, so blocking IDH cannot cause side effects in healthy tissue"
       ],
       "answer": 0,
       "explanation": "A gain-of-function mutation producing a measurable metabolite gives selectivity, a diagnostic and a pharmacodynamic biomarker.",
@@ -646,8 +646,8 @@
       "q": "Why do IDH inhibitors carry a boxed warning for differentiation syndrome?",
       "options": [
         "The toxicity comes directly from the mechanism: releasing the block on blast maturation",
-        "They cause allergic reactions to bacterial protein",
-        "They destroy asparagine",
+        "They cause allergic reactions to the bacterial protein they are made from, like asparaginase",
+        "They destroy asparagine in the blood, which triggers fluid leak and fever",
         "They inhibit thymidylate synthase"
       ],
       "answer": 0,
@@ -662,9 +662,9 @@
       "q": "In IDH2-mutant AML, how does 2-HG stop blood cells maturing?",
       "options": [
         "It causes DNA and histone hypermethylation that blocks differentiation",
-        "It breaks down asparagine",
-        "It blocks glucose uptake",
-        "It activates RAS"
+        "It breaks down asparagine, starving the maturing blood cells",
+        "It blocks glucose uptake, so blasts lack energy to differentiate",
+        "It activates RAS signalling, keeping the cells proliferating"
       ],
       "answer": 0,
       "explanation": "2-HG from mutant IDH2 causes DNA and histone hypermethylation that blocks differentiation.",
@@ -686,9 +686,9 @@
       "q": "Why are allergic reactions a practical problem with asparaginase?",
       "options": [
         "The enzyme comes from bacteria; even Erwinia or PEGylated forms cause allergy in 3–33% of patients",
-        "It is made from human plasma",
-        "It contains folic acid",
-        "It is a small molecule that binds IgE directly"
+        "It is made from pooled human plasma, so it can carry antibodies from donors that trigger reactions",
+        "It contains folic acid as a stabiliser, and folate is a common allergen in children with leukaemia",
+        "It is a small molecule that binds IgE on mast cells directly, triggering histamine release in every patient"
       ],
       "answer": 0,
       "explanation": "Asparaginases are bacterial enzymes, so immune reactions occur; allergic reactions are seen in 3–33% even with Erwinia or PEGylated forms.",
@@ -702,9 +702,9 @@
       "q": "How do most Siglecs dampen an immune cell when they bind sialic acid?",
       "options": [
         "They recruit the phosphatases SHP-1 and SHP-2, much as PD-1 does",
-        "They cut off sialic acid",
-        "They kill the tumour cell directly",
-        "They activate complement"
+        "They cut off sialic acid from the tumour cell surface",
+        "They kill the tumour cell directly through Fas ligand",
+        "They activate complement on the immune cell's own membrane"
       ],
       "answer": 0,
       "explanation": "Most Siglecs are inhibitory and recruit SHP-1/SHP-2 on binding sialoglycans, a PD-1-like brake.",
@@ -718,9 +718,9 @@
       "q": "Program-team case: before giving a glutaminase inhibitor, you want to see whether a tumour actually uses glutamine. Which tool has been proposed?",
       "options": [
         "A glutamine-based PET tracer such as ¹⁸F-(2S,4R)4-fluoroglutamine",
-        "¹⁸F-FDG PET only",
-        "A blood asparagine level",
-        "An anti-GD2 antibody"
+        "¹⁸F-FDG PET only, since glucose uptake mirrors glutamine use",
+        "A blood asparagine level measured before each cycle",
+        "An anti-GD2 antibody imaging scan with a radioactive label"
       ],
       "answer": 0,
       "explanation": "¹⁸F-fluoroglutamine gave glioma contrast different from FDG and was proposed to guide glutamine-targeted therapies.",

@@ -210,7 +210,7 @@
   function routeSel() { try { const id = localStorage.getItem('cbq.route'); return ROUTES.find((r) => r.id === id) || null; } catch (e) { return null; } }
   // Position (1-based) of a module on the selected route, or 0.
   const routePos = (route, id) => (route ? route.modules.indexOf(id) + 1 : 0);
-  function routePanel(route, onChange) {
+  function routePanel(route, onChange, mode) {
     const sel = h('select', { id: 'route-select', class: 'route-select' },
       h('option', { value: '' }, 'All modules'), ROUTES.map((r) => h('option', { value: r.id }, r.name)));
     sel.value = route ? route.id : '';
@@ -236,10 +236,22 @@
     }));
     return h('section', { class: 'route-panel on', 'aria-label': 'Learning route' }, head,
       h('p', { class: 'small route-prog' }, `${nx.done} of ${nx.total} passed`), next,
-      route.description ? h('p', { class: 'muted small route-desc' }, route.description) : null,
+      route.description ? routeDesc(route.description) : null,
+      // In the list view the checklist below is the full order; in the tree view the chips give it.
       // Long routes fold away on phones; on wider screens (or short routes) the whole order is shown.
-      h('details', { class: 'route-all', open: route.modules.length <= 12 || window.innerWidth >= 720 ? '' : null },
+      mode === 'list' ? null : h('details', { class: 'route-all', open: route.modules.length <= 12 || window.innerWidth >= 720 ? '' : null },
         h('summary', null, `All ${route.modules.length} modules in order`), steps));
+  }
+  // Route description: clamped to two lines on phones, with a More/Less toggle when it overflows.
+  function routeDesc(text) {
+    const id = 'route-desc-' + Math.random().toString(36).slice(2, 8);
+    const p = h('p', { class: 'muted small route-desc', id }, text);
+    if (window.innerWidth >= 720) return p;
+    p.classList.add('clamp');
+    const btn = h('button', { type: 'button', class: 'route-more', 'aria-expanded': 'false', 'aria-controls': id, hidden: '' }, 'More');
+    btn.addEventListener('click', () => { const open = p.classList.toggle('clamp') === false; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Less' : 'More'; });
+    requestAnimationFrame(() => { if (p.scrollHeight > p.clientHeight + 2) btn.hidden = false; else p.classList.remove('clamp'); });
+    return h('div', null, p, btn);
   }
   function treeMode() { try { return localStorage.getItem('cbq.treeMode') || (window.innerWidth < 720 ? 'list' : 'tree'); } catch (e) { return 'tree'; } }
   function viewTree() {
@@ -262,15 +274,25 @@
     mk(null, 'All tracks');
     cur.tracks.forEach((t) => mk(t.id, t.name, t.color));
     let mode = treeMode();
-    const modeBtns = ['tree', 'list'].map((m) => h('button', { type: 'button', class: 'seg-btn', 'aria-pressed': String(mode === m), onclick: () => { mode = m; try { localStorage.setItem('cbq.treeMode', m); } catch (e) { /* ignore */ } modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); draw(); }, dataset: { m } }, m === 'tree' ? '🌳 Tree' : '☰ List'));
-    const stateKey = h('div', { class: 'state-key', 'aria-label': 'Legend' }, ...['available', 'inprogress', 'completed', 'locked', 'soon'].map((k) => h('span', { class: 'sk sk-' + k }, h('span', { class: 'sk-dot', 'aria-hidden': 'true' }), STATE_LABEL[k])), h('span', { class: 'sk sk-hint muted' }, 'Hover or tab to a module to trace its links: solid = prerequisites, dashed = what it opens.'));
+    const modeBtns = ['tree', 'list'].map((m) => h('button', { type: 'button', class: 'seg-btn', 'aria-pressed': String(mode === m), onclick: () => { mode = m; try { localStorage.setItem('cbq.treeMode', m); } catch (e) { /* ignore */ } modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m))); drawRoute(); draw(); }, dataset: { m } }, m === 'tree' ? '🌳 Tree' : '☰ List'));
+    const stateKey = h('div', { class: 'state-key', 'aria-label': 'Legend' }, ...['available', 'inprogress', 'completed', 'locked', 'soon'].map((k) => h('span', { class: 'sk sk-' + k }, h('span', { class: 'sk-dot', 'aria-hidden': 'true' }), STATE_LABEL[k])), h('span', { class: 'sk sk-hint muted' }));
+    const HINT = 'Hover or tab to a module to trace its links: solid = prerequisites, dashed = what it opens.';
+    const routeKey = () => h('div', { class: 'route-key', 'aria-hidden': 'true' },
+      h('span', null, s('svg', { width: 34, height: 8 }, s('line', { x1: 2, y1: 4, x2: 32, y2: 4, class: 'rpath rp-soon' })), 'Your next steps'),
+      h('span', null, s('svg', { width: 34, height: 8 }, s('line', { x1: 2, y1: 4, x2: 32, y2: 4, class: 'rpath rp-later' })), 'Later on the route'),
+      h('span', null, s('svg', { width: 34, height: 8 }, s('line', { x1: 2, y1: 4, x2: 32, y2: 4, class: 'rpath rp-past' })), 'Done'),
+      h('span', null, 'Hover or tab to a module to see its own prerequisites.'));
     const routeHolder = h('div', { class: 'route-holder' });
     page.append(routeHolder, h('div', { class: 'tree-toolbar' }, legend, h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, modeBtns)), stateKey, holder);
     let route = routeSel(), lastW = 0;
-    const drawRoute = () => { if (!ROUTES.length) return; clear(routeHolder); routeHolder.append(routePanel(route, () => { route = routeSel(); drawNu(); drawRoute(); draw(); })); };
+    const drawRoute = () => { if (!ROUTES.length) return; clear(routeHolder); routeHolder.append(routePanel(route, () => { route = routeSel(); drawNu(); drawRoute(); draw(); }, mode)); };
     function draw() {
       lastW = holder.clientWidth;
-      clear(holder); holder.append(mode === 'tree' ? treeGraph(route, lastW) : treeList(route));
+      stateKey.querySelector('.sk-hint').textContent = mode === 'tree' && !route ? HINT : '';
+      const oldKey = stateKey.nextElementSibling;
+      if (oldKey && oldKey.classList.contains('route-key')) oldKey.remove();
+      if (route && mode === 'tree') stateKey.after(routeKey());
+      clear(holder); holder.append(mode === 'tree' ? treeGraph(route, lastW) : route ? routeList(route) : treeList(route));
     }
     drawRoute();
     draw();
@@ -311,8 +333,8 @@
     const cols = Math.round((lay.width - 2 * TREE.padX) / TREE.colW) + 1;
     const T = Object.assign({}, TREE);
     if (lay.width > avail - 2 && cols > 1) {
-      T.padX = 84;
-      T.colW = Math.max(146, Math.min(TREE.colW, Math.floor((avail - 2 - 2 * T.padX) / (cols - 1))));
+      T.padX = 76;
+      T.colW = Math.max(118, Math.min(TREE.colW, Math.floor((avail - 2 - 2 * T.padX) / (cols - 1))));
       lay = L.treeLayout(cur, T);
     }
     const nodeW = Math.min(144, T.colW - 6);
@@ -341,7 +363,23 @@
       edgeEls.push({ e, p });
     });
     let firstOpen = null;
-    const routeNextId = route ? L.routeNext(route, cur, contentIds, store.get()).id : null;
+    const rnx = route ? L.routeNext(route, cur, contentIds, store.get()) : null;
+    const routeNextId = rnx ? rnx.id : null;
+    if (route) {
+      // The route itself: consecutive steps joined in order. Prerequisite lines fade right back (they
+      // return on hover/focus), so a long route reads as one numbered path instead of a mesh.
+      const nIdx = rnx.id ? rnx.index : route.modules.length;
+      svg.appendChild(s('defs', null, s('marker', { id: 'rp-arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, s('path', { d: 'M0,0 L10,5 L0,10 z', class: 'rp-arrow' }))));
+      const g = s('g', { class: 'route-path' });
+      L.routePath(route, lay.pos, { dy: -2 }).forEach((seg) => {
+        const t = seg.i + 1;
+        const kind = t < nIdx ? 'past' : t <= nIdx + 4 ? 'soon' : 'later';
+        const p = s('path', { d: seg.d, class: 'rpath rp-' + kind, 'marker-end': kind === 'soon' ? 'url(#rp-arrow)' : null });
+        p.dataset.e = seg.from + '>' + seg.to;
+        g.appendChild(p);
+      });
+      svg.appendChild(g);
+    }
     cur.modules.forEach((m) => {
       const pos = lay.pos[m.id];
       if (!pos) return;
@@ -350,7 +388,7 @@
       const cr = crownsOf(m.id);
       const rp = routePos(route, m.id);
       const isRec = route ? (rp && routeNextId === m.id) : (rec && rec.id === m.id);
-      const node = h('button', { type: 'button', class: `tnode st-${st}` + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : '') + (rp ? ' on-route' : ''), style: { left: pos.x - nodeW / 2 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (rp ? `Step ${rp} of ${route.modules.length} on ${route.name}. ` : '') + (isRec ? (route ? 'Next on this route. ' : 'Recommended next. ') : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
+      const node = h('button', { type: 'button', class: `tnode st-${st}` + (rp && rnx && rnx.id && rp - 1 > rnx.index + 4 ? ' later' : '') + (inF(m.id) ? '' : ' dim') + (m.fixture ? ' fixture' : '') + (isRec ? ' recommended' : '') + (rp ? ' on-route' : ''), style: { left: pos.x - nodeW / 2 + 'px', top: pos.y - 36 + 'px', '--c': tr.color }, 'aria-label': (rp ? `Step ${rp} of ${route.modules.length} on ${route.name}. ` : '') + (isRec ? (route ? 'Next on this route. ' : 'Recommended next. ') : '') + nodeLabel(m.id, st), 'aria-haspopup': st === 'locked' || st === 'soon' ? 'dialog' : null },
         isRec ? h('span', { class: 'tnode-next', 'aria-hidden': 'true' }, 'NEXT') : null,
         rp ? h('span', { class: 'tnode-step', 'aria-hidden': 'true' }, String(rp)) : null,
         h('span', { class: 'tnode-badge', 'aria-hidden': 'true' }, h('span', { class: 'tnode-code' }, st === 'completed' ? '✓' : code(m.id)), st === 'locked' ? h('span', { class: 'tnode-lock' }, '🔒') : null),
@@ -379,6 +417,28 @@
     const scroller = h('div', { class: 'tree-scroll', tabindex: '0', role: 'region', 'aria-label': 'Skill tree (scrolls horizontally). Modules are arranged in tiers; lines show prerequisites.' }, canvas);
     requestAnimationFrame(() => { if (firstOpen && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = Math.max(0, firstOpen.x - scroller.clientWidth / 2); });
     return scroller;
+  }
+  // List view with a route selected: the route as an ordered checklist, 'next' highlighted.
+  function routeList(route) {
+    const nx = L.routeNext(route, cur, contentIds, store.get());
+    const card = (m, n, isRec) => {
+      const st = stateOf(m.id);
+      const missing = L.missingPrereqs(m.id, cur, store.get());
+      const b = h('button', { type: 'button', class: `mcard st-${st}` + (isRec ? ' recommended' : ''), style: { '--c': trackOf(m.track).color }, 'aria-label': (n ? `Step ${n} of ${route.modules.length}. ` : '') + (isRec ? 'Next on this route. ' : '') + nodeLabel(m.id, st) },
+        n ? h('span', { class: 'rl-n', 'aria-hidden': 'true' }, st === 'completed' ? '✓' : String(n)) : h('span', { class: 'mcard-badge', 'aria-hidden': 'true' }, code(m.id)),
+        h('span', { class: 'mcard-main', 'aria-hidden': 'true' },
+          h('span', { class: 'mcard-title' }, n ? `${code(m.id)} · ${m.title}` : m.title, isRec ? h('span', { class: 'next-pill' }, 'Next') : null, st === 'locked' ? h('span', { class: 'tnode-lock-i' }, ' 🔒') : null),
+          h('span', { class: 'mcard-meta' }, trackOf(m.track).name, ' · ', STATE_LABEL[st], st === 'completed' ? stars(crownsOf(m.id)) : null),
+          missing.length ? h('span', { class: 'mcard-req' }, 'Needs: ' + missing.map(code).join(', ')) : null));
+      b.addEventListener('click', () => onNode(m.id, b));
+      return b;
+    };
+    const items = route.modules.map((id, i) => { const m = metaOf(id); return h('li', { class: id === nx.id ? 'cur' : null }, card(m, i + 1, id === nx.id)); });
+    const off = cur.modules.filter((m) => !route.modules.includes(m.id) && (!treeFilter || m.track === treeFilter));
+    return h('div', { class: 'tree-list' },
+      h('ol', { class: 'route-list', 'aria-label': `${route.name}: ${route.modules.length} modules in order` }, items),
+      off.length ? h('details', { class: 'route-off' }, h('summary', null, `${off.length} modules not on this route`),
+        h('ul', { class: 'mod-cards', style: { marginTop: '.6rem' } }, off.map((m) => h('li', null, card(m, 0, false))))) : null);
   }
   function treeList(route) {
     const tiers = [...new Set(cur.modules.map((m) => m.tier || 0))].sort((a, b) => a - b);

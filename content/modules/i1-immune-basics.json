@@ -108,10 +108,10 @@
             "type": "mcq",
             "q": "A virus-infected cell has stopped displaying MHC class I on its surface. Which innate cell is best placed to notice this and kill it?",
             "options": [
-              "Neutrophil",
+              "Neutrophil (phagocyte)",
               "Natural killer (NK) cell",
-              "Mast cell",
-              "Eosinophil"
+              "Mast cell (histamine release)",
+              "Eosinophil (anti-parasite cell)"
             ],
             "answer": 1,
             "explanation": "All nucleated cells normally display MHC class I, which switches NK cells off. Some viruses and tumours reduce MHC I; NK cells read the missing signal as abnormal and kill the cell with perforin and granzymes.",
@@ -217,9 +217,9 @@
             "type": "mcq",
             "q": "Prediction: helper T cells are destroyed (as in untreated HIV infection). What happens to antibody responses?",
             "options": [
-              "They are unaffected, because B cells see antigen directly",
+              "They are unaffected, because B cells see antigen directly and need no T-cell help at all",
               "They weaken, because B cells lose cytokine help to multiply and mature",
-              "They become stronger, because there is less competition"
+              "They become stronger, because B cells face less competition from T cells for antigen"
             ],
             "answer": 1,
             "explanation": "B cells recognise antigen directly, but CD4 helper T cells supply cytokines that help them multiply and mature into plasma cells. HIV infects helper T cells through CD4 and gradually depletes them, which weakens immune responses.",
@@ -250,10 +250,10 @@
             "type": "mcq",
             "q": "Which property lets IgM bind strongly to a microbe even though each binding site has only modest affinity?",
             "options": [
-              "It crosses the placenta",
+              "It crosses the placenta into the fetus",
               "It is a pentamer with ten binding sites, giving high avidity",
-              "It binds mast cells",
-              "It is made only by memory B cells"
+              "It binds mast cells and triggers histamine release",
+              "It is made only by long-lived memory B cells"
             ],
             "answer": 1,
             "explanation": "IgM is a pentamer with ten antigen-binding sites. Its combined binding strength (avidity) is high even though each site has lower affinity.",
@@ -527,10 +527,10 @@
             "type": "mcq",
             "q": "Prediction: a drug blocks a co-inhibitory receptor ('brake') on T cells. Which side effect would you expect most?",
             "options": [
-              "Loss of antibody production",
+              "Loss of antibody production, because B cells depend on the brake to mature",
               "Autoimmune-type inflammation, because self-tolerance is partly released",
               "Complete loss of innate immunity",
-              "No effect, because brakes act only on B cells"
+              "No effect, because co-inhibitory brakes act only on B cells, not on T cells"
             ],
             "answer": 1,
             "explanation": "Co-inhibitory receptors help determine whether TCR signalling leads to activation. Releasing them boosts T-cell responses, including against self, so inflammatory side effects are expected. This is the logic of immune-related adverse events with checkpoint inhibitors.",
@@ -613,10 +613,10 @@
       "type": "mcq",
       "q": "A child gets chickenpox only once, even though they meet the virus again later. Which feature of immunity explains this?",
       "options": [
-        "Innate barriers",
+        "Innate barriers such as skin",
         "Adaptive immunological memory",
-        "Complement",
-        "Fever"
+        "Complement activation",
+        "Fever during the first infection"
       ],
       "answer": 1,
       "explanation": "Adaptive immunity has memory: memory B and T cells mount a faster, stronger response on re-exposure. Innate immunity responds the same way each time.",
@@ -660,10 +660,10 @@
       "type": "mcq",
       "q": "Why can a B cell respond to a protein on a bacterial surface without an antigen-presenting cell, while a T cell cannot?",
       "options": [
-        "B cells have MHC class II",
+        "B cells have MHC class II, which binds whole bacterial proteins directly on the cell surface",
         "The B-cell receptor binds native antigen directly, whereas TCRs see only peptides held in MHC",
-        "T cells lack receptors",
-        "B cells mature in the thymus"
+        "T cells lack antigen receptors altogether, so they rely on B cells to detect foreign proteins",
+        "B cells mature in the thymus, where they learn to recognise unprocessed proteins"
       ],
       "answer": 1,
       "explanation": "B cells recognise antigen in its native form through surface antibody. T cells need the antigen processed and presented as peptide on MHC.",
@@ -696,8 +696,8 @@
       "q": "A tumour has lost MHC class I. Which statement best predicts its immune visibility?",
       "options": [
         "Hidden from CD8 T cells but more likely to be attacked by NK cells",
-        "Hidden from NK cells but visible to CD8 T cells",
-        "Visible to both",
+        "Hidden from NK cells but still fully visible to CD8 T cells, which see other molecules",
+        "Visible to both CD8 T cells and NK cells, as before",
         "Invisible only to B cells"
       ],
       "answer": 0,
@@ -763,10 +763,10 @@
       "type": "mcq",
       "q": "A tumour biopsy shows heavy infiltration by FOXP3+ CD4 T cells. What does this most likely indicate?",
       "options": [
-        "Strong anti-tumour immunity",
+        "Strong anti-tumour immunity, as FOXP3 marks the most active killer T cells in tumours",
         "Regulatory T cells suppressing anti-tumour immunity, often linked to poorer prognosis",
-        "An allergic reaction",
-        "B-cell lymphoma"
+        "An allergic reaction to the biopsy driven by IgE and mast cells",
+        "A B-cell lymphoma infiltrating the tumour"
       ],
       "answer": 1,
       "explanation": "FOXP3+ Tregs suppress immune responses, including against tumours; heavy Treg infiltration is often associated with poor prognosis.",
@@ -803,9 +803,9 @@
       "q": "Dendritic cells engulf dying tumour cells and then activate tumour-specific CD8 T cells. How is this possible if MHC I normally shows peptides made inside the cell?",
       "options": [
         "Cross-presentation: dendritic cells can load exogenous antigen onto MHC class I",
-        "The tumour cells fuse with the dendritic cells",
+        "The tumour cells fuse with the dendritic cells and share their own MHC class I molecules",
         "CD8 T cells recognise MHC class II",
-        "CD8 T cells recognise whole tumour proteins without MHC"
+        "CD8 T cells recognise whole tumour proteins directly, with no need for MHC at all"
       ],
       "answer": 0,
       "explanation": "Presentation of exogenous antigens on MHC class I, called cross-presentation, is essential for the initiation of CD8+ T-cell responses and is mainly carried out by specific dendritic-cell subsets.",
@@ -827,8 +827,8 @@
       "q": "A cell becomes infected with a virus. Which pathway shows viral peptides to killer T cells?",
       "options": [
         "Viral proteins made inside the cell → peptides on MHC class I → CD8 T cells",
-        "Viral proteins → MHC class II → CD8 T cells",
-        "Antibody → complement → CD4 T cells",
+        "Viral proteins taken up from outside → peptides on MHC class II → CD8 T cells",
+        "Antibody binds the virus → complement activation → CD4 T cells kill the cell",
         "Toll-like receptor → B-cell receptor"
       ],
       "answer": 0,
@@ -844,9 +844,9 @@
       "q": "Why does a second exposure to the same antigen produce a faster, larger antibody response?",
       "options": [
         "Memory B (and T) cells from the first response are already expanded and primed",
-        "Innate cells remember the antigen",
-        "Antibodies from the first response multiply",
-        "Complement learns the antigen's shape"
+        "Innate cells such as neutrophils remember the antigen from the first time",
+        "Antibodies from the first response multiply in the blood like microbes",
+        "Complement proteins learn the antigen's shape and amplify the second response"
       ],
       "answer": 0,
       "explanation": "Adaptive immunity has memory: activated B cells leave long-lived memory B cells, so a second exposure triggers a faster, stronger response. Innate immunity has no memory.",
@@ -887,9 +887,9 @@
       "q": "What do pattern recognition receptors recognise?",
       "options": [
         "Molecular patterns shared by many microbes and absent from host cells, such as lipopolysaccharide",
-        "A single specific peptide on MHC",
-        "Antibodies bound to self cells",
-        "Cytokines released by T cells"
+        "A single specific peptide displayed on MHC, like a T-cell receptor does",
+        "Antibodies bound to the surface of the body's own healthy cells",
+        "Cytokines released by activated T cells during an adaptive immune response"
       ],
       "answer": 0,
       "explanation": "PRRs such as Toll-like receptors recognise PAMPs: molecular signatures shared by many microbes but absent from host cells, e.g. bacterial LPS and viral double-stranded RNA.",
@@ -936,9 +936,9 @@
       "q": "Antibodies made late in an immune response bind antigen much more tightly than early ones. Why?",
       "options": [
         "Affinity maturation: in germinal centres B cells mutate antibody genes and the best binders are selected",
-        "Antibodies stick together into bigger complexes",
-        "Innate cells modify the antibodies",
-        "T cells secrete antibodies late in the response"
+        "Antibodies stick together into bigger complexes over time, so they bind more strongly",
+        "Innate cells chemically modify the antibodies after they are secreted into the blood",
+        "T cells take over and secrete their own antibodies late in the response, which bind better"
       ],
       "answer": 0,
       "explanation": "Germinal centres are sites of B-cell expansion and affinity maturation: somatic diversification plus affinity-driven selection produces high-affinity antibodies.",
@@ -951,9 +951,9 @@
       "q": "Mice lacking activation-induced cytidine deaminase (AID) make only IgM after immunisation. What does this show?",
       "options": [
         "AID is needed for class switching (and also for somatic hypermutation)",
-        "AID is needed to make IgM",
-        "AID kills B cells",
-        "AID is a T-cell receptor"
+        "AID is needed to make IgM, so knockout mice should make no antibody",
+        "AID kills B cells that try to switch class, so it limits responses",
+        "AID is a T-cell receptor needed for helper T cells to activate B cells"
       ],
       "answer": 0,
       "explanation": "AID deficiency caused a complete defect in class switching (a hyper-IgM phenotype) and no hypermutation of the variable-region gene.",

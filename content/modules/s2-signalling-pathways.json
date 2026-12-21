@@ -371,10 +371,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour has lost Patched (PTCH1) function. Would a Smoothened (SMO) inhibitor be expected to block the pathway?",
             "options": [
-              "No, losing Patched turns the pathway off",
+              "No, losing Patched turns the pathway off, so there is no Hedgehog signal left for a SMO inhibitor to block",
               "Yes; Patched normally inhibits SMO, so losing it leaves SMO active, and blocking SMO acts downstream",
-              "No, SMO inhibitors act on Wnt",
-              "Only if β-catenin is also mutated"
+              "No, because SMO inhibitors act on the Wnt pathway rather than Hedgehog, so they cannot reach it",
+              "Only if β-catenin is also mutated, since SMO signals through β-catenin to the nucleus"
             ],
             "answer": 1,
             "explanation": "Patched inhibits SMO and SMO activates GLI. With Patched gone, SMO is the active switch, which is where vismodegib, sonidegib and glasdegib act.",
@@ -407,9 +407,9 @@
             "q": "Loss-of-function mutations in APC would most likely cause…",
             "options": [
               "β-catenin to accumulate and activate TCF/LEF target genes",
-              "β-catenin to be degraded faster",
-              "Notch to stop signalling",
-              "SMAD4 to be destroyed"
+              "β-catenin to be degraded faster by the destruction complex",
+              "Notch signalling to stop in the colon crypts",
+              "SMAD4 to be destroyed, blocking TGF-β signalling"
             ],
             "answer": 0,
             "explanation": "APC is part of the destruction complex that targets β-catenin for degradation. Without it, β-catenin is stabilised even without Wnt.",
@@ -533,9 +533,9 @@
       "q": "A melanoma carries a BRAF mutation that makes BRAF constitutively active. Which drug class would act directly on the mutant protein?",
       "options": [
         "A BRAF kinase inhibitor such as vemurafenib",
-        "A SMO inhibitor",
-        "A γ-secretase inhibitor",
-        "A JAK inhibitor"
+        "A SMO inhibitor such as vismodegib",
+        "A γ-secretase inhibitor that blocks Notch",
+        "A JAK inhibitor such as ruxolitinib"
       ],
       "answer": 0,
       "explanation": "Vemurafenib inhibits BRAF V600E and improved survival over dacarbazine in BRAF V600E melanoma.",
@@ -557,9 +557,9 @@
       "q": "Why can mTORC1 inhibitors such as everolimus increase AKT activity?",
       "options": [
         "They remove S6K1-mediated negative feedback on upstream signalling",
-        "They directly activate PI3K",
-        "They inhibit PTEN",
-        "They block RAS GTP hydrolysis"
+        "They directly bind and activate PI3K at the membrane",
+        "They inhibit PTEN, so PIP3 builds up in the membrane",
+        "They block RAS GTP hydrolysis, so RAS stays on and activates AKT"
       ],
       "answer": 0,
       "explanation": "S6K1 normally drives IRS1 degradation, damping upstream signalling. Blocking mTORC1/S6K1 lifts this brake, increasing PI3K/AKT (and ERK) activation.",
@@ -607,8 +607,8 @@
       "q": "BRAF V600E colon cancers respond poorly to vemurafenib alone mainly because…",
       "options": [
         "BRAF inhibition triggers feedback activation of EGFR",
-        "They lack BRAF protein",
-        "Vemurafenib cannot enter colon cells",
+        "They lack BRAF protein altogether",
+        "Vemurafenib cannot enter colon epithelial cells",
         "They have no MAPK pathway"
       ],
       "answer": 0,
@@ -712,9 +712,9 @@
       "q": "A colon cancer carries BRAF V600E. Why might adding an EGFR antibody to a BRAF inhibitor help?",
       "options": [
         "It blocks the EGFR feedback activation that rescues growth after BRAF inhibition",
-        "It inhibits PTEN",
-        "It degrades β-catenin",
-        "It activates SMAD4"
+        "It inhibits PTEN, so PI3K signalling switches off in the tumour",
+        "It degrades β-catenin, which is the main driver in BRAF-mutant tumours",
+        "It activates SMAD4, restoring TGF-β tumour suppression in the colon"
       ],
       "answer": 0,
       "explanation": "BRAF inhibition in BRAF V600E colon cancer triggers rapid feedback activation of EGFR; melanoma has little EGFR, so the combination was proposed for colon cancer.",
@@ -727,9 +727,9 @@
       "q": "A tumour has activating KRAS G12D. Why would an EGFR inhibitor be expected to do little?",
       "options": [
         "The mutation is downstream of EGFR, so the pathway stays on regardless",
-        "EGFR is downstream of KRAS",
-        "KRAS mutations inactivate MEK",
-        "EGFR inhibitors block BRAF"
+        "EGFR is downstream of KRAS, so the drug is blocked by the mutant protein",
+        "KRAS mutations inactivate MEK, so the pathway is already switched off",
+        "EGFR inhibitors only block BRAF, which KRAS-mutant tumours bypass"
       ],
       "answer": 0,
       "explanation": "In the MAPK cascade RTK → RAS → RAF → MEK → ERK, a drug acting above a constitutively active node cannot switch it off.",
@@ -768,9 +768,9 @@
       "q": "Why is TGF-β described as context-dependent in cancer?",
       "options": [
         "It suppresses pre-malignant cells but can enhance invasion and metastasis in advanced carcinomas",
-        "It is always oncogenic",
-        "It only acts in immune cells",
-        "It is a receptor tyrosine kinase"
+        "It is always oncogenic, at every stage of every cancer, so blocking it always helps patients",
+        "It only acts in immune cells, so its effect depends entirely on how many T cells are in the tumour",
+        "It is a receptor tyrosine kinase whose activity depends on which growth factor happens to bind it"
       ],
       "answer": 0,
       "explanation": "TGF-β is a powerful tumour suppressor early but an enhancer of invasion and metastasis in more advanced carcinomas.",
@@ -803,9 +803,9 @@
       "q": "Gain-of-function JAK2 mutations underlie which disease group?",
       "options": [
         "Myeloproliferative neoplasms",
-        "Basal-cell carcinoma",
-        "T-ALL",
-        "Melanoma"
+        "Basal-cell carcinoma of the skin",
+        "T-cell acute lymphoblastic leukaemia",
+        "Cutaneous melanoma"
       ],
       "answer": 0,
       "explanation": "Gain-of-function JAK2 mutations underlie myeloproliferative neoplasms; ruxolitinib was the first JAK inhibitor approved.",

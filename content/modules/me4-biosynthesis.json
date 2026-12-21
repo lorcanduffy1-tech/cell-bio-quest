@@ -81,9 +81,9 @@
             "q": "After a meal, ACC is highly active. Why doesn't the cell waste energy by immediately oxidising the fatty acids it makes?",
             "options": [
               "Malonyl-CoA inhibits CPT1, blocking fatty acid entry into mitochondria",
-              "Fatty acid synthase also catalyses β-oxidation in reverse",
+              "Fatty acid synthase also catalyses β-oxidation in reverse, so the two processes cancel out",
               "β-oxidation needs NADPH which is used up",
-              "Palmitate cannot be converted to an acyl-CoA"
+              "Palmitate cannot be converted to an acyl-CoA, so it can never enter β-oxidation at all"
             ],
             "answer": 0,
             "explanation": "Malonyl-CoA, made by ACC, allosterically inhibits CPT1, the gatekeeper of fatty acid import into mitochondria.",
@@ -291,10 +291,10 @@
             "type": "mcq",
             "q": "Prediction: a cell is starved of amino acids but has plenty of growth factor. What happens to mTORC1 and autophagy?",
             "options": [
-              "mTORC1 stays fully on; autophagy off",
+              "mTORC1 stays fully on because of the growth factor; autophagy stays off",
               "mTORC1 activity falls, so autophagy is released",
-              "Both are unchanged",
-              "mTORC1 rises because of AKT"
+              "Both are unchanged, since amino acids do not signal to mTORC1",
+              "mTORC1 rises because of AKT, and autophagy is switched on"
             ],
             "answer": 1,
             "explanation": "Amino acids activate Rag GTPases to recruit mTORC1 to the lysosome; without them mTORC1 activity falls and its suppression of autophagy is relieved.",
@@ -393,10 +393,10 @@
             "type": "mcq",
             "q": "Prediction: methotrexate blocks DHFR. Why does that starve both purine and thymidylate synthesis?",
             "options": [
-              "DHFR makes PRPP",
+              "DHFR makes PRPP, the sugar backbone needed for every nucleotide in the cell",
               "Without THF regeneration, the folate carbon donors needed for purines and for dTMP run out",
-              "DHFR is the same enzyme as thymidylate synthase",
-              "Methotrexate also blocks ribonucleotide reductase directly"
+              "DHFR is the same enzyme as thymidylate synthase, so methotrexate blocks dTMP synthesis directly",
+              "Methotrexate also blocks ribonucleotide reductase directly, so no deoxyribonucleotides can be made"
             ],
             "answer": 1,
             "explanation": "Purine synthesis uses N10-formyl-THF and thymidylate synthase uses 5,10-methylene-THF; DHFR regenerates THF, so blocking it drains both.",
@@ -427,9 +427,9 @@
             "q": "Methotrexate inhibits DHFR. Which process is most directly starved as a result?",
             "options": [
               "Regeneration of tetrahydrofolate needed for purine and thymidylate synthesis",
-              "Glycolytic ATP production",
-              "β-Oxidation of fatty acids",
-              "Cholesterol synthesis"
+              "Glycolytic ATP production in the cytosol",
+              "β-Oxidation of fatty acids in mitochondria",
+              "Cholesterol synthesis via the mevalonate pathway in the ER"
             ],
             "answer": 0,
             "explanation": "DHFR regenerates THF from DHF. Without THF, folate-dependent 1C transfers for purines and dTMP stall.",
@@ -530,9 +530,9 @@
       "q": "A cancer patient on a rapalog shows rising AKT activity in tumour biopsies. What is the likely explanation?",
       "options": [
         "mTORC1 inhibition relieves negative feedback on AKT",
-        "Rapalogs directly activate AKT",
-        "AMPK is inhibited by rapalogs",
-        "Rapalogs block Rag GTPases"
+        "Rapalogs directly bind and activate AKT kinase",
+        "AMPK is inhibited by rapalogs, releasing AKT",
+        "Rapalogs block Rag GTPases, which normally inhibit AKT"
       ],
       "answer": 0,
       "explanation": "mTORC1 normally restrains upstream signalling; blocking it removes this feedback so AKT can rise, one reason rapalogs are mostly cytostatic.",
@@ -583,9 +583,9 @@
       "q": "Why was the 1948 report of aminopterin remissions in childhood leukaemia so important?",
       "options": [
         "It showed folate antagonists could produce temporary remissions in childhood leukaemia, launching modern chemotherapy",
-        "It was the first approval of a kinase inhibitor",
-        "It proved leukaemia is caused by folate deficiency",
-        "It produced permanent cures in all children treated"
+        "It was the first regulatory approval of a targeted kinase inhibitor, decades before imatinib reached the clinic",
+        "It proved that childhood leukaemia is caused by folate deficiency, which folate supplements could then prevent",
+        "It produced permanent cures in all children treated, so no other chemotherapy drugs were needed afterwards"
       ],
       "answer": 0,
       "explanation": "The remissions were temporary, but the study showed a rationally chosen antimetabolite could fight cancer.",
@@ -598,9 +598,9 @@
       "q": "A cell has plenty of malonyl-CoA. What happens to fatty-acid oxidation?",
       "options": [
         "It is suppressed because malonyl-CoA inhibits CPT1",
-        "It speeds up",
-        "It moves to the cytosol",
-        "It is unaffected"
+        "It speeds up, because malonyl-CoA is a fuel for β-oxidation",
+        "It moves from the mitochondria to the cytosol",
+        "It is unaffected, as the two pathways are independent"
       ],
       "answer": 0,
       "explanation": "Malonyl-CoA allosterically inhibits CPT1 so newly made fatty acids are not imported and burned.",
@@ -613,9 +613,9 @@
       "q": "Why have farnesyl transferase inhibitors been tested against oncogenic Ras?",
       "options": [
         "Ras must be farnesylated (prenylated) to anchor to membranes",
-        "Ras is made from cholesterol",
-        "Farnesyl groups activate p53",
-        "They block HMG-CoA reductase"
+        "Ras is synthesised from cholesterol, so blocking farnesylation starves it",
+        "Farnesyl groups activate p53, which then switches oncogenic Ras off",
+        "They block HMG-CoA reductase, like statins, and so lower cholesterol"
       ],
       "answer": 0,
       "explanation": "Isoprenoid groups from the mevalonate pathway anchor Ras to membranes, so blocking farnesylation was proposed to block oncogenic Ras.",
@@ -628,9 +628,9 @@
       "q": "Cell sterol levels drop. What happens to SREBP?",
       "options": [
         "SCAP escorts it to the Golgi where it is activated to switch on cholesterol genes",
-        "INSIG keeps it in the ER",
-        "It is degraded",
-        "It moves to mitochondria"
+        "INSIG keeps it firmly in the ER, so cholesterol genes stay switched off",
+        "It is degraded by the proteasome until sterol levels rise again",
+        "It moves to the mitochondria, where it starts making cholesterol itself"
       ],
       "answer": 0,
       "explanation": "When sterols are low SCAP carries SREBPs to the Golgi for activation; when high, INSIG retains SCAP–SREBP in the ER.",
@@ -643,9 +643,9 @@
       "q": "Why do rapalogs often work less well than hoped?",
       "options": [
         "Blocking mTORC1 removes negative feedback on AKT and induces protective autophagy",
-        "They activate mTORC1",
-        "They are not absorbed",
-        "They inhibit glutaminase"
+        "They activate mTORC1 instead of inhibiting it in most tumour cells",
+        "They are not absorbed from the gut, so blood levels stay too low",
+        "They inhibit glutaminase, which starves normal cells more than tumours"
       ],
       "answer": 0,
       "explanation": "mTORC1 inhibition relieves feedback inhibition of AKT and induces autophagy, both of which can help tumour cells survive.",
@@ -702,9 +702,9 @@
       "q": "How does one-carbon metabolism link to epigenetics?",
       "options": [
         "The methionine cycle makes SAM, the universal methyl donor used for methylation",
-        "It makes histones",
-        "It produces acetyl groups only",
-        "It degrades DNA"
+        "It makes the histone proteins that DNA wraps around in each nucleosome",
+        "It produces acetyl groups only, which are used for histone acetylation",
+        "It degrades DNA at methylated sites, so silenced genes are removed"
       ],
       "answer": 0,
       "explanation": "1C metabolism supports epigenetic maintenance; the methionine cycle makes SAM, the universal methyl donor.",

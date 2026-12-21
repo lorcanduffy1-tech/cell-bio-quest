@@ -793,6 +793,31 @@
     });
     return errs;
   }
+  /* Route path through the tree: one curve per consecutive pair of route modules (badge centre to
+   * badge centre). pos: lay.pos; opts.dy: offset from pos.y to the badge centre. Modules without a
+   * position are skipped (the path joins the neighbours either side). Returns [{ from, to, i, d }],
+   * where i is the 0-based index of the segment's target step minus one. */
+  function routePath(route, pos, opts) {
+    const dy = (opts && opts.dy) || 0;
+    const pts = route.modules.map((id, k) => ({ id, k, p: pos[id] })).filter((q) => q.p);
+    const out = [];
+    const r1 = (v) => Math.round(v * 10) / 10;
+    for (let j = 1; j < pts.length; j++) {
+      const a = pts[j - 1], b = pts[j];
+      const x1 = a.p.x, y1 = a.p.y + dy, x2 = b.p.x, y2 = b.p.y + dy;
+      let d;
+      if (Math.abs(y2 - y1) < 10) {
+        // Same row: an arc that bows above the row, higher for longer hops.
+        const lift = 46 + Math.min(70, Math.abs(x2 - x1) * 0.12);
+        d = `M${r1(x1)},${r1(y1)} C${r1(x1)},${r1(y1 - lift)} ${r1(x2)},${r1(y2 - lift)} ${r1(x2)},${r1(y2)}`;
+      } else {
+        const m = (y2 - y1) / 2;
+        d = `M${r1(x1)},${r1(y1)} C${r1(x1)},${r1(y1 + m)} ${r1(x2)},${r1(y2 - m)} ${r1(x2)},${r1(y2)}`;
+      }
+      out.push({ from: a.id, to: b.id, i: b.k - 1, d });
+    }
+    return out;
+  }
   // First module on the route not yet passed (with its state and any unmet prerequisites), or null when done.
   function routeNext(route, curriculum, contentIds, p) {
     const pm = p.modules || {};
@@ -811,6 +836,6 @@
     shuffle, shuffledIndices, permuteOptions, newCard, schedule, isDue, moduleState, missingPrereqs, newlyUnlocked, mastery, strength,
     levelFromXp, updateStreak, currentStreak, treeLayout, treeRoutes, flowLayout, buildSearchIndex, search, parseMarkdown, parseInline,
     ACHIEVEMENTS, earnedAchievements, finishedTracks, michaelisMenten, hill,
-    flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext, routesOf, routeProblems, routeNext,
+    flowWalkOrder, flowEffects, flowWhy, flowToggleable, quizDraw, mixedDraw, niceTicks, seeded, simulateArm, kaplanMeier, isCaseSensitiveTerm, buildGlossaryMatcher, glossarySegments, glossaryIndex, recommendNext, routesOf, routeProblems, routeNext, routePath,
   };
 });

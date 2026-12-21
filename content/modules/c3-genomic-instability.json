@@ -78,7 +78,7 @@
             "type": "mcq",
             "q": "Prediction: a colorectal tumour has lost DNA mismatch repair. What pattern of genetic change would you expect?",
             "options": [
-              "Mainly whole-chromosome gains and losses",
+              "Mainly whole-chromosome gains and losses, with few point mutations, as in chromosomal instability",
               "Many single-base changes and small insertions/deletions, giving a very high mutation load",
               "No new mutations, because repair is not needed in tumours",
               "Only chromosome translocations"
@@ -104,10 +104,10 @@
             "type": "mcq",
             "q": "A sporadic colorectal cancer is MSI-high but has no germline MMR mutation. What is the most likely cause?",
             "options": [
-              "Amplification of MYC",
+              "Amplification of the MYC oncogene",
               "Hypermethylation of the MLH1 promoter",
               "A BRCA2 germline mutation",
-              "Chromothripsis of chromosome 13"
+              "Chromothripsis of chromosome 13 in the colon"
             ],
             "answer": 1,
             "explanation": "About 12% of colorectal cancers are MSI due to sporadic, acquired MLH1 promoter hypermethylation.",
@@ -156,10 +156,10 @@
             "type": "mcq",
             "q": "Prediction: a PARP inhibitor is given to a patient whose tumour is BRCA2-deficient. Which cells die?",
             "options": [
-              "All dividing cells equally",
+              "All dividing cells equally, since PARP inhibitors kill any cell that is replicating its DNA",
               "Mainly the BRCA2-deficient tumour cells; normal cells still repair by homologous recombination",
-              "Only normal cells",
-              "Neither"
+              "Mainly normal cells, because BRCA2-deficient cells no longer depend on PARP for repair",
+              "Neither cell type, because PARP inhibitors only work when combined with chemotherapy"
             ],
             "answer": 1,
             "explanation": "BRCA-deficient cells cannot use homologous recombination; blocking PARP as well leaves lesions unrepaired, while normal cells with working HR survive.",
@@ -281,8 +281,8 @@
             "q": "A tumour has 25 mutations per megabase. Why might that predict benefit from PD-1 blockade?",
             "options": [
               "More mutations mean more potential neoantigens for T cells to recognise",
-              "High TMB makes tumours grow slower",
-              "TMB measures PD-L1 directly",
+              "High TMB makes tumours grow more slowly, giving T cells more time to act",
+              "TMB is a direct measure of how much PD-L1 the tumour expresses",
               "High TMB means the tumour has BRCA loss"
             ],
             "answer": 0,
@@ -413,7 +413,7 @@
             "options": [
               "It only affects mitochondrial DNA",
               "Tens to hundreds of rearrangements arise in a single catastrophic event",
-              "It is caused by mismatch-repair loss",
+              "It is caused by mismatch-repair loss and produces many small insertions/deletions",
               "It only occurs in normal cells"
             ],
             "answer": 1,
@@ -465,10 +465,10 @@
       "type": "mcq",
       "q": "Pembrolizumab produced responses in 4 of 10 mismatch-repair-deficient colorectal cancers but 0 of 18 mismatch-repair-proficient ones. What best explains the difference?",
       "options": [
-        "MMR-deficient tumours carry far more somatic mutations, so they display more neoantigens for T cells to recognise once PD-1 is blocked",
-        "MMR-proficient tumours do not express PD-1",
-        "Pembrolizumab repairs DNA in MMR-deficient cells",
-        "MMR-deficient tumours grow more slowly"
+        "MMR-deficient tumours carry far more mutations, so display more neoantigens for T cells once PD-1 is blocked",
+        "MMR-proficient tumours do not express PD-1, so pembrolizumab has no target in them",
+        "Pembrolizumab repairs the DNA of MMR-deficient cells, so their mutations are corrected and the tumours stop growing",
+        "MMR-deficient tumours grow more slowly, so any drug looks more effective in them"
       ],
       "answer": 0,
       "explanation": "Mismatch-repair-deficient tumours had about 1,782 somatic mutations each versus about 73 in proficient tumours. More mutations mean more potential 'non-self' antigens, which is why checkpoint blockade worked in the MMR-deficient group.",
@@ -538,9 +538,9 @@
         9
       ],
       "options": [
-        "Each signature reflects a mutational process, such as a mutagen exposure or a repair defect, that has acted on the genome",
-        "Each signature identifies a single driver gene",
-        "Signatures measure tumour size",
+        "Each signature reflects a mutational process, such as a mutagen or a repair defect, that acted on the genome",
+        "Each signature identifies one single driver gene, so that the matching targeted drug can be picked directly",
+        "Signatures measure tumour size and stage directly from sequencing depth, without needing imaging",
         "Signatures are found only in normal cells"
       ],
       "answer": 0
@@ -550,7 +550,7 @@
       "q": "A lung tumour's EGFR mutation is clonal (in every cancer cell), while a PIK3CA mutation is found in only one region. Which is the better drug target, and why?",
       "options": [
         "EGFR, because a trunk driver is present in every cancer cell",
-        "PIK3CA, because subclonal drivers matter most",
+        "PIK3CA, because subclonal drivers matter most for drug response",
         "Neither, since both are passengers",
         "PIK3CA, because it appeared later"
       ],
@@ -590,8 +590,8 @@
       "options": [
         "Fewer micronuclei rupture, so less cytosolic DNA chronically activates cGAS–STING",
         "CIN prevents mitosis",
-        "CIN repairs DNA",
-        "It increases MSI"
+        "Chromosomal instability repairs DNA, so suppressing it lets damaged cells die",
+        "Suppressing CIN raises microsatellite instability, which makes tumours less invasive"
       ],
       "answer": 0,
       "explanation": "Segregation errors create micronuclei whose rupture spills DNA, chronically activating cGAS–STING and promoting metastasis; suppressing CIN delayed metastasis.",
@@ -604,8 +604,8 @@
       "q": "A tumour has no BRCA mutation but HR-deficiency 'scars'. Which therapy rationale extends to it?",
       "options": [
         "PARP inhibition, via BRCAness",
-        "Anti-HER2 antibody",
-        "MEK inhibition",
+        "Anti-HER2 antibody therapy",
+        "MEK inhibition, via MAPK addiction",
         "Aromatase inhibition"
       ],
       "answer": 0,
@@ -629,9 +629,9 @@
       "q": "Why does ecDNA amplification promote heterogeneity more than chromosomal amplification?",
       "options": [
         "Circular ecDNA segregates unevenly, so copy number varies more between daughter cells",
-        "ecDNA cannot replicate",
-        "ecDNA is identical in all cells",
-        "ecDNA is found in normal cells"
+        "ecDNA is copied identically into every daughter cell, keeping copy number fixed",
+        "ecDNA is identical in every tumour cell, so it cannot create any differences between daughter cells",
+        "ecDNA is found mostly in normal cells, so it dilutes the tumour's signals"
       ],
       "answer": 0,
       "explanation": "Modelling predicted ecDNA increases oncogene copy number and intratumoural heterogeneity more effectively than chromosomal amplification; ecDNA is almost never in normal cells.",
@@ -644,9 +644,9 @@
       "q": "Sporadic MSI colorectal cancers usually arise from MLH1 promoter hypermethylation. What kind of event is this?",
       "options": [
         "An epigenetic silencing event, not a germline mutation",
-        "A germline MLH1 mutation",
-        "A BRCA2 deletion",
-        "A KRAS point mutation"
+        "A germline MLH1 mutation inherited from a parent",
+        "A BRCA2 deletion that disables homologous recombination",
+        "A somatic point mutation in the MLH1 coding sequence"
       ],
       "answer": 0,
       "explanation": "About 12% of colorectal cancers are sporadic MSI caused by acquired MLH1 promoter hypermethylation; about 3% are Lynch syndrome.",
@@ -659,9 +659,9 @@
       "q": "Signature 'APOBEC' appears in many cancer types. What does a mutational signature tell you?",
       "options": [
         "Which mutational process (e.g. a deaminase, mutagen or repair defect) shaped the genome",
-        "Which drug the patient took last week only",
-        "The tumour's size",
-        "The patient's blood type"
+        "Which single drug the patient took most recently, and at what dose it was given",
+        "The tumour's size and anatomical site, read directly from the mutation count",
+        "The patient's blood type and inherited ancestry, read from germline single-base changes"
       ],
       "answer": 0,
       "explanation": "Each mutational process leaves a characteristic pattern; signatures link mutations to processes such as APOBEC activity, mutagen exposure or DNA-maintenance defects.",
@@ -675,9 +675,9 @@
       "q": "In TRACERx, high copy-number heterogeneity had HR 4.9 for recurrence or death. How should you read this?",
       "options": [
         "Patients with high heterogeneity had about five times the hazard of recurrence or death",
-        "It lowered risk by 4.9%",
-        "It means 4.9 months longer survival",
-        "It is not interpretable"
+        "High heterogeneity lowered the risk of recurrence or death by about 4.9%",
+        "Patients with high heterogeneity survived about 4.9 months longer on average",
+        "It is not interpretable, because hazard ratios above 1 have no clinical meaning at all"
       ],
       "answer": 0,
       "explanation": "An HR above 1 indicates higher hazard in the group named first; here high copy-number heterogeneity was associated with increased risk.",

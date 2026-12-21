@@ -197,10 +197,10 @@
             "type": "mcq",
             "q": "A tumour genome contains 60 point mutations. Based on pan-cancer sequencing, which statement is most likely true?",
             "options": [
-              "All 60 are needed for the cancer to grow",
+              "All 60 are needed, since each mutation adds to the cancer's growth",
               "A handful (roughly 2–8) are drivers; most are passengers",
               "None matter, because cancer is caused only by viruses",
-              "Exactly one mutation drives the cancer"
+              "Exactly one of them drives the cancer; the other 59 are harmless"
             ],
             "answer": 1,
             "explanation": "A 2013 study estimated a typical tumour has two to eight driver gene mutations, with the remainder being passengers that confer no selective growth advantage.",
@@ -241,9 +241,9 @@
             "type": "mcq",
             "q": "Prediction: a tumour cell over-expresses the anti-apoptotic protein BCL-2. What happens when its DNA is damaged?",
             "options": [
-              "It dies faster",
+              "It dies faster, because BCL-2 speeds up apoptosis after DNA damage",
               "It is more likely to survive damage that would kill a normal cell",
-              "It stops dividing permanently",
+              "It stops dividing permanently and enters senescence instead of dying",
               "Nothing changes"
             ],
             "answer": 1,
@@ -418,10 +418,10 @@
       "type": "mcq",
       "q": "What most clearly distinguishes a malignant tumour from a benign one?",
       "options": [
-        "Its size",
+        "Its overall size when first detected on a scan",
         "Its ability to invade nearby tissue and spread",
         "Whether it is painful",
-        "Whether it contains any mutations"
+        "Whether its cells carry any genetic mutations at all"
       ],
       "answer": 1,
       "explanation": "NCI: benign tumours do not spread into or invade nearby tissues; malignant tumours can invade and metastasise.",
@@ -468,7 +468,7 @@
       "q": "Some tumour cells escape terminal differentiation or switch cell identity. Which capability was proposed as a new candidate hallmark to capture this?",
       "options": [
         "Unlocking phenotypic plasticity",
-        "Inducing angiogenesis",
+        "Inducing or accessing vasculature",
         "Evading growth suppressors",
         "Resisting cell death"
       ],
@@ -571,9 +571,9 @@
       "q": "A tumour responds to a drug, then relapses with a different mutation. Which concept best explains this?",
       "options": [
         "Clonal evolution: selection of a resistant subline",
-        "Benign transformation",
+        "Benign transformation: the tumour reverting to a harmless state",
         "Passenger mutations only",
-        "Tumours are genetically uniform"
+        "Genetic uniformity: every tumour cell carries identical mutations"
       ],
       "answer": 0,
       "explanation": "Nowell proposed tumours progress by acquiring variability and selecting more aggressive sublines, and warned therapy could be thwarted by a resistant subline.",
@@ -586,8 +586,8 @@
       "q": "Why does one mutation rarely cause cancer?",
       "options": [
         "Cancer usually needs stepwise accumulation of several driver changes",
-        "Mutations are always repaired",
-        "Only passenger mutations matter",
+        "Every mutation is reliably repaired by DNA-repair enzymes before division",
+        "Only passenger mutations drive tumour growth, not driver mutations",
         "Cells cannot mutate"
       ],
       "answer": 0,
@@ -602,8 +602,8 @@
       "q": "Which pair are the 2011 enabling characteristics?",
       "options": [
         "Genome instability and tumour-promoting inflammation",
-        "Angiogenesis and metastasis",
-        "Metabolism and immune evasion",
+        "Inducing angiogenesis and activating invasion and metastasis",
+        "Deregulating cellular metabolism and avoiding immune destruction",
         "Plasticity and senescence"
       ],
       "answer": 0,
@@ -641,9 +641,9 @@
       "q": "Why is metastasis the feature that makes cancer so dangerous?",
       "options": [
         "Cells spread to other parts of the body, beyond local treatment",
-        "It makes tumours benign",
+        "It converts malignant tumours into benign, encapsulated growths",
         "It stops tumour growth",
-        "It only affects blood cancers"
+        "It only occurs in blood cancers, which have no solid tumour to remove"
       ],
       "answer": 0,
       "explanation": "Metastasis, the spread of cancer cells to other parts of the body, is what makes cancer so dangerous.",
@@ -675,9 +675,9 @@
       "q": "Incidence rates differ four- to five-fold between world regions. What does this most suggest?",
       "options": [
         "Environmental and lifestyle factors, open to prevention, shape cancer risk",
-        "Cancer is purely inherited",
-        "Data are random",
-        "All cancers are infectious"
+        "Cancer risk is purely inherited, so regional genes explain everything",
+        "The registry data are random noise with no underlying regional pattern",
+        "All cancers are caused by infections that are common in some regions"
       ],
       "answer": 0,
       "explanation": "The GLOBOCAN authors stress prevention (smoking, obesity, infection) and report large regional variation.",

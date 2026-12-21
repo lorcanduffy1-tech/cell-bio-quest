@@ -48,10 +48,10 @@
             "type": "mcq",
             "q": "Which statement about cancer-associated fibroblasts (CAFs) is best supported?",
             "options": [
-              "They are a single uniform cell type with one fixed function",
+              "They are a single uniform cell type with one fixed, tumour-suppressing function",
               "They build extracellular matrix and can contribute to adaptive chemoresistance",
               "They are cancer cells that have lost all mutations",
-              "They are only found in metastases, never primary tumours"
+              "They are only found in metastases, never in primary tumours or their stroma"
             ],
             "answer": 1,
             "explanation": "A 2016 study: CAFs create ECM structure, reprogramme metabolism and immunity in the TME and affect adaptive resistance to chemotherapy; they are heterogeneous and plastic and are present at all stages, including metastasis.",
@@ -168,10 +168,10 @@
             "type": "mcq",
             "q": "Prediction: bevacizumab neutralises VEGF in a hypoxic tumour. Which step is blocked?",
             "options": [
-              "HIF-1 activation by low oxygen",
+              "HIF-1 stabilisation by low oxygen inside the tumour cells",
               "VEGF stimulating endothelial cells to form new vessels",
-              "Tumour cell DNA replication",
-              "Hypoxia itself"
+              "Tumour cell DNA replication during S phase",
+              "The development of hypoxia in the tumour core"
             ],
             "answer": 1,
             "explanation": "Bevacizumab binds VEGF, cutting the link between the hypoxia–HIF–VEGF signal and endothelial cells that sprout new vessels.",
@@ -211,10 +211,10 @@
             "type": "mcq",
             "q": "Adding bevacizumab to chemotherapy raised median survival from 15.6 to 20.3 months (HR 0.66). What is the best summary?",
             "options": [
-              "A real but modest benefit: about 4.7 months longer median survival and a 34% lower hazard of death",
+              "A real but modest benefit: about 4.7 months longer median survival and 34% lower hazard of death",
               "Bevacizumab cured colorectal cancer",
-              "Survival was 66% longer",
-              "The drug increased the risk of death"
+              "Survival was 66% longer for every patient, because the hazard ratio was 0.66",
+              "The drug increased the risk of death, since a hazard ratio below 1 means more deaths in that arm"
             ],
             "answer": 0,
             "explanation": "HR 0.66 (<1) means a 34% lower hazard; the absolute median gain is 4.7 months, in keeping with VEGF inhibitors extending survival 'of the order of months'.",
@@ -289,9 +289,9 @@
             "q": "Prediction: a drug completely blocked matrix metalloproteinases (MMPs). Which step of the cascade would it hit most directly?",
             "options": [
               "Local invasion through the basement membrane",
-              "Survival in the circulation",
+              "Survival of tumour cells in the circulation",
               "Restarting proliferation in a distant organ",
-              "None; MMPs are not involved in metastasis"
+              "None; MMPs play no part in any step of metastasis"
             ],
             "answer": 0,
             "explanation": "Carcinoma cells breach the basement membrane mainly with MMPs, so blocking them targets the first step, local invasion.",
@@ -523,7 +523,7 @@
       "type": "mcq",
       "q": "Why can abnormal tumour vasculature reduce the effectiveness of drugs?",
       "options": [
-        "Tumour vessels are perfectly organised and over-perfused",
+        "Tumour vessels are perfectly organised and over-perfused, flushing drugs out",
         "Chaotic, leaky vessels create hypoxia, low pH and high fluid pressure",
         "Tumour vessels lack endothelial cells entirely",
         "VEGF directly destroys drug molecules"
@@ -551,7 +551,7 @@
       "q": "In mouse liver, about 80% of injected melanoma cells had extravasated by day 3, yet only 1 in 40 formed micrometastases. Where does most of the inefficiency of metastasis lie?",
       "options": [
         "Escaping the primary tumour",
-        "Surviving in the blood and extravasating",
+        "Surviving in the circulation and extravasating into the liver",
         "Growing after arrival in the new organ (colonisation)",
         "Intravasation"
       ],
@@ -605,9 +605,9 @@
       "q": "Why might chemotherapy fail to eliminate dormant disseminated tumour cells?",
       "options": [
         "Most chemotherapy targets dividing cells, and dormant cells are not dividing",
-        "Dormant cells lack DNA",
-        "They are in the bloodstream",
-        "They overexpress VEGF"
+        "Dormant cells have lost their DNA, so DNA-damaging drugs have no target",
+        "They are in the bloodstream, where chemotherapy is broken down before reaching them",
+        "They overexpress VEGF, which pumps chemotherapy drugs back out of the cell"
       ],
       "answer": 0,
       "explanation": "Most chemotherapy targets dividing cells; dormant DTCs can evade therapy for years.",
@@ -620,7 +620,7 @@
       "q": "A carcinoma cell loses E-cadherin and becomes motile. Which programme is likely active?",
       "options": [
         "EMT, driven by factors such as Snail, Twist or ZEB",
-        "Angiogenic switch",
+        "The angiogenic switch, driven by VEGF from hypoxic cells",
         "Apoptosis",
         "Oxidative phosphorylation"
       ],
@@ -647,7 +647,7 @@
         "It stopped bone-marrow cells preparing the pre-metastatic niche",
         "It killed all circulating tumour cells",
         "It increased E-cadherin",
-        "It blocked HIF-1 in the primary tumour"
+        "It blocked HIF-1 in the primary tumour, preventing hypoxia responses"
       ],
       "answer": 0,
       "explanation": "VEGFR1+ bone-marrow cells home to future metastatic sites before tumour cells arrive; blocking VEGFR1 or removing these cells prevented metastasis.",
@@ -659,10 +659,10 @@
       "type": "mcq",
       "q": "Why might a drug that kills cancer cells in a dish underperform in patients?",
       "options": [
-        "Stroma such as CAFs shapes the ECM and immune state and can contribute to chemoresistance",
-        "Dishes have more oxygen than tumours only",
-        "Cancer cells in patients lack DNA",
-        "Drugs cannot enter tumours"
+        "Stroma such as CAFs shapes the ECM and immune state and can drive chemoresistance",
+        "Dishes contain more oxygen than tumours, and that alone explains every failure",
+        "Cancer cells in patients have lost their DNA, so DNA-damaging drugs cannot act on them",
+        "Drugs can never enter solid tumours at all, whatever their size or chemistry"
       ],
       "answer": 0,
       "explanation": "CAFs build ECM and reprogramme metabolism and immunity, contributing to adaptive chemoresistance; models with stroma are therefore used.",
@@ -675,9 +675,9 @@
       "q": "What makes tumour blood vessels a barrier to drug delivery?",
       "options": [
         "They are tortuous and leaky, creating high fluid pressure, hypoxia and low pH",
-        "They are perfectly normal",
+        "They are perfectly normal vessels, so drugs reach every tumour cell at an even rate",
         "They have no endothelium",
-        "They carry only lymph"
+        "They carry only lymph, not blood, so intravenous drugs never enter them"
       ],
       "answer": 0,
       "explanation": "Tumour vessels are abnormal, creating hypoxia, low pH and high fluid pressure that hamper drug delivery.",
@@ -690,9 +690,9 @@
       "q": "Which enzymes mainly let carcinoma cells breach the basement membrane?",
       "options": [
         "Matrix metalloproteinases (MMPs)",
-        "Caspases",
-        "Kinases",
-        "Glycosyltransferases"
+        "Caspases (apoptotic proteases)",
+        "Receptor tyrosine kinases",
+        "Glycosyltransferases (e.g. MGAT5)"
       ],
       "answer": 0,
       "explanation": "Carcinoma cells breach the basement membrane mainly using matrix metalloproteinases.",
@@ -704,10 +704,10 @@
       "type": "mcq",
       "q": "HIF-1 activity falls quickly when cells return to normal oxygen. Why does that matter for tumours?",
       "options": [
-        "HIF-driven programmes (e.g. VEGF) are switched on in hypoxic regions and off when oxygen returns",
-        "HIF is permanent",
-        "HIF needs high oxygen",
-        "HIF only acts in blood cells"
+        "HIF-driven programmes (e.g. VEGF) switch on in hypoxic regions and off when oxygen returns",
+        "HIF effects persist for weeks after reoxygenation, so tumours remain locked in a hypoxic programme",
+        "HIF needs high oxygen to work, so it is most active in well-perfused tumour regions",
+        "HIF only acts in blood cells, so oxygen changes in solid tumours have no effect on it"
       ],
       "answer": 0,
       "explanation": "HIF-1 rose in 1% O₂ and decayed rapidly at 20% O₂; it activates angiogenesis genes like VEGF under hypoxia.",

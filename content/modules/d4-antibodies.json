@@ -57,10 +57,10 @@
             "type": "mcq",
             "q": "Prediction: the Fc region of an IgG is removed, leaving only the Fab arms. Which function is lost?",
             "options": [
-              "Binding the antigen",
+              "Binding the antigen with high affinity",
               "Recruiting Fcγ-receptor effector cells and complement",
-              "Recognising the epitope",
-              "Being a protein"
+              "Recognising the epitope on the target cell",
+              "Being a stable protein made of two light and two heavy chains"
             ],
             "answer": 1,
             "explanation": "Fab arms bind antigen; the Fc stem engages Fcγ receptors, C1q and FcRn, so effector functions such as ADCC are lost.",
@@ -333,10 +333,10 @@
             "type": "mcq",
             "q": "Prediction: bevacizumab binds VEGF, a signal molecule, rather than a receptor on the cancer cell. How does that change how it works compared with trastuzumab?",
             "options": [
-              "It neutralises the ligand (blocking angiogenesis signalling) rather than blocking a receptor on tumour cells",
-              "It kills tumour cells mainly through Fc binding to them",
-              "It binds HER2 at a different site",
-              "It is a small molecule, not an antibody"
+              "It neutralises the ligand, blocking angiogenesis signalling, instead of a tumour-cell receptor",
+              "It kills tumour cells mainly through its Fc region binding to receptors on them",
+              "It binds HER2 at a different site from trastuzumab, so the two antibodies are given together",
+              "It is a small-molecule kinase inhibitor rather than an antibody, so it enters cells"
             ],
             "answer": 0,
             "explanation": "Bevacizumab soaks up the angiogenesis signal VEGF (ligand neutralisation). Trastuzumab binds the HER2 receptor on tumour cells and adds Fc effects.",
@@ -551,10 +551,10 @@
       "type": "mcq",
       "q": "A drug developer wants an anti-CD20 antibody with stronger NK-cell killing than rituximab. Which engineering change is best supported?",
       "options": [
-        "Switch to IgG4",
+        "Switch the antibody to the IgG4 subclass",
         "Remove core fucose from the Fc glycan",
-        "Delete the Fab arms",
-        "Add more fucose"
+        "Delete the Fab arms to expose the Fc",
+        "Add more fucose to the Fc glycan"
       ],
       "answer": 1,
       "explanation": "Afucosylation increases FcγRIIIA binding and ADCC; obinutuzumab is a glycoengineered anti-CD20 antibody that outperformed rituximab in CLL.",
@@ -580,10 +580,10 @@
       "type": "mcq",
       "q": "What is the main serious toxicity to monitor when trastuzumab is combined with anthracycline chemotherapy?",
       "options": [
-        "Hearing loss",
+        "Progressive hearing loss",
         "Cardiac dysfunction",
-        "Hyperglycaemia",
-        "Skin cancer"
+        "Severe hyperglycaemia",
+        "Squamous skin cancer"
       ],
       "answer": 1,
       "explanation": "NYHA class III–IV cardiac dysfunction occurred in 27% of patients given an anthracycline, cyclophosphamide and trastuzumab.",
@@ -610,10 +610,10 @@
       "type": "mcq",
       "q": "Which statement correctly defines a biosimilar in the US?",
       "options": [
-        "An identical generic copy of a small molecule",
+        "An identical generic copy of a small-molecule drug, made by a different company",
         "A biologic highly similar to a reference product with no clinically meaningful differences in safety, purity and potency",
-        "Any antibody against the same target",
-        "A new antibody with improved efficacy"
+        "Any antibody that binds the same target as the reference product, whatever its amino-acid sequence or glycans",
+        "A new antibody with improved efficacy and safety over the reference product, shown in head-to-head trials"
       ],
       "answer": 1,
       "explanation": "This is the FDA definition; biosimilars use an abbreviated pathway created in 2009.",
@@ -635,9 +635,9 @@
       "q": "An antibody blocks a receptor but is built on IgG4 instead of IgG1. Which mechanism is it LEAST likely to use?",
       "options": [
         "ADCC via strong FcγR engagement",
-        "Signal blockade",
-        "Binding its antigen",
-        "Long half-life via FcRn"
+        "Blocking the receptor's signal",
+        "Binding its antigen on the cell",
+        "Long half-life via FcRn recycling"
       ],
       "answer": 0,
       "explanation": "IgG1 has the highest FcγR affinity (then IgG3, IgG2, IgG4); IgG1 is chosen when immune killing is wanted.",
@@ -651,8 +651,8 @@
       "q": "How does bevacizumab work without binding the tumour cell?",
       "options": [
         "It soaks up the soluble angiogenesis signal VEGF",
-        "It kills tumour cells by ADCC",
-        "It blocks HER2",
+        "It kills tumour cells by ADCC, recruiting NK cells",
+        "It blocks HER2 dimerisation and signalling on tumour cells",
         "It activates complement on tumour cells"
       ],
       "answer": 0,
@@ -667,9 +667,9 @@
       "q": "Obinutuzumab plus chlorambucil vs rituximab plus chlorambucil in CLL gave PFS HR 0.39. What does that mean?",
       "options": [
         "About 61% lower hazard of progression or death with obinutuzumab",
-        "Obinutuzumab was worse",
-        "PFS was 0.39 months longer",
-        "Response rate was 39%"
+        "Obinutuzumab was worse, with a 0.39-fold higher hazard of progression",
+        "PFS was only 0.39 months longer with obinutuzumab",
+        "The overall response rate with obinutuzumab was 39%"
       ],
       "answer": 0,
       "explanation": "HR < 1 favours the new treatment; 0.39 means a 61% lower hazard. Complete responses were 20.7% vs 7.0%.",
@@ -691,9 +691,9 @@
       "q": "Why must biosimilar developers match glycan profiles closely?",
       "options": [
         "Fc glycosylation is a critical quality attribute that can change ADCC",
-        "Glycans set the amino-acid sequence",
-        "Glycans are removed before infusion",
-        "Regulators ignore glycans"
+        "Glycans determine the antibody's amino-acid sequence",
+        "Glycans are removed before infusion, so they must match in storage",
+        "Regulators ignore glycans, but matching them speeds up the manufacturing process"
       ],
       "answer": 0,
       "explanation": "A shift in fucosylation could change ADCC, so glycan profiles must be matched and immunogenicity compared with the originator.",
@@ -708,9 +708,9 @@
       "q": "What does 'interchangeable' add to a biosimilar's status in the US?",
       "options": [
         "It may be substituted at the pharmacy without the prescriber, depending on state law",
-        "It is identical in every glycan",
-        "It needs no clinical data",
-        "It is a generic small molecule"
+        "It is identical to the reference product in every single glycan",
+        "It needs no clinical data at all, only a manufacturing inspection",
+        "It is reclassified as a generic small molecule under the Hatch–Waxman abbreviated pathway"
       ],
       "answer": 0,
       "explanation": "An interchangeable biosimilar may be substituted at the pharmacy without the prescriber, depending on state law.",
@@ -723,9 +723,9 @@
       "q": "Rituximab added to CHOP in elderly DLBCL patients raised complete responses from 63% to 76%. Which target did it hit?",
       "options": [
         "CD20 on B cells",
-        "HER2",
-        "EGFR",
-        "VEGF"
+        "HER2 on epithelial cells",
+        "EGFR on tumour cells",
+        "VEGF in the circulation"
       ],
       "answer": 0,
       "explanation": "Rituximab is a chimeric anti-CD20 antibody; adding it to CHOP improved responses and overall survival.",

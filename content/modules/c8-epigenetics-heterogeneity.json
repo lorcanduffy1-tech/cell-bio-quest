@@ -112,9 +112,9 @@
             "q": "A sporadic colorectal tumour has microsatellite instability but no MLH1 mutation, and MLH1 protein is absent. What is the most likely mechanism?",
             "options": [
               "MLH1 promoter CpG island hypermethylation",
-              "Global hypomethylation activating MLH1",
+              "Global hypomethylation activating the MLH1 gene",
               "An activating EZH2 mutation in the colon",
-              "Amplification of MLH1"
+              "Amplification of the MLH1 gene locus"
             ],
             "answer": 0,
             "explanation": "A 1998 study: MLH1 promoter hypermethylation is found in most sporadic MSI colorectal cancers and is associated with loss of MLH1 protein.",
@@ -223,10 +223,10 @@
             "type": "mcq",
             "q": "Prediction: a leukaemia acquires an IDH1 mutation. What happens to TET enzymes and DNA methylation?",
             "options": [
-              "TET is activated and methylation falls",
+              "2-HG activates TET, so DNA methylation falls and cells differentiate faster",
               "2-HG inhibits TET, so DNA methylation rises and differentiation is impaired",
               "Nothing changes",
-              "IDH1 directly methylates DNA"
+              "Mutant IDH1 directly methylates DNA itself, acting like a DNA methyltransferase"
             ],
             "answer": 1,
             "explanation": "Mutant IDH makes 2-HG, which inhibits TET demethylases; methylation increases and cells fail to differentiate.",
@@ -345,10 +345,10 @@
             "type": "mcq",
             "q": "Why did a 2008 melanoma study detect far more tumour-forming cells than earlier studies, and what does that imply for the cancer stem-cell model?",
             "options": [
-              "They used cells from cell lines only",
+              "They used cells from long-established cell lines only, rather than fresh patient melanomas",
               "They used more highly immunocompromised mice and modified assay conditions",
               "They pre-selected CD34+ cells",
-              "They treated cells with decitabine"
+              "They treated cells with decitabine first, reactivating silenced stemness genes"
             ],
             "answer": 1,
             "explanation": "Using more immunocompromised NOD/SCID Il2rg−/− mice and modified xenotransplantation increased detection by orders of magnitude; about 25% of unselected cells formed tumours. So how rare 'cancer stem cells' appear depends partly on the assay.",
@@ -479,10 +479,10 @@
       "type": "mcq",
       "q": "Mismatch-repair-deficient colorectal cancer cells whose MLH1 promoter is silenced by methylation are treated with the demethylating drug 5-aza-2'-deoxycytidine. What happens?",
       "options": [
-        "MLH1 was deleted",
+        "The MLH1 gene was deleted from the genome by the drug",
         "MLH1 protein was re-expressed and mismatch-repair capacity restored",
-        "Cells became microsatellite unstable",
-        "EZH2 was mutated"
+        "The cells became newly microsatellite unstable, losing mismatch repair",
+        "EZH2 acquired an activating mutation and quickly re-silenced the MLH1 promoter"
       ],
       "answer": 1,
       "explanation": "Reversal of methylation resulted in re-expression of MLH1 and restoration of mismatch-repair capacity.",
@@ -525,9 +525,9 @@
       "q": "When human AML cells were sorted and transplanted into immunodeficient mice, only CD34++CD38− cells could initiate leukaemia. What does this support?",
       "options": [
         "A hierarchy in which a rare CD34++CD38− subpopulation (leukaemia stem cells) sustains the disease",
-        "Every leukaemic blast is equally able to start the disease",
-        "AML is not clonal",
-        "CD44+CD24− is the AML stem-cell marker"
+        "Every leukaemic blast is equally able to start the disease, so no hierarchy exists",
+        "AML is not clonal: each leukaemic cell arises independently from a different normal cell",
+        "CD44+CD24− is the AML stem-cell marker, so CD34 status does not matter for leukaemia initiation"
       ],
       "answer": 0,
       "explanation": "Leukaemia-initiating cells were exclusively CD34++CD38−, like primitive normal haematopoietic cells. This was key evidence for the cancer stem-cell hierarchy model in AML.",
@@ -539,8 +539,8 @@
       "type": "mcq",
       "q": "Which finding most challenges the idea that tumorigenic cells are always rare?",
       "options": [
-        "Only CD34++CD38− cells initiated AML in mice",
-        "As few as 100 CD44+CD24−/low breast cancer cells formed tumours",
+        "Only the rare CD34++CD38− fraction initiated AML in immunodeficient mice",
+        "As few as 100 sorted CD44+CD24−/low breast cancer cells formed tumours in mice",
         "About 25% of unselected melanoma cells formed tumours in more permissive mice",
         "DNMT3A mutations are common in AML"
       ],
@@ -590,10 +590,10 @@
       "type": "mcq",
       "q": "EGFR-mutant lung cancers that become resistant to EGFR inhibitors can keep the EGFR mutation yet change histology, for example to small-cell lung cancer. What practical lesson follows?",
       "options": [
-        "Never re-biopsy resistant tumours",
-        "Repeatedly assess cancers throughout the disease, because resistance can change histology",
+        "Never re-biopsy resistant tumours, since the EGFR mutation is always kept",
+        "Reassess cancers repeatedly, because resistance can change histology",
         "Stop all EGFR inhibitors permanently",
-        "Resistant tumours always lose the EGFR mutation"
+        "Resistant tumours always lose the EGFR mutation, so testing it again is pointless"
       ],
       "answer": 1,
       "explanation": "All resistant tumours kept their EGFR mutation; some transformed to SCLC; the authors underscore repeated assessment.",
@@ -606,8 +606,8 @@
       "q": "Why do IDH and TET2 mutations rarely occur together in AML?",
       "options": [
         "Both impair the same pathway (TET2 function), so one is enough",
-        "They cancel each other out",
-        "They are on the same gene",
+        "They cancel each other out, so cells carrying both revert to normal",
+        "They are two mutations in the same gene, so one replaces the other",
         "IDH activates TET2"
       ],
       "answer": 0,
@@ -620,10 +620,10 @@
       "type": "mcq",
       "q": "MGMT promoter hypermethylation predicts the best response to temozolomide. What is the logic?",
       "options": [
-        "Silencing the DNA-repair gene MGMT leaves tumours less able to repair alkylating damage",
-        "MGMT activates temozolomide",
-        "Methylation blocks drug entry",
-        "MGMT is an oncogene"
+        "Silencing the repair gene MGMT leaves tumours less able to fix alkylating damage",
+        "MGMT is needed to convert temozolomide into its active alkylating form",
+        "Promoter methylation blocks drug entry by silencing the genes for its uptake transporters",
+        "MGMT is an oncogene, so silencing it switches off the tumour's main driver"
       ],
       "answer": 0,
       "explanation": "Hypermethylation that silences MGMT predicts the best response to the alkylating drug temozolomide.",
@@ -636,8 +636,8 @@
       "q": "TET2 mutations were found already in haematopoietic stem cells and before JAK2 V617F. What does this suggest?",
       "options": [
         "TET2 loss can be an early, founding event in myeloid cancers",
-        "TET2 mutations are late passengers",
-        "JAK2 causes TET2 mutations",
+        "TET2 mutations are late passengers acquired after JAK2 V617F",
+        "JAK2 V617F signalling directly causes the later TET2 mutations",
         "TET2 is only in mature cells"
       ],
       "answer": 0,
@@ -661,9 +661,9 @@
       "q": "Why do cancer stem cells make eradication harder than first hoped?",
       "options": [
         "Plasticity, quiescence and renewal behaviours make them hard to identify and kill",
-        "They lack DNA",
-        "They always express CD34",
-        "They divide fastest of all cells"
+        "They lack DNA, so DNA-damaging drugs have nothing to act on",
+        "They always express CD34, but no antibody can reach that marker",
+        "They divide faster than all other tumour cells, so they outpace any chemotherapy schedule"
       ],
       "answer": 0,
       "explanation": "Lineage-tracing and ablation studies reveal plasticity, quiescence and renewal that make CSCs harder to eradicate.",
@@ -711,8 +711,8 @@
       "q": "DNMT3A-mutant de novo AML had median survival 12.3 vs 41.1 months in the discovery cohort. What role does the mutation play clinically?",
       "options": [
         "A marker of poorer prognosis",
-        "A marker of cure",
-        "A drug target for imatinib",
+        "A marker of cure after induction",
+        "A drug target for imatinib therapy",
         "Irrelevant to outcome"
       ],
       "answer": 0,

@@ -227,10 +227,10 @@
             "type": "mcq",
             "q": "Why do mismatch-repair-deficient tumours respond better to pembrolizumab?",
             "options": [
-              "They lack MHC class I",
+              "They have lost MHC class I, which makes NK cells the main responders",
               "They carry far more somatic mutations, which can encode non-self antigens",
-              "They express no PD-L1",
-              "They have no T cells"
+              "They express no PD-L1, so pembrolizumab acts on a different checkpoint",
+              "They have no T cells inside, so pembrolizumab acts directly on the tumour cells"
             ],
             "answer": 1,
             "explanation": "The trial hypothesis was that many somatic mutations encode 'non-self' immunogenic antigens; dMMR tumours averaged 1782 mutations vs 73, and high mutation load associated with longer PFS.",
@@ -264,7 +264,7 @@
             "type": "mcq",
             "q": "Prediction: a tumour expresses high PD-L1 and is infiltrated by T cells. What will an anti-PD-1 antibody do?",
             "options": [
-              "Kill the tumour cells directly",
+              "Kill the PD-L1-expressing tumour cells directly, without T cells",
               "Release the brake on T cells that already recognise the tumour",
               "Increase PD-L1 expression",
               "Block MHC class I"
@@ -334,10 +334,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour has CD8+ T cells piled up at its edge but none inside. How would it be expected to respond to a checkpoint inhibitor alone?",
             "options": [
-              "Well; it is an inflamed (hot) tumour",
+              "Well; T cells at the edge make it an inflamed (hot) tumour that responds strongly",
               "Usually poorly; it is immune-excluded, so the T cells cannot reach the tumour cells",
-              "It cannot be classified",
-              "Better than an inflamed tumour"
+              "It cannot be classified without sequencing, so its response is entirely unpredictable",
+              "Better than an inflamed tumour, because excluded T cells are less exhausted"
             ],
             "answer": 1,
             "explanation": "T cells stuck at the invasive margin define the immune-excluded phenotype, which usually responds poorly to checkpoint inhibitor monotherapy.",
@@ -386,7 +386,7 @@
       "type": "mcq",
       "q": "CTLA-4 inhibits T cell activation mainly by…",
       "options": [
-        "Binding PD-L1 on tumour cells",
+        "Binding PD-L1 on tumour cells and blocking the TCR signal",
         "Outcompeting CD28 for CD80/CD86 with higher affinity",
         "Degrading MHC class I",
         "Killing dendritic cells"
@@ -458,10 +458,10 @@
       "type": "mcq",
       "q": "In metastatic melanoma, ipilimumab alone gave median overall survival of 10.1 months versus 6.4 months with a gp100 vaccine (hazard ratio for death 0.66). How should you read this?",
       "options": [
-        "At any time, ipilimumab-treated patients had about a 34% lower hazard of death, and median survival was about 3.7 months longer",
-        "66% of patients were cured",
-        "Ipilimumab shortened survival",
-        "Ipilimumab doubled the cure rate"
+        "About 34% lower hazard of death at any time with ipilimumab, and ~3.7 months longer median survival",
+        "66% of ipilimumab-treated patients were cured, because the hazard ratio was 0.66",
+        "Ipilimumab shortened survival, because a hazard ratio below 1 means more deaths occurred in the treated arm",
+        "Ipilimumab doubled the cure rate and extended median survival by 10.1 months over the vaccine"
       ],
       "answer": 0,
       "explanation": "An HR of 0.66 means the treated arm died at about two-thirds the rate of the control arm at any time. The medians show the absolute gain: 10.1 versus 6.4 months. Neither number is a cure rate (see Reading clinical trials).",
@@ -511,9 +511,9 @@
       "type": "mcq",
       "q": "Why are immune checkpoints present in healthy people?",
       "options": [
-        "To speed up tumour growth",
+        "To speed up tumour growth by suppressing T cells in healthy tissue",
         "To maintain self-tolerance and limit collateral tissue damage",
-        "To present antigens on MHC",
+        "To present peptide antigens on MHC molecules to T cells",
         "To produce antibodies"
       ],
       "answer": 1,
@@ -541,7 +541,7 @@
       "options": [
         "T cells are already inside the tumour, held back by PD-1 brakes",
         "Hot tumours lack MHC",
-        "PD-1 blockade creates T cells from nothing",
+        "PD-1 blockade generates brand-new tumour-specific T cells in the thymus",
         "Hot tumours have no neoantigens"
       ],
       "answer": 0,
@@ -556,7 +556,7 @@
       "q": "A tumour has no T cells at all ('immune desert'). Which approach targets the likely rate-limiting step?",
       "options": [
         "Improving antigen presentation and priming (turning cold tumours hot)",
-        "PD-1 blockade alone",
+        "PD-1 blockade alone, to release the brakes on T cells inside the tumour",
         "More PD-L1",
         "Depleting dendritic cells"
       ],
@@ -572,8 +572,8 @@
       "q": "How is cross-presentation relevant to cancer vaccines?",
       "options": [
         "Vaccines rely on dendritic cells loading exogenous antigen onto MHC I to prime CD8 T cells",
-        "Vaccines block MHC I",
-        "Vaccines target CTLA-4",
+        "Vaccines block MHC class I on tumour cells, so that NK cells can recognise them",
+        "Vaccines act by blocking CTLA-4 on T cells, like ipilimumab, to remove the brake on priming",
         "Vaccines deplete Tregs"
       ],
       "answer": 0,
@@ -595,10 +595,10 @@
       "type": "mcq",
       "q": "Why does ipilimumab cause immune-related adverse events?",
       "options": [
-        "Checkpoints maintain self-tolerance, so releasing them can unleash attacks on normal tissue",
-        "It is directly toxic to the liver",
-        "It kills all T cells",
-        "It blocks MHC"
+        "Checkpoints keep self-tolerance, so releasing them can unleash attacks on normal tissue",
+        "It is a directly toxic chemical that damages liver and gut cells, like chemotherapy",
+        "It kills all T cells, leaving patients open to infections that inflame normal organs",
+        "It blocks MHC on healthy cells, so they are mistaken for foreign tissue and attacked"
       ],
       "answer": 0,
       "explanation": "Immune checkpoints maintain self-tolerance and limit tissue damage; grade 3–4 irAEs occurred in 10–15% of patients.",
@@ -612,7 +612,7 @@
       "q": "During immunoediting 'escape', which tumour cells grow out?",
       "options": [
         "Variants edited to survive in an immunocompetent host",
-        "Cells with the most neoantigens",
+        "Cells displaying the most neoantigens and the highest MHC I",
         "Cells with high MHC I",
         "Normal cells"
       ],
@@ -628,9 +628,9 @@
       "q": "How does IFN-γ from T cells sometimes protect the tumour?",
       "options": [
         "It induces PD-L1 on tumour cells",
-        "It kills T cells",
-        "It blocks antigen release",
-        "It induces CTLA-4 on tumours"
+        "It directly kills tumour-specific T cells",
+        "It blocks antigen release from tumour cells",
+        "It induces CTLA-4 on tumour cells"
       ],
       "answer": 0,
       "explanation": "PD-L1 on tumour cells is induced mainly by IFN-γ, an adaptive brake on T cells.",
@@ -642,10 +642,10 @@
       "type": "mcq",
       "q": "Why might two patients with the same tumour type need different immunotherapies?",
       "options": [
-        "The rate-limiting step of their cancer-immunity cycle can differ (e.g. priming vs infiltration vs braking)",
-        "Checkpoints only exist in some people",
-        "T cells cannot recognise tumours",
-        "All tumours are cold"
+        "The rate-limiting step of their cancer–immunity cycle can differ (priming vs infiltration vs braking)",
+        "Immune checkpoints only exist in some people, depending on which inherited HLA type they carry",
+        "T cells cannot recognise tumours, so only the dose of the same drug needs to change between patients",
+        "All tumours of one type are equally cold, so the choice depends only on the patient's body weight"
       ],
       "answer": 0,
       "explanation": "Any step can become rate-limiting, explaining why different patients need different interventions.",

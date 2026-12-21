@@ -76,10 +76,10 @@
             "type": "mcq",
             "q": "Prediction: sequencing finds 50 mutations in a tumour. How many are likely to be drivers?",
             "options": [
-              "All 50",
+              "All 50, since every mutation adds to growth",
               "Only a handful (typically about 2–8); the rest are passengers",
-              "None; mutations do not drive cancer",
-              "Exactly half"
+              "None; mutations do not drive cancer at all",
+              "Exactly half: 25 drivers and 25 passengers in every tumour"
             ],
             "answer": 1,
             "explanation": "A typical tumour carries about two to eight driver mutations; the rest are passengers that give no growth advantage.",
@@ -125,9 +125,9 @@
             "q": "Which feature separates a malignant tumour from a benign one?",
             "options": [
               "It can invade nearby tissue and spread to distant sites",
-              "It is larger",
-              "It contains more cells",
-              "It grows at all"
+              "It is larger than any benign tumour",
+              "It contains more cells and so grows into a much bigger lump",
+              "It grows at all, whereas benign tumours never grow"
             ],
             "answer": 0,
             "explanation": "Benign tumours do not invade; malignant tumours can invade and metastasise.",
@@ -192,9 +192,9 @@
             "q": "Predict: which drug type needs a test showing the tumour carries a specific molecular target before treatment?",
             "options": [
               "Targeted therapy such as imatinib",
-              "Classic chemotherapy",
-              "None of them",
-              "All four equally"
+              "Classic chemotherapy such as cisplatin",
+              "None of them need any test",
+              "All four drug types equally"
             ],
             "answer": 0,
             "explanation": "Targeted drugs only work if the tumour carries their target (e.g. BCR-ABL for imatinib), so patients are selected by testing.",
@@ -286,9 +286,9 @@
       "q": "A tumour invades nearby tissue and has spread to the liver. How would you classify it?",
       "options": [
         "Malignant, with metastasis",
-        "Benign",
-        "Benign but large",
-        "Not a tumour"
+        "Benign, because it is solid",
+        "Benign but large and painful",
+        "Not a tumour, just inflammation"
       ],
       "answer": 0,
       "explanation": "Invasion and spread to distant sites define malignancy and metastasis.",
@@ -325,7 +325,7 @@
       "q": "What is a passenger mutation?",
       "options": [
         "A mutation that gives no growth advantage",
-        "A mutation that starts cancer by itself",
+        "A mutation that starts cancer all by itself",
         "A mutation in an immune cell",
         "A mutation caused by a drug"
       ],
@@ -390,9 +390,9 @@
       "q": "Why does classic chemotherapy cause bone-marrow suppression?",
       "options": [
         "It also damages healthy dividing cells, such as blood-forming cells",
-        "It targets only cancer drivers",
-        "It activates T cells",
-        "It is an antibody"
+        "It targets only cancer drivers, which blood-forming cells also share",
+        "It activates T cells that attack the bone marrow",
+        "It is an antibody that binds a marker on marrow stem cells"
       ],
       "answer": 0,
       "explanation": "Drugs aimed at DNA and division hit healthy dividing cells too; for cyclophosphamide, myelosuppression is dose-limiting.",
@@ -406,9 +406,9 @@
       "q": "What did the first imatinib trial prove?",
       "options": [
         "A drug aimed at a cancer's specific molecular driver can work",
-        "Chemotherapy cures leukaemia",
-        "Immunotherapy has no side effects",
-        "Antibodies can carry payloads"
+        "Chemotherapy alone cures chronic myeloid leukaemia",
+        "Immunotherapy has no side effects in leukaemia patients",
+        "Antibodies can carry toxic payloads selectively into leukaemia cells"
       ],
       "answer": 0,
       "explanation": "53 of 54 CML patients on ≥300 mg/day had complete haematologic responses, validating driver-targeted therapy.",
@@ -421,8 +421,8 @@
       "q": "Why might a targeted drug that works brilliantly in one patient do nothing in another with the same cancer type?",
       "options": [
         "The second tumour may not carry the drug's target",
-        "The second patient has no immune system",
-        "Targeted drugs only work in children",
+        "The second patient has no functioning immune system",
+        "Targeted drugs only work in children, not adults",
         "The drug is a passenger"
       ],
       "answer": 0,
@@ -457,9 +457,9 @@
       "q": "Why do tumours often become resistant to a drug that first worked?",
       "options": [
         "The tumour is an evolving population, so a resistant subline can be selected and outgrow",
-        "Drugs lose potency in the bottle",
-        "Cancer cells learn like neurons",
-        "Resistance never happens"
+        "Drugs lose potency in the bottle over the months of treatment, so later doses are weaker",
+        "Cancer cells learn to avoid the drug, like neurons forming a memory of a past exposure",
+        "Resistance never really happens; the drug was only ever slowing growth, not shrinking it"
       ],
       "answer": 0,
       "explanation": "Nowell's clonal-evolution model predicts selection of more aggressive (including resistant) sublines.",
@@ -472,9 +472,9 @@
       "q": "Which observation started antifolate chemotherapy?",
       "options": [
         "A folic-acid antagonist gave temporary remissions in childhood acute leukaemia (1948)",
-        "Imatinib blocked BCR-ABL",
-        "CTLA-4 blockade in mice",
-        "GLOBOCAN statistics"
+        "Imatinib blocked BCR-ABL in chronic myeloid leukaemia patients in the 2001 phase 1 trial",
+        "CTLA-4 blockade shrank tumours in mice in the 1990s",
+        "GLOBOCAN statistics showed rising leukaemia rates in children"
       ],
       "answer": 0,
       "explanation": "Farber and Diamond reported temporary remissions with aminopterin in 1948.",
@@ -487,9 +487,9 @@
       "q": "A large lump is found that has not invaded the tissue around it and has not spread. What best describes it, and why does the distinction matter?",
       "options": [
         "Benign: it does not invade or spread, which is what separates it from a cancer",
-        "Malignant: size alone makes a tumour cancer",
-        "Metastatic: all lumps spread eventually",
-        "It must be a leukaemia"
+        "Malignant: size alone is enough to make a tumour a cancer, whether or not it spreads",
+        "Metastatic: all lumps spread eventually, so it should be treated as advanced cancer",
+        "It must be a leukaemia, since only blood cancers stay put"
       ],
       "answer": 0,
       "explanation": "Benign tumours do not invade nearby tissue; malignant tumours (cancers) can invade and metastasise, and spread is the main reason cancer is deadly.",

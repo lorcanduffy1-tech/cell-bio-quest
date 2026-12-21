@@ -81,9 +81,9 @@
             "type": "mcq",
             "q": "Predict: a trial patient has a *severe* headache that resolves with paracetamol at home. Is it a serious adverse event?",
             "options": [
-              "Yes: 'severe' and 'serious' mean the same",
+              "Yes: 'severe' and 'serious' mean the same thing in safety reporting",
               "No: seriousness depends on outcome criteria such as hospitalisation, not intensity",
-              "Only if the drug caused it"
+              "Only if the investigator judges that the drug caused the headache, whatever the outcome"
             ],
             "answer": 1,
             "explanation": "ICH E2A separates intensity (severe) from outcome-based seriousness. A severe headache managed at home meets none of the outcome criteria.",
@@ -307,9 +307,9 @@
             "type": "mcq",
             "q": "Predict: a drug has a high reporting odds ratio for liver injury in a spontaneous-report database. What is the right conclusion?",
             "options": [
-              "The drug causes liver injury in a known percentage of patients",
+              "The drug causes liver injury in a known percentage of patients, which the ratio tells you directly",
               "There is a signal worth investigating; disproportionality is hypothesis-generating, not proof",
-              "The drug should be withdrawn immediately"
+              "The drug should be withdrawn from the market immediately, because the signal proves causation"
             ],
             "answer": 1,
             "explanation": "Disproportionality measures flag drug–event pairs that are reported more than expected. They generate hypotheses that must be validated and evaluated; they are not incidence rates or proof of causation.",
@@ -501,10 +501,10 @@
       "type": "mcq",
       "q": "Which statement best distinguishes an adverse event from an adverse drug reaction?",
       "options": [
-        "An AE is always caused by the drug",
+        "An AE is always caused by the drug, whereas an ADR may be coincidental",
         "An ADR requires that a causal link is at least a reasonable possibility; an AE does not",
-        "An ADR is always serious",
-        "They are synonyms"
+        "An ADR is always serious, while an AE can be mild or moderate",
+        "They are synonyms used interchangeably in all safety reporting rules"
       ],
       "answer": 1,
       "explanation": "ICH E2A: an AE need not be causally related; an ADR implies a causal relationship that is at least a reasonable possibility.",
@@ -586,10 +586,10 @@
       "type": "mcq",
       "q": "Why might a well-run 3,000-patient programme still miss an adverse reaction?",
       "options": [
-        "Trials are designed to hide side effects",
+        "Trials are deliberately designed to hide side effects so that the drug can be approved faster",
         "Rare reactions and under-studied populations (e.g. elderly, pregnant women) may not be represented",
-        "Regulators forbid recording rare events",
-        "Phase 3 trials have no safety monitoring"
+        "Regulators forbid recording rare events in trials, so they are only reported after approval",
+        "Phase 3 trials have no safety monitoring at all, because safety was fully settled in phase 1"
       ],
       "answer": 1,
       "explanation": "FDA notes less common side effects can go undetected; ICH E2E highlights database size and excluded populations.",
@@ -603,9 +603,9 @@
       "q": "What does a disproportionality measure such as the PRR compare?",
       "options": [
         "How often an event is reported with one drug versus all other drugs in the database",
-        "The incidence of an event in a randomised trial",
-        "The drug's price versus its benefit",
-        "Plasma concentrations across doses"
+        "The incidence of an event in a randomised trial compared with its placebo arm",
+        "The drug's price compared with its clinical benefit in health-economic terms",
+        "Plasma drug concentrations across the doses given in phase 1 trials"
       ],
       "answer": 0,
       "explanation": "Disproportionality asks whether a drug–event pair is reported more often than expected relative to the rest of the database.",
@@ -657,10 +657,10 @@
       "type": "mcq",
       "q": "Which statement about a REMS is correct?",
       "options": [
-        "Every approved drug has one",
-        "FDA can require one for certain drugs with serious safety concerns to help ensure benefits outweigh risks",
-        "It is an EU requirement",
-        "It replaces the label"
+        "Every approved drug has one, so it is a standard part of every product's US marketing application",
+        "FDA can require one for certain drugs with serious safety concerns, to help ensure benefits outweigh risks",
+        "It is an EU requirement set by the EMA, which the FDA accepts in place of its own US risk management",
+        "It replaces the product label, so prescribers only need to read the REMS before prescribing the drug"
       ],
       "answer": 1,
       "explanation": "FDA says only a few medications require a REMS.",
@@ -740,9 +740,9 @@
       "type": "mcq",
       "q": "Why did differentiation syndrome occur with revumenib?",
       "options": [
-        "It is an infusion reaction to the antibody backbone",
+        "It is an infusion reaction to the antibody backbone that carries the drug into leukaemia cells",
         "It is related to the drug's anti-leukaemic effect of releasing the differentiation block",
-        "It reflects QT prolongation",
+        "It reflects QT prolongation, which causes fluid shifts and the typical lung infiltrates",
         "It is caused by tumour lysis"
       ],
       "answer": 1,
@@ -771,10 +771,10 @@
       "type": "mcq",
       "q": "Why were the labelled doses of several targeted cancer drugs (e.g. ceritinib, dasatinib, niraparib) modified after they reached the market?",
       "options": [
-        "They were developed with the maximum-tolerated-dose approach borrowed from cytotoxic chemotherapy, so the first labelled doses were not always the best balance of benefit and tolerability",
-        "The drugs were reformulated as antibodies",
-        "Regulators require every dose to be halved after five years",
-        "Their targets disappeared from tumours"
+        "They were developed with the MTD approach borrowed from chemotherapy, so first labelled doses weren't always the best balance of benefit and tolerability",
+        "The drugs were reformulated as antibodies after approval, so all of their dosing had to be recalculated from scratch using new trials",
+        "Regulators require every marketed cancer drug's dose to be halved after five years on the market to reduce cumulative long-term toxicity",
+        "Their molecular targets disappeared from tumours after approval, so higher doses were needed to keep any effect"
       ],
       "answer": 0,
       "explanation": "Many targeted drugs inherited the MTD paradigm from cytotoxic chemotherapy; some labelled doses (ceritinib, dasatinib, niraparib, ponatinib, cabazitaxel, gemtuzumab ozogamicin) were later modified, which motivated FDA’s dose-optimisation push.",

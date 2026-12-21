@@ -58,10 +58,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour has no T cells inside it ('cold'). Will anti-PD-1 alone likely work?",
             "options": [
-              "Yes, it kills tumour cells directly",
+              "Yes, because anti-PD-1 antibodies kill tumour cells directly, so T cells are not needed",
               "Less likely, because it releases brakes on T cells that must already be present and recognising the tumour",
-              "Yes, it creates T cells",
-              "Only if the tumour lacks PD-L1"
+              "Yes, because anti-PD-1 generates new tumour-specific T cells in the thymus and lymph nodes",
+              "Only if the tumour lacks PD-L1, since PD-L1 would compete with the antibody for binding to PD-1"
             ],
             "answer": 1,
             "explanation": "Checkpoint antibodies block the PD-1/PD-L1 handshake so existing T cells can kill; with few T cells there is little to unleash.",
@@ -95,8 +95,8 @@
             "q": "A tumour expresses high PD-L1. Why does blocking PD-L1 (or PD-1) help T cells kill it?",
             "options": [
               "It removes a brake signal that dampens T-cell receptor signalling",
-              "It directly poisons the tumour",
-              "It increases PD-L1 expression",
+              "It directly poisons the tumour cells that express PD-L1 on their surface",
+              "It increases PD-L1 expression, which then attracts more T cells into the tumour",
               "It kills T cells"
             ],
             "answer": 0,
@@ -177,9 +177,9 @@
             "type": "mcq",
             "q": "Prediction: a previously treated metastatic pancreatic tumour is MSI-H/dMMR. Under the 2017 approval, could pembrolizumab be used?",
             "options": [
-              "No, the approval covers colorectal cancer only",
+              "No, the 2017 approval covers MSI-H colorectal cancer only, not other organs",
               "Yes; the approval was tissue-agnostic, defined by the biomarker rather than the organ",
-              "Only if PD-L1 is ≥50%",
+              "Only if PD-L1 is expressed on at least 50% of the tumour cells, as in lung cancer",
               "Only if TMB is below 10 mutations/Mb"
             ],
             "answer": 1,
@@ -303,10 +303,10 @@
             "type": "mcq",
             "q": "What does a second-generation CAR add compared with a first-generation CAR?",
             "options": [
-              "A second scFv",
+              "A second scFv targeting a different antigen",
               "A costimulatory domain such as CD28 or 4-1BB",
-              "HLA restriction",
-              "A cytotoxic drug payload"
+              "HLA restriction, like a natural T-cell receptor",
+              "A cytotoxic drug payload, like an ADC"
             ],
             "answer": 1,
             "explanation": "Second-generation CARs combine CD3ζ with one costimulatory domain (CD28 or 4-1BB), giving greater signalling strength and T-cell persistence; these underpin the approved CD19 products.",
@@ -407,10 +407,10 @@
             "type": "mcq",
             "q": "Which statement correctly contrasts blinatumomab and tisagenlecleucel?",
             "options": [
-              "Both are genetically modified T cells",
-              "Blinatumomab is an off-the-shelf protein bridging CD3 and CD19; tisagenlecleucel is the patient's own T cells engineered with a CD19 CAR",
-              "Blinatumomab targets PD-1",
-              "Tisagenlecleucel is a small molecule"
+              "Both are genetically modified T cells taken from the patient, but blinatumomab targets CD20 instead of CD19",
+              "Blinatumomab is an off-the-shelf protein bridging CD3 and CD19; tisagenlecleucel is the patient's own CD19-CAR T cells",
+              "Blinatumomab is a PD-1-blocking antibody; tisagenlecleucel is a bispecific protein given as an infusion",
+              "Tisagenlecleucel is an oral small molecule; blinatumomab is the patient's own T cells engineered with a CAR"
             ],
             "answer": 1,
             "explanation": "Blinatumomab is a recombinant bispecific CD19-directed CD3 T-cell engager; tisagenlecleucel is a CD19 CAR-T cell product. Both can cause CRS.",
@@ -487,8 +487,8 @@
             "q": "Prediction: in the OPTiM trial, only skin and nodal lesions were injected. Which lesions would you expect to shrink?",
             "options": [
               "Only injected lesions, because the virus must infect a cell to kill it",
-              "Mostly injected lesions, but also some uninjected ones, because the immune response primed in injected lesions circulates",
-              "Only visceral metastases, because the virus travels in the blood to the organs",
+              "Mostly injected lesions, but some uninjected ones too, as the immune response primed there circulates",
+              "Only visceral metastases, because the virus travels in the blood and replicates best in internal organs",
               "No lesions shrink until the virus is cleared"
             ],
             "answer": 1,
@@ -537,9 +537,9 @@
             "type": "mcq",
             "q": "Why was the gene for ICP47 deleted from T-VEC, in addition to ICP34.5?",
             "options": [
-              "ICP47 blocks antigen presentation, so removing it helps infected tumour cells display antigens and improves replication in tumours",
-              "ICP47 is the gene that encodes GM-CSF",
-              "ICP47 lets the virus infect neurons, so removing it is the main safety deletion",
+              "ICP47 blocks antigen presentation; removing it helps infected tumour cells display antigens and improves replication",
+              "ICP47 is the gene that encodes GM-CSF, so deleting it stops the virus making an immune-stimulating cytokine",
+              "ICP47 lets the virus infect neurons, so removing it is the main safety deletion that prevents latent infection",
               "ICP47 is needed for the virus to be injected"
             ],
             "answer": 0,
@@ -589,10 +589,10 @@
       "type": "mcq",
       "q": "Why do MSI-H/dMMR tumours tend to respond to PD-1 blockade?",
       "options": [
-        "They lack PD-1",
+        "They lack PD-1, so their T cells are never switched off",
         "They carry many more mutations, producing more potential 'non-self' antigens",
-        "They grow slowly",
-        "They express no HLA"
+        "They grow slowly, giving the antibody longer to accumulate",
+        "They express no HLA molecules, so NK cells attack them instead"
       ],
       "answer": 1,
       "explanation": "Researchers found a mean of 1,782 somatic mutations in dMMR tumours vs 73 in MMR-proficient tumours, and higher mutation loads were associated with longer progression-free survival.",
@@ -671,9 +671,9 @@
       ],
       "options": [
         "More somatic mutations can mean more neoantigens that T cells recognise once PD-1 is blocked",
-        "TMB-H tumours lack PD-L1",
-        "Pembrolizumab binds mutated DNA",
-        "A high TMB slows tumour growth"
+        "TMB-H tumours lack PD-L1, so the antibody does not have to compete for PD-1",
+        "Pembrolizumab binds mutated DNA directly, so more mutations give it more targets",
+        "A high TMB slows tumour growth, so any treatment has more time to work"
       ],
       "answer": 0
     },
@@ -681,10 +681,10 @@
       "type": "mcq",
       "q": "In the ipilimumab phase 3 trial, which comparison was made?",
       "options": [
-        "Ipilimumab vs placebo in untreated melanoma",
+        "Ipilimumab vs placebo in untreated, newly diagnosed melanoma patients",
         "Ipilimumab ± gp100 vaccine vs gp100 alone in previously treated melanoma",
         "Ipilimumab vs pembrolizumab",
-        "Ipilimumab vs chemotherapy in lung cancer"
+        "Ipilimumab vs platinum chemotherapy in previously treated lung cancer"
       ],
       "answer": 1,
       "explanation": "Researchers randomised previously treated metastatic melanoma patients to ipilimumab + gp100, ipilimumab alone or gp100 alone; ipilimumab improved overall survival (10.1 vs 6.4 months for ipilimumab alone vs gp100).",
@@ -696,10 +696,10 @@
       "type": "mcq",
       "q": "What is the most commonly reported symptom of ICANS?",
       "options": [
-        "Rash",
+        "Skin rash and itching",
         "Aphasia (language difficulty)",
-        "Hearing loss",
-        "Diarrhoea"
+        "Sudden hearing loss (deafness)",
+        "Diarrhoea and colitis"
       ],
       "answer": 1,
       "explanation": "A systematic review of 23 studies found aphasia was the most common ICANS symptom; onset was typically around day 6.",
@@ -721,8 +721,8 @@
       "q": "Why do checkpoint inhibitors cause immune-related adverse events such as colitis or hepatitis?",
       "options": [
         "Releasing T-cell brakes also lets T cells attack normal organs",
-        "They are cytotoxic chemotherapies",
-        "They block DNA repair",
+        "They are cytotoxic chemotherapies that kill dividing cells in the gut and liver",
+        "They block DNA repair in normal organs, causing inflammation",
         "They contain bacteria"
       ],
       "answer": 0,
@@ -737,9 +737,9 @@
       "q": "In the ipilimumab phase 3 trial, the hazard ratio for death was 0.66 vs gp100 alone. What does this mean?",
       "options": [
         "The death rate over time was about a third lower with ipilimumab",
-        "Ipilimumab cured 66% of patients",
-        "Survival was 0.66 months longer",
-        "66% of patients had irAEs"
+        "Ipilimumab cured 66% of the patients who received it",
+        "Median survival was only 0.66 months longer with ipilimumab",
+        "66% of patients had immune-related adverse events on ipilimumab"
       ],
       "answer": 0,
       "explanation": "HR <1 favours the treatment; 0.66 means roughly a 34% relative reduction in the hazard of death (median 10.1 vs 6.4 months).",
@@ -752,8 +752,8 @@
       "q": "KEYNOTE-024 enrolled only NSCLC with PD-L1 on ≥50% of tumour cells. Why enrich for this group?",
       "options": [
         "PD-L1 expression marks tumours more likely to benefit from PD-1 blockade",
-        "PD-L1 predicts chemotherapy toxicity",
-        "Only these tumours have T cells",
+        "PD-L1 predicts chemotherapy toxicity, so these patients needed an alternative",
+        "Only tumours with PD-L1 ≥50% contain any T cells at all",
         "It was required by the FDA for all trials"
       ],
       "answer": 0,
@@ -776,8 +776,8 @@
       "q": "What made the 2017 MSI-H/dMMR pembrolizumab approval 'tissue-agnostic'?",
       "options": [
         "The indication was defined by a biomarker, not the organ of origin",
-        "It was approved for all cancers regardless of biomarker",
-        "It required tissue biopsies from every organ",
+        "It was approved for all cancers in all patients, regardless of any biomarker",
+        "It required tissue biopsies from every organ before treatment",
         "It was for blood cancers only"
       ],
       "answer": 0,
@@ -792,9 +792,9 @@
       "q": "Why did first-generation CARs perform poorly?",
       "options": [
         "They had CD3ζ alone, giving weak cytokine production and poor expansion",
-        "They lacked an scFv",
-        "They targeted CD3",
-        "They were made from tumour cells"
+        "They lacked an scFv, so they could not recognise any antigen at all",
+        "They targeted CD3 on the T cells themselves, so CAR T cells killed each other",
+        "They were made from tumour cells rather than from the patient's T cells"
       ],
       "answer": 0,
       "explanation": "Adding a costimulatory domain (CD28 or 4-1BB) in second-generation CARs improved signalling and persistence.",
@@ -838,10 +838,10 @@
       "type": "mcq",
       "q": "In OPTiM, what was the primary endpoint on which T-VEC beat GM-CSF?",
       "options": [
-        "Overall survival",
-        "Progression-free survival",
-        "Pathological complete response",
-        "Durable response rate (objective response lasting ≥6 months): 16.3% vs 2.1%"
+        "Overall survival at 5 years (median OS doubled)",
+        "Progression-free survival assessed by blinded review",
+        "Pathological complete response in resected lymph nodes",
+        "Durable response rate (response lasting ≥6 months): 16.3% vs 2.1%"
       ],
       "answer": 3,
       "explanation": "DRR was the primary endpoint. The OS difference (23.3 vs 18.9 months, HR 0.79, P = .051) did not reach significance, and the label says no OS benefit has been shown.",
@@ -885,10 +885,10 @@
       "type": "mcq",
       "q": "Why is an oncolytic virus described as an 'in-situ vaccine'?",
       "options": [
-        "It is given as a preventive shot before cancer develops",
-        "Lysis of the patient's own tumour releases its antigens in an inflammatory setting, priming T cells against them without a manufactured antigen",
-        "It contains synthetic neoantigen peptides",
-        "It replaces the patient's T cells"
+        "It is given as a preventive shot to healthy people before cancer develops, like the HPV vaccine that prevents cervical cancer",
+        "Lysis of the patient's own tumour releases its antigens in an inflammatory setting, priming T cells without a manufactured antigen",
+        "It contains synthetic neoantigen peptides made from each patient's tumour sequence, which are expressed after the virus infects cells",
+        "It replaces the patient's T cells with virus-infected T cells that recognise any tumour, so no antigen release is needed"
       ],
       "answer": 1,
       "explanation": "The tumour supplies the antigens; viral lysis plus danger signals and GM-CSF turn them into a patient-specific vaccine at the injection site.",

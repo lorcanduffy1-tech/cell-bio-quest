@@ -97,9 +97,9 @@
             "type": "mcq",
             "q": "Aminopterin, the drug in Farber's 1948 report, belongs to which drug class?",
             "options": [
-              "Alkylating agent",
+              "Alkylating agent (nitrogen mustard)",
               "Folic acid antagonist (antifolate)",
-              "Topoisomerase poison",
+              "Topoisomerase II poison",
               "Microtubule stabiliser"
             ],
             "answer": 1,
@@ -326,10 +326,10 @@
             "type": "mcq",
             "q": "Prediction: methotrexate blocks DHFR. Which downstream supply falls?",
             "options": [
-              "Only ATP",
+              "Only ATP, because DHFR feeds electrons into oxidative phosphorylation",
               "Tetrahydrofolate, and therefore thymidylate and purine synthesis for DNA",
-              "Glucose uptake",
-              "Microtubule assembly"
+              "Glucose uptake through GLUT transporters, starving the cell of carbon for energy",
+              "Microtubule assembly needed for the mitotic spindle"
             ],
             "answer": 1,
             "explanation": "DHFR regenerates THF; without it, thymidylate synthase and purine synthesis lack folate cofactors, starving DNA synthesis.",
@@ -461,9 +461,9 @@
             "type": "mcq",
             "q": "Prediction: methotrexate and 5-FU both commonly cause gut and bone-marrow toxicity. Why?",
             "options": [
-              "They crosslink DNA in every cell equally",
-              "They block nucleotide production, which fast-dividing tissues such as the gut lining and marrow depend on",
-              "They are removed by P-glycoprotein",
+              "They crosslink DNA in every cell equally, so all tissues are damaged to the same degree",
+              "They block nucleotide production, which fast-dividing gut lining and marrow depend on",
+              "They are removed by P-glycoprotein, which is expressed mainly in the gut and marrow",
               "They stabilise microtubules"
             ],
             "answer": 1,
@@ -543,9 +543,9 @@
       "type": "mcq",
       "q": "Vincristine and paclitaxel have opposite effects on microtubule mass at high concentrations. Why do both still cause mitotic arrest at clinical doses?",
       "options": [
-        "Both alkylate tubulin",
+        "Both covalently alkylate tubulin, so the spindle cannot form at any dose given",
         "At low concentrations both suppress microtubule dynamics, which the spindle needs",
-        "Both are converted to the same metabolite",
+        "Both are converted to the same active metabolite in the liver, which blocks mitosis",
         "Both inhibit topoisomerase II"
       ],
       "answer": 1,
@@ -590,9 +590,9 @@
       "q": "A patient with high tumour levels of thymidylate synthase responds poorly to 5-FU. What is the most direct explanation?",
       "options": [
         "More TS soaks up FdUMP and leaves enough active enzyme to make thymidylate",
-        "TS pumps 5-FU out of the cell",
-        "TS repairs platinum crosslinks",
-        "TS converts 5-FU to methotrexate"
+        "TS pumps 5-FU back out of the cell, much as P-glycoprotein does for taxanes",
+        "TS repairs platinum crosslinks before they can kill the tumour cell",
+        "TS converts 5-FU into methotrexate, a weaker antifolate"
       ],
       "answer": 0,
       "explanation": "Raised expression or activity of TS, 5-FU's primary target, is a recognised mechanism of 5-FU resistance.",
@@ -656,10 +656,10 @@
       "type": "mcq",
       "q": "A patient has had several cycles of doxorubicin. Which concern makes doctors track the cumulative (lifetime) dose?",
       "options": [
-        "Hearing loss",
+        "Cumulative, irreversible hearing loss",
         "Dose-related, largely irreversible cardiomyopathy",
-        "Hair regrowth",
-        "Kidney stones"
+        "Faster hair regrowth after each cycle",
+        "Kidney stones from urate build-up in the urinary tract"
       ],
       "answer": 1,
       "explanation": "Anthracycline cardiomyopathy is cumulative and largely irreversible, so prevention and monitoring as patients approach toxic doses are key.",
@@ -672,8 +672,8 @@
       "q": "Why do chemotherapy patients commonly get mucositis and hair loss?",
       "options": [
         "These tissues contain rapidly dividing normal cells",
-        "The drugs target keratin",
-        "Chemotherapy is an immune attack on hair",
+        "The drugs specifically target the keratin in hair and gut",
+        "Chemotherapy triggers an immune attack on hair follicles",
         "These are allergic reactions"
       ],
       "answer": 0,
@@ -688,9 +688,9 @@
       "q": "Why might phase-specific drugs give survival curves that plateau at high doses?",
       "options": [
         "Cells outside the sensitive phase (e.g. not in S phase) escape",
-        "High doses become inactive",
-        "Tumours stop dividing",
-        "Drug efflux stops"
+        "High doses become chemically inactive in the blood before reaching cells",
+        "Tumours stop dividing completely at high doses",
+        "Drug efflux pumps stop working at high doses, so all cells are exposed"
       ],
       "answer": 0,
       "explanation": "Phase-specific drugs were most toxic to S-phase cells, and their survival curves flattened at high doses because cells in other phases escaped.",
@@ -703,9 +703,9 @@
       "q": "A topoisomerase II poison turns a temporary DNA cut into lasting damage. How?",
       "options": [
         "It traps the enzyme–DNA cleavage complex, so the cut is not resealed",
-        "It prevents the enzyme binding DNA",
-        "It methylates DNA",
-        "It blocks tubulin"
+        "It prevents the enzyme from binding DNA in the first place, so no cut forms",
+        "It methylates the DNA at the site where the enzyme cuts it",
+        "It blocks tubulin, so the cut chromosomes cannot separate"
       ],
       "answer": 0,
       "explanation": "Topoisomerase poisons increase levels of covalent enzyme-cleaved DNA complexes, normally short-lived intermediates.",
@@ -719,8 +719,8 @@
       "q": "Why were carboplatin and oxaliplatin developed after cisplatin?",
       "options": [
         "To reduce cisplatin's side effects such as kidney damage and hearing loss",
-        "Because cisplatin does not damage DNA",
-        "To target tubulin",
+        "Because cisplatin does not damage DNA, so a DNA-damaging analogue was needed",
+        "To target tubulin instead of DNA, like the taxanes and vinca alkaloids",
         "To make an oral prodrug of 5-FU"
       ],
       "answer": 0,
@@ -742,10 +742,10 @@
       "type": "mcq",
       "q": "Why do non-cross-resistant drug combinations make sense under the log-kill and Gompertzian ideas?",
       "options": [
-        "Different mechanisms kill cells resistant to one drug, and dose-dense schedules limit regrowth",
-        "Combinations always reduce toxicity",
-        "Tumours grow linearly",
-        "Only one drug ever reaches the tumour"
+        "Different mechanisms kill cells resistant to one drug; dose-dense schedules limit regrowth",
+        "Combinations always reduce toxicity, because each drug is given at a much lower dose",
+        "Tumours grow linearly, so adding more drugs simply adds up the number of cells killed",
+        "Only one drug in any combination ever reaches the tumour, so adding others is a safeguard"
       ],
       "answer": 0,
       "explanation": "Gompertzian growth supports non-cross-resistant combinations and dose-dense schedules.",
@@ -760,9 +760,9 @@
       "q": "Ixabepilone was designed to be a poor P-glycoprotein substrate. Why?",
       "options": [
         "P-gp efflux is the best-established clinical cause of taxane resistance",
-        "P-gp activates the drug",
-        "P-gp is the drug's target",
-        "To make it orally available only"
+        "P-gp converts ixabepilone into its active form, so it must avoid it",
+        "P-gp is ixabepilone's molecular target, so binding it reduces potency",
+        "To make it orally available only, since P-gp in the gut blocks oral absorption"
       ],
       "answer": 0,
       "explanation": "P-glycoprotein overexpression is the best-established taxane resistance mechanism.",

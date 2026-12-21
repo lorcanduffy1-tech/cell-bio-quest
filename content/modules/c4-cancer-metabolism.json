@@ -74,7 +74,7 @@
             "type": "mcq",
             "q": "Why does FDG accumulate in tumour cells on a PET scan?",
             "options": [
-              "It is metabolised fully to CO2 in mitochondria",
+              "It is metabolised fully to CO2 in mitochondria, which are more numerous in tumours",
               "It enters via glucose transporters and is trapped after hexokinase phosphorylation",
               "It binds DNA in dividing cells",
               "It is actively secreted by normal cells"
@@ -293,10 +293,10 @@
             "type": "mcq",
             "q": "Prediction: a kidney tumour loses fumarate hydratase (FH). What happens to HIF-α in normal oxygen?",
             "options": [
-              "It is degraded as usual",
-              "It is stabilised, because accumulated fumarate inhibits HIF prolyl hydroxylases",
+              "It is degraded as usual, because prolyl hydroxylases still work in normal oxygen",
+              "It is stabilised: accumulated fumarate inhibits HIF prolyl hydroxylases",
               "2-HG accumulates and degrades HIF-α",
-              "Nothing; FH has no link to HIF"
+              "Nothing changes, because FH loss affects only the TCA cycle, not HIF"
             ],
             "answer": 1,
             "explanation": "FH loss makes fumarate build up; fumarate inhibits the HIF prolyl hydroxylases that normally mark HIF-α for destruction, so HIF-α is stabilised even in normal oxygen (pseudohypoxia).",
@@ -330,10 +330,10 @@
             "type": "mcq",
             "q": "Why is mutant IDH1 described as 'neomorphic' rather than simply loss-of-function?",
             "options": [
-              "It is overexpressed tenfold",
+              "It is overexpressed tenfold, so it makes more α-KG",
               "It gains a new activity: reducing α-KG to 2-HG",
               "It moves from the cytosol into the nucleus",
-              "It binds DNA directly"
+              "It binds DNA directly and silences metabolic genes"
             ],
             "answer": 1,
             "explanation": "A 2009 study: R132-mutant IDH1 acquires the ability to convert α-KG to 2-HG; only one copy is mutated, consistent with a gain of function.",
@@ -417,8 +417,8 @@
       "type": "mcq",
       "q": "What is the main modern explanation for why proliferating cells use aerobic glycolysis?",
       "options": [
-        "Mitochondria are always destroyed in cancer cells",
-        "It maximises ATP yield per glucose",
+        "Mitochondria are always destroyed or non-functional in cancer cells",
+        "It maximises the ATP yield obtained from each glucose molecule",
         "It supports uptake and incorporation of nutrients into biomass",
         "Oxygen is toxic to cancer cells"
       ],
@@ -534,10 +534,10 @@
       "type": "mcq",
       "q": "Checkpoint-blocking antibodies were found to restore glucose in the tumour microenvironment. Why would that help anti-tumour immunity?",
       "options": [
-        "Tumour cells stop dividing without glucose",
+        "Tumour cells stop dividing when glucose is abundant, so restoring glucose switches off their growth signals directly",
         "Tumour cells compete glucose away from T cells; with glucose restored, T cells can run glycolysis and make IFN-γ",
-        "Glucose directly kills tumour cells",
-        "It blocks IDH1"
+        "Extra glucose is directly toxic to tumour cells, which then die without needing T cells",
+        "Restored glucose blocks mutant IDH1 in tumour cells, lowering 2-HG so that they differentiate and stop growing"
       ],
       "answer": 1,
       "explanation": "Tumour competition for glucose restricts T cells metabolically, dampening their glycolysis and IFN-γ production. Anti-CTLA-4, anti-PD-1 and anti-PD-L1 restored glucose, permitting T-cell glycolysis; PD-L1 blockade also dampened tumour glycolysis.",
@@ -558,7 +558,7 @@
       "type": "mcq",
       "q": "Which response pattern is characteristic of mutant-IDH inhibitors in AML?",
       "options": [
-        "Rapid marrow aplasia like intensive chemotherapy",
+        "Rapid marrow aplasia, as seen after intensive cytotoxic induction chemotherapy",
         "Differentiation of leukaemic cells, with a risk of differentiation syndrome",
         "No effect on 2-HG levels",
         "Immediate cure in all patients"
@@ -574,10 +574,10 @@
       "type": "mcq",
       "q": "Why might a drug that boosts tumour glycolysis harm anti-tumour T cells?",
       "options": [
-        "Tumour glucose consumption restricts T cell glycolysis and IFN-γ, and lactic acid suppresses T/NK cells",
-        "T cells do not use glucose",
+        "Tumour glucose use restricts T-cell glycolysis and IFN-γ, and lactic acid suppresses T/NK cells",
+        "T cells do not use glucose at all, so the harm must come from heat released by glycolytic tumour cells",
         "It would increase NFAT in T cells",
-        "Glycolysis produces antibodies"
+        "Tumour glycolysis produces antibodies that bind and neutralise the T-cell receptor"
       ],
       "answer": 0,
       "explanation": "Tumour glucose consumption metabolically restricted T cells, and LDHA-derived lactic acid blocked NFAT and IFN-γ in T and NK cells.",
@@ -591,9 +591,9 @@
       "q": "SDH-deficient tumours show HIF activation in normal oxygen. Why?",
       "options": [
         "Accumulated succinate inhibits HIF prolyl hydroxylases, stabilising HIF-α",
-        "SDH directly makes HIF",
-        "Succinate is a growth factor",
-        "They are hypoxic"
+        "SDH loss directly increases HIF-α gene transcription in the nucleus",
+        "Succinate is a growth factor that binds HIF-α and directly switches on its target genes",
+        "They are always hypoxic, because SDH loss destroys their blood supply"
       ],
       "answer": 0,
       "explanation": "Succinate (and fumarate) inhibit HIF prolyl hydroxylases, producing a pseudohypoxic state.",
@@ -615,10 +615,10 @@
       "type": "mcq",
       "q": "MYC-driven cells are 'addicted' to glutamine. Why?",
       "options": [
-        "MYC drives glutaminolysis beyond protein and nucleotide needs to keep the TCA cycle topped up",
-        "Glutamine is their only carbon source",
+        "MYC drives glutaminolysis beyond protein and nucleotide needs, to top up the TCA cycle",
+        "Glutamine is their only carbon source, because MYC-driven cells cannot take up any glucose",
         "MYC blocks glucose uptake",
-        "Glutamine makes ATP directly"
+        "Glutamine makes ATP directly, without entering the TCA cycle or any mitochondrial pathway"
       ],
       "answer": 0,
       "explanation": "MYC coordinates glutamine catabolism genes, making cells depend on glutamine for anaplerosis.",
@@ -631,9 +631,9 @@
       "type": "mcq",
       "q": "Why can 2-HG change gene expression without mutating any gene?",
       "options": [
-        "It resembles α-KG and inhibits α-KG-dependent demethylases, altering DNA and histone methylation",
-        "It binds DNA directly",
-        "It degrades RNA",
+        "It mimics α-KG and inhibits α-KG-dependent demethylases, altering DNA and histone methylation",
+        "It binds DNA directly and blocks RNA polymerase from transcribing the genes it covers",
+        "It degrades messenger RNA in the cytoplasm, so fewer transcripts from many genes are translated into protein",
         "It activates PI3K"
       ],
       "answer": 0,
@@ -648,9 +648,9 @@
       "q": "HIF-1 activation is associated with which gene programmes?",
       "options": [
         "Angiogenesis, survival, glucose metabolism and invasion",
-        "DNA replication licensing",
-        "Antibody class switching",
-        "Telomere elongation"
+        "DNA replication licensing and origin firing",
+        "Antibody class switching and somatic hypermutation in B cells",
+        "Telomere elongation and chromosome end protection"
       ],
       "answer": 0,
       "explanation": "HIF-1 activates genes for angiogenesis, cell survival, glucose metabolism and invasion.",

@@ -82,7 +82,7 @@
             "type": "mcq",
             "q": "A cancer cell line has a normal T-synthase gene but displays the Tn antigen. What is the most likely explanation from this lesson?",
             "options": [
-              "It overexpresses MGAT5",
+              "It overexpresses MGAT5, adding β1,6-branches to its N-glycans",
               "It has a loss-of-function mutation in the chaperone Cosmc",
               "It lacks MUC16",
               "It has lost E-selectin"
@@ -134,7 +134,7 @@
             "type": "mcq",
             "q": "Prediction: MGAT5 is knocked out in a tumour. What happens to galectin-3 binding at the cell surface?",
             "options": [
-              "It increases",
+              "It increases, because MGAT5 normally removes galectin-3 ligands from the surface",
               "It falls, because the β1,6-branch carrying its poly-LacNAc ligand is lost",
               "It is unchanged",
               "Galectin-3 starts binding DNA"
@@ -327,7 +327,7 @@
             "options": [
               "Very high levels that track the tumour well",
               "Low levels despite the tumour, because they cannot make the antigen (a false negative)",
-              "High levels only because of the cancer, never from other causes",
+              "High levels only because of the cancer, since Lewis status does not affect CA19-9 at all",
               "Levels identical to CA-125"
             ],
             "answer": 1,
@@ -484,10 +484,10 @@
             "type": "mcq",
             "q": "Why would you attach a sialidase enzyme to an anti-HER2 antibody?",
             "options": [
-              "To deliver a cytotoxic payload to the nucleus",
-              "To selectively strip sialoglycans from HER2-positive tumour cells and relieve Siglec-mediated immune suppression",
+              "To deliver a cytotoxic payload into the nucleus of HER2-positive cells, like an antibody–drug conjugate",
+              "To strip sialoglycans from HER2+ tumour cells and relieve Siglec-mediated immune suppression",
               "To block E-selectin on endothelium",
-              "To increase CA19-9 secretion for diagnosis"
+              "To increase CA19-9 secretion by the tumour so it can be detected earlier in blood"
             ],
             "answer": 1,
             "explanation": "The conjugate removed sialoglycans from breast cancer cells; its benefit in mice depended on the Siglec-E checkpoint receptor.",
@@ -538,9 +538,9 @@
       "q": "Which statement about CA19-9 is best supported?",
       "options": [
         "It is an excellent population screening test for pancreatic cancer",
-        "It is a protein encoded by the MUC16 gene",
+        "It is a protein encoded by the MUC16 gene and is the standard ovarian cancer marker",
         "It is a sialyl-Lewis A glycan whose test gives false negatives in Lewis-negative people",
-        "It is never raised in benign disease"
+        "It is never raised in benign disease, so a high value always confirms pancreatic cancer"
       ],
       "answer": 2,
       "explanation": "Magnani 1982 identified the antigen as sialylated lacto-N-fucopentaose II (sialyl-Lea). Ballehaninna & Chamberlain 2012: false negatives in Lewis-negative phenotype (5–10%); not useful for screening (PPV 0.5–0.9%); false positives with obstructive jaundice.",
@@ -599,8 +599,8 @@
       "q": "Colon and pancreatic cancer cells stick to activated blood-vessel lining, an early step in leaving the bloodstream, mainly through which glycan–lectin pair?",
       "options": [
         "sialyl-Lewis A binding E-selectin",
-        "Tn antigen binding galectin-3",
-        "MUC16 binding mesothelin",
+        "Tn antigen binding galectin-3 on platelets",
+        "MUC16 binding mesothelin on endothelium",
         "Siglec-9 binding PD-L1"
       ],
       "answer": 0,
@@ -631,8 +631,8 @@
       ],
       "options": [
         "Monitoring the course of disease in a patient known to have ovarian cancer",
-        "Ruling out all cancers in the general population",
-        "Choosing a kinase inhibitor",
+        "Screening the general population to rule out ovarian and other cancers",
+        "Choosing which kinase inhibitor to give based on the tumour's driver mutation",
         "Measuring tumour mutational burden"
       ]
     },
@@ -657,8 +657,8 @@
       "options": [
         "A small molecule that adds more sialic acid",
         "An antibody–sialidase conjugate targeting HER2",
-        "A CA19-9 vaccine",
-        "An E-selectin agonist"
+        "A CA19-9 vaccine that raises anti-glycan antibodies",
+        "An E-selectin agonist that activates the endothelium"
       ],
       "answer": 1,
       "explanation": "αHER2–sialidase conjugate enhanced immune infiltration and prolonged survival, dependent on Siglec-E.",
@@ -671,9 +671,9 @@
       "q": "Why does losing Cosmc lead to Tn antigen even though T-synthase is encoded elsewhere?",
       "options": [
         "Without its chaperone, T-synthase misfolds and is degraded by the proteasome",
-        "Cosmc makes GalNAc",
-        "Cosmc is a sialidase",
-        "Cosmc removes galactose"
+        "Cosmc synthesises the GalNAc sugar that T-synthase needs as its acceptor",
+        "Cosmc is a sialidase that removes sialic acid, unmasking Tn on the surface",
+        "Cosmc removes galactose from core 1 O-glycans, trimming them back to Tn"
       ],
       "answer": 0,
       "explanation": "T-synthase needs Cosmc; without it, T-synthase misfolds and is sent to the proteasome, so cells display Tn.",
@@ -686,9 +686,9 @@
       "q": "How do cancer cells mimic white blood cells to leave the bloodstream?",
       "options": [
         "They display sLeX/sLeA that bind E-selectin on activated endothelium",
-        "They express MUC16",
+        "They express MUC16 (CA-125), which mimics the leukocyte integrin LFA-1",
         "They secrete VEGF",
-        "They lose all glycans"
+        "They lose all surface glycans so they can slip past endothelial cells unseen"
       ],
       "answer": 0,
       "explanation": "sLeX and sLeA are E-selectin ligands; cancer cell lines adhered to activated endothelium in an E-selectin-dependent way.",
@@ -709,10 +709,10 @@
       "type": "mcq",
       "q": "Why might blocking the sialic acid–Siglec axis help checkpoint therapy?",
       "options": [
-        "Siglec-9 is often co-expressed with PD-1 on tumour T cells, and blocking sialoglycan–Siglec signalling increased anticancer immunity in models",
-        "Siglecs activate T cells",
-        "Sialic acids are growth factors",
-        "It stops angiogenesis"
+        "Siglec-9 is often co-expressed with PD-1 on tumour T cells; blocking sialoglycan–Siglec signalling boosted immunity in models",
+        "Siglecs are activating receptors on T cells, so blocking their sialic acid ligands lets PD-1 blockade alone take over",
+        "Sialic acids act as growth factors for tumour cells, so removing them starves the tumour while PD-1 blockade works",
+        "Blocking the axis stops angiogenesis, so fewer new vessels form and checkpoint antibodies penetrate the tumour much better"
       ],
       "answer": 0,
       "explanation": "Siglec-9 was up-regulated on tumour-infiltrating T cells, often with PD-1; blocking the pathway increased immunity in vitro and in mice.",
@@ -725,9 +725,9 @@
       "q": "Which enzyme's loss removed the metastatic potential of tumour cells in early studies?",
       "options": [
         "MGAT5 (β1,6-GlcNAc-transferase V)",
-        "T-synthase",
+        "T-synthase (core 1 β1,3-galactosyltransferase)",
         "Sialidase",
-        "FUT8"
+        "FUT8 (α1,6-fucosyltransferase)"
       ],
       "answer": 0,
       "explanation": "Metastatic cells that lost β1,6-GlcNAc-transferase V activity lost metastatic potential; Mgat5-null mice had less tumour growth and metastasis.",
@@ -741,9 +741,9 @@
       "q": "Why do sialic acids normally help prevent autoimmunity?",
       "options": [
         "They act as 'self-associated molecular patterns' read by inhibitory Siglecs",
-        "They kill T cells",
-        "They block MHC",
-        "They are antibodies"
+        "They directly kill autoreactive T cells by triggering apoptosis",
+        "They physically block MHC molecules so that self-peptides can never be presented to T cells",
+        "They act as antibodies that coat and neutralise self-reactive immune cells"
       ],
       "answer": 0,
       "explanation": "Sialic acids act as self-associated molecular patterns, engaging inhibitory Siglecs on immune cells.",
@@ -768,7 +768,7 @@
       "q": "Rising CA-125 during follow-up of a treated ovarian cancer patient most likely indicates…",
       "options": [
         "Possible disease progression, since levels tracked disease course",
-        "A false positive from Lewis status",
+        "A false positive caused by the patient's Lewis blood-group status",
         "Normal ageing",
         "Successful treatment"
       ],

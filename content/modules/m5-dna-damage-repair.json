@@ -513,10 +513,10 @@
             "type": "mcq",
             "q": "Why should a PARP inhibitor spare most normal cells in a BRCA2 mutation carrier?",
             "options": [
-              "Normal cells do not express PARP",
+              "Normal cells do not express PARP, so the inhibitor has no target in them at all",
               "Normal cells retain one working BRCA2 copy and can still repair by homologous recombination",
-              "PARP inhibitors cannot enter normal cells",
-              "Normal cells do not replicate DNA"
+              "PARP inhibitors cannot cross the membrane of normal cells, only that of tumour cells",
+              "Normal cells never replicate their DNA, so they never form collapsed replication forks"
             ],
             "answer": 1,
             "explanation": "Only the tumour cells (BRCA2−/−) are HR-defective; normal cells in BRCA2+/− carriers keep HR, so they tolerate PARP inhibition.",
@@ -622,9 +622,9 @@
       "q": "Niraparib, olaparib and veliparib all block PARP's catalytic activity, yet differ in how toxic they are to cells. Which property best explains this?",
       "options": [
         "How strongly each traps PARP on DNA (niraparib > olaparib >> veliparib)",
-        "Their molecular weight",
-        "Whether they are taken by mouth",
-        "They inhibit different DNA polymerases"
+        "Their molecular weight and size",
+        "Whether they are taken by mouth or by vein",
+        "They inhibit different DNA polymerases as well as PARP"
       ],
       "answer": 0,
       "explanation": "Trapped PARP–DNA complexes are more cytotoxic than unrepaired breaks. Trapping potency ranked niraparib > olaparib >> veliparib and did not track catalytic inhibition.",
@@ -713,8 +713,8 @@
       "q": "Why are double-strand breaks the most dangerous lesion?",
       "options": [
         "Large chromosomal regions can be lost if they are not repaired",
-        "They are the most common lesion",
-        "They are repaired perfectly by NHEJ",
+        "They are by far the most common lesion in every cell",
+        "They are always repaired perfectly by NHEJ, but slowly",
         "They only occur in mitochondria"
       ],
       "answer": 0,
@@ -744,8 +744,8 @@
       "q": "How does checkpoint signalling stop the cell cycle after damage?",
       "options": [
         "CHK1 and CHK2 inhibit Cdc25, a driver of cell-cycle progression, and p53 is activated",
-        "It destroys all cyclins immediately",
-        "It activates Cdc25",
+        "It destroys all cyclins immediately so that every CDK is permanently inactivated",
+        "It activates Cdc25, which removes inhibitory phosphates from CDKs and halts the cycle",
         "It removes the nuclear envelope"
       ],
       "answer": 0,
@@ -771,9 +771,9 @@
       "q": "Why would a mismatch-repair-deficient tumour accumulate many mutations?",
       "options": [
         "Replication errors that escape proofreading are no longer corrected",
-        "Its DSBs are repaired by HR",
-        "It cannot replicate DNA",
-        "It overexpresses PARP"
+        "Its double-strand breaks are repaired by HR, which is mutagenic",
+        "It cannot replicate its DNA, so errors pile up in each cycle",
+        "It overexpresses PARP, which introduces mutations during repair"
       ],
       "answer": 0,
       "explanation": "MMR corrects replication mismatches that escaped proofreading; without it they become mutations.",
@@ -786,9 +786,9 @@
       "q": "A BRCA2-mutant tumour regains homologous-recombination function. What do you predict for its PARP-inhibitor sensitivity?",
       "options": [
         "Reduced sensitivity, because collapsed forks can again be repaired by HR",
-        "Greater sensitivity",
-        "No change",
-        "The tumour becomes MMR-deficient"
+        "Greater sensitivity, since restored HR creates more PARP-trapping lesions",
+        "No change, because PARP inhibitors act independently of HR",
+        "The tumour becomes MMR-deficient and so hypersensitive to PARP inhibition"
       ],
       "answer": 0,
       "explanation": "The proposed killing mechanism is that persistent single-strand breaks collapse forks into lesions needing HR, which BRCA-mutant cells lack; restoring HR removes the synthetic lethality.",

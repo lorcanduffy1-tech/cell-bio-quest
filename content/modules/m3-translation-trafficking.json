@@ -126,10 +126,10 @@
             "type": "mcq",
             "q": "Prediction: a mutation turns a codon in the middle of an mRNA into UAG. What happens when the ribosome reaches it?",
             "options": [
-              "A tRNA brings in methionine",
+              "A tRNA brings in methionine and translation continues",
               "A release factor binds and a shortened polypeptide is released",
-              "The ribosome skips the codon",
-              "Translation restarts at the 5′ cap"
+              "The ribosome skips the codon and carries on to the next",
+              "Translation restarts from the 5′ cap on the same mRNA molecule"
             ],
             "answer": 1,
             "explanation": "UAG is a stop codon; release factors bind in the A site instead of a tRNA, and the polypeptide made so far is released.",
@@ -151,9 +151,9 @@
             "type": "mcq",
             "q": "A mutation changes a codon in the middle of a gene from UGG (tryptophan) to UGA. What is the most likely result?",
             "options": [
-              "A protein with one different amino acid",
+              "A protein with one different amino acid at that position",
               "A truncated protein, because UGA is a stop codon",
-              "No effect, because the code is degenerate",
+              "No effect, because the genetic code is degenerate",
               "A longer protein"
             ],
             "answer": 1,
@@ -287,10 +287,10 @@
             "type": "mcq",
             "q": "Prediction: a secreted protein loses its N-terminal signal sequence. Where does it end up?",
             "options": [
-              "Secreted as normal",
+              "Secreted as normal, since the Golgi still recognises its sugars",
               "In the cytosol, because SRP no longer targets it to the ER",
-              "In the nucleus",
-              "In the Golgi"
+              "In the nucleus, because it has lost its export signal",
+              "In the Golgi, where it stays without a signal to leave"
             ],
             "answer": 1,
             "explanation": "The signal sequence is recognised by SRP, which delivers the ribosome to the ER; without it, the protein is made in the cytosol.",
@@ -458,8 +458,8 @@
       "q": "What does the eukaryotic 40S subunit use to find the start codon?",
       "options": [
         "It binds the 5′ cap and scans 5′→3′ for AUG",
-        "It binds a Shine–Dalgarno sequence",
-        "It binds the poly(A) tail and scans 3′→5′",
+        "It binds a Shine–Dalgarno sequence upstream of AUG",
+        "It binds the poly(A) tail and scans 3′→5′ for AUG",
         "It binds the signal peptide"
       ],
       "answer": 0,
@@ -519,9 +519,9 @@
       "q": "Approximately how many E3 ubiquitin ligase genes are estimated in the human genome?",
       "options": [
         "About 6",
-        "About 60",
+        "About 60–70",
         "About 600–700",
-        "About 6,000"
+        "About 6,000–7,000"
       ],
       "answer": 2,
       "explanation": "An estimated 600–700 E3 ligase genes, ~5% of the genome, which explains how the system can be highly selective.",
@@ -533,10 +533,10 @@
       "type": "mcq",
       "q": "In the APEX trial, how did bortezomib compare with high-dose dexamethasone in relapsed myeloma?",
       "options": [
-        "Lower response rate but longer survival",
+        "Lower response rate but longer overall survival than dexamethasone",
         "Higher response rate (38% vs 18%) and longer time to progression",
         "No difference",
-        "Only better in newly diagnosed patients"
+        "Only better in newly diagnosed patients, not in relapsed myeloma"
       ],
       "answer": 1,
       "explanation": "Bortezomib gave 38% vs 18% responses, median time to progression 6.22 vs 3.49 months, and better 1-year survival (80% vs 66%).",
@@ -585,9 +585,9 @@
       "q": "A drug blocks bacterial 70S but not eukaryotic 80S ribosomes. Why could it be a safe antibiotic?",
       "options": [
         "Bacterial and eukaryotic ribosomes differ in structure (70S vs 80S)",
-        "Human cells do not translate mRNA",
-        "Bacteria lack tRNA",
-        "80S ribosomes use DNA templates"
+        "Human cells do not translate their mRNA on ribosomes at all",
+        "Bacteria lack tRNA, so the drug only needs to block their ribosomes",
+        "80S ribosomes use DNA templates, so they are not affected by the drug"
       ],
       "answer": 0,
       "explanation": "Bacterial ribosomes are 70S (30S+50S) and eukaryotic ribosomes 80S (40S+60S), allowing selective targeting.",
@@ -600,9 +600,9 @@
       "q": "A cell is short of GTP. Which steps of translation are directly affected?",
       "options": [
         "Initiation, elongation factor activity and termination/subunit separation",
-        "Only the aminoacyl-tRNA synthetase reaction",
+        "Only the aminoacyl-tRNA synthetase reaction that charges each tRNA with its amino acid",
         "Only splicing",
-        "None, translation uses only ATP"
+        "None, because translation uses only ATP and never GTP at any step"
       ],
       "answer": 0,
       "explanation": "Elongation factors hydrolyse GTP to power tRNA binding and translocation; GTP is also used in initiation and in separating subunits at termination.",
@@ -624,8 +624,8 @@
       "q": "A tumour cell secretes huge amounts of protein and its ER is overloaded. Which response is triggered first?",
       "options": [
         "The unfolded protein response, raising folding capacity",
-        "Immediate necrosis",
-        "Shutdown of all ubiquitination",
+        "Immediate necrosis of the cell, with no adaptive response",
+        "Shutdown of all ubiquitination and proteasome activity",
         "Conversion of ER into mitochondria"
       ],
       "answer": 0,
@@ -655,9 +655,9 @@
       "q": "Why do cells need two disposal routes, the proteasome and autophagy?",
       "options": [
         "Autophagy can deliver whole organelles and aggregates to lysosomes, which the proteasome cannot handle",
-        "The proteasome only works in bacteria",
-        "Autophagy only degrades DNA",
-        "They are the same pathway"
+        "The proteasome only works in bacteria, so human cells need autophagy as their main protein disposal route",
+        "Autophagy only degrades DNA and RNA, while the proteasome handles all proteins and organelles",
+        "They are the same pathway, carried out in the cytosol and in lysosomes"
       ],
       "answer": 0,
       "explanation": "The ubiquitin–proteasome system destroys tagged proteins; autophagy delivers proteins and whole organelles to lysosomes.",
@@ -671,9 +671,9 @@
       "q": "How many kinds of tRNA does a cell need to read all 61 sense codons?",
       "options": [
         "Fewer than 61, because some tRNAs read more than one codon",
-        "Exactly 64",
-        "Exactly 20",
-        "One per stop codon"
+        "Exactly 64, one for every codon including stops",
+        "Exactly 20, one for each of the amino acids used",
+        "61, plus one per stop codon"
       ],
       "answer": 0,
       "explanation": "Cells typically have about 40–60 kinds of cytoplasmic tRNA, so some read more than one codon.",
@@ -686,9 +686,9 @@
       "q": "Why might a decline in chaperone capacity with age matter?",
       "options": [
         "Misfolded proteins aggregate, contributing to diseases like Alzheimer's and Parkinson's",
-        "Ribosomes stop working",
-        "DNA replication fails",
-        "Glucose uptake stops"
+        "Ribosomes stop working with age, so no new proteins can be made at all in older cells",
+        "DNA replication fails, because chaperones are needed to copy each chromosome",
+        "Glucose uptake stops, because chaperones carry glucose across the membrane"
       ],
       "answer": 0,
       "explanation": "Chaperones prevent aggregation; an age-related decline in proteostasis is thought to contribute to aggregation diseases.",

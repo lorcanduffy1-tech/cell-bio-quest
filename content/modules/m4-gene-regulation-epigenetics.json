@@ -52,9 +52,9 @@
             "type": "mcq",
             "q": "Which statement best describes a 'specific' transcription factor?",
             "options": [
-              "It binds the core promoter of every gene to position RNA polymerase",
+              "It binds the core promoter of every gene to position RNA polymerase II precisely at the start site",
               "It binds regions such as enhancers and increases or represses transcription of particular genes",
-              "It removes introns from pre-mRNA",
+              "It removes introns from pre-mRNA so that only the exons of particular genes are translated",
               "It adds methyl groups to cytosine"
             ],
             "answer": 1,
@@ -122,9 +122,9 @@
             "q": "Prediction: cells are treated with an HDAC inhibitor (an eraser blocker). What happens to chromatin at affected genes?",
             "options": [
               "Acetyl marks build up, histones grip DNA less tightly and chromatin opens, favouring transcription",
-              "Chromatin coils more tightly",
-              "DNA methylation is removed directly",
-              "Histones become more positively charged"
+              "Chromatin coils more tightly, because deacetylated histones grip DNA harder",
+              "DNA methylation is removed directly, as HDAC inhibitors also block DNMT enzymes",
+              "Histones become more positively charged, so they bind DNA more tightly and silence the affected genes"
             ],
             "answer": 0,
             "explanation": "HDACs remove acetyl groups. Blocking them leaves histones acetylated and less positive, loosening their hold on DNA and favouring transcription.",
@@ -219,10 +219,10 @@
             "type": "mcq",
             "q": "Prediction: DNMT1 is inhibited during several rounds of cell division. What happens to the methylation pattern?",
             "options": [
-              "It is copied faithfully",
+              "It is copied faithfully, because DNMT3 enzymes take over maintenance",
               "It is progressively lost, as hemi-methylated DNA is not restored",
-              "It doubles",
-              "It moves to RNA"
+              "It doubles with every round of division",
+              "It moves from DNA onto the cell's RNA"
             ],
             "answer": 1,
             "explanation": "After replication, DNA is hemi-methylated; UHRF1 recruits DNMT1 to restore the pattern. Without DNMT1, methylation is diluted with each division.",
@@ -384,10 +384,10 @@
       "type": "mcq",
       "q": "Why does histone acetylation tend to activate transcription?",
       "options": [
-        "It adds negative charge to DNA",
+        "It adds negative charge to DNA, so DNA repels the histones",
         "It makes histones less positively charged, loosening their binding to DNA",
-        "It methylates CpG islands",
-        "It cleaves histone tails"
+        "It methylates CpG islands near the promoter, which opens up the chromatin",
+        "It cleaves histone tails off, so nucleosomes fall apart"
       ],
       "answer": 1,
       "explanation": "Acetyl groups reduce the positive charge of histones, weakening their attraction to negatively charged DNA and opening chromatin.",
@@ -450,10 +450,10 @@
       "type": "mcq",
       "q": "XIST was notable because its transcripts are found…",
       "options": [
-        "Only from the active X chromosome",
+        "Only from the active X chromosome in females",
         "Only from the inactive X chromosome",
         "Equally from both X chromosomes",
-        "Only in male cells"
+        "Only in male cells, from their single X"
       ],
       "answer": 1,
       "explanation": "A 1991 study detected XIST transcripts only from the inactive X (Xi), not the active X (Xa).",
@@ -500,7 +500,7 @@
         "Bortezomib",
         "Tazemetostat",
         "Imatinib",
-        "Vorinostat"
+        "Vorinostat (HDACi)"
       ],
       "answer": 1,
       "explanation": "INI1 loss creates dependence on EZH2; tazemetostat is a selective EZH2 inhibitor approved for epithelioid sarcoma.",
@@ -537,9 +537,9 @@
       "q": "A tumour-suppressor gene is silent, but its DNA sequence is normal. Its promoter CpG island is heavily methylated. Which drug class might reactivate it?",
       "options": [
         "A DNA methyltransferase inhibitor such as azacitidine",
-        "An EZH2 activator",
-        "A proteasome inhibitor",
-        "A microRNA mimic"
+        "An EZH2 activator such as a PRC2 agonist",
+        "A proteasome inhibitor such as bortezomib",
+        "A microRNA mimic designed to target the silenced gene's mRNA"
       ],
       "answer": 0,
       "explanation": "Methylated promoter CpG islands silence genes; cytosine-analogue DNMT inhibitors can reactivate silenced tumour suppressors in vitro.",
@@ -553,8 +553,8 @@
       "q": "Why does DNA methylation survive cell division?",
       "options": [
         "After replication, UHRF1 recruits DNMT1 to hemi-methylated DNA to methylate the new strand",
-        "Methyl groups are copied by RNA polymerase",
-        "Methylation is encoded in the DNA sequence",
+        "Methyl groups are copied onto the new strand by RNA polymerase during each round of transcription",
+        "Methylation is encoded in the DNA sequence itself, so it is copied with the bases",
         "Histones carry the methyl groups to daughter cells"
       ],
       "answer": 0,
@@ -612,8 +612,8 @@
       "q": "For an imprinted gene, a child inherits a working copy from the mother and a silenced copy from the father. What happens if the maternal copy is deleted?",
       "options": [
         "The gene is not expressed, since the paternal copy is imprinted (silent)",
-        "The paternal copy automatically switches on",
-        "Nothing, because imprinted genes are not needed",
+        "The paternal copy automatically switches on to compensate for the lost maternal copy",
+        "Nothing, because imprinted genes are not needed for normal development",
         "Both copies are expressed"
       ],
       "answer": 0,
@@ -627,9 +627,9 @@
       "q": "How does DNA methylation combine with histone state to silence a region?",
       "options": [
         "Methylated DNA with deacetylated histones forms tightly coiled, inactive chromatin",
-        "Methylation acetylates histones",
-        "Methylation removes histones",
-        "Methylation splits DNA strands"
+        "Methylation acetylates the nearby histones, which then pack the DNA much more tightly",
+        "Methylation removes histones from the region, so DNA cannot be read",
+        "Methylation splits the two DNA strands apart so that polymerase cannot bind"
       ],
       "answer": 0,
       "explanation": "DNA methylation combined with deacetylated histones produces tightly coiled, inactive chromatin.",

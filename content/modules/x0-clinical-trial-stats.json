@@ -107,10 +107,10 @@
             "type": "mcq",
             "q": "In a trial, 15% of patients in the new-drug arm stop the drug early because of side effects. The investigators analyse only patients who completed treatment. What is the main problem?",
             "options": [
-              "Nothing: this is intention-to-treat",
+              "Nothing: analysing only completers is what intention-to-treat means",
               "It breaks the balance created by randomisation and can overstate the benefit",
-              "It makes the trial blinded",
-              "It converts the trial to phase 1"
+              "It makes the trial blinded, so investigators can no longer see the arms",
+              "It converts the trial into a phase 1 study of tolerability only, not efficacy"
             ],
             "answer": 1,
             "explanation": "Dropping patients after randomisation is a per-protocol analysis. ITT keeps everyone in their assigned arm, preserves prognostic balance and gives a generally conservative estimate.",
@@ -217,10 +217,10 @@
             "type": "mcq",
             "q": "A single-arm phase 2 trial of a new kinase inhibitor reports ORR 45%. Why can it not establish an overall survival benefit?",
             "options": [
-              "ORR includes stable disease",
-              "Single-arm trials cannot adequately characterise time-to-event endpoints such as OS; a randomised comparison is needed",
-              "OS is not a regulatory endpoint",
-              "RECIST cannot be used in phase 2"
+              "ORR includes stable disease as well as responses, so 45% overstates activity and cannot be linked to any survival effect",
+              "Single-arm trials can't adequately characterise time-to-event endpoints such as OS; a randomised comparison is needed",
+              "OS is not an endpoint that regulators accept for cancer drugs, so phase 2 trials never try to measure it at all",
+              "RECIST cannot be used in phase 2 trials, so the 45% ORR is not a valid measure and says nothing about survival"
             ],
             "answer": 1,
             "explanation": "FDA guidance notes that single-arm trials do not adequately characterise time-to-event endpoints such as OS; that needs a randomised control.",
@@ -289,7 +289,7 @@
               },
               {
                 "label": "After 3 y (median)",
-                "value": 50.0,
+                "value": 50,
                 "detail": "× 3/4: the curve reaches 50%, so the median is 3 years"
               },
               {
@@ -330,10 +330,10 @@
             "type": "mcq",
             "q": "Two KM curves show median OS of 18 versus 12 months, but only 8 patients remain at risk after 30 months. What is the safest interpretation of the 5-year survival figures?",
             "options": [
-              "They are as precise as the medians",
+              "They are just as precise as the medians, because the curve uses every patient",
               "They rest on very few patients and should be interpreted cautiously",
-              "Censored patients make them more precise",
-              "They prove a cure"
+              "Censored patients make the late figures more precise, since they are removed",
+              "They prove that the new drug cures the patients still alive at 5 years"
             ],
             "answer": 1,
             "explanation": "Estimates at the far right of a KM curve are based on few remaining patients and are much less reliable than estimates where most patients are still being followed.",
@@ -469,10 +469,10 @@
             "type": "mcq",
             "q": "Prediction: another trial reports HR 0.85 (95% CI 0.68–1.06) for OS. What will the authors conclude?",
             "options": [
-              "A significant 15% reduction in death",
+              "A statistically significant 15% reduction in the risk of death with the drug",
               "No statistically significant OS difference, because the CI includes 1",
-              "The drug is harmful",
-              "The trial proves the drugs are equivalent"
+              "The drug is harmful, because the upper confidence limit is above 1",
+              "The trial proves the two drugs are equivalent, since the HR is close to 1"
             ],
             "answer": 1,
             "explanation": "The CI includes 1 (no difference), so the result is not statistically significant at the 5% level. That is not proof of equivalence either: the CI is compatible with modest benefit or slight harm.",
@@ -528,10 +528,10 @@
       "type": "mcq",
       "q": "A PFS hazard ratio of 0.60 means:",
       "options": [
-        "40% of patients were cured",
+        "40% of the patients in the treated arm were cured of their cancer",
         "At any time, the treated arm progresses or dies at 60% of the control arm's rate",
-        "Median PFS is 60% longer",
-        "60% of patients responded"
+        "Median PFS is 60% longer in the treated arm than in the control arm",
+        "60% of the treated patients had an objective tumour response by RECIST"
       ],
       "answer": 1,
       "explanation": "The HR is the ratio of event rates (treated/control). 0.60 means a 40% lower hazard of progression or death; it is not a cure rate, a median ratio or a response rate.",
@@ -543,8 +543,8 @@
       "type": "mcq",
       "q": "A tumour's target-lesion sum shrank from 80 mm to 50 mm, then grew to 62 mm. What is the RECIST category at the last scan?",
       "options": [
-        "Partial response",
-        "Stable disease",
+        "Partial response (≥30% below baseline)",
+        "Stable disease (neither PR nor PD)",
         "Progressive disease",
         "Complete response"
       ],
@@ -588,10 +588,10 @@
       "type": "mcq",
       "q": "Why are censored patients shown as tick marks rather than steps on a Kaplan–Meier curve?",
       "options": [
-        "They had the event",
+        "They had the event, but it was not confirmed by central review",
         "Their total time is unknown: they were event-free at least until they left follow-up",
-        "They were excluded from the trial",
-        "They crossed over to the other arm"
+        "They were excluded from the trial after randomisation, so they don't count",
+        "They crossed over to the other arm, so their time is moved to that curve"
       ],
       "answer": 1,
       "explanation": "Censoring means the patient's survival time cannot be fully determined. It removes them from the at-risk pool without causing a step down.",
@@ -647,10 +647,10 @@
       "type": "mcq",
       "q": "A company highlights that, in a post-hoc analysis of 12 subgroups, women over 65 had HR 0.50. The overall trial was negative. How should you treat this?",
       "options": [
-        "As confirmed efficacy in older women",
+        "As confirmed efficacy in older women, justifying approval for that group",
         "As an exploratory, hypothesis-generating finding prone to multiplicity",
-        "As proof the drug harms men",
-        "As a reason to ignore the overall result"
+        "As proof that the drug harms men and younger women in the trial",
+        "As a reason to ignore the overall negative result and re-run the analysis"
       ],
       "answer": 1,
       "explanation": "Reports should distinguish pre-specified from exploratory analyses and address multiplicity. One of many post-hoc subgroups can look significant by chance.",
@@ -680,10 +680,10 @@
       "type": "mcq",
       "q": "Why might an open-label trial's PFS result be viewed more cautiously than its OS result?",
       "options": [
-        "PFS is defined as death from any cause",
+        "PFS is defined as death from any cause, so it double-counts OS events in an open-label trial",
         "Progression is a judgement on scans and is open to assessment bias when investigators know the treatment",
-        "OS cannot be measured in open-label trials",
-        "PFS includes stable disease"
+        "OS cannot be measured at all in open-label trials, so PFS is the only endpoint available to read",
+        "PFS includes stable disease, which open-label investigators record differently from responses"
       ],
       "answer": 1,
       "explanation": "FDA notes PFS is potentially subject to assessment bias, particularly in open-label studies, and recommends blinded central review. Death is an objective event.",
@@ -709,9 +709,9 @@
       "q": "A trial reports p = 0.01 for OS. Which statement is correct?",
       "options": [
         "If there were truly no difference, data at least this extreme would arise about 1% of the time",
-        "There is a 99% chance the drug works",
-        "The drug improves survival by 99%",
-        "The hazard ratio is 0.01"
+        "There is a 99% chance that the drug truly works and a 1% chance that it does not",
+        "The drug improves survival by 99% compared with the control treatment arm",
+        "The hazard ratio for death is 0.01, so almost no treated patients died"
       ],
       "answer": 0,
       "explanation": "A P value is the probability that the test statistic would be at least as large as observed if every model assumption, including the null hypothesis, were correct. It is not the probability that a hypothesis is true and says nothing about effect size.",
@@ -725,9 +725,9 @@
       "q": "In a non-inferiority trial of a new oral drug versus the standard, many patients swap or stop treatment. Why is ITT alone not reassuring?",
       "options": [
         "Protocol violations make the arms look more alike, which biases towards concluding 'no worse'",
-        "ITT excludes those patients",
-        "ITT always favours the control arm",
-        "ITT cannot be used with survival endpoints"
+        "ITT excludes those patients, so the analysis loses too much statistical power",
+        "ITT always favours the control arm, so it makes the new oral drug look worse",
+        "ITT cannot be used with survival endpoints in any non-inferiority trial design"
       ],
       "answer": 0,
       "explanation": "In non-inferiority trials ITT is considered anti-conservative in the presence of protocol violations, so per-protocol analysis is compared.",
@@ -766,9 +766,9 @@
       "q": "Why does a drug crossing over to the control arm after progression make OS harder to interpret?",
       "options": [
         "Later treatment can dilute the OS difference between arms",
-        "It makes PFS impossible to measure",
-        "It breaks randomisation at baseline",
-        "It increases ORR in the control arm"
+        "It makes PFS impossible to measure in either arm",
+        "It breaks randomisation at baseline, before any treatment",
+        "It increases ORR in the control arm, which is the primary endpoint"
       ],
       "answer": 0,
       "explanation": "OS needs long follow-up, and later lines of treatment can dilute the difference between arms; PFS is not confounded by subsequent therapy.",
@@ -781,9 +781,9 @@
       "q": "On a KM curve, 5 of 5 patients at risk are alive; one dies. The curve at this step falls to…",
       "options": [
         "80% of its previous value",
-        "50%",
-        "20%",
-        "It does not change"
+        "50% of its starting value",
+        "20% of its previous value",
+        "It does not change at all"
       ],
       "answer": 0,
       "explanation": "At each event the curve multiplies by (at risk − events)/at risk = 4/5 = 0.8 of its previous level.",

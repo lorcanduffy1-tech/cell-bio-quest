@@ -67,9 +67,9 @@
             "q": "What links mismatch-repair deficiency to response to pembrolizumab?",
             "options": [
               "dMMR tumours carry many mutations, producing many neoantigens that T cells can recognise",
-              "dMMR tumours overexpress PD-1 on the cancer cells",
-              "Pembrolizumab repairs DNA mismatches",
-              "dMMR occurs only in colorectal cancer"
+              "dMMR tumours overexpress PD-1 on the cancer cells themselves, giving pembrolizumab more targets",
+              "Pembrolizumab repairs DNA mismatches in dMMR tumours, so their mutation rate falls to normal",
+              "dMMR occurs only in colorectal cancer, which is uniquely sensitive to all immunotherapies"
             ],
             "answer": 0,
             "explanation": "The authors propose that the large number of mutant neoantigens makes dMMR cancers sensitive to checkpoint blockade regardless of tissue of origin.",
@@ -140,10 +140,10 @@
             "type": "mcq",
             "q": "Prediction: after surgery for stage II colon cancer, a patient's ctDNA is negative at 4 and 7 weeks. Under the DYNAMIC approach, what happens?",
             "options": [
-              "Oxaliplatin chemotherapy",
+              "Oxaliplatin-based adjuvant chemotherapy for six months",
               "No adjuvant chemotherapy, because the recurrence risk is low",
-              "Immediate radiotherapy",
-              "Repeat surgery"
+              "Immediate radiotherapy to the tumour bed",
+              "Repeat surgery to remove more of the bowel"
             ],
             "answer": 1,
             "explanation": "In the ctDNA-guided arm only ctDNA-positive patients received chemotherapy; 2-year recurrence-free survival was non-inferior with less chemotherapy.",
@@ -292,9 +292,9 @@
             "q": "In INTerpath-001, the hazard ratio for recurrence was about 0.99 before 6 months and 0.42 after. What is the most likely interpretation?",
             "options": [
               "The vaccine needs time to prime a T-cell response before it reduces recurrence",
-              "The vaccine stops working after 6 months",
-              "Pembrolizumab alone works better after 6 months",
-              "The trial was unblinded at 6 months"
+              "The vaccine stops working after 6 months, so booster doses are needed to restore its effect",
+              "Pembrolizumab alone works better after 6 months, so the vaccine adds nothing",
+              "The trial was unblinded at 6 months, which biased the later recurrence results"
             ],
             "answer": 0,
             "explanation": "The delayed separation fits a therapy that needs immune priming rather than immediate target engagement.",
@@ -448,9 +448,9 @@
       "q": "What makes an approval 'tissue-agnostic'?",
       "options": [
         "The indication is defined by a molecular biomarker across solid tumours, regardless of organ of origin",
-        "The drug is given without any testing",
-        "The drug is approved only for blood cancers",
-        "The drug works without binding any target"
+        "The drug is given to any cancer patient without any testing, whatever the tumour type",
+        "The drug is approved only for blood cancers, which have no tissue of origin to define",
+        "The drug works without binding any molecular target, so no tissue-specific biology matters"
       ],
       "answer": 0,
       "explanation": "Pembrolizumab (MSI-H/dMMR) and larotrectinib (NTRK fusions) are approved by biomarker across solid tumours.",
@@ -549,9 +549,9 @@
       "q": "Which biological finding underpinned the first tissue-agnostic approval?",
       "options": [
         "Mismatch repair-deficient tumours of many types respond to PD-1 blockade, likely because their many mutations create neoantigens",
-        "NTRK fusions occur in every tumour",
-        "PSMA is expressed on all cancers",
-        "ctDNA predicts recurrence"
+        "NTRK gene fusions occur in every tumour, so any patient could benefit from the same targeted drug",
+        "PSMA is expressed on the surface of all cancers, so one radioligand can treat every tumour type",
+        "ctDNA in the blood predicts recurrence after surgery in every cancer type studied so far"
       ],
       "answer": 0,
       "explanation": "Across 12 tumour types, dMMR tumours responded to PD-1 blockade (53%); the high mutation load produces neoantigens regardless of tissue, which supported the MSI-H/dMMR label.",
@@ -608,10 +608,10 @@
       "type": "mcq",
       "q": "What was the regulatory catch with the first two tissue-agnostic approvals?",
       "options": [
-        "They were accelerated approvals from pooled single-arm studies, so continued approval depended on confirmatory evidence",
-        "They required a randomised trial in every cancer type",
-        "They needed no biomarker test",
-        "They were withdrawn immediately"
+        "They were accelerated approvals from pooled single-arm studies, so continued approval depended on confirmation",
+        "They required a separate randomised trial in every cancer type before any patient could be treated at all",
+        "They needed no biomarker test at all, so any patient with an advanced solid tumour could receive the drug",
+        "They were withdrawn immediately after approval because the pooled single-arm data were judged unreliable"
       ],
       "answer": 0,
       "explanation": "Both were accelerated approvals based on single-arm studies pooled across tumour types (149 and 55 patients).",
@@ -625,9 +625,9 @@
       "q": "A plasma ctDNA test finds no KRAS G12C mutation in a lung cancer patient. What did the FDA advise?",
       "options": [
         "Test tumour tissue, because a negative plasma result does not rule the mutation out",
-        "Conclude the tumour is G12C-negative",
-        "Start sotorasib anyway",
-        "Repeat the blood test daily"
+        "Conclude that the tumour is G12C-negative and choose another therapy",
+        "Start sotorasib anyway, since most lung cancers carry G12C",
+        "Repeat the same blood test daily until a mutation appears"
       ],
       "answer": 0,
       "explanation": "The sotorasib approval named tissue and plasma tests and advised testing tissue if no mutation is found in plasma.",
@@ -640,9 +640,9 @@
       "q": "After colon cancer surgery, ctDNA is detected in a patient's blood. What does it suggest?",
       "options": [
         "Cancer cells probably remain (minimal residual disease), predicting high recurrence risk",
-        "The surgery was certainly curative",
-        "The tumour has become benign",
-        "The patient has an infection"
+        "The surgery was certainly curative, and ctDNA is only debris from the operation",
+        "The tumour has become benign, so it now sheds harmless DNA into the blood",
+        "The patient has an infection, since bacterial DNA is what these tests detect"
       ],
       "answer": 0,
       "explanation": "Post-operative ctDNA in stage II colon cancer predicts very poor recurrence-free survival; its absence predicts low risk.",
@@ -655,9 +655,9 @@
       "q": "In DYNAMIC, what does 'non-inferior' recurrence-free survival mean?",
       "options": [
         "The ctDNA-guided strategy was not meaningfully worse, while using less chemotherapy",
-        "ctDNA guidance was clearly better",
-        "ctDNA guidance was clearly worse",
-        "The trial was inconclusive by design"
+        "ctDNA guidance was clearly superior, cutting recurrence by half",
+        "ctDNA guidance was clearly worse, but used much less chemotherapy",
+        "The trial was inconclusive by design, so no conclusion can be drawn at all"
       ],
       "answer": 0,
       "explanation": "2-year RFS was 93.5% vs 92.4%, meeting non-inferiority, with chemo use of 15% vs 28%.",
@@ -684,9 +684,9 @@
       "q": "Program-team case: your target is a surface protein highly overexpressed on tumour cells, and you want patient selection built into the product. Which modality from this module fits best?",
       "options": [
         "A radioligand (theranostic) with a matching imaging agent",
-        "A personalised mRNA vaccine",
-        "A ctDNA assay",
-        "AlphaFold 3"
+        "A personalised mRNA neoantigen vaccine",
+        "A ctDNA-based minimal residual disease assay",
+        "AlphaFold 3 structure prediction of the target"
       ],
       "answer": 0,
       "explanation": "Radioligands such as ¹⁷⁷Lu-PSMA-617 use the same target to image (PSMA PET) and treat, so selection is built in.",
@@ -700,9 +700,9 @@
       "q": "Fewer than 1 in 200 screened mutations is confirmed immunogenic. Why does this matter for neoantigen vaccines?",
       "options": [
         "Picking which mutations to encode is hard, so many chosen targets may not provoke T cells",
-        "It means every mutation is a good target",
-        "It proves vaccines work without checkpoint inhibitors",
-        "It shows tumours have no mutations"
+        "It means every mutation is a good target, so any can be chosen at random for the vaccine",
+        "It proves that vaccines work without checkpoint inhibitors, as long as enough targets are chosen",
+        "It shows that tumours have almost no mutations, so most vaccines will have nothing to target"
       ],
       "answer": 0,
       "explanation": "This low hit rate is one of the caveats noted for personalised neoantigen vaccines.",
@@ -715,9 +715,9 @@
       "q": "What can single-cell RNA sequencing reveal that bulk tumour sequencing cannot?",
       "options": [
         "Heterogeneity: gene expression in individual cells rather than a tumour-wide average",
-        "The tumour's weight",
-        "Germline mutations only",
-        "Drug plasma levels"
+        "The tumour's total weight and volume in the patient",
+        "Germline mutations only, inherited from the parents",
+        "Drug plasma levels in the patient's blood over time"
       ],
       "answer": 0,
       "explanation": "Single-cell RNA-seq measures expression per cell, revealing heterogeneity; multi-omics adds spatial, receptor and protein layers.",

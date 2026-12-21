@@ -103,10 +103,10 @@
             "type": "mcq",
             "q": "Predict: the CLL cells acquire a cysteine-to-serine change at BTK residue 481. What happens to ibrutinib's effect?",
             "options": [
-              "It strengthens, because serine binds better",
+              "It strengthens, because serine forms a tighter covalent bond with the drug",
               "It weakens: ibrutinib can now inhibit BTK only reversibly",
-              "Nothing: ibrutinib binds elsewhere",
-              "BTK is destroyed"
+              "Nothing changes: ibrutinib binds a different part of BTK",
+              "BTK is destroyed by the proteasome"
             ],
             "answer": 1,
             "explanation": "Ibrutinib forms a covalent bond with cysteine 481. In patients relapsing on ibrutinib, C481S produced a protein that ibrutinib inhibits only reversibly.",
@@ -154,10 +154,10 @@
             "type": "mcq",
             "q": "Why might a PLCγ2 gain-of-function mutation cause resistance to a BTK inhibitor even when BTK itself is fully inhibited?",
             "options": [
-              "PLCγ2 pumps the drug out",
+              "PLCγ2 pumps the BTK inhibitor out of the CLL cells, lowering its intracellular concentration",
               "PLCγ2 is downstream of BTK, so an activated PLCγ2 can drive BCR signalling without BTK",
-              "PLCγ2 binds C481",
-              "It increases drug absorption"
+              "PLCγ2 binds BTK at C481, blocking access of the covalent drug to its binding site",
+              "It increases drug absorption from the gut, so plasma levels become too high to tolerate"
             ],
             "answer": 1,
             "explanation": "Woyach and colleagues describe the PLCγ2 mutations as potentially gain-of-function, leading to autonomous BCR activity downstream of BTK.",
@@ -201,9 +201,9 @@
             "q": "Predict: in early dosing, venetoclax killed CLL cells very fast in some patients. What danger does rapid, massive cancer-cell death create?",
             "options": [
               "Tumour lysis syndrome, from cell contents flooding the blood",
-              "Hair loss",
-              "Antibody formation",
-              "Hypertension"
+              "Hair loss from damage to follicle cells",
+              "Formation of antibodies against the drug",
+              "Hypertension from fluid retention"
             ],
             "answer": 0,
             "explanation": "Clinical tumour lysis syndrome occurred in 3 of 56 patients in dose escalation, with one death. After a weekly stepwise ramp-up, it did not occur in the 60-patient expansion cohort.",
@@ -342,9 +342,9 @@
             "q": "Predict: if the menin inhibitor works, which side effect follows *from its intended action*?",
             "options": [
               "Differentiation syndrome, as many blasts mature at once",
-              "Hair loss from DNA damage",
-              "Allergic reaction to an antibody",
-              "Hyperglycaemia"
+              "Hair loss from DNA damage in follicles",
+              "An allergic reaction to an antibody backbone",
+              "Hyperglycaemia from blocking insulin signalling"
             ],
             "answer": 0,
             "explanation": "Differentiation syndrome is related to revumenib's antileukaemic effect; it was seen in 29% of patients (grade 3/4 in 13%).",
@@ -520,10 +520,10 @@
             "type": "mcq",
             "q": "Why are myeloma cells particularly vulnerable to proteasome inhibitors?",
             "options": [
-              "They have no proteasomes",
+              "They have no proteasomes of their own, so the drug blocks those they take up from blood",
               "Their high immunoglobulin production makes them dependent on handling misfolded protein",
-              "They lack BCL-2",
-              "They express BTK"
+              "They lack BCL-2, so they cannot resist apoptosis triggered by any stress",
+              "They express BTK, which proteasome inhibitors also block at its active site"
             ],
             "answer": 1,
             "explanation": "Elevated immunoglobulin production leaves myeloma cells heavily reliant on the UPR, so disrupting protein homeostasis is lethal.",
@@ -579,10 +579,10 @@
       "type": "mcq",
       "q": "In the head-to-head phase 3 trial of acalabrutinib vs ibrutinib, what was the main difference?",
       "options": [
-        "Acalabrutinib had much longer PFS",
+        "Acalabrutinib gave much longer PFS than ibrutinib",
         "PFS was non-inferior, with less atrial fibrillation/flutter on acalabrutinib",
-        "Ibrutinib had fewer cardiac events",
-        "Neither drug worked"
+        "Ibrutinib caused fewer cardiac events than acalabrutinib",
+        "Neither drug worked better than the chemotherapy control"
       ],
       "answer": 1,
       "explanation": "Median PFS 38.4 months in both arms; AF/flutter 9.4% vs 16.0%.",
@@ -595,9 +595,9 @@
       "q": "Program-team case: a selective BTK inhibitor matches ibrutinib's PFS but with fewer cardiac events. Why is that commercially and clinically important for a drug taken continuously?",
       "options": [
         "Continuous therapy makes tolerability decisive; fewer cardiac events and discontinuations favour long-term use",
-        "Efficacy no longer matters",
-        "It allows a shorter trial",
-        "It removes the need for safety monitoring"
+        "Efficacy no longer matters once a drug is approved, so cardiac safety is the only thing that payers consider",
+        "It allows a much shorter phase 3 trial, because cardiac events are the trial's only primary endpoint",
+        "It removes the need for any safety monitoring at all, since the drug no longer has any clinically relevant toxicities"
       ],
       "answer": 0,
       "explanation": "The trial hypothesised that greater selectivity would improve continuous-therapy tolerability; discontinuations for AEs were 14.7% vs 21.3%.",
@@ -609,10 +609,10 @@
       "type": "mcq",
       "q": "Venetoclax is best described as…",
       "options": [
-        "A covalent BTK inhibitor",
+        "A covalent BTK inhibitor like ibrutinib",
         "A BH3 mimetic that binds BCL-2",
-        "A proteasome inhibitor",
-        "A FLT3 inhibitor"
+        "A proteasome inhibitor like bortezomib",
+        "A FLT3 tyrosine kinase inhibitor"
       ],
       "answer": 1,
       "explanation": "It targets BCL-2 by mimicking BH3-only proteins.",
@@ -624,10 +624,10 @@
       "type": "mcq",
       "q": "How was tumour lysis syndrome with venetoclax brought under control in CLL?",
       "options": [
-        "By stopping the drug",
+        "By stopping the drug after the first dose",
         "By a weekly stepwise dose ramp-up",
-        "By adding ibrutinib",
-        "By intravenous dosing"
+        "By adding ibrutinib to slow cell death",
+        "By switching to intravenous dosing"
       ],
       "answer": 1,
       "explanation": "After the ramp-up was adjusted, clinical TLS did not occur in the 60-patient expansion cohort.",
@@ -715,10 +715,10 @@
       "type": "mcq",
       "q": "Why can a menin inhibitor such as revumenib work in acute leukaemia with a KMT2A translocation?",
       "options": [
-        "It interrupts the interaction between the KMT2A protein and its scaffold partner menin, which these leukaemias depend on",
-        "It degrades BCR-ABL",
-        "It blocks FLT3 kinase activity",
-        "It is a cytotoxic DNA crosslinker"
+        "It disrupts the KMT2A–menin interaction, which these leukaemias depend on",
+        "It degrades the BCR-ABL fusion protein, which drives most KMT2A-rearranged leukaemias",
+        "It blocks FLT3 kinase activity, which the KMT2A fusion switches on in every leukaemic blast",
+        "It is a cytotoxic DNA crosslinker that preferentially damages the translocated chromosomes"
       ],
       "answer": 0,
       "explanation": "Revumenib is a protein–protein interaction inhibitor that blocks the KMT2A–menin interaction; it was approved for relapsed or refractory KMT2A-rearranged acute leukaemia (CR/CRh 22.8% in 57 patients), with differentiation syndrome as an on-target effect.",
@@ -741,9 +741,9 @@
       "q": "Which resistance mechanism to menin inhibitors has been seen clinically?",
       "options": [
         "MEN1 mutations that reduce drug binding",
-        "Loss of BCL-2",
-        "BTK C481S",
-        "ABC transporter loss"
+        "Loss of BCL-2 expression in blasts",
+        "BTK C481S mutation in leukaemic cells",
+        "Loss of ABC transporter expression"
       ],
       "answer": 0,
       "explanation": "MEN1 mutations emerged, sometimes after two cycles.",
@@ -757,9 +757,9 @@
       "q": "Why do proteasome inhibitors work particularly well in myeloma?",
       "options": [
         "Myeloma cells have high immunoglobulin output and rely on the UPR",
-        "Myeloma cells lack DNA repair",
-        "Myeloma cells express FLT3",
-        "Myeloma cells divide fastest of all cancers"
+        "Myeloma cells lack DNA repair, so proteasome inhibitors damage DNA",
+        "Myeloma cells express FLT3, which bortezomib blocks directly",
+        "Myeloma cells divide faster than any other cancer, so they are most exposed"
       ],
       "answer": 0,
       "explanation": "Their reliance on the survival arm of the UPR makes protein-disposal blockade lethal.",
@@ -771,10 +771,10 @@
       "type": "mcq",
       "q": "Lenalidomide kills myeloma cells mainly by…",
       "options": [
-        "Inhibiting the proteasome",
+        "Inhibiting the 26S proteasome directly",
         "Causing CRBN–CRL4 to degrade IKZF1 and IKZF3",
-        "Blocking BCL-2",
-        "Binding CD38"
+        "Blocking BCL-2 like venetoclax does",
+        "Binding CD38 on the myeloma cell surface"
       ],
       "answer": 1,
       "explanation": "Quantitative proteomics showed selective ubiquitination and degradation of IKZF1 and IKZF3.",
@@ -806,9 +806,9 @@
       "q": "Which toxicity was most common with ide-cel in KarMMa?",
       "options": [
         "Cytokine release syndrome (84%), mostly low grade",
-        "QT prolongation",
-        "Atrial fibrillation",
-        "Tumour lysis syndrome"
+        "QT prolongation needing ECG monitoring",
+        "Atrial fibrillation and other arrhythmias",
+        "Tumour lysis syndrome needing dialysis"
       ],
       "answer": 0,
       "explanation": "CRS in 84%, grade ≥3 in 5%; cytopenias were also very common.",

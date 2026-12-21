@@ -129,10 +129,10 @@
             "type": "mcq",
             "q": "Prediction: phosphofructokinase-1 (PFK-1) is completely blocked. What happens to glycolysis?",
             "options": [
-              "It continues normally",
+              "It continues normally, because hexokinase can bypass the blocked step",
               "It stalls at step 3, so no payoff-phase ATP or NADH is made",
               "Only the payoff phase stops",
-              "Pyruvate is still made from glucose-6-phosphate"
+              "Pyruvate is still made directly from glucose-6-phosphate by other enzymes"
             ],
             "answer": 1,
             "explanation": "PFK-1 catalyses the irreversible, committed step 3. Without it, fructose-6-phosphate cannot proceed, so the payoff phase (which makes the ATP and NADH) never runs.",
@@ -391,8 +391,8 @@
       "q": "Why does the liver use glucokinase (hexokinase IV) rather than only hexokinase I?",
       "options": [
         "Its high Km and lack of product inhibition let it respond in proportion to blood glucose",
-        "It produces two ATP instead of consuming one",
-        "It is the only hexokinase that works without ATP",
+        "It produces two ATP instead of consuming one, so the liver gains extra energy from each glucose",
+        "It is the only hexokinase that works without ATP, so it keeps running when liver energy is low",
         "It converts glucose directly to pyruvate"
       ],
       "answer": 0,
@@ -415,8 +415,8 @@
       "q": "Cancer cells are engineered to express PKM1 instead of PKM2. Predict the result.",
       "options": [
         "Less lactate, more oxygen consumption and reduced xenograft tumour formation",
-        "More lactate and faster tumour growth",
-        "Complete loss of glycolysis and cell death",
+        "More lactate production and faster xenograft tumour growth in mice",
+        "Complete loss of glycolysis, followed by death of all the cancer cells",
         "No metabolic change"
       ],
       "answer": 0,
@@ -490,8 +490,8 @@
       "q": "Why does liver glucokinase suit its job as a blood-glucose sensor?",
       "options": [
         "Its high Km (~6 mM) means its rate tracks blood glucose, and it is not inhibited by glucose-6-phosphate",
-        "It has the lowest Km of all hexokinases",
-        "It is inhibited by insulin",
+        "It has the lowest Km of all hexokinases, so it is always saturated and fully active at any glucose level",
+        "It is inhibited by insulin, so it only phosphorylates glucose when blood glucose is low after fasting",
         "It only works in red blood cells"
       ],
       "answer": 0,
@@ -520,9 +520,9 @@
       "q": "A tumour PET scan uses ¹⁸F-FDG. What tumour property does it detect?",
       "options": [
         "Increased glucose uptake, e.g. via upregulated GLUT1",
-        "High oxygen consumption",
-        "DNA mutations",
-        "Fructose transport via GLUT5"
+        "High oxygen consumption by tumour mitochondria",
+        "DNA mutations that alter how FDG binds the genome",
+        "Fructose transport via GLUT5 into tumour cells"
       ],
       "answer": 0,
       "explanation": "Tumours take up glucose avidly and often upregulate GLUT1; FDG-PET locates them by this increased uptake.",
@@ -536,9 +536,9 @@
       "q": "A rapidly dividing cell needs ribose for nucleotides and NADPH for lipid synthesis. Which pathway supplies both?",
       "options": [
         "The pentose phosphate pathway",
-        "Gluconeogenesis",
-        "The Cori cycle",
-        "Lactate fermentation"
+        "Gluconeogenesis in the liver",
+        "The Cori cycle between muscle and liver",
+        "Lactate fermentation by LDH"
       ],
       "answer": 0,
       "explanation": "The oxidative PPP branch (G6PD) makes NADPH and ribulose-5-phosphate; the non-oxidative branch makes ribose-5-phosphate.",
@@ -552,9 +552,9 @@
       "q": "Metformin lowers blood glucose mainly by…",
       "options": [
         "Reducing hepatic gluconeogenesis",
-        "Blocking GLUT1",
-        "Activating PKM2",
-        "Inhibiting LDH in muscle"
+        "Blocking GLUT1 in red blood cells",
+        "Activating PKM2 in tumour cells",
+        "Inhibiting LDH in skeletal muscle"
       ],
       "answer": 0,
       "explanation": "Metformin lowers blood glucose by reducing gluconeogenesis in the liver.",
@@ -589,9 +589,9 @@
       "q": "When pyruvate kinase activity is kept low in a growing tumour cell, what is the proposed benefit?",
       "options": [
         "Upstream glycolytic intermediates pile up and can be diverted into biosynthesis",
-        "ATP production rises",
-        "Lactate production stops",
-        "Glucose uptake falls"
+        "ATP production from glycolysis rises sharply, fuelling division",
+        "Lactate production stops, so the tumour microenvironment becomes less acidic",
+        "Glucose uptake falls, so the tumour becomes invisible on FDG-PET scans"
       ],
       "answer": 0,
       "explanation": "Low PKM2 activity creates a 'traffic jam' above pyruvate kinase so intermediates can feed biosynthesis; later genetics suggest low pyruvate-kinase activity suits proliferating cells.",

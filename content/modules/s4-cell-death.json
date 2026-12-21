@@ -93,10 +93,10 @@
             "type": "mcq",
             "q": "Prediction: venetoclax inhibits BCL-2 in a leukaemia cell primed for death. What follows?",
             "options": [
-              "BAX/BAK stay blocked",
+              "BAX/BAK stay blocked by BCL-2, so the mitochondria remain intact and the cell survives",
               "BAX/BAK are freed, cytochrome c is released and caspase-9 is activated via the apoptosome",
-              "Caspase-8 is inhibited",
-              "Necroptosis is blocked"
+              "Caspase-8 is inhibited, so the extrinsic death-receptor pathway is switched off in the cell",
+              "Necroptosis is blocked, and the cell dies instead by ferroptosis through lipid peroxidation"
             ],
             "answer": 1,
             "explanation": "BCL-2 restrains BAX/BAK; freeing them lets mitochondria release cytochrome c, which forms the apoptosome with APAF1 and caspase-9.",
@@ -514,9 +514,9 @@
       "q": "A cancer cell over-expresses BCL-2. Which drug class is designed to restore its ability to undergo apoptosis?",
       "options": [
         "BH3 mimetics such as venetoclax",
-        "Caspase inhibitors",
-        "GPX4 activators",
-        "RIPK3 inhibitors"
+        "Caspase inhibitors such as emricasan",
+        "GPX4 activators that block ferroptosis",
+        "RIPK3 inhibitors that block necroptosis"
       ],
       "answer": 0,
       "explanation": "Venetoclax binds BCL-2 and mimics BH3-only proteins, freeing BAX/BAK to trigger MOMP.",
@@ -589,9 +589,9 @@
       "q": "Erastin causes ferroptosis mainly by…",
       "options": [
         "Blocking cystine import via system xc⁻, depleting glutathione",
-        "Directly activating caspase-3",
-        "Cleaving gasdermin D",
-        "Phosphorylating MLKL"
+        "Directly activating caspase-3 in the cytosol",
+        "Cleaving gasdermin D to form membrane pores",
+        "Phosphorylating MLKL so that it punctures the membrane"
       ],
       "answer": 0,
       "explanation": "Erastin inhibits the cystine/glutamate antiporter, starving the cell of cysteine for glutathione synthesis, which cripples GPX4 and allows lipid peroxides to accumulate.",
@@ -682,9 +682,9 @@
       "q": "Why must type II cells such as hepatocytes cleave BID to die by the extrinsic pathway?",
       "options": [
         "XIAP restrains executioner caspases, so the mitochondrial amplifier (tBID → MOMP) is needed",
-        "They lack caspase-8",
-        "They have no death receptors",
-        "BID is a death ligand"
+        "They lack caspase-8, so death receptors cannot activate it directly",
+        "They have no death receptors, so BID must act as a substitute receptor",
+        "BID is a death ligand that binds Fas on neighbouring hepatocytes"
       ],
       "answer": 0,
       "explanation": "In type II cells XIAP restrains caspase-3/7, so caspase-8 cleaves BID to tBID, which triggers MOMP; MOMP also releases SMAC to neutralise XIAP.",
@@ -697,9 +697,9 @@
       "q": "A tumour lacks caspase-8 activity. Which death mode may become easier to trigger by TNF?",
       "options": [
         "Necroptosis via RIPK1–RIPK3–MLKL",
-        "Ferroptosis via GPX4",
-        "Mitosis",
-        "Senescence via p16"
+        "Ferroptosis via GPX4 inhibition",
+        "Mitosis with chromosome missegregation",
+        "Senescence via p16 induction"
       ],
       "answer": 0,
       "explanation": "Caspase-8 normally holds necroptosis in check; when it is inactive, RIPK1 can activate RIPK3, which phosphorylates MLKL.",
@@ -712,9 +712,9 @@
       "q": "Why does GPX4 inhibition kill some cancer cells?",
       "options": [
         "Lipid peroxides accumulate and trigger ferroptosis",
-        "Caspase-3 is activated",
-        "Gasdermin D is cleaved",
-        "BCL-2 is degraded"
+        "Caspase-3 is activated directly by the drug",
+        "Gasdermin D is cleaved, forming membrane pores",
+        "BCL-2 is degraded, releasing BAX and BAK"
       ],
       "answer": 0,
       "explanation": "GPX4 converts lipid hydroperoxides into lipid alcohols; without it toxic lipid peroxidation drives iron-dependent ferroptosis.",
@@ -738,9 +738,9 @@
       "q": "After irreparable DNA damage, how does p53 push a cell into apoptosis?",
       "options": [
         "It increases transcription of BH3-only proteins such as PUMA and NOXA, activating BAX/BAK",
-        "It cleaves gasdermin D",
-        "It phosphorylates MLKL",
-        "It blocks cytochrome c release"
+        "It cleaves gasdermin D directly, causing pyroptotic pores in the membrane",
+        "It phosphorylates MLKL, which punctures the plasma membrane in necroptosis",
+        "It blocks cytochrome c release, so the cell dies through caspase-8 instead"
       ],
       "answer": 0,
       "explanation": "PUMA, NOXA and BIM are switched on mainly by increased transcription; p53 can thus tip the balance toward MOMP.",
@@ -774,9 +774,9 @@
       "q": "Why has hydroxychloroquine been tested in cancers such as KRAS-driven pancreatic cancer?",
       "options": [
         "It inhibits lysosomes and so blocks autophagy, on which these tumours may depend",
-        "It activates GPX4",
-        "It is a BH3 mimetic",
-        "It blocks death receptors"
+        "It activates GPX4, protecting tumour cells from lipid peroxidation",
+        "It is a BH3 mimetic that binds BCL-2 like venetoclax does",
+        "It blocks death receptors, preventing immune cells from killing tumour cells"
       ],
       "answer": 0,
       "explanation": "Clinical attempts to inhibit autophagy have mainly used chloroquine and hydroxychloroquine; KRAS-driven pancreatic cancer is thought to be especially autophagy-dependent.",

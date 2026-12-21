@@ -1209,3 +1209,33 @@ body.in-player .footer { display: none; }
 .route-all { margin-top: .6rem; }
 .route-all > summary { cursor: pointer; font-weight: 700; font-size: .85rem; color: var(--primary); }
 .route-all > .route-steps { margin-top: .5rem; }
+
+/* ---------- round 7: route path instead of a mesh; route checklist; tidier route panel ---------- */
+.tree-canvas.routing .tedge, .tree-canvas.routing .tedge.on-route, .tree-canvas.routing .tedge.done { opacity: .07; stroke: var(--border); stroke-width: 2; stroke-dasharray: none; }
+.tree-canvas.routing .tedge.hl { opacity: 1; stroke: var(--primary); stroke-width: 3.5; }
+.tree-canvas.routing .tedge.hl-dep { stroke: color-mix(in srgb, var(--primary) 55%, var(--text)); stroke-dasharray: 7 4; }
+.rpath { fill: none; stroke: var(--primary); stroke-linecap: round; transition: opacity .2s; }
+.rpath.rp-soon { stroke-width: 4; opacity: .95; }
+.rpath.rp-past { stroke-width: 3; opacity: .45; stroke: var(--ok, #2e9d5b); }
+.rpath.rp-later { stroke-width: 2; opacity: .4; stroke-dasharray: 2 6; }
+.rp-arrow { fill: var(--primary); }
+.tree-canvas.focusing .rpath { opacity: .12; }
+.tree-canvas.routing .tnode.on-route.later:not(.active):not(.rel) .tnode-badge { opacity: .8; }
+.tree-canvas.routing .tnode .tnode-step { box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25); }
+.route-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; font-size: .8rem; color: var(--muted); margin: .25rem 0 .5rem; }
+.route-key svg { vertical-align: middle; margin-right: .3rem; }
+/* Route checklist (list view with a route selected) */
+.route-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; counter-reset: none; }
+.route-list li { position: relative; }
+.route-list li + li::before { content: ''; position: absolute; left: 1.55rem; top: -.5rem; height: .5rem; border-left: 2px solid var(--border); }
+.route-list .mcard { width: 100%; }
+.route-list .rl-n { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--surface-3); font-weight: 900; font-size: .9rem; color: var(--text); }
+.route-list .st-completed .rl-n { background: var(--ok, #2e9d5b); color: #fff; }
+.route-list .recommended .rl-n { background: var(--primary); color: var(--primary-ink); }
+.route-list .mcard.recommended { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+.route-off { margin-top: 1.25rem; }
+.route-off > summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+.route-desc.clamp { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.route-more { background: none; border: 0; padding: 0; font: inherit; font-size: .85rem; font-weight: 700; color: var(--primary); cursor: pointer; margin-top: .15rem; }
+.route-list li + li::before { left: calc(6px + .8rem + 1.1rem - 1px); }
+.route-list, .route-off { max-width: 56rem; }

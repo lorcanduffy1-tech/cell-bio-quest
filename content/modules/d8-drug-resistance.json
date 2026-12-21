@@ -321,10 +321,10 @@
             "type": "mcq",
             "q": "Prediction: a lung cancer resistant to gefitinib has MET amplification. Which strategy restores control?",
             "options": [
-              "A higher dose of gefitinib alone",
+              "A higher dose of gefitinib alone to outcompete MET",
               "Adding a MET inhibitor to the EGFR inhibitor",
               "Stopping all therapy",
-              "An aromatase inhibitor"
+              "An aromatase inhibitor to block the MET-driven signal"
             ],
             "answer": 1,
             "explanation": "Amplified MET switches on ERBB3 and PI3K despite the EGFR block; inhibiting MET as well cuts the bypass.",
@@ -464,10 +464,10 @@
             "type": "mcq",
             "q": "Prediction: in adaptive therapy, why stop the drug while sensitive tumour cells are still alive?",
             "options": [
-              "To save money only",
+              "To save money and reduce the number of clinic visits, with no biological rationale",
               "Sensitive cells compete with the often less-fit resistant cells and keep them in check",
               "Sensitive cells turn into resistant cells when the drug is stopped",
-              "Stopping the drug cures the cancer"
+              "Stopping the drug cures the cancer once sensitive cells have been reduced below a threshold"
             ],
             "answer": 1,
             "explanation": "Adaptive therapy keeps tumour burden stable so that sensitive cells survive and suppress resistant ones, rather than clearing the way for resistant cells with maximum dosing.",
@@ -490,9 +490,9 @@
             "type": "mcq",
             "q": "What is the core assumption behind adaptive therapy?",
             "options": [
-              "Resistant cells grow faster than sensitive cells even without drug",
+              "Resistant cells grow faster than sensitive cells even without drug, so they must be targeted first",
               "Resistant cells are often less fit, so surviving sensitive cells can suppress them",
-              "All tumours can be cured by maximum tolerated dose",
+              "All tumours can be cured by the maximum tolerated dose given continuously",
               "Resistance never exists before treatment starts"
             ],
             "answer": 1,
@@ -546,9 +546,9 @@
       "type": "mcq",
       "q": "In relapsed CML patients on imatinib, BCR-ABL signalling was found to be reactivated in every case examined. What does this imply for treatment?",
       "options": [
-        "BCR-ABL is no longer relevant, so switch to unrelated chemotherapy",
+        "BCR-ABL is no longer relevant to the leukaemia, so switch to unrelated cytotoxic chemotherapy",
         "The leukaemia still depends on BCR-ABL, so a drug that inhibits the mutant kinase could work",
-        "Imatinib dose should be lowered",
+        "The imatinib dose should be lowered to reduce the selective pressure on the leukaemia cells",
         "Resistance is caused only by drug efflux"
       ],
       "answer": 1,
@@ -581,10 +581,10 @@
       "type": "mcq",
       "q": "A tumour progressing on osimertinib has C797S and T790M on DIFFERENT EGFR alleles (in trans). According to researchers, which option retained activity in cells?",
       "options": [
-        "A third-generation EGFR inhibitor alone",
+        "A third-generation EGFR inhibitor alone, at a higher dose",
         "A combination of first- and third-generation EGFR inhibitors",
-        "No EGFR inhibitor in any combination",
-        "Imatinib"
+        "No EGFR inhibitor, in any combination, retained any activity",
+        "Imatinib, which inhibits ABL rather than EGFR"
       ],
       "answer": 1,
       "explanation": "In trans, cells resist third-generation inhibitors but are sensitive to first- plus third-generation combinations. In cis, no EGFR inhibitor alone or in combination suppressed activity.",
@@ -601,10 +601,10 @@
         9
       ],
       "options": [
-        "A bypass track: amplified MET re-activates downstream signalling (via ERBB3–PI3K) despite EGFR inhibition",
-        "An on-target gatekeeper mutation in EGFR",
-        "Drug efflux by P-glycoprotein",
-        "Small-cell transformation"
+        "A bypass track: amplified MET re-activates downstream signalling (via ERBB3–PI3K) despite EGFR blockade",
+        "An on-target gatekeeper mutation in EGFR that blocks gefitinib binding at the ATP site, as with T790M",
+        "Drug efflux by P-glycoprotein, which pumps gefitinib out of the tumour cells faster than it can act",
+        "Small-cell transformation, in which the tumour changes histology and no longer needs EGFR or MET"
       ]
     },
     {
@@ -629,8 +629,8 @@
       "options": [
         "They carry a fixed resistance mutation passed to all daughter cells",
         "They are a small, reversible subpopulation with >100-fold reduced drug sensitivity",
-        "They only appear after years of treatment",
-        "They are killed most easily by raising the dose of the original drug"
+        "They only appear after years of continuous treatment with the same drug, never early",
+        "They are killed most easily by raising the dose of the original drug to the maximum tolerated"
       ],
       "answer": 1,
       "explanation": "Persisters are transiently acquired and relinquished at low frequency, show >100-fold reduced sensitivity, and depend on IGF-1R signalling and KDM5A-mediated chromatin changes.",
@@ -642,10 +642,10 @@
       "type": "mcq",
       "q": "According to mathematical models of how resistance evolves, which plan best delays resistance in a patient with a large tumour burden?",
       "options": [
-        "Drug A until progression, then drug B",
+        "Drug A until progression, then drug B, then drug C, one at a time",
         "Two drugs simultaneously, even if one mutation confers resistance to both",
         "Three drugs given simultaneously with no shared single-mutation cross-resistance",
-        "Lowest possible dose of one drug"
+        "The lowest possible dose of one drug, to avoid selecting resistant cells"
       ],
       "answer": 2,
       "explanation": "Simultaneous therapy beats sequential; dual therapy needs no single mutation causing cross-resistance; with large disease burden, triple therapy is needed.",
@@ -667,10 +667,10 @@
       "type": "mcq",
       "q": "According to the Goldie-Coldman model, why might treating cancer earlier (at smaller tumour size) improve cure rates?",
       "options": [
-        "Small tumours have no mutations at all",
-        "The probability that at least one resistant cell exists rises with tumour growth, switching from low to high over a short interval",
-        "Drugs penetrate large tumours better",
-        "Resistance is caused only by efflux pumps, which small tumours lack"
+        "Small tumours have no mutations at all, so none of their cells can yet be resistant to any drug that is given",
+        "The chance that at least one resistant cell exists rises with tumour growth, switching from low to high over a short interval",
+        "Drugs penetrate large tumours better than small ones, so treating early mainly reduces the total drug dose needed",
+        "Resistance is caused only by efflux pumps, which small tumours lack because they are too young to have switched them on"
       ],
       "answer": 1,
       "explanation": "Goldie and Coldman showed the likelihood of at least one resistant cell goes from low to high probability over a short period of a tumour's history; researchers note the near-universal link between tumour burden and curability.",
@@ -684,8 +684,8 @@
       "q": "A lung cancer never shrinks on an EGFR inhibitor despite treatment. This is best called:",
       "options": [
         "Primary (intrinsic) resistance",
-        "Acquired resistance",
-        "Adaptive therapy",
+        "Acquired (secondary) resistance",
+        "An adaptive therapy response",
         "A drug-tolerant persister"
       ],
       "answer": 0,
@@ -700,9 +700,9 @@
       "q": "Why does the threonine-to-isoleucine change at ABL position 315 cause imatinib resistance?",
       "options": [
         "That threonine forms a critical hydrogen bond with imatinib",
-        "It deletes BCR-ABL",
-        "It increases drug efflux",
-        "It switches the cell to small-cell identity"
+        "It deletes the BCR-ABL fusion gene from the cell",
+        "It increases imatinib efflux through P-glycoprotein",
+        "It switches the cell to a small-cell identity that no longer needs ABL"
       ],
       "answer": 0,
       "explanation": "T315 hydrogen-bonds the drug; substituting isoleucine disrupts binding while kinase signalling is reactivated.",
@@ -714,10 +714,10 @@
       "type": "mcq",
       "q": "Why did ponatinib and osimertinib work after earlier drugs failed?",
       "options": [
-        "Resistance kept the tumour dependent on the same driver, so a drug that binds the mutant target works again",
-        "They are cytotoxic chemotherapies",
-        "They block P-glycoprotein",
-        "They restore BRCA2"
+        "Resistance kept the tumour dependent on the same driver, so a drug binding the mutant target works again",
+        "They are cytotoxic chemotherapies that kill any dividing cell, whatever mutations the tumour has acquired",
+        "They block P-glycoprotein, so the earlier drugs, given alongside them, could at last stay inside the cells",
+        "They restore BRCA2 function, so the tumour cells regain the ability to repair DNA and stop mutating"
       ],
       "answer": 0,
       "explanation": "On-target resistance keeps driver dependence; ponatinib hits T315I BCR-ABL and osimertinib hits T790M EGFR.",
@@ -741,9 +741,9 @@
       "q": "MET amplification drives gefitinib resistance by activating which pathway?",
       "options": [
         "ERBB3 (HER3)-dependent PI3K signalling",
-        "p53-dependent apoptosis",
-        "Mismatch repair",
-        "P-glycoprotein expression"
+        "p53-dependent apoptosis signalling",
+        "DNA mismatch repair pathway activity",
+        "P-glycoprotein expression and drug efflux"
       ],
       "answer": 0,
       "explanation": "MET restored survival signalling via ERBB3-dependent PI3K activation; blocking MET restored gefitinib sensitivity.",
@@ -756,9 +756,9 @@
       "q": "Cells selected for colchicine resistance were also resistant to many unrelated drugs. What best explains this?",
       "options": [
         "A broad-specificity ABC efflux pump (P-glycoprotein) removes many drugs",
-        "Each drug's target mutated simultaneously",
-        "They stopped dividing permanently",
-        "They lost EGFR"
+        "Each drug's separate target mutated simultaneously in the same cells",
+        "They stopped dividing permanently, so no drug that targets division could act",
+        "They lost EGFR, the shared target of all of the drugs"
       ],
       "answer": 0,
       "explanation": "P-glycoprotein (MDR1/ABCB1) is an ABC transporter that pumps structurally diverse drugs out, causing multidrug resistance.",
@@ -781,9 +781,9 @@
       "q": "In the adaptive abiraterone pilot, why was treatment paused when PSA fell below 50% of baseline?",
       "options": [
         "To keep drug-sensitive cells alive so they compete with less-fit resistant cells",
-        "Because the patients were cured",
-        "To allow chemotherapy",
-        "Because PSA is toxic"
+        "Because PSA below 50% meant the patients were cured and needed no more drug",
+        "To allow a planned switch to docetaxel chemotherapy at that point",
+        "Because high abiraterone exposure makes PSA itself toxic to the prostate"
       ],
       "answer": 0,
       "explanation": "Adaptive therapy aims for stable burden: sensitive cells are retained to suppress resistant ones.",

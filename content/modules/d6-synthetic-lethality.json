@@ -68,9 +68,9 @@
             "type": "mcq",
             "q": "Gene A is mutated in a tumour but not in normal tissue. Genes A and B are synthetic lethal. What should a drug that inhibits B do?",
             "options": [
-              "Kill both tumour and normal cells equally",
+              "Kill tumour and normal cells equally, because every cell expresses gene B",
               "Kill tumour cells but largely spare normal cells, which still have working A",
-              "Restore the function of gene A in the tumour",
+              "Restore the function of gene A in the tumour, reversing the cancer phenotype",
               "Have no effect, because B is not mutated"
             ],
             "answer": 1,
@@ -322,9 +322,9 @@
             "type": "mcq",
             "q": "PAOLA-1 reported a hazard ratio of 0.43 for olaparib (plus bevacizumab) in which group?",
             "options": [
-              "All patients regardless of biomarker",
+              "All patients enrolled, regardless of any biomarker",
               "HRD-positive tumours without a BRCA mutation",
-              "HR-proficient tumours",
+              "HR-proficient tumours with no BRCA mutation",
               "Patients with germline BRCA mutations only"
             ],
             "answer": 1,
@@ -436,10 +436,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour is microsatellite-stable (mismatch repair intact). Would a WRN inhibitor be expected to kill it selectively?",
             "options": [
-              "Yes, WRN is essential in all cancers",
+              "Yes, WRN is essential in all cancers, whatever their mismatch-repair status, so it would kill it",
               "No; screens showed WRN is essential in MSI cells, while microsatellite-stable cells do not need it",
-              "Yes, but only if it also has a BRCA mutation",
-              "No, because WRN inhibitors only work on PARP"
+              "Yes, but only if the tumour also carries a BRCA mutation that disables homologous recombination",
+              "No, because WRN inhibitors only act by blocking PARP, which MSS tumours do not use"
             ],
             "answer": 1,
             "explanation": "WRN dependence is the synthetic lethal partner of mismatch-repair deficiency (MSI). Microsatellite-stable cells do not depend on WRN.",
@@ -462,9 +462,9 @@
             "type": "mcq",
             "q": "Why are MTAP-deleted cancer cells more vulnerable to PRMT5 inhibition?",
             "options": [
-              "MTAP deletion activates PRMT5",
+              "MTAP deletion strongly activates PRMT5, making the cells addicted to its activity",
               "Accumulated MTA already partially inhibits PRMT5, so further inhibition tips the cells over",
-              "MTAP is the target of PRMT5 inhibitors",
+              "MTAP is itself the direct target of PRMT5 inhibitors, so deleted cells have less target to block",
               "MTAP deletion makes cells unable to divide"
             ],
             "answer": 1,
@@ -484,10 +484,10 @@
       "type": "mcq",
       "q": "Which statement best captures why PARP1 knockout mice being viable was important to the PARP-BRCA story?",
       "options": [
-        "It showed PARP is not involved in DNA repair",
+        "It showed PARP is not involved in DNA repair at all, so PARP inhibitors must kill cells another way",
         "It suggested that losing PARP alone is tolerated, so its toxicity depends on a second defect such as HR loss",
-        "It proved PARP inhibitors cause cancer",
-        "It showed BRCA2 is not needed for HR"
+        "It proved that PARP inhibitors cause cancer, so they could only be used in patients with advanced disease",
+        "It showed BRCA2 is not needed for homologous recombination when PARP is present"
       ],
       "answer": 1,
       "explanation": "Synthetic lethality requires that loss of either partner alone is survivable. PARP1-/- mice are viable, yet BRCA2-deficient (HR-defective) cells are acutely sensitive to PARP inhibitors.",
@@ -559,9 +559,9 @@
       "type": "mcq",
       "q": "A patient's BRCA2-mutant ovarian cancer responded to olaparib, then progressed. Biopsy shows a new deletion in BRCA2 that restores the open reading frame. What is the most likely explanation?",
       "options": [
-        "Increased PARP1 expression",
+        "Increased PARP1 expression that outcompetes the drug",
         "A reversion mutation restoring homologous recombination",
-        "Loss of the second BRCA2 allele",
+        "Loss of the second, remaining BRCA2 allele in the tumour",
         "Upregulation of MTAP"
       ],
       "answer": 1,
@@ -588,9 +588,9 @@
         10
       ],
       "options": [
-        "The drug's benefit relies on synthetic lethality with BRCA loss, so patients must be selected by BRCA status",
-        "To measure olaparib blood levels",
-        "To detect mutations in PARP itself",
+        "Benefit relies on synthetic lethality with BRCA loss, so patients must be selected by BRCA status",
+        "To measure olaparib blood levels so that the dose can be adjusted to stay below toxic concentrations",
+        "To detect activating mutations in PARP itself, which make the tumour more dependent on the enzyme",
         "Because all ovarian cancers are BRCA-mutated"
       ],
       "answer": 0
@@ -599,10 +599,10 @@
       "type": "mcq",
       "q": "What makes MRTX1719 different from earlier PRMT5 inhibitors?",
       "options": [
-        "It degrades PRMT5",
+        "It degrades PRMT5 through the proteasome instead of blocking it",
         "It binds PRMT5 preferentially when MTA is bound, so it targets MTAP-deleted cells",
-        "It inhibits MTAP directly",
-        "It is an antibody"
+        "It inhibits the MTAP enzyme directly, so MTA builds up in every cell",
+        "It is an antibody that binds PRMT5 on the surface of tumour cells"
       ],
       "answer": 1,
       "explanation": "MRTX1719 is MTA-cooperative: it inhibits PRMT5 in the presence of MTA, which is elevated in MTAP-deleted cancers, giving >70-fold selectivity and sparing normal blood cells that limited earlier PRMT5 inhibitors.",
@@ -615,9 +615,9 @@
       "type": "mcq",
       "q": "Which DNA repair defect creates dependence on the WRN helicase?",
       "options": [
-        "Homologous recombination deficiency",
+        "Homologous recombination deficiency (BRCA loss)",
         "Mismatch repair deficiency (microsatellite instability)",
-        "Nucleotide excision repair deficiency",
+        "Nucleotide excision repair deficiency (xeroderma pigmentosum)",
         "MTAP deletion"
       ],
       "answer": 1,
@@ -639,9 +639,9 @@
       "type": "mcq",
       "q": "Why is synthetic lethality especially useful for tumour suppressor losses?",
       "options": [
-        "Lost tumour suppressors cannot be drugged 'back on', but their synthetic lethal partner can be inhibited",
-        "Tumour suppressors are always kinases",
-        "It restores the lost gene",
+        "Lost suppressors can't be drugged back on, but their synthetic lethal partner can be inhibited",
+        "Tumour suppressors are always kinases, so synthetic lethality lets a kinase inhibitor block them",
+        "It restores the lost gene, switching the tumour suppressor back on in the cancer cells",
         "It only works in normal cells"
       ],
       "answer": 0,
@@ -666,9 +666,9 @@
       "q": "Talazoparib, niraparib and olaparib block PARP catalytic activity similarly. Why might they differ in cytotoxicity?",
       "options": [
         "They differ in how strongly they trap PARP on DNA",
-        "Only one enters cells",
-        "They bind different DNA bases",
-        "They inhibit BRCA directly"
+        "Only one of the three drugs can cross the cell membrane",
+        "They bind different DNA bases next to the break",
+        "They inhibit BRCA1 and BRCA2 directly to different degrees"
       ],
       "answer": 0,
       "explanation": "Trapping potency (niraparib > olaparib >> veliparib in the study) did not track catalytic inhibition, and trapped complexes are more toxic.",
@@ -681,9 +681,9 @@
       "q": "In SOLO1, olaparib maintenance gave a hazard ratio of 0.30 for progression or death. What does that mean?",
       "options": [
         "The risk of progression or death at any time was about 70% lower with olaparib",
-        "70% of patients were cured",
-        "Olaparib patients lived 0.30 years longer",
-        "30% of patients responded"
+        "70% of patients were cured of their ovarian cancer by olaparib",
+        "Olaparib patients lived 0.30 years longer than those given placebo",
+        "30% of patients responded, so the drug failed in the other 70% of them"
       ],
       "answer": 0,
       "explanation": "A hazard ratio below 1 means a lower event rate in the treatment arm; 0.30 is roughly a 70% relative reduction. See 'Reading clinical trials'.",
@@ -696,8 +696,8 @@
       "q": "A woman has HRD-positive ovarian cancer without a BRCA mutation. Based on PAOLA-1, what would you expect?",
       "options": [
         "Olaparib plus bevacizumab maintenance still improved progression-free survival",
-        "No benefit, because only BRCA matters",
-        "Harm from PARP inhibition",
+        "No benefit, because only a BRCA mutation predicts response to PARP inhibitors",
+        "Harm from PARP inhibition, since HRD without BRCA makes the drug more toxic",
         "Benefit only if she is HR-proficient"
       ],
       "answer": 0,
@@ -711,8 +711,8 @@
       "q": "Why is MTAP loss a useful synthetic lethal handle even though MTAP is not a driver?",
       "options": [
         "It is co-deleted with CDKN2A and leaves MTA that partly inhibits PRMT5, creating a dependency",
-        "MTAP is an oncogene",
-        "MTAP loss activates PARP",
+        "MTAP is an oncogene, so its loss removes a driver that PRMT5 inhibitors would otherwise need to overcome",
+        "MTAP loss activates PARP, so these tumours respond to PARP inhibitors like BRCA-mutant ones",
         "It makes cells MSI-high"
       ],
       "answer": 0,

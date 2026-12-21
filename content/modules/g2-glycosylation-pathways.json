@@ -235,10 +235,10 @@
             "type": "mcq",
             "q": "Prediction: a glycoprotein made in Lec1 CHO cells (no GlcNAcT-I) is treated with Endo H. What happens?",
             "options": [
-              "Its N-glycans resist Endo H",
+              "Its N-glycans resist Endo H, because Lec1 cells make only complex N-glycans",
               "Its N-glycans are cut, because without GlcNAcT-I only high-mannose glycans can form",
-              "It has no N-glycans at all",
-              "Only its O-glycans are removed"
+              "It has no N-glycans at all, since Lec1 cells cannot start N-glycosylation in the ER",
+              "Only its O-glycans are removed, because Endo H acts on O-GalNAc chains"
             ],
             "answer": 1,
             "explanation": "Lec1 cells never make hybrid or complex N-glycans, so the glycans stay high-mannose, which Endo H cleaves.",
@@ -269,9 +269,9 @@
             "type": "mcq",
             "q": "A secreted glycoprotein's N-glycans are fully cleaved by Endo H. What is the most reasonable conclusion?",
             "options": [
-              "It has acquired complex N-glycans in the trans-Golgi",
+              "It has acquired complex N-glycans in the trans-Golgi, so it has completed its secretory route",
               "It has not been shown to have passed through the medial Golgi; it may be retained in the ER",
-              "It has no N-glycans",
+              "It has no N-glycans, since Endo H only removes O-glycans from secreted proteins",
               "It carries only O-GalNAc glycans"
             ],
             "answer": 1,
@@ -631,9 +631,9 @@
       "type": "mcq",
       "q": "Why is O-GlcNAc considered a nutrient sensor?",
       "options": [
-        "It is added only in the Golgi after feeding",
+        "It is added only in the Golgi after a meal, and removed again during fasting by lysosomal enzymes",
         "Its donor UDP-GlcNAc is made by the hexosamine pathway from glucose, glutamine, acetyl-CoA and UTP",
-        "It is a permanent mark that records lifetime calorie intake",
+        "It is a permanent mark on proteins that records the cell's lifetime calorie intake, like DNA methylation",
         "OGA is activated directly by insulin binding"
       ],
       "answer": 1,
@@ -647,8 +647,8 @@
       "q": "A child has developmental delay and an abnormal serum transferrin isoelectric focusing pattern. Which is the most likely category of diagnosis to pursue?",
       "options": [
         "A congenital disorder of N-glycosylation, such as PMM2-CDG",
-        "Paroxysmal nocturnal haemoglobinuria",
-        "An OGA gain-of-function cancer",
+        "Paroxysmal nocturnal haemoglobinuria caused by a somatic PIGA mutation",
+        "An OGA gain-of-function cancer predisposition syndrome",
         "A mucin tandem-repeat expansion"
       ],
       "answer": 0,
@@ -737,8 +737,8 @@
       "q": "A misfolded glycoprotein keeps cycling with calnexin and eventually has mannoses trimmed. What happens next?",
       "options": [
         "It is recognised by an ERAD lectin and routed for degradation",
-        "It is secreted immediately",
-        "It gets more glucose permanently",
+        "It is secreted immediately, since trimming marks it as correctly folded",
+        "It gets more glucose added permanently and stays bound to calnexin",
         "It becomes a GPI anchor"
       ],
       "answer": 0,
@@ -761,9 +761,9 @@
       "q": "Why do Fc glycan profiles count as critical quality attributes in antibody manufacturing?",
       "options": [
         "Glycoforms change function, e.g. core fucose affects ADCC",
-        "Glycans determine the antibody's antigen",
+        "Glycans determine which antigen the antibody recognises",
         "Glycans set the gene sequence",
-        "Glycans are removed before use"
+        "Glycans are removed before use, so they only affect storage stability"
       ],
       "answer": 0,
       "explanation": "Because glycoforms change function, Fc glycan profiles are CQAs.",
@@ -776,9 +776,9 @@
       "q": "Removing the N297 glycan entirely from IgG would mainly…",
       "options": [
         "Abolish or severely reduce Fcγ-receptor binding while leaving antigen binding largely intact",
-        "Prevent antigen binding",
-        "Shorten half-life drastically",
-        "Increase ADCC 50-fold"
+        "Prevent antigen binding, because the N297 glycan sits in the Fab antigen-binding site",
+        "Shorten half-life drastically, because FcRn can only bind glycosylated IgG",
+        "Increase ADCC 50-fold, as removing the whole glycan has the same effect as removing fucose"
       ],
       "answer": 0,
       "explanation": "Without the N297 glycan, FcγR binding is abolished or severely compromised, while antigen binding, stability and PK stay nearly the same.",
@@ -827,9 +827,9 @@
       "q": "What screening test is still the method of choice for N-glycosylation disorders?",
       "options": [
         "Serum transferrin isoelectric focusing",
-        "Blood glucose",
-        "Karyotyping",
-        "Endo H digestion of serum"
+        "Fasting blood glucose measurement",
+        "Karyotyping of white blood cells",
+        "Endo H digestion of serum proteins"
       ],
       "answer": 0,
       "explanation": "Transferrin IEF is the screening method of choice, with genetic testing confirming.",

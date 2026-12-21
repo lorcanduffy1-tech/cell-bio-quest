@@ -246,9 +246,9 @@
             "type": "mcq",
             "q": "Which statement about the human genome is correct?",
             "options": [
-              "Most of the sequence codes for protein",
+              "Most of its 3 billion base pairs code for protein, with little non-coding DNA",
               "It contains roughly 20,000 protein-coding genes in about 3 billion base pairs",
-              "It has 23 chromosomes in each body cell",
+              "It has 23 chromosomes in each body cell, one copy of each from a single parent",
               "The 2001 draft was already completely gap-free"
             ],
             "answer": 1,
@@ -332,10 +332,10 @@
             "type": "mcq",
             "q": "Prediction: two bases are deleted near the start of a gene’s coding sequence. What is the most likely result?",
             "options": [
-              "One amino acid is missing, the rest is normal",
+              "One amino acid is missing, but the rest of the protein is normal",
               "A frameshift: downstream codons are misread, often with an early stop codon",
-              "A fusion gene forms",
-              "More copies of the gene are made"
+              "A fusion gene forms with a neighbouring gene on the same chromosome",
+              "More copies of the gene are made, raising the amount of its protein"
             ],
             "answer": 1,
             "explanation": "Two is not a multiple of three, so the reading frame shifts and everything downstream is misread, often creating an early stop codon.",
@@ -369,10 +369,10 @@
             "type": "mcq",
             "q": "A deletion of 2 bases in the middle of a gene is most likely to…",
             "options": [
-              "Have no effect because only 2 bases are lost",
+              "Have no effect, because only 2 of thousands of bases are lost",
               "Shift the reading frame and garble the protein downstream",
               "Duplicate the whole gene",
-              "Move the gene to another chromosome"
+              "Move the gene to another chromosome by translocation"
             ],
             "answer": 1,
             "explanation": "Two is not a multiple of three, so the codon reading frame shifts and the downstream sequence is misread, often hitting an early stop codon.",
@@ -414,9 +414,9 @@
       "type": "mcq",
       "q": "A DNA region rich in G–C pairs needs a higher temperature to separate than an A–T-rich region. Why?",
       "options": [
-        "G–C pairs are joined by covalent bonds",
+        "G–C pairs are joined by covalent bonds rather than hydrogen bonds",
         "G–C pairs have three hydrogen bonds versus two for A–T",
-        "A–T regions lack a sugar-phosphate backbone",
+        "A–T-rich regions lack a sugar-phosphate backbone on one strand",
         "G and C are pyrimidines"
       ],
       "answer": 1,
@@ -503,10 +503,10 @@
       "type": "mcq",
       "q": "A breast tumour has 15 copies of the HER2 gene. This is best described as…",
       "options": [
-        "A frameshift mutation",
+        "A frameshift mutation in the HER2 gene",
         "A copy number change (gene amplification)",
-        "A balanced translocation",
-        "Heterozygosity"
+        "A balanced translocation of chromosome 17",
+        "Loss of heterozygosity at HER2"
       ],
       "answer": 1,
       "explanation": "Extra copies of a segment are copy number variation; researchers found HER-2/neu amplified 2- to >20-fold in 30% of breast tumours.",
@@ -556,9 +556,9 @@
       "q": "A 3-base deletion inside a gene most likely…",
       "options": [
         "Removes one amino acid but keeps the downstream reading frame",
-        "Shifts the reading frame of everything downstream",
+        "Shifts the reading frame of every codon downstream, garbling the protein",
         "Deletes the whole chromosome arm",
-        "Has no effect because DNA is double-stranded"
+        "Has no effect at all, because DNA is double-stranded and the other strand is copied"
       ],
       "answer": 0,
       "explanation": "Genes are read in three-base codons, so an indel that is a multiple of three keeps the frame; only indels not a multiple of three cause a frameshift.",
@@ -571,9 +571,9 @@
       "q": "Why do histone tails matter for gene regulation?",
       "options": [
         "They reach out between DNA coils, contact neighbouring nucleosomes and carry many chemical marks",
-        "They are the part of histones that cuts DNA",
-        "They form the phosphodiester backbone",
-        "They replace the sugar in nucleotides"
+        "They are the part of histones that cuts DNA into nucleosome-sized pieces for packaging",
+        "They form the phosphodiester backbone of DNA wrapped around each nucleosome core",
+        "They replace the deoxyribose sugar in nucleotides so that genes can be read"
       ],
       "answer": 0,
       "explanation": "The 1997 nucleosome structure showed amino-terminal tails extending between the DNA coils to contact neighbours; these tails carry many regulatory marks.",
@@ -643,9 +643,9 @@
       "q": "Why could imatinib work so well in chronic myeloid leukaemia?",
       "options": [
         "The disease is driven by one fusion kinase, BCR-ABL, that the drug inhibits",
-        "It kills every dividing cell equally",
-        "It repairs the Philadelphia chromosome",
-        "It blocks HER2"
+        "It kills every dividing cell equally, like conventional chemotherapy",
+        "It repairs the Philadelphia chromosome, restoring normal chromosomes 9 and 22",
+        "It blocks HER2 signalling, the main driver of CML"
       ],
       "answer": 0,
       "explanation": "The Philadelphia chromosome produces BCR-ABL, a tyrosine kinase that causes CML; inhibiting it gave complete haematological responses in 53 of 54 patients at ≥300 mg in phase 1.",

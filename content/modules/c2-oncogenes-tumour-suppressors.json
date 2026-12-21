@@ -92,7 +92,7 @@
             "type": "mcq",
             "q": "Prediction: a tumour has KRAS locked in its GTP-bound 'on' state. Will an antibody that blocks the receptor at the top of the cascade stop the growth signal?",
             "options": [
-              "Yes, blocking the receptor always stops the cascade",
+              "Yes, blocking the receptor always shuts down every signal downstream of it",
               "No, because the signal is already switched on below the receptor",
               "Only if HER2 is amplified",
               "Yes, because RAS needs the receptor to stay on"
@@ -217,10 +217,10 @@
             "type": "mcq",
             "q": "Why do children who inherit one mutant RB1 allele often develop tumours in both eyes?",
             "options": [
-              "Because the inherited mutation is dominant-active like an oncogene",
-              "Because every retinal cell already has the first hit, so only one more somatic event is needed",
-              "Because retinoblastoma is caused by a virus",
-              "Because RB1 is located on the X chromosome"
+              "The inherited allele acts as a dominant-active oncogene in retinal cells",
+              "Every retinal cell already carries the first hit, so one more somatic hit suffices",
+              "Retinoblastoma is caused by a virus that infects both eyes during early childhood",
+              "RB1 lies on the X chromosome, so a single mutant copy affects every retinal cell"
             ],
             "answer": 1,
             "explanation": "Knudson's model: in the inherited form the first mutation is in every cell, so a single somatic second hit suffices; carriers average about three tumours.",
@@ -331,8 +331,8 @@
             "q": "Predict: a tumour loses both copies of PTEN. What happens to PIP3 and downstream AKT signalling?",
             "options": [
               "PIP3 rises and AKT signalling increases",
-              "PIP3 falls",
-              "PIP3 is unchanged but AKT falls",
+              "PIP3 falls and AKT signalling switches off",
+              "PIP3 is unchanged, but AKT signalling falls",
               "Both disappear"
             ],
             "answer": 0,
@@ -366,10 +366,10 @@
             "type": "mcq",
             "q": "A colon tumour has lost both copies of APC. What is the most direct molecular consequence?",
             "options": [
-              "PIP3 accumulates in the membrane",
+              "PIP3 accumulates in the plasma membrane and activates AKT",
               "β-catenin–Tcf complexes constantly activate target genes",
               "Homologous recombination fails",
-              "RAS cannot hydrolyse GTP"
+              "RAS can no longer hydrolyse its bound GTP to GDP"
             ],
             "answer": 1,
             "explanation": "Researchers showed that APC-/- colon carcinoma cells contain a constitutively active β-catenin–hTcf-4 complex; reintroducing APC removed β-catenin from Tcf-4.",
@@ -446,7 +446,7 @@
       "type": "mcq",
       "q": "Which statement best contrasts oncogenes with tumour suppressor genes?",
       "options": [
-        "Oncogenes are usually recessive; tumour suppressors are dominant",
+        "Oncogene mutations are usually recessive; tumour suppressor mutations act dominantly",
         "Oncogene mutations act dominantly; classic tumour suppressor mutations are recessive",
         "Both require two hits",
         "Neither can be inherited"
@@ -491,7 +491,7 @@
       "type": "mcq",
       "q": "A patient's breast tumour has 15 copies of HER2. Which mechanism of oncogene activation is this, and which drug class follows?",
       "options": [
-        "Translocation; tyrosine kinase inhibitor of ABL",
+        "Translocation; a BCR-ABL tyrosine kinase inhibitor such as imatinib",
         "Amplification; anti-HER2 monoclonal antibody such as trastuzumab",
         "Point mutation; KRAS G12C inhibitor",
         "Loss of heterozygosity; PARP inhibitor"
@@ -560,10 +560,10 @@
       "type": "mcq",
       "q": "Why did imatinib's phase 1 results strongly support the idea of oncogene addiction?",
       "options": [
-        "Because it caused no side effects at all",
-        "Because blocking a single kinase (BCR-ABL) produced complete haematological responses in 53 of 54 patients at ≥300 mg/day",
-        "Because it repaired the t(9;22) translocation",
-        "Because it worked equally well in all cancers"
+        "Because it caused no side effects at all, showing that it acted on leukaemia cells and nothing else",
+        "Blocking one kinase (BCR-ABL) gave complete haematological responses in 53/54 patients at ≥300 mg/day",
+        "Because it repaired the t(9;22) translocation, restoring normal ABL in every leukaemic cell",
+        "Because it worked equally well in all cancers, including those without the BCR-ABL fusion"
       ],
       "answer": 1,
       "explanation": "A 2001 study concluded the results show the essential role of BCR-ABL kinase activity in CML.",
@@ -603,9 +603,9 @@
       "q": "Why are tumour suppressor losses usually exploited indirectly rather than by 'switching the gene back on'?",
       "options": [
         "A deleted or inactivated gene cannot easily be restored by a small molecule",
-        "Suppressors are always oncogenes",
+        "Tumour suppressors are really oncogenes, so switching them on would worsen the cancer",
         "They are not mutated in cancer",
-        "They are too common"
+        "Suppressor losses are too rare in tumours to be worth targeting at all"
       ],
       "answer": 0,
       "explanation": "You cannot easily switch on a deleted brake, so suppressor loss is exploited indirectly, e.g. PARP inhibition in BRCA-deficient cells.",
@@ -618,9 +618,9 @@
       "q": "Why do inherited retinoblastoma carriers often get tumours earlier than sporadic cases?",
       "options": [
         "Every cell already has the first hit, so only one more somatic hit is needed",
-        "They have extra RB copies",
-        "Their tumours are benign",
-        "They have no RB1 gene at all from birth"
+        "They carry extra RB1 copies, which drive faster retinal cell division",
+        "Their tumours are benign, so they are detected sooner by routine eye examinations",
+        "They are born with no RB1 gene at all, so no further hits are required"
       ],
       "answer": 0,
       "explanation": "In hereditary cases one mutation is inherited; only one somatic event is needed in any retinal cell.",
@@ -642,9 +642,9 @@
       "q": "APC-deficient colon cells have β-catenin permanently bound to Tcf-4. What does this do?",
       "options": [
         "Constitutively switches on Tcf target genes",
-        "Repairs DNA by HR",
+        "Repairs double-strand DNA breaks by homologous recombination",
         "Dephosphorylates PIP3",
-        "Blocks RAS"
+        "Blocks RAS from binding GTP at the membrane"
       ],
       "answer": 0,
       "explanation": "Without APC, β-catenin forms a constitutively active complex with Tcf-4, an early event in colon transformation.",
@@ -657,9 +657,9 @@
       "q": "Burkitt lymphoma translocations place c-myc next to which chromosomes?",
       "options": [
         "2, 14 or 22",
-        "9 only",
-        "13",
-        "X"
+        "Chromosome 9 only",
+        "13 or 17",
+        "X or Y"
       ],
       "answer": 0,
       "explanation": "Translocations move the c-myc region of chromosome 8 next to chromosome 2, 14 or 22.",
@@ -672,8 +672,8 @@
       "q": "What does trastuzumab plus chemotherapy show about amplified oncogenes?",
       "options": [
         "Blocking an amplified driver with an antibody can lengthen survival (20.3 → 25.1 months median)",
-        "Amplified genes cannot be targeted",
-        "Trastuzumab cures all breast cancer",
+        "Amplified oncogenes cannot be targeted, because there are too many copies for an antibody to block",
+        "Trastuzumab cures all breast cancers, whether or not HER2 is amplified",
         "It works by repairing DNA"
       ],
       "answer": 0,
@@ -687,7 +687,7 @@
       "q": "How does sotorasib spare normal KRAS?",
       "options": [
         "It covalently binds the mutant cysteine at codon 12 found only in G12C",
-        "It degrades all RAS",
+        "It degrades all RAS isoforms, mutant and normal, through the proteasome",
         "It binds GTP",
         "It blocks EGFR"
       ],

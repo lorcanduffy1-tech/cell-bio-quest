@@ -42,9 +42,9 @@
             "q": "Which change would be expected to *slow* the PDH reaction?",
             "options": [
               "A rise in mitochondrial NADH and acetyl-CoA",
-              "A rise in mitochondrial calcium",
-              "A fall in ATP",
-              "A fall in acetyl-CoA"
+              "A rise in mitochondrial calcium levels",
+              "A fall in the cell's ATP/ADP ratio",
+              "A fall in mitochondrial acetyl-CoA levels"
             ],
             "answer": 0,
             "explanation": "NADH and acetyl-CoA (products) and ATP inhibit PDH; calcium activates it.",
@@ -115,10 +115,10 @@
             "type": "mcq",
             "q": "Prediction: a tumour loses succinate dehydrogenase. Which two things are affected?",
             "options": [
-              "Glycolysis and fatty-acid synthesis",
+              "Glycolysis in the cytosol and fatty-acid synthesis from exported citrate, but nothing in mitochondria",
               "The TCA cycle step from succinate to fumarate, and complex II of the electron transport chain",
-              "Only citrate synthase",
-              "Nothing; another enzyme replaces it"
+              "Only citrate synthase, since SDH supplies its oxaloacetate directly from the matrix",
+              "Nothing at all; another mitochondrial dehydrogenase simply replaces it at both steps"
             ],
             "answer": 1,
             "explanation": "Succinate dehydrogenase converts succinate to fumarate and is also complex II of the electron transport chain, so both are hit and succinate builds up.",
@@ -337,10 +337,10 @@
             "type": "mcq",
             "q": "Prediction: a drug makes the inner mitochondrial membrane leaky to protons. What happens to ATP synthesis?",
             "options": [
-              "It increases",
+              "It increases, because protons flow back faster",
               "It falls, because the proton gradient that drives ATP synthase dissipates",
-              "It is unchanged",
-              "It switches to the cytosol"
+              "It is unchanged, since electron transport still runs",
+              "It switches to the cytosol, where ATP synthase is also found"
             ],
             "answer": 1,
             "explanation": "Complexes I, III and IV pump protons to build a gradient; ATP synthase uses it. A leak dissipates the gradient.",
@@ -382,9 +382,9 @@
             "q": "Why does FADH2 yield fewer ATP than NADH?",
             "options": [
               "Its electrons enter at complex II, which pumps no protons, bypassing complex I",
-              "FADH2 carries only one electron",
-              "FADH2 electrons go directly to ATP synthase",
-              "FADH2 is made in the cytosol and must be imported"
+              "FADH2 carries only one electron, half as many as NADH carries",
+              "FADH2 electrons go directly to ATP synthase, bypassing proton pumping by the chain",
+              "FADH2 is made in the cytosol and must be imported, which costs one ATP per molecule"
             ],
             "answer": 0,
             "explanation": "FADH2 electrons skip complex I (4 H+), so fewer protons are pumped (6 vs 10 H+), giving ~1.5 vs ~2.5 ATP.",
@@ -477,8 +477,8 @@
       "q": "Cyanide inhibits complex IV. What happens to ATP synthesis by oxidative phosphorylation?",
       "options": [
         "It falls, because electron flow to oxygen stops and protons are no longer pumped",
-        "It rises, because protons accumulate in the matrix",
-        "It is unaffected because complex II still pumps protons",
+        "It rises, because protons accumulate in the matrix and push ATP synthase faster",
+        "It is unaffected, because complex II still pumps enough protons to keep ATP synthase running",
         "It switches to using NADPH"
       ],
       "answer": 0,
@@ -578,8 +578,8 @@
       "q": "IDH1 R132H mutant gliomas accumulate 2HG. What new activity does the mutant enzyme have?",
       "options": [
         "NADPH-dependent reduction of α-ketoglutarate to R-2-hydroxyglutarate",
-        "Faster conversion of isocitrate to α-ketoglutarate",
-        "Production of succinate from fumarate",
+        "Faster NADP⁺-dependent conversion of isocitrate to α-ketoglutarate",
+        "Production of succinate from fumarate, reversing the TCA cycle",
         "Direct inhibition of complex I"
       ],
       "answer": 0,
@@ -593,9 +593,9 @@
       "q": "Why did development of the complex I inhibitor IACS-010759 stop?",
       "options": [
         "Dose-limiting toxicities (raised lactate, neurotoxicity) gave a narrow therapeutic index with limited antitumour activity",
-        "It was approved and replaced by a newer drug",
-        "It failed to inhibit complex I at any dose",
-        "It was too selective for tumour cells"
+        "It was approved for AML and later replaced by a newer, more potent complex I inhibitor from the same company",
+        "It failed to inhibit complex I at any dose tested, because it could not cross the inner mitochondrial membrane",
+        "It was too selective for tumour cells, so it could not reach the normal tissues needed for its metabolic effect"
       ],
       "answer": 0,
       "explanation": "In two phase I trials, toxicity prevented adequate target exposure; no recommended phase 2 dose was established and both trials were discontinued.",
@@ -617,9 +617,9 @@
       "q": "Approximately how many ATP are made from the complete oxidation of one glucose?",
       "options": [
         "About 30–32",
-        "2",
+        "Only 2",
         "About 100",
-        "About 8"
+        "About 8–10"
       ],
       "answer": 0,
       "explanation": "Estimates of ~30–32 ATP reflect ~2.5 ATP per NADH and ~1.5 per FADH2; glycolysis alone nets 2.",
@@ -632,9 +632,9 @@
       "q": "Why does PDH slow down when a cell already has lots of NADH and acetyl-CoA?",
       "options": [
         "Both are products that inhibit PDH, so less pyruvate is committed when energy is plentiful",
-        "They activate PDH",
-        "They are TCA intermediates that bind DNA",
-        "Calcium is removed"
+        "They activate PDH, so it should actually speed up as these products build up in the matrix",
+        "They are TCA intermediates that bind DNA and switch off transcription of the PDH genes",
+        "Calcium is removed from the matrix, which is the only signal that controls PDH activity"
       ],
       "answer": 0,
       "explanation": "PDH is inhibited by its products acetyl-CoA and NADH and by ATP, and activated by calcium.",
@@ -647,9 +647,9 @@
       "q": "A rapidly dividing cell exports citrate for lipid synthesis. How does it keep the TCA cycle running?",
       "options": [
         "Anaplerosis, e.g. glutamine → glutamate → α-ketoglutarate",
-        "By stopping glycolysis",
-        "By using uncouplers",
-        "By making more CO₂"
+        "By stopping glycolysis so pyruvate is saved for the cycle",
+        "By using uncouplers to speed up the cycle's dehydrogenases",
+        "By making more CO₂, which is fixed back into citrate"
       ],
       "answer": 0,
       "explanation": "The cycle is amphibolic; intermediates drained for biosynthesis are replaced by anaplerosis, such as from glutamine or pyruvate carboxylase.",
@@ -688,9 +688,9 @@
       "q": "How do mitochondria help trigger apoptosis?",
       "options": [
         "They release cytochrome c, which triggers caspase-dependent death",
-        "They release ATP synthase",
-        "They pump calcium out of the cell",
-        "They make superoxide only"
+        "They release ATP synthase, which digests the nucleus",
+        "They pump calcium out of the cell, shrinking it until it dies",
+        "They make superoxide only, which kills cells by necrosis rather than apoptosis"
       ],
       "answer": 0,
       "explanation": "During apoptosis mitochondria release cytochrome c, which triggers caspase-dependent cell death.",
@@ -704,9 +704,9 @@
       "q": "Metformin's anti-tumour effect in one mouse study disappeared when cells expressed yeast NDI1. What does that show?",
       "options": [
         "The effect depended on inhibiting complex I",
-        "Metformin works through DNA damage",
-        "NDI1 inhibits metformin uptake",
-        "Metformin targets IDH1"
+        "Metformin works through DNA damage in the tumour",
+        "NDI1 inhibits metformin uptake into the tumour cells",
+        "Metformin's real target is mutant IDH1"
       ],
       "answer": 0,
       "explanation": "Expressing a metformin-resistant yeast NADH dehydrogenase (NDI1) abolished the effect, showing it depended on complex I inhibition.",
@@ -741,9 +741,9 @@
       "q": "Why was DNP withdrawn as a weight-loss drug?",
       "options": [
         "As an uncoupler it releases energy as heat instead of ATP and proved toxic",
-        "It blocked glycolysis",
-        "It caused IDH1 mutations",
-        "It inhibited PDH"
+        "It blocked glycolysis, so the brain was starved of glucose and patients fell into comas",
+        "It caused IDH1 mutations, which led to brain tumours in long-term users",
+        "It inhibited PDH, so lactate built up to fatal levels within days of starting"
       ],
       "answer": 0,
       "explanation": "Uncouplers make the membrane leaky to protons, so energy is lost as heat; DNP proved toxic and was removed.",

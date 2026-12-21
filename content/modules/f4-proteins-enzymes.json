@@ -273,10 +273,10 @@
             "type": "mcq",
             "q": "Predict: an inhibitor binds an allosteric site on the enzyme, away from the active site (non-competitive). Can you overcome it by adding lots of substrate?",
             "options": [
-              "Yes, substrate outcompetes it",
+              "Yes, enough substrate always outcompetes any inhibitor",
               "No: Vmax is lowered whatever the substrate level",
-              "Only at low temperature",
-              "Only if it is covalent"
+              "Only at low temperature, when the inhibitor binds weakly",
+              "Only if the inhibitor is covalent rather than allosteric"
             ],
             "answer": 1,
             "explanation": "A non-competitive inhibitor lowers Vmax without changing apparent Km, so extra substrate cannot restore full activity.",
@@ -391,10 +391,10 @@
       "type": "mcq",
       "q": "Why does an enzyme's reaction rate level off (saturate) at high substrate concentration?",
       "options": [
-        "The rate is proportional to the enzyme–substrate (ES) complex, and once nearly all enzyme is bound, ES cannot rise further",
-        "Excess substrate destroys the enzyme",
-        "The temperature falls",
-        "Product converts back to substrate"
+        "The rate depends on the ES complex; once nearly all enzyme is bound, ES cannot rise further",
+        "Excess substrate destroys the enzyme by denaturing its active site, so fewer enzymes remain",
+        "The temperature falls as more substrate is added, slowing every collision between molecules",
+        "Product converts back to substrate at the same rate as it forms, cancelling any gain"
       ],
       "answer": 0,
       "explanation": "Michaelis and Menten showed the rate is proportional to the concentration of the ES complex. When almost all enzyme is occupied, adding substrate cannot raise ES further, so the rate approaches Vmax. This gives the hyperbolic Michaelis–Menten curve.",
@@ -445,8 +445,8 @@
       "type": "mcq",
       "q": "Penicillin permanently disables bacterial D-D-transpeptidase. Which kind of inhibitor is it?",
       "options": [
-        "Competitive",
-        "Uncompetitive",
+        "Competitive (reversible)",
+        "Uncompetitive (reversible)",
         "Irreversible (covalent)",
         "Allosteric activator"
       ],
@@ -527,8 +527,8 @@
       "q": "A competitive inhibitor drug is given. Which change in the kinetics would you see?",
       "options": [
         "Apparent Km rises; Vmax unchanged",
-        "Vmax falls; Km unchanged",
-        "Both Km and Vmax fall",
+        "Vmax falls; Km stays unchanged",
+        "Both apparent Km and Vmax fall",
         "Neither changes"
       ],
       "answer": 0,
@@ -552,7 +552,7 @@
       "q": "An enzyme from a human cell is heated to 80 °C and loses activity permanently. The most likely reason is…",
       "options": [
         "Its 3D shape (active site) was denatured",
-        "Its peptide bonds were all hydrolysed",
+        "Its peptide bonds were all hydrolysed by the heat",
         "Its substrate became a cofactor",
         "Its Km fell to zero"
       ],
@@ -604,9 +604,9 @@
       "q": "Why are covalent drugs historically treated with caution?",
       "options": [
         "Permanent bonds to the wrong proteins can raise safety concerns",
-        "They cannot inhibit enzymes",
-        "They always lower Km",
-        "They are too large to absorb"
+        "They cannot inhibit enzymes, only bind to receptors",
+        "They always lower Km, which makes dosing unpredictable",
+        "They are too large to be absorbed after oral dosing at all"
       ],
       "answer": 0,
       "explanation": "Covalent drugs have been successful but were often avoided because of safety concerns; targeted covalent inhibitors aim to keep the benefit and reduce that risk.",
